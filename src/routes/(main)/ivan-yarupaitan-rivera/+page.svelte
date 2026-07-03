@@ -45,6 +45,16 @@
 				description:
 					'Ingeniero de Sistemas y Computacion especializado en SvelteKit, TypeScript e integracion de inteligencia artificial.',
 				jobTitle: 'Ingeniero de Sistemas y Computacion',
+			alumniOf: [
+				{
+					'@type': 'CollegeOrUniversity',
+					name: 'Universidad Peruana Los Andes'
+				},
+				{
+					'@type': 'CollegeOrUniversity',
+					name: 'Universidad Continental'
+				}
+			],
 				knowsLanguage: ['es', 'en'],
 				nationality: {
 					'@type': 'Country',

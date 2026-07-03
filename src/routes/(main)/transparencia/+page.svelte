@@ -20,7 +20,7 @@
 	const startDate = '11 de mayo de 2026';
 	const sunatStatus = 'Activo';
 	const sunatCondition = 'Habido';
-	const ceoRole = 'Director de tecnología, arquitecto de la metodología GaaS (Generative Agent as a Service) y responsable de la visión técnica y comercial de Vanchi. Ingeniero de Sistemas por la Universidad Roosevelt. Especialista en inteligencia artificial y automatización de procesos para empresas en Huancayo, Junín y Perú.';
+	const ceoRole = 'Director de tecnología, arquitecto de la metodología GaaS (Generative Agent as a Service) y responsable de la visión técnica y comercial de Vanchi. Ingeniero de Sistemas por la Universidad Peruana Los Andes (UPLA). Maestría en Inteligencia Artificial en la Universidad Continental. Especialista en inteligencia artificial y automatización de procesos para empresas en Huancayo, Junín y Perú.';
 	const activities = [
 		{ code: '6201', name: 'Programación Informática', type: 'Principal' },
 		{ code: '6202', name: 'Consultoría de Informática y Gestión de Instalaciones Informáticas', type: 'Secundaria 1' },
@@ -76,7 +76,7 @@
 		],
 		alumniOf: {
 			'@type': 'CollegeOrUniversity',
-			name: 'Universidad Roosevelt'
+			name: 'Universidad Peruana Los Andes'
 		}
 	};
 
