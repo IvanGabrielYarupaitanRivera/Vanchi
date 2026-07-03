@@ -25,9 +25,9 @@
 	const LEGAL_EMAIL = 'ivangyr321@gmail.com';
 
 	let {
-		title = 'Vanchi — Desarrollo de Sistemas e Integración de Inteligencia Artificial',
-		description = 'Vanchi es un ingeniero de sistemas especializado en desarrollo web, inteligencia artificial y diseño UI/UX. Con un enfoque en soluciones innovadoras y de alta calidad, Vanchi ofrece servicios personalizados para llevar tu proyecto al siguiente nivel.',
-		keywords = 'ingeniería de sistemas, desarrollo web, sveltekit, inteligencia artificial, diseño ui/ux, vanchi, portafolio, typescript, full stack, programador',
+		title = 'Vanchi — Automatización de Procesos con Agentes de IA Autónomos',
+		description = 'Construcción de agentes de IA autónomos con metodología GaaS en Junín y Perú. Automatiza la operación de tu empresa sin intervención humana.',
+		keywords = 'Vanchi, Ivan Yarupaitan Rivera, Agentes de IA, Automatización de procesos, Huancayo, IA Junin, GaaS, SvelteKit, TypeScript',
 		author = 'Vanchi',
 		type = 'website',
 		image = 'https://www.vanchi.pro/images/og-image.webp',

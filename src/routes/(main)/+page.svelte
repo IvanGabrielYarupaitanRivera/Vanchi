@@ -64,9 +64,9 @@
 </script>
 
 <SEO
-	title="Automatizo procesos con Agentes de IA autonomos | Vanchi"
-	description="Tu empresa debería funcionar sola. Construyo agentes de inteligencia artificial que trabajan en background. Desarrollo de IA en Huancayo, Junín y Perú. Metodología GaaS."
-	keywords="automatizo procesos de mi empresa, desarrollador de ia huancayo, automatizacion de procesos junin, quien hace agentes inteligentes en huancayo, empresa de ia en junin, ivan yarupaitan, vanchi"
+	title="Vanchi | Automatización de Procesos con Agentes de IA Autónomos"
+	description="Construcción de agentes de IA autónomos con metodología GaaS en Junín y Perú. Automatiza la operación de tu empresa sin intervención humana."
+	keywords="Vanchi, Ivan Yarupaitan Rivera, Agentes de IA, Automatización de procesos, Huancayo, IA Junin, GaaS"
 	url="https://www.vanchi.pro/"
 />
 
