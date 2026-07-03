@@ -11,7 +11,7 @@
 	number="05"
 	label="CONTACTO"
 	title="Comencemos con una conversación directa"
-	description="La forma más rápida de hablar de tu proyecto es por WhatsApp. Escribime contándome qué quieres automatizar y te respondo con preguntas concretas, no con un pitch."
+	description="La forma más rápida de hablar de tu proyecto es por WhatsApp. Escríbeme contándome qué quieres automatizar y te respondo con preguntas concretas, no con un pitch."
 >
 	<DataBlock hover={true}>
 		<div class="flex flex-wrap items-center gap-6">
