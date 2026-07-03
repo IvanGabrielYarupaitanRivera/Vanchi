@@ -42,7 +42,6 @@
 	number="03"
 	label="SERVICIOS"
 	title="Deja de operar software"
-	italic_word="software"
 	description="No vendo licencias. Construyo agentes que reciben un objetivo y lo ejecutan solos. Automatización de procesos para empresas en Junín. Cada solución empieza con un problema concreto de tu operación."
 >
 	<div class="flex flex-col gap-px">

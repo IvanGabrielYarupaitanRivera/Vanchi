@@ -11,8 +11,7 @@
 	number="04"
 	label="AUTOR"
 	title="Ivan Yarupaitan Rivera"
-	italic_word="Rivera"
-	description="Especialista en inteligencia artificial y automatización de procesos. Desarrollador de IA en Huancayo. Ingeniero de Sistemas por la Universidad Roosevelt. Construyo agentes autónomos para empresas en Junín y Perú."
+	description="Especialista en inteligencia artificial y automatización de procesos. Desarrollador de IA en Huancayo. Ingeniero de Sistemas por la Universidad Peruana Los Andes (UPLA). Maestría en Inteligencia Artificial en la Universidad Continental. Construyo agentes autónomos para empresas en Junín y Perú."
 >
 	<div class="flex flex-col gap-px">
 		<DataBlock level="compact" hover={true}>

@@ -10,7 +10,6 @@
 	number="01"
 	label="EVIDENCIA"
 	title="Seis proyectos pagados por clientes reales"
-	italic_word="pagados"
 	description="Gobierno Regional de Junín, Universidad Roosevelt, ENCAP, colegios y estudios jurídicos. Empresa de IA en Junín con resultados comprobables. No son ejercicios. Son sistemas que funcionan en producción."
 >
 	<div class="flex flex-col gap-px">

@@ -38,7 +38,6 @@
 	number="02"
 	label="PROYECTOS"
 	title="Tres expedientes de clientes reales"
-	italic_word="reales"
 	description="Cada proyecto es un sistema que funciona en producción. Ninguno es un demo ni un ejercicio académico."
 >
 	<div class="flex flex-col gap-px">
