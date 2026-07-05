@@ -42,7 +42,7 @@ Vanchi es un portafolio **dark-only archival tech**. Dirección visual: **"The I
 | Voz | Fuente | Uso |
 |-----|--------|-----|
 | **Editorial** | Newsreader (serif) | H1, H2, pull quotes |
-| **Reading** | System sans-serif | Párrafos, cuerpo |
+| **Reading** | Inter (sans-serif) | Párrafos, cuerpo |
 | **System** | JetBrains Mono | H3, nav, botones, labels, inputs, código, timestamps |
 
 ### Jerarquía

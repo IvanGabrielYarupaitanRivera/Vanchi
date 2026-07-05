@@ -23,7 +23,7 @@
 Estas reglas están **encapsuladas en los componentes**. El agente NO puede romperlas aunque quiera:
 
 - ✅ Dark mode solo. Superficies sólidas (`bg-base-100`, `bg-base-200`).
-- ✅ 3 voces tipográficas: Newsreader (H1/H2), system sans-serif (body), JetBrains Mono (UI/code).
+- ✅ 3 voces tipográficas: Newsreader (H1/H2), Inter (body), JetBrains Mono (UI/code).
 - ✅ Separación: solo bordes 1px `border-base-300`. Sin sombras.
 - ✅ border-radius: máximo 4px (`rounded`). Sin `rounded-full` (excepto agent dot).
 - ✅ Sin gold, sin gradientes, sin glass, sin blur, sin backdrop-filter.

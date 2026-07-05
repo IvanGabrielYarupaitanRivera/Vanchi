@@ -27,7 +27,7 @@ theme: 'The Invisible Ledger'
 | Voice | Font | Use for |
 |-------|------|---------|
 | **Editorial** | `Newsreader` (serif) | H1, H2, pull quotes |
-| **Reading** | System sans-serif | Body paragraphs |
+| **Reading** | Inter (sans-serif) | Body paragraphs |
 | **System** | `JetBrains Mono` | H3, nav, buttons, labels, inputs, code, timestamps |
 
 ### Scale
@@ -37,7 +37,7 @@ theme: 'The Invisible Ledger'
 | H1 | Newsreader | `text-5xl` | `lg:text-7xl` | `-0.02em` |
 | H2 | Newsreader | `text-3xl` | `lg:text-5xl` | `-0.01em` |
 | H3 | JetBrains Mono | `text-xl` uppercase | `text-2xl` uppercase | `0.15em` |
-| Body | System sans | `text-sm` | `lg:text-base` | normal |
+| Body | Inter | `text-sm` | `lg:text-base` | normal |
 | Label | JetBrains Mono | `text-xs` uppercase | `text-xs` uppercase | `0.18em` |
 
 - Body `line-height: 1.7`, max-width: `60ch–68ch`.

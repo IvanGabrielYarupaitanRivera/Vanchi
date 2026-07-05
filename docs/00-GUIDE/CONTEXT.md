@@ -124,7 +124,7 @@ Vanchi/
 | Voz | Fuente | Uso |
 |-----|--------|-----|
 | Editorial | Newsreader (serif) | H1, H2, pull quotes |
-| Reading | System sans-serif | Parrafos, cuerpo |
+| Reading | Inter (sans-serif) | Parrafos, cuerpo |
 | System | JetBrains Mono | H3, nav, botones, labels, codigo, timestamps |
 
 **Colores clave:**
