@@ -59,7 +59,7 @@
 						</h2>
 					{/if}
 					{#if description}
-						<p class="mt-8 font-mono text-sm leading-relaxed text-base-content/60">{description}</p>
+						<p class="mt-8 text-sm leading-relaxed text-base-content/60">{description}</p>
 					{/if}
 					{#if children_left}
 						{@render children_left()}

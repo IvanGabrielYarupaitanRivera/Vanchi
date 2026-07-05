@@ -73,13 +73,14 @@ body {
 @theme {
 	--font-serif: 'Newsreader', serif;
 	--font-mono: 'JetBrains Mono', monospace;
-	--font-sans: 'JetBrains Mono', monospace;
+	--font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
 body {
 	background-color: var(--color-base-100);
 	color: var(--color-base-content);
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
+	line-height: 1.7;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;

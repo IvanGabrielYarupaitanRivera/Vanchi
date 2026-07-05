@@ -96,7 +96,7 @@
 				>{segments.after}
 			</h1>
 			{#if subtitle}
-				<p class="max-w-2xl text-sm leading-relaxed text-base-content/60 md:text-base">
+				<p class="max-w-2xl text-sm leading-relaxed text-base-content/60 md:text-base font-sans">
 					{subtitle}
 				</p>
 			{/if}
@@ -145,7 +145,7 @@
 				>{segments.after}
 			</h1>
 			{#if subtitle}
-				<p class="max-w-2xl text-sm leading-relaxed text-base-content/60 md:text-base">
+				<p class="max-w-2xl text-sm leading-relaxed text-base-content/60 md:text-base font-sans">
 					{subtitle}
 				</p>
 			{/if}
@@ -199,7 +199,7 @@
 						>{segments.after}
 					</h1>
 					{#if subtitle}
-						<p class="max-w-2xl text-sm leading-relaxed text-base-content/60 md:text-base">
+						<p class="max-w-2xl text-sm leading-relaxed text-base-content/60 md:text-base font-sans">
 							{subtitle}
 						</p>
 					{/if}

@@ -28,14 +28,14 @@ interface DataBlockProps {
 
 Cuando `hover={true}`, el DataBlock recibe:
 - `group` — permite `group-hover:` en elementos hijos
-- `transition-all duration-100` — 100ms de transicion
+- `transition-all duration-200` — 200ms de transicion
 - `hover:-translate-y-0.5` — levanta 2px
 - `hover:border-base-content` — el borde se aclara
 
 Uso tipico en hijos:
 ```svelte
-<span class="... transition-transform duration-100 group-hover:translate-x-1">→</span>
-<span class="... transition-opacity duration-100 group-hover:opacity-100">...</span>
+<span class="... transition-transform duration-200 group-hover:translate-x-1">→</span>
+<span class="... transition-opacity duration-200 group-hover:opacity-100">...</span>
 ```
 
 ## 📋 Reglas de uso
@@ -83,7 +83,7 @@ Uso tipico en hijos:
   <DataBlock level="compact" hover={true}>
     <p class="font-mono text-sm text-base-content">Agentes IA</p>
     <p class="font-mono text-xs text-base-content/60">Agentes autonomos 24/7</p>
-    <span class="mt-3 inline-block font-mono text-xs text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
+    <span class="mt-3 inline-block font-mono text-xs text-base-content transition-transform duration-200 group-hover:translate-x-1">→</span>
   </DataBlock>
 </a>
 ```

@@ -48,7 +48,7 @@
 
 	const fx = $derived(
 		hover
-			? 'group transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content'
+			? 'group transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content'
 			: ''
 	);
 

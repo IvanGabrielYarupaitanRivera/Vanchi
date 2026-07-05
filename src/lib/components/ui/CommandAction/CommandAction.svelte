@@ -67,14 +67,14 @@
 	<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
 	<a {href} target={resolvedTarget} rel={resolvedRel} class={btnClass}>
 		{#if Icon}
-			<Icon class="h-4 w-4" />
+			<Icon class="h-5 w-5" />
 		{/if}
 		{label}
 	</a>
 {:else}
 	<button {onclick} type="button" class={btnClass}>
 		{#if Icon}
-			<Icon class="h-4 w-4" />
+			<Icon class="h-5 w-5" />
 		{/if}
 		{label}
 	</button>

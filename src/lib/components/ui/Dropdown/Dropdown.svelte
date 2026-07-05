@@ -38,7 +38,7 @@
 				{item.title}
 			</div>
 			<div class="collapse-content">
-				<p class="font-mono text-sm leading-relaxed text-base-content/70">{item.content}</p>
+				<p class="text-sm leading-relaxed text-base-content/70">{item.content}</p>
 			</div>
 		</div>
 	{/each}

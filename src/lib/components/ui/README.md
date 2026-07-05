@@ -23,12 +23,12 @@
 Estas reglas están **encapsuladas en los componentes**. El agente NO puede romperlas aunque quiera:
 
 - ✅ Dark mode solo. Superficies sólidas (`bg-base-100`, `bg-base-200`).
-- ✅ Tipografía: JetBrains Mono para TODO. Newsreader solo vía `vanchi-display`.
+- ✅ 3 voces tipográficas: Newsreader (H1/H2), system sans-serif (body), JetBrains Mono (UI/code).
 - ✅ Separación: solo bordes 1px `border-base-300`. Sin sombras.
-- ✅ border-radius: máximo 4px (`rounded`). Sin `rounded-full`.
+- ✅ border-radius: máximo 4px (`rounded`). Sin `rounded-full` (excepto agent dot).
 - ✅ Sin gold, sin gradientes, sin glass, sin blur, sin backdrop-filter.
-- ✅ Phosphor green solo como dot de 6px vía `SystemStatus`.
-- ✅ Motion mínimo: `duration-100`, `hover:-translate-y-0.5`.
+- ✅ Phosphor green solo como dot de 6px vía `SystemStatus` + bullets activos en ledger.
+- ✅ Motion mínimo: `duration-200`, `hover:-translate-y-0.5`.
 - ✅ Composición asimétrica. Nunca 3 elementos iguales en fila.
 - ✅ Solo tokens DaisyUI (`base-content`, `secondary`, `accent`, etc.). Sin colores fijos.
 
