@@ -9,7 +9,7 @@
 	 * - elevated: border base-300, bg-neutral,  p-8 lg:p-10  (solo 1 por pagina)
 	 *
 	 * hover=true agrega:
-	 *   group transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content
+	 *   group transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content
 	 *
 	 * ANTI-PATRONES:
 	 * - NO usar bg-base-100 ni bg-base-300 como fondo directo.
