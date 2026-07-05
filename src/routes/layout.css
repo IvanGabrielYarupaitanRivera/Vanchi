@@ -18,7 +18,7 @@
 	--color-base-content: oklch(94% 0.005 90);
 
 	/* PRIMARIO: Mismo chalk (monocromo intencional) */
-	--color-primary: oklch(92% 0.005 90);
+	--color-primary: oklch(94% 0.005 90);
 	--color-primary-content: oklch(12% 0.005 260);
 
 	/* SECUNDARIO: Muted Grey — metadata, labels */
@@ -41,7 +41,7 @@
 	--color-warning: oklch(75% 0.12 85);
 	--color-warning-content: oklch(14% 0.02 85);
 	--color-error: oklch(55% 0.2 25);
-	--color-error-content: oklch(96% 0.01 25);
+	--color-error-content: oklch(100% 0 0);
 
 	/* RADIUS: Brutalist — near-zero rounding */
 	--radius-selector: 0.25rem;

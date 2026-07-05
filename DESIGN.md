@@ -1,209 +1,172 @@
 ---
 theme: 'The Invisible Ledger'
-colors:
-  base-100: '#14191E'
-  base-200: '#1A2127'
-  base-300: '#242B33'
-  base-content: '#EBEDF0'
-  primary: '#EBEDF0'
-  primary-content: '#14191E'
-  secondary: '#8892A0'
-  secondary-content: '#FFFFFF'
-  accent: '#00C288'
-  accent-content: '#0A1A14'
-  neutral: '#2A313A'
-  neutral-content: '#D4D8DD'
-  info: '#6EA8D9'
-  info-content: '#0D1B2A'
-  success: '#00C288'
-  success-content: '#0A1A14'
-  warning: '#D4A843'
-  warning-content: '#1A140D'
-  error: '#C74B4B'
-  error-content: '#FFFFFF'
-spacing:
-  base: '8px'
-  section: '160px'
-  gap: '24px'
-rounded:
-  box: '4px'
-  btn: '4px'
-  field: '4px'
-typography:
-  headings: 'Newsreader'
-  body: 'JetBrains Mono'
-  ui: 'JetBrains Mono'
 ---
 
-## Overview
+## Colors (use semantic tokens only — never Tailwind raw colors)
 
-Vanchi projects the identity of an invisible automation laboratory.
-We do not design software for humans to operate.
-We design agents that execute silently in the background and log their actions with precision.
+| Token | Hex | Role |
+|-------|-----|------|
+| `base-100` | `#14191E` | Page background |
+| `base-200` | `#1A2127` | Cards, containers, code blocks |
+| `base-300` | `#242B33` | 1px borders between containers |
+| `base-content` | `#EBEDF0` | Primary text, primary buttons |
+| `primary` | `#EBEDF0` | Same as base-content (monochrome) |
+| `primary-content` | `#14191E` | Text on primary surfaces |
+| `secondary` | `#8892A0` | Metadata, timestamps, helper text |
+| `accent` | `#00C288` | **Only:** agent status dot (6px) + active ledger bullets |
+| `accent-content` | `#0A1A14` | Text on accent surfaces |
+| `neutral` | `#2A313A` | Elevated container (max 1 per page) |
+| `info` | `#6EA8D9` | Informational state |
+| `success` | `#00C288` | Success (same as accent) |
+| `warning` | `#D4A843` | Warning state |
+| `error` | `#C74B4B` | Error state |
+| `error-content` | `#FFFFFF` | Text on error surfaces |
 
-The interface must feel like a high-fidelity archive, not a dashboard.
-Typography carries the visual weight. Space is the luxury. Color is a signal, never decoration.
+## Typography — Three Voices
 
-**Atmosphere:** sober, archival, precise, engineered, timeless.
-**Target:** business owners in health, legal, and education in Peru.
-**Emotional response:** "This is serious. This is engineered. I trust this."
+| Voice | Font | Use for |
+|-------|------|---------|
+| **Editorial** | `Newsreader` (serif) | H1, H2, pull quotes |
+| **Reading** | System sans-serif | Body paragraphs |
+| **System** | `JetBrains Mono` | H3, nav, buttons, labels, inputs, code, timestamps |
 
-## Colors
+### Scale
 
-- **base-100 (`#14191E`):** Charcoal ink — the sole page background. Solid, opaque, never textured or gradient-filled.
-- **base-200 (`#1A2127`):** Limestone solid — for cards, containers, and code blocks. No transparency, no glass effects.
-- **base-300 (`#242B33`):** Stone border — used exclusively for 1px solid separators between containers.
-- **base-content (`#EBEDF0`):** Chalk white — primary reading text. High contrast against base-100.
-- **primary (`#EBEDF0`):** Intentional monochrome. Mirrors base-content to reinforce the archive aesthetic. Used on primary buttons and key interactive surfaces.
-- **primary-content (`#14191E`):** Dark text on primary surfaces (e.g., button labels).
-- **secondary (`#8892A0`):** Muted grey — metadata, timestamps, helper text. Always supporting, never leading.
-- **accent (`#00C288`):** Phosphor green. Reserved exclusively for agent execution state indicators. A 6px dot. An active status marker. Never decorative. Never on text. Never on backgrounds.
-- **accent-content (`#0A1A14`):** Dark green — text on accent surfaces.
-- **neutral (`#2A313A`):** Quiet contained surfaces. Slightly lighter than base-200 for subtle hierarchy.
-- **info (`#6EA8D9`):** Informational states. Calm blue, never neon.
-- **success (`#00C288`):** Success states. Same phosphor green as accent.
-- **warning (`#D4A843`):** Warning states. Warm amber, restrained.
-- **error (`#C74B4B`):** Error states. Deep red, not bright.
+| Level | Font | Mobile | Desktop | Tracking |
+|-------|------|--------|---------|----------|
+| H1 | Newsreader | `text-5xl` | `lg:text-7xl` | `-0.02em` |
+| H2 | Newsreader | `text-3xl` | `lg:text-5xl` | `-0.01em` |
+| H3 | JetBrains Mono | `text-xl` uppercase | `text-2xl` uppercase | `0.15em` |
+| Body | System sans | `text-sm` | `lg:text-base` | normal |
+| Label | JetBrains Mono | `text-xs` uppercase | `text-xs` uppercase | `0.18em` |
 
-## Typography
+- Body `line-height: 1.7`, max-width: `60ch–68ch`.
+- H3 is always uppercase, wide tracking — a mechanical section label, not a heading.
+- Italic allowed on **one word** per H1/H2. Never on body.
 
-| Role             | Font           | Weight   | Style                                                                      |
-| ---------------- | -------------- | -------- | -------------------------------------------------------------------------- |
-| H1, H2           | Newsreader     | 400, 500 | Serif. Italic allowed for one-word emphasis per heading.                   |
-| H3               | JetBrains Mono | 500      | Monospace. Uppercase. Wide tracking (`0.15em`). Mechanical section labels. |
-| Body, labels, UI | JetBrains Mono | 400, 500 | Monospace. All reading text, buttons, forms, navigation.                   |
+## Imagery — Visual Artifacts
 
-**Scale:**
+Images are **evidence**, not decoration. Each answers: *"What proof did the system leave?"*
 
-| Level | Mobile     | Desktop        | Line-height | Tracking  |
-| ----- | ---------- | -------------- | ----------- | --------- |
-| H1    | `text-5xl` | `lg:text-7xl`  | tight       | `-0.02em` |
-| H2    | `text-3xl` | `lg:text-5xl`  | normal      | `-0.01em` |
-| H3    | `text-xl`  | `text-2xl`     | normal      | `0.15em`  |
-| Body  | `text-sm`  | `lg:text-base` | `1.7`       | normal    |
-| Label | `text-xs`  | `text-xs`      | normal      | `0.18em`  |
+### Artifact Types
+- **Blueprint:** Pipeline/architecture diagrams (line-art, no fills)
+- **Terminal:** Styled CLI output, logs, mocked in `mockup-code`
+- **Forensic:** Screenshots of real processed documents
+- **Ledger:** Monochrome tables with status dots
 
-**Rules:**
+### AI Image Prompt Template
 
-- Serif only on H1/H2. Never on body.
-- No gradient text. No multiple decorative treatments in one heading.
-- Body reading width: 60ch–68ch maximum.
-- Upper-case labels only for short metadata strings. Never for sentences.
+To generate an image, fill `[SUBJECT]` with what the section needs to show, then paste the resulting prompt into the AI image tool.
+
+**Base template (fill `[SUBJECT]`, then paste as-is):**
+
+```
+Technical line-art illustration of [SUBJECT], blueprint style. Monochrome: charcoal black background (#14191E), chalk white lines (#EBEDF0). Thin precise strokes (1px–2px). No fills, no gradients, no shadows. Phosphor green (#00C288) used only for small highlight markers (<5% of image). Diagrammatic, geometric, annotated with small monospace labels. Engineering patent drawing aesthetic. Clean, minimal, sober.
+
+Negative: no 3D, no isometric, no photography, no color, no gradients, no shading, no shadows, no glow, no people, no characters, no icons, no cartoon, no illustration, no hand-drawn.
+```
+
+**How to fill [SUBJECT] per section:**
+
+| Section | [SUBJECT] = | Example full prompt |
+|---------|-------------|---------------------|
+| Hero | the core automation pipeline showing agents processing documents end-to-end | "Technical line-art illustration of an automated document pipeline with agents processing legal contracts end-to-end, blueprint style..." |
+| How it works | the agent execution flow with stages (ingest → process → verify → log) | "Technical line-art illustration of an agent execution flow with ingest, process, verify, and log stages, blueprint style..." |
+| Projects / Portfolio | the workflow connecting [client domain] systems with automated agents | "Technical line-art illustration of a workflow connecting health clinic systems with automated document processing agents, blueprint style..." |
+| Architecture | the system architecture showing SvelteKit, Convex, and agent runtime layers | "Technical line-art illustration of a layered system architecture with web frontend, database, and agent runtime components, blueprint style..." |
+| Results / Ledger | a data ledger table with processed entries, status dots, and timestamps | "Technical line-art illustration of a monochrome data ledger with entry rows, status indicators, and timestamp columns, blueprint style..." |
+
+**Agent instructions:** When asked to generate an image for a section, use this template. Replace `[SUBJECT]` with a concise description of what that specific section shows. Append the negative prompt verbatim. Output the full prompt ready to copy/paste.
+
+### Artifact Rules
+- One dominant artifact per section. Text supports, artifact leads.
+- If a block exceeds **3 consecutive lines of text** without an artifact, icon, data point, or whitespace break → cut text.
+- Artifact should occupy 40–60% of the section's visual weight.
+
+## Icons
+
+- Library: `@lucide/svelte`
+- Size: **20px** fixed. Never larger.
+- Color: `text-secondary` (muted grey). **Never `text-accent`.**
+- Icon-only buttons require `aria-label`.
+
+| Icon | Meaning |
+|------|---------|
+| `FileText` | Processed document |
+| `Terminal` | Agent execution log |
+| `Folder` | Batch / collection |
+| `GitBranch` | Workflow / pipeline |
+| `Check` | Completed entry |
+| `Clock` | Pending / scheduled |
+| `ArrowRight` | Navigation / CTA |
 
 ## Layout
 
-**Grid:** Single-column mobile. Desktop breakpoint `lg:` only.
-**Container:** `max-w-5xl` to `max-w-6xl`, centered.
-**Spacing scale:** All spacing is a multiple of `8px`. Base section padding: `160px` vertical.
+- Single column mobile. Only breakpoint: `lg:`.
+- Container: `max-w-5xl` to `max-w-6xl`, centered.
+- Section vertical spacing: `160px`. All spacing multiples of `8px`.
+- Asymmetric for tension. Centered for calm.
+- **Never:** 3 equal cards in a row, Bento Grid, dashboard metric grids.
 
-**Section rhythm:**
+## Elevation & Shapes
 
-```
-Hero statement
-    ↓ 160px empty
-Proof block (one visual, one caption)
-    ↓ 120px empty
-CTA cluster (one primary, one secondary)
-```
+| Element | Rule |
+|---------|------|
+| Page | `bg-base-100`, no border |
+| Container | `bg-base-200` + `border-base-300` (1px solid) |
+| Elevated | `bg-neutral` + `border-base-300` (1px solid) — max 1/page |
+| Border radius | **4px max** on everything |
+| Agent dot | 6px circle, `rounded-full`, `bg-accent` — the ONLY exception |
 
-**Structural rules:**
-
-- One strong statement per viewport.
-- Typography leads. Surfaces support.
-- Asymmetric layout when it creates tension. Centered when it calms.
-- Never stack three equal feature cards in a row.
-- Never use dashboard-style grids with metrics, counters, badges.
-- Never use Bento Grid patterns.
-
-## Elevation & Depth
-
-**Surface model:** Solid. Opaque. Border-separated. No transparency effects.
-
-| Level | Name            | Recipe                                  | Usage              |
-| ----- | --------------- | --------------------------------------- | ------------------ |
-| 0     | Flat canvas     | `bg-base-100`, no border                | Page backgrounds   |
-| 1     | Quiet container | `bg-base-200` + `border-base-300` (1px) | Cards, code blocks |
-| 2     | Elevated block  | `bg-neutral` + `border-base-300` (1px)  | Max one per page   |
-
-**Guardrails:**
-
-- Prohibited: `backdrop-blur`, `bg-opacity`, `bg-white/10`, glass effects, shadow-based elevation.
-- Separation MUST come from borders (1px solid), never from shadows.
-- No `shadow-2xl`, `shadow-lg`, `shadow-md`, `shadow-sm`. No custom shadow arrays.
-
-## Shapes
-
-- **Box (`4px`):** All container elements (cards, panels, code blocks). Maximum 4px border radius.
-- **Button (`4px`):** All interactive triggers. Same 4px maximum.
-- **Field (`4px`):** Input, select, textarea. Same 4px maximum.
-- **Indicator:** 6px circular dot for agent execution state. Fully rounded (`border-radius: 50%`).
-
-**Guardrails:**
-
-- Prohibited: border radius above 4px on any element except the agent indicator dot.
-- Prohibited: fully rounded pill shapes on buttons, nav items, or badges.
-- Prohibited: `rounded-full`, `rounded-2xl`, `rounded-3xl`, `rounded-box`, `rounded-field`.
+**No shadows. No glass. No transparency.** Separation = borders, always.
 
 ## Components
 
-**Navigation:**
+**Navbar:** Sticky, `bg-base-200`, `border-b base-300` 1px. Active link = weight change, no background.
 
-- Sticky top bar. `bg-base-200`, solid.
-- 1px `base-300` bottom border. No blur, no glass, no shadow.
-- Active state: `text-base-content` weight change. No background highlight.
+**Primary CTA:** `btn bg-base-content text-base-100`. Hover: `-translate-y-0.5`. `duration-200`.
 
-**Primary CTA button:**
+**Secondary CTA:** `btn bg-transparent border-base-300 text-base-content`. Hover: `border-base-content`.
 
-- `bg-base-content`, `text-base-100`. Solid chalk white on dark backgrounds.
-- 4px border radius. No shadow. No glow.
-- Hover: `-translate-y-0.5` (0.125rem lift).
+**Card:** `bg-base-200 border-base-300 rounded-[4px]`. One idea per card. Never 3 in a row.
 
-**Secondary CTA button:**
+**Agent dot:** `span w-[6px] h-[6px] rounded-full`. Green = running (`bg-accent`), grey = idle (`bg-secondary`), red = error (`bg-error`). Opacity pulse only.
 
-- `bg-transparent`, 1px `base-300` border, `text-base-content`.
-- Hover: border becomes `base-content`.
+**Data Ledger (table):** Monochrome rows, 1px `base-300` dividers. Columns: entry # (mono, secondary), description (sans, base-content), status dot (6px), timestamp (mono, secondary). No zebra, no colored rows.
 
-**Cards:**
+**Form:** Label = JetBrains Mono uppercase `text-xs text-secondary` above input. Input = `bg-base-200 border-base-300 rounded-[4px]`. Focus = `border-base-content`.
 
-- `bg-base-200`, 1px `base-300` border, 4px border radius.
-- Ample internal padding. One card per conceptual unit.
-- Never three identical cards in a row.
+**Footer:** `bg-base-200`. Minimal. Legal links only.
 
-**Agent execution indicator:**
+## Motion
 
-- 6×6px circle. `bg-accent` (phosphor green) = running. `bg-secondary` = idle. `bg-error` = error.
-- No glow, no animation beyond opacity pulse.
+- Hover lift: `hover:-translate-y-0.5 transition-all duration-200 ease-out`.
+- Agent dot: opacity pulse only.
+- No scroll animations, no parallax, no entrance effects (fade/fly).
+- Respect `prefers-reduced-motion`: kill all transitions/animations.
 
-**Forms:**
-
-- Label: JetBrains Mono, uppercase, `text-xs`, `text-secondary`. Above input.
-- Input: `bg-base-200`, 1px `base-300` border, 4px radius.
-- Focus: border becomes `base-content`.
-
-**Footer:**
-
-- `bg-base-200`, solid. Minimal typography. Legal links only. No decorative elements.
-
-## Do's and Don'ts
+## Rules (non-negotiable)
 
 **Do:**
-
-- Use semantic color tokens exclusively. Never Tailwind fixed colors.
-- Use Newsreader for H1/H2, JetBrains Mono for everything else.
-- Separate sections with massive vertical space (`160px` minimum).
-- Separate containers with 1px solid borders (`base-300`).
-- Use phosphor green exclusively for agent state indicators (6px dot).
-- Let typography carry the visual weight of the page.
+- Semantic tokens only. No Tailwind raw colors (`bg-black`, `text-yellow-500`).
+- Three voices: Newsreader → H1/H2, system sans → body, JetBrains Mono → UI/code.
+- Borders for separation (1px `base-300`). Never shadows.
+- Phosphor green only as agent dot + active ledger bullets.
+- Visual artifacts lead. Text supports. **Cut text, not add decoration.**
+- Lucide icons 20px in `text-secondary`.
 
 **Don't:**
-
-- Prohibited: gold, yellow, warm metallic colors anywhere.
-- Prohibited: glass surfaces (`backdrop-blur`, opacity overlays, `bg-white/10`).
-- Prohibited: border radius above 4px on any element.
-- Prohibited: gradients on backgrounds, text, or borders.
-- Prohibited: three identical cards in a horizontal row.
-- Prohibited: shadow-based elevation. Use borders instead.
-- Prohibited: scroll-triggered animations, fade sequences, parallax.
-- Prohibited: purple, blue, cyan AI-themed gradients.
-- Prohibited: Bento Grid layouts.
-- Prohibited: light mode sections or light-to-dark transitions.
+- No gold, yellow, warm metallic colors.
+- No glass (`backdrop-blur`, `bg-opacity`, `bg-white/10`).
+- No border-radius > 4px (except agent dot).
+- No gradients (text, bg, borders, images).
+- No 3 identical cards in a row.
+- No shadows (`shadow-lg`, `shadow-md`, `shadow-sm`).
+- No scroll animations, parallax, particles.
+- No purple/blue/cyan AI gradients.
+- No Bento Grid. No dashboard widgets.
+- No light mode. No theme toggle.
+- No mono for body paragraphs.
+- No decorative images, 3D renders, illustrations, abstract blobs.
+- No icons >20px or in green.
+- No walls of text (>3 lines without visual break).
