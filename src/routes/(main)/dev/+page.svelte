@@ -20,35 +20,68 @@
 		<div class="flex flex-col gap-px">
 			<a
 				href={resolve('/(main)/dev/heroes')}
-				class="border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
+				class="border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content"
 			>
 				<h2 class="vanchi-display text-3xl font-normal">Hero</h2>
-				<p class="mt-2 font-mono text-sm text-base-content/60">
-					X1 — Reticula, puntos, esquinas secondary. Version definitiva.
+				<p class="mt-2 text-sm text-base-content/60 font-sans">
+					Primary, secondary, profile, tertiary. 4 niveles con reticula y esquinas L.
 				</p>
 				<span class="mt-3 inline-block font-mono text-xs text-secondary">/dev/heroes →</span>
 			</a>
 
 			<a
 				href={resolve('/(main)/dev/system-status')}
-				class="border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
+				class="border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content"
 			>
 				<h2 class="vanchi-display text-3xl font-normal">SystemStatus</h2>
-				<p class="mt-2 font-mono text-sm text-base-content/60">
-					S6 — Active/error en base-content, idle en secondary.
+				<p class="mt-2 text-sm text-base-content/60 font-sans">
+					Active, idle, error. Dot 6px con opacity pulse.
 				</p>
 				<span class="mt-3 inline-block font-mono text-xs text-secondary">/dev/system-status →</span>
 			</a>
 
 			<a
 				href={resolve('/(main)/dev/command-action')}
-				class="border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
+				class="border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content"
 			>
 				<h2 class="vanchi-display text-3xl font-normal">CommandAction</h2>
-				<p class="mt-2 font-mono text-sm text-base-content/60">
-					Primary (filled, outline, ghost) + secondary neutral. 4 niveles.
+				<p class="mt-2 text-sm text-base-content/60 font-sans">
+					Primary, outline-primary, ghost, secondary. 4 niveles. Auto-detecta links externos.
 				</p>
 				<span class="mt-3 inline-block font-mono text-xs text-secondary">/dev/command-action →</span>
+			</a>
+
+			<a
+				href={resolve('/(main)/dev/section-layout')}
+				class="border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content"
+			>
+				<h2 class="vanchi-display text-3xl font-normal">SectionLayout</h2>
+				<p class="mt-2 text-sm text-base-content/60 font-sans">
+					Primary (grid 5/7) + secondary (1 columna). Eyebrow + dot.
+				</p>
+				<span class="mt-3 inline-block font-mono text-xs text-secondary">/dev/section-layout →</span>
+			</a>
+
+			<a
+				href={resolve('/(main)/dev/data-block')}
+				class="border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content"
+			>
+				<h2 class="vanchi-display text-3xl font-normal">DataBlock</h2>
+				<p class="mt-2 text-sm text-base-content/60 font-sans">
+					Default, compact, elevated. Contenedor universal de cards.
+				</p>
+				<span class="mt-3 inline-block font-mono text-xs text-secondary">/dev/data-block →</span>
+			</a>
+
+			<a
+				href={resolve('/(main)/dev/dropdown')}
+				class="border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content"
+			>
+				<h2 class="vanchi-display text-3xl font-normal">Dropdown</h2>
+				<p class="mt-2 text-sm text-base-content/60 font-sans">
+					Acordeon FAQ. Con/sin bordes completos.
+				</p>
+				<span class="mt-3 inline-block font-mono text-xs text-secondary">/dev/dropdown →</span>
 			</a>
 		</div>
 	</div>

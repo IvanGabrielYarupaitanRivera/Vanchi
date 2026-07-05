@@ -1,35 +1,35 @@
+<script lang="ts">
+	import SystemStatus from '$lib/components/ui/SystemStatus/SystemStatus.svelte';
+</script>
+
 <svelte:head>
 	<title>Dev — SystemStatus | Vanchi</title>
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 <div class="min-h-screen bg-base-100">
-	<div class="mx-auto max-w-5xl px-4 py-8">
-		<div class="mb-4 flex items-center gap-2.5">
+	<div class="max-w-5xl mx-auto px-4 py-8">
+		<div class="flex items-center gap-2.5 mb-4">
 			<span class="vanchi-agent-dot animate-pulse"></span>
 			<span class="vanchi-eyebrow">DEV // SYSTEM STATUS</span>
 		</div>
-		<p class="font-mono text-sm text-base-content/40">S6 — Version final en el componente.</p>
+		<p class="text-sm text-base-content/40 font-sans mb-12">
+			Componente SystemStatus.svelte importado. 3 estados.
+		</p>
 	</div>
 
 	<section class="border-t border-base-300">
-		<div class="mx-auto max-w-5xl px-4 py-8">
-			<span class="font-mono text-xs tracking-wider text-base-content/30 uppercase"
-				>S6 — SystemStatus definitivo</span
-			>
-			<div class="mt-6 flex flex-col gap-4 font-mono text-xs tracking-[0.15em] uppercase">
-				<span class="inline-flex items-center gap-2 text-base-content">
-					<span class="status animate-pulse status-accent"></span>
-					SYSTEM // ONLINE
-				</span>
-				<span class="inline-flex items-center gap-2 text-secondary">
-					<span class="status status-secondary"></span>
-					SYSTEM // IDLE
-				</span>
-				<span class="inline-flex items-center gap-2 text-base-content">
-					<span class="status status-error"></span>
-					SYSTEM // ERROR
-				</span>
+		<div class="max-w-5xl mx-auto px-4 py-8">
+			<div class="flex flex-col gap-4">
+				<SystemStatus status="active" label="SYSTEM // ONLINE" />
+				<SystemStatus status="idle" label="SYSTEM // IDLE" />
+				<SystemStatus status="error" label="SYSTEM // ERROR" />
+				<span class="vanchi-eyebrow mt-4">Solo dot (sin label)</span>
+				<div class="flex gap-4 mt-2">
+					<SystemStatus status="active" />
+					<SystemStatus status="idle" />
+					<SystemStatus status="error" />
+				</div>
 			</div>
 		</div>
 	</section>
