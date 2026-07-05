@@ -36,31 +36,38 @@ El proyecto usa **Svelte 5 con runes** (`$state`, `$derived`, `$effect`, `$props
 ✅ **Reglas:**
 - Usar **solo tokens DaisyUI** para colores (`bg-base-100`, `text-primary`, etc.)
 - No usar colores raw de Tailwind como `bg-black`, `text-yellow-500`, `text-gray-500`
-- Breakpoint único para escritorio: **solo `lg:`**
+- Breakpoint unico para escritorio: **solo `lg:`**
 - Mobile-first: escribir estilos base (mobile) y añadir `lg:` para desktop
 - Contenido centrado: `max-w-5xl` o `max-w-6xl` con `mx-auto`
-- Animaciones: `transition-all duration-300 ease-out`
+- Animaciones: `transition-all duration-200 ease-out`
+- Respetar `prefers-reduced-motion`: matar transiciones/animaciones
 
 ❌ **No usar:**
-- `md:` como breakpoint de composición
+- `md:` como breakpoint de composicion
 - `@apply` en archivos CSS (preferir clases en el template)
 - Colores hardcodeados
+- `duration-300` o superior
 
 ---
 
 ## 3. DaisyUI v5
 
-✅ **Siempre usar los tokens semánticos:**
+✅ **Siempre usar los tokens semanticos:**
 - `base-100`, `base-200`, `base-300` — superficies
 - `base-content` — texto principal
-- `primary` — chalk white (monocromo intencional)
-- `secondary` — tono piedra neutro
-- `neutral` — superficies secundarias
-- `accent` — blanco tech para highlights raros
+- `primary` — chalk white (monocromo intencional, identico a base-content)
+- `secondary` — muted grey (metadatos, timestamps)
+- `neutral` — superficies elevadas (max 1 por pagina)
+- `accent` — phosphor green (SOLO dot de agente + bullets activos de ledger)
 
 ✅ **Componentes preferidos:** `btn`, `card`, `input`, `navbar`, `footer`
+✅ **Utilidades Vanchi:** `vanchi-container`, `vanchi-display`, `vanchi-reading`, `vanchi-eyebrow`, `vanchi-agent-dot`, `vanchi-hairline`
 
-❌ **No usar:** componentes con estilos por defecto que choquen con el design system de Vanchi
+❌ **No usar:** 
+- Componentes con estilos por defecto que choquen con el design system
+- `vanchi-glass`, `vanchi-panel`, `vanchi-panel-hero` — eliminados
+- Sombras (`shadow-*`) en ningun elemento
+- Border-radius > 4px (excepto agent dot)
 
 ---
 

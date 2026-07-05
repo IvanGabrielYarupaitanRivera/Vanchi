@@ -1,137 +1,158 @@
 # 🎨 07-DESIGN — Design System (The Invisible Ledger)
 
 > Referencia rápida del design system de Vanchi.
-> El **source of truth** completo está en [`/DESIGN.md`](../../DESIGN.md) en la raíz del proyecto.
-> Este documento extrae los tokens clave para consulta rápida del agente.
+> **Source of truth:** [`/DESIGN.md`](../../DESIGN.md) en la raíz.
 
 ---
 
 ## 🎯 Propósito
 
-Vanchi es un portafolio **dark-only archival tech**. La dirección actual es **"The Invisible Ledger"**: una interfaz que parece un archivo de alta fidelidad, no un dashboard. Agentes que trabajan en background, tipografía que lleva el peso visual, color que es señal, nunca decoración.
+Vanchi es un portafolio **dark-only archival tech**. Dirección visual: **"The Invisible Ledger"** — interfaz de archivo de alta fidelidad, no dashboard.
 
-**Atmósfera:** sobrio, de archivo, preciso, engineered, atemporal.
-**Nunca:** brillante, vidrioso, deportivo, crypto, AI-gradient, dashboard-denso.
+**Golden rule:** Show, don't tell. Poco texto. Cada sección lidera con un artefacto visual. Si un bloque supera 3 líneas de texto sin interrupción visual (artefacto, ícono, dato, whitespace) → sobra texto.
 
 ---
 
 ## 🎨 Tokens de color
 
-| Token | Valor | Uso |
-|-------|-------|-----|
-| `base-100` | `oklch(11% 0.005 260)` | Fondo principal — charcoal ink sólido |
-| `base-200` | `oklch(15% 0.005 260)` | Contenedores sólidos — limestone |
-| `base-300` | `oklch(19% 0.005 260)` | Bordes 1px — stone |
-| `base-content` | `oklch(94% 0.005 90)` | Texto principal — chalk white |
-| `primary` | `oklch(92% 0.005 90)` | Chalk white (monocromo intencional) |
-| `secondary` | `oklch(60% 0.01 260)` | Metadatos y labels — muted grey |
-| `accent` | `oklch(72% 0.22 165)` | **Phosphor green** — SOLO indicadores de ejecución |
-| `neutral` | `oklch(20% 0.005 260)` | Superficies contenidas |
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `base-100` | `#14191E` | Fondo principal — charcoal ink sólido |
+| `base-200` | `#1A2127` | Contenedores — limestone |
+| `base-300` | `#242B33` | Bordes 1px — stone |
+| `base-content` | `#EBEDF0` | Texto principal, botones primarios — chalk white |
+| `primary` | `#EBEDF0` | Igual a base-content (monocromo intencional) |
+| `secondary` | `#8892A0` | Metadatos, timestamps, helper text — muted grey |
+| `accent` | `#00C288` | **Solo:** dot de agente (6px) + bullets activos en ledger |
+| `neutral` | `#2A313A` | Contenedor elevado (máx 1 por página) |
 
-### Guardrails de color
+### Guardrails
 
-- ❌ Prohibido: dorado, amarillo, colores cálidos metálicos
-- ❌ Prohibido: superficies de vidrio, blur, opacidad
-- ❌ Prohibido: gradientes en fondos, texto o bordes
-- ❌ Prohibido: colores raw de Tailwind
-- ✅ El accent (verde fósforo) solo se usa como indicador 6×6px de estado de agente
-- ✅ Separación visual solo con bordes sólidos de 1px, nunca con sombras
+- ❌ Prohibido: colores raw de Tailwind (`bg-black`, `text-yellow-500`)
+- ❌ Prohibido: dorado, amarillo, colores metálicos cálidos
+- ❌ Prohibido: vidrio (`backdrop-blur`, `bg-opacity`, `bg-white/10`)
+- ❌ Prohibido: gradientes (texto, bg, bordes, imágenes)
+- ✅ Verde fósforo solo en dot de agente + bullets activos de ledger
+- ✅ Separación solo con bordes 1px (`base-300`), nunca sombras
 
 ---
 
-## 🖋️ Tipografía
+## 🖋️ Tipografía — Tres voces
 
-| Uso | Fuente | Clase |
-|-----|--------|-------|
-| Títulos editoriales (H1, H2) | **Newsreader** (serif) | `font-serif` |
-| UI / body / labels / código | **JetBrains Mono** (monospace) | `font-mono`, `font-sans` |
+| Voz | Fuente | Uso |
+|-----|--------|-----|
+| **Editorial** | Newsreader (serif) | H1, H2, pull quotes |
+| **Reading** | System sans-serif | Párrafos, cuerpo |
+| **System** | JetBrains Mono | H3, nav, botones, labels, inputs, código, timestamps |
 
 ### Jerarquía
 
-| Elemento | Mobile | Desktop (lg:) |
-|----------|--------|---------------|
-| H1 | `text-5xl` | `lg:text-7xl` |
-| H2 | `text-3xl` | `lg:text-5xl` |
-| H3 | `text-xl` | `text-2xl` |
-| Body | `text-sm` | `lg:text-base` |
+| Nivel | Fuente | Mobile | Desktop | Tracking |
+|-------|--------|--------|---------|----------|
+| H1 | Newsreader | `text-5xl` | `lg:text-7xl` | `-0.02em` |
+| H2 | Newsreader | `text-3xl` | `lg:text-5xl` | `-0.01em` |
+| H3 | JetBrains Mono | `text-xl` uppercase | `text-2xl` uppercase | `0.15em` |
+| Body | System sans | `text-sm` | `lg:text-base` | normal |
+| Label | JetBrains Mono | `text-xs` uppercase | `text-xs` uppercase | `0.18em` |
 
-### Reglas tipográficas
+### Reglas
 
-- Newsreader solo en H1/H2. Puede usar itálica en una palabra de énfasis.
-- JetBrains Mono para todo lo demás: body, nav, botones, cards, labels, forms.
-- H3: JetBrains Mono, uppercase, tracking ancho (`0.15em`). Etiqueta mecánica tipo índice de archivo.
-- Body: ancho de lectura 60ch–68ch máximo.
-- ❌ Prohibido: texto con gradiente.
-- ❌ Prohibido: Inter, Geist, Playfair Display.
+- Body `line-height: 1.7`, max-width: `60ch–68ch`
+- H3 siempre uppercase + tracking ancho — etiqueta mecánica, no heading
+- Itálica permitida en **una palabra** por H1/H2. Nunca en body
+- ❌ Prohibido: mono para body. ❌ Prohibido: gradiente en texto
+
+---
+
+## 🖼️ Imaginería — Artefactos visuales
+
+Las imágenes son **evidencia**, no decoración. Cada una responde: *"¿Qué prueba dejó el sistema?"*
+
+### Tipos de artefacto
+- **Blueprint:** Diagramas de pipeline/arquitectura (line-art, sin rellenos)
+- **Terminal:** Output de CLI, logs, en `mockup-code`
+- **Forensic:** Capturas de documentos procesados reales
+- **Ledger:** Tablas monocromáticas con dots de estado
+
+### AI Image Prompt Template
+
+Rellenar `[SUBJECT]` con lo que la sección necesita mostrar:
+
+```
+Technical line-art illustration of [SUBJECT], blueprint style. Monochrome: charcoal black background (#14191E), chalk white lines (#EBEDF0). Thin precise strokes (1px–2px). No fills, no gradients, no shadows. Phosphor green (#00C288) used only for small highlight markers (<5% of image). Diagrammatic, geometric, annotated with small monospace labels. Engineering patent drawing aesthetic. Clean, minimal, sober.
+
+Negative: no 3D, no isometric, no photography, no color, no gradients, no shading, no shadows, no glow, no people, no characters, no icons, no cartoon, no illustration, no hand-drawn.
+```
+
+| Sección | [SUBJECT] = |
+|---------|-------------|
+| Hero | the core automation pipeline showing agents processing documents end-to-end |
+| How it works | the agent execution flow with stages (ingest → process → verify → log) |
+| Proyectos | the workflow connecting [client domain] systems with automated agents |
+| Arquitectura | the system architecture showing SvelteKit, Convex, and agent runtime layers |
+| Results / Ledger | a data ledger table with processed entries, status dots, and timestamps |
+
+### Reglas de artefacto
+- Un artefacto dominante por sección. Texto apoya, artefacto lidera.
+- Artefacto debe ocupar 40–60% del peso visual de la sección
+- **3-line rule:** >3 líneas de texto sin interrupción visual → cortar texto
+
+---
+
+## 🧩 Iconos
+
+- Librería: `@lucide/svelte`
+- Tamaño: **20px** fijo. Nunca más grande.
+- Color: `text-secondary`. **Nunca `text-accent`.**
+- Icon-only buttons requieren `aria-label`.
+
+| Icono | Significado |
+|-------|-------------|
+| `FileText` | Documento procesado |
+| `Terminal` | Log de ejecución de agente |
+| `Folder` | Lote / colección |
+| `GitBranch` | Workflow / pipeline |
+| `Check` | Entrada completada |
+| `Clock` | Pendiente / programado |
+| `ArrowRight` | Navegación / CTA |
 
 ---
 
 ## 🪟 Superficies y elevación
 
-### Superficie default (sólida, opaca)
+| Elemento | Regla |
+|----------|-------|
+| Página | `bg-base-100`, sin borde |
+| Contenedor | `bg-base-200` + `border-base-300` (1px solid) |
+| Elevado | `bg-neutral` + `border-base-300` (1px) — máx 1/página |
+| Border radius | **4px máximo** en todo |
+| Agent dot | 6px circle, `rounded-full`, `bg-accent` — **única excepción** |
 
-```css
-bg-base-200
-border border-base-300
-/* Sin blur, sin opacidad, sin sombras */
-```
-
-### Niveles de elevación
-
-| Nivel | Uso | Receta |
-|-------|-----|--------|
-| **0** — Flat canvas | Fondos de página | `bg-base-100`, sin borde |
-| **1** — Quiet container | Cards, bloques de código | `bg-base-200` + border 1px `base-300` |
-| **2** — Elevated block | Máximo 1 por página | `bg-neutral` + border 1px `base-300` |
-
-### Guardrails
-
-- ❌ Prohibido: `backdrop-blur`, `bg-opacity`, `bg-white/10`, vidrio, transparencias.
-- ✅ Separación solo con bordes sólidos de 1px.
-- ❌ Prohibido: `shadow-2xl`, `shadow-lg`, cualquier sombra.
-- ❌ Prohibido: border-radius > 4px.
+**Sin sombras. Sin vidrio. Sin transparencia.** Separación = bordes, siempre.
 
 ---
 
 ## 🧩 Componentes clave
 
-### Navegación
-- Sticky bar sólida. `bg-base-200`.
-- Borde inferior 1px.
-- Sin blur, sin vidrio, sin sombra.
-- Active state: cambio de weight, sin highlight de fondo.
-
-### Botones
-
-| Tipo | Estilo |
-|------|--------|
-| **Primary CTA** | Sólido `bg-base-content`, `text-base-100`. Chalk on charcoal. |
-| **Secondary CTA** | `bg-transparent`, borde 1px, `text-base-content`. |
-
-### Interacciones
-
-```css
-transition-all duration-200 ease-out
-hover:-translate-y-0.5
-```
-
-### Indicador de agente
-- 6×6px círculo.
-- `bg-accent` (verde) = ejecutándose.
-- `bg-secondary` (gris) = inactivo.
-- Sin glow, sin animación salvo pulso de opacidad.
+| Componente | Clase |
+|------------|-------|
+| Navbar | Sticky, `bg-base-200`, `border-b base-300` 1px |
+| Primary CTA | `btn bg-base-content text-base-100` |
+| Secondary CTA | `btn bg-transparent border-base-300 text-base-content` |
+| Card | `bg-base-200 border-base-300 rounded-[4px]` |
+| Agent dot | `span w-[6px] h-[6px] rounded-full bg-accent` |
+| Data Ledger | Tabla monocromática, 1px `base-300` dividers, sin zebra |
+| Form input | `bg-base-200 border-base-300 rounded-[4px]`, focus → `border-base-content` |
+| Footer | `bg-base-200`, mínimo, solo links legales |
 
 ---
 
-## 📐 Layout
+## 🎬 Motion
 
-- **Mobile-first** siempre
-- Solo `lg:` como breakpoint de escritorio
-- Contenedor centrado: `max-w-5xl` a `max-w-6xl`
-- Hero: `min-h-[100dvh]`
-- Espaciado base: 160px vertical entre secciones
-- Una idea fuerte por viewport
-- Composición asimétrica cuando aporta tensión, centrada cuando calma
+- Hover lift: `hover:-translate-y-0.5 transition-all duration-200 ease-out`
+- Agent dot: solo opacity pulse
+- Sin animaciones de scroll, parallax, fade, fly
+- `prefers-reduced-motion`: matar todas las transiciones/animaciones
 
 ---
 
@@ -140,16 +161,5 @@ hover:-translate-y-0.5
 | Recurso | Ubicación |
 |---------|-----------|
 | Design System completo | [`/DESIGN.md`](../../DESIGN.md) |
-| Tokens CSS reales | [`/src/routes/layout.css`](../../src/routes/layout.css) |
-| Stack y patrones | [`/docs/00-GUIDE/STACK-PATTERNS.md`](../00-GUIDE/STACK-PATTERNS.md) |
-
----
-
-## 🔗 Relaciones con otras carpetas
-
-| Documento relacionado | ¿Por qué? |
-|-----------------------|-----------|
-| [`02-FRONTEND/README.md`](../02-FRONTEND/README.md) | Los componentes del frontend usan estos tokens |
-| [`00-GUIDE/STACK-PATTERNS.md`](../00-GUIDE/STACK-PATTERNS.md) | Reglas de Tailwind + DaisyUI que implementan el diseño |
-| [`06-BUSINESS-RULES/CORE-PRINCIPLES.md`](../06-BUSINESS-RULES/CORE-PRINCIPLES.md) | Principios de diseño que guían la identidad visual |
-| [`/DESIGN.md`](../../DESIGN.md) | Source of truth completo del design system |
+| Tokens CSS | [`/src/routes/layout.css`](../../src/routes/layout.css) |
+| UI Component Library | [`/src/lib/components/ui/README.md`](../../src/lib/components/ui/README.md) |

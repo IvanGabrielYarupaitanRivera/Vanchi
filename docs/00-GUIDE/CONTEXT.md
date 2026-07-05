@@ -119,13 +119,23 @@ Vanchi/
 
 ## Identidad visual (resumen)
 
-| Token              | Valor                  | Uso                               |
-| ------------------ | ---------------------- | --------------------------------- |
-| `base-100`         | `oklch(11% 0.005 260)` | Fondo charcoal ink solido         |
-| `base-content`     | `oklch(94% 0.005 90)`  | Texto chalk white                 |
-| `accent`           | `oklch(72% 0.22 165)`  | Phosphor green (solo indicadores) |
-| Tipografia UI      | JetBrains Mono         | Body, nav, botones, labels        |
-| Tipografia display | Newsreader             | Titulos editoriales H1/H2         |
+**3 voces tipográficas:**
+
+| Voz | Fuente | Uso |
+|-----|--------|-----|
+| Editorial | Newsreader (serif) | H1, H2, pull quotes |
+| Reading | System sans-serif | Parrafos, cuerpo |
+| System | JetBrains Mono | H3, nav, botones, labels, codigo, timestamps |
+
+**Colores clave:**
+
+| Token | Hex | Uso |
+|-------|-----|-----|
+| `base-100` | `#14191E` | Fondo charcoal ink |
+| `base-content` | `#EBEDF0` | Texto chalk white |
+| `accent` | `#00C288` | Solo dot de agente + bullets activos |
+
+**Golden rule:** Show, don't tell. Artefactos visuales lideran, texto apoya. >3 lineas sin interrupcion visual → cortar texto.
 
 > **Fuente de verdad completa:** [`/DESIGN.md`](../../DESIGN.md) en la raiz.
 
