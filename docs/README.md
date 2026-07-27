@@ -18,6 +18,7 @@ docs/
 │   ├── NAVIGATION.md                   #   GPS: qué leer según la tarea
 │   ├── WORKFLOW.md                     #   Ciclo Spec → Code → Verify
 │   ├── STACK-PATTERNS.md               #   Reglas obligatorias del stack
+│   ├── REGLAS-DEL-AGENTE.md            #   Conducta del agente antes de codificar
 │   └── LECCIONES-APRENDIDAS/           #   Decisiones clave (1 archivo = 1 lección)
 │       ├── README.md                   #     Índice de lecciones
 │       └── YYYY-MM-DD-TITULO.md        #     Lección individual
