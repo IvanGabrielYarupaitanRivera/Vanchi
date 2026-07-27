@@ -44,44 +44,71 @@ theme: 'The Invisible Ledger'
 - H3 is always uppercase, wide tracking — a mechanical section label, not a heading.
 - Italic allowed on **one word** per H1/H2. Never on body.
 
-## Imagery — Visual Artifacts
+## Imagery — Visual Artifacts (MANDATORY)
 
-Images are **evidence**, not decoration. Each answers: *"What proof did the system leave?"*
+**Every section MUST have a dominant visual artifact. Zero exceptions.**
 
-### Artifact Types
-- **Blueprint:** Pipeline/architecture diagrams (line-art, no fills)
-- **Terminal:** Styled CLI output, logs, mocked in `mockup-code`
-- **Forensic:** Screenshots of real processed documents
-- **Ledger:** Monochrome tables with status dots
+Images are the **visual anchor** of each section. They are not decoration — they carry the emotional and conceptual weight. Each artifact answers: *"What timeless structure is being processed by the system?"*
+
+### Graphic Line: Dither + Classical Textures
+
+All generated images follow a single unified aesthetic:
+
+- **Technique:** Halftone / Dither — images built from thousands of tiny dots and textured grain patterns
+- **Motif:** Classical Greco-Roman fragments — marble sculptures, broken columns, friezes, architectural stone details, pantheon textures
+- **Palette:** Monochrome — charcoal black (#14191E) background, chalk white (#EBEDF0) grain forming the shapes
+- **Accent:** Phosphor green (#00C288) micro-dots as faint digital corruption at the edges (<3% of image)
+- **Tone:** Editorial, sophisticated, mysterious. An ancient artifact being scanned, processed, archived through a computational lens. The dither is the medium, the classical form is the subject
+
+**Concept:** The fusion of the eternal (classical stone) with the computational (digital grain). Every image should feel like something excavated and rendered — timeless structure dissolving into digital noise.
+
+### Visual Artifact Decision Tree
+
+When building a section, choose the artifact type in this order:
+
+```
+1. Generated Dither Image
+   → Use the AI prompt template below. Best for: Hero, feature sections, About.
+   ↓ If not applicable
+2. Lucide Icon (20px, text-secondary)
+   → Use as section eyebrow companion. Best for: small feature lists, contact channels.
+   ↓ If not applicable
+3. DataBlock with concrete data
+   → A number, a stat, a metric. Best for: social proof, results.
+   ↓ If none of the above
+4. CUT TEXT. You have too much text. Rewrite the section.
+```
+
+**Never:** decorative abstract blobs, stock photography, 3D renders, isometric illustrations, dashboard widgets, generic tech icons, blueprints, terminal screenshots, data tables as hero images.
 
 ### AI Image Prompt Template
 
-To generate an image, fill `[SUBJECT]` with what the section needs to show, then paste the resulting prompt into the AI image tool.
+To generate an image for any section, fill `[SUBJECT]` with what the section is about, then paste the resulting prompt into the AI image tool.
 
 **Base template (fill `[SUBJECT]`, then paste as-is):**
 
 ```
-Technical line-art illustration of [SUBJECT], blueprint style. Monochrome: charcoal black background (#14191E), chalk white lines (#EBEDF0). Thin precise strokes (1px–2px). No fills, no gradients, no shadows. Phosphor green (#00C288) used only for small highlight markers (<5% of image). Diagrammatic, geometric, annotated with small monospace labels. Engineering patent drawing aesthetic. Clean, minimal, sober.
-
-Negative: no 3D, no isometric, no photography, no color, no gradients, no shading, no shadows, no glow, no people, no characters, no icons, no cartoon, no illustration, no hand-drawn.
+Artistic halftone composition representing [SUBJECT], rendered in a dither effect style with classical Greco-Roman textures. The image is built from thousands of tiny dots and textured grain patterns — like a newspaper halftone meets weathered stone. Integrate classical architectural or sculptural fragments: marble textures, broken column details, frieze patterns, pantheon stone surfaces. Monochrome palette: deep charcoal black (#14191E) background, chalk white (#EBEDF0) dots and grain forming the classical forms, with extremely sparse phosphor green (#00C288) micro-dots as faint digital accent at the edges (<3% of image). The piece should feel like an ancient artifact being digitally processed — something excavated and rendered through a computational lens. Editorial magazine aesthetic, sophisticated, warm despite being digital, organic grain. No flat vector shapes, no blueprints, no terminals, no screenshots, no tables, no 3D renders, no photography, no people, no icons, no literal devices.
 ```
 
 **How to fill [SUBJECT] per section:**
 
-| Section | [SUBJECT] = | Example full prompt |
-|---------|-------------|---------------------|
-| Hero | the core automation pipeline showing agents processing documents end-to-end | "Technical line-art illustration of an automated document pipeline with agents processing legal contracts end-to-end, blueprint style..." |
-| How it works | the agent execution flow with stages (ingest → process → verify → log) | "Technical line-art illustration of an agent execution flow with ingest, process, verify, and log stages, blueprint style..." |
-| Projects / Portfolio | the workflow connecting [client domain] systems with automated agents | "Technical line-art illustration of a workflow connecting health clinic systems with automated document processing agents, blueprint style..." |
-| Architecture | the system architecture showing SvelteKit, Convex, and agent runtime layers | "Technical line-art illustration of a layered system architecture with web frontend, database, and agent runtime components, blueprint style..." |
-| Results / Ledger | a data ledger table with processed entries, status dots, and timestamps | "Technical line-art illustration of a monochrome data ledger with entry rows, status indicators, and timestamp columns, blueprint style..." |
+| Section | [SUBJECT] = |
+|---------|-------------|
+| Hero | automated systems processing knowledge through time, ancient wisdom meeting modern computation |
+| Projects / Portfolio | the transformation of [client domain] through systematic automation |
+| Services | intelligent agents operating on structured information |
+| Architecture / How it works | layered systems where each component processes and passes knowledge |
+| Results / Evidence | structured knowledge emerging from systematic processing |
+| About / Personal | a mind that builds systems bridging past and future |
 
-**Agent instructions:** When asked to generate an image for a section, use this template. Replace `[SUBJECT]` with a concise description of what that specific section shows. Append the negative prompt verbatim. Output the full prompt ready to copy/paste.
+**Agent instructions:** When asked to generate an image for a section, use this template. Fill `[SUBJECT]` based on the table above. Output the full prompt ready to copy/paste. Do NOT generate blueprint, terminal, or table-style images.
 
 ### Artifact Rules
-- One dominant artifact per section. Text supports, artifact leads.
-- If a block exceeds **3 consecutive lines of text** without an artifact, icon, data point, or whitespace break → cut text.
-- Artifact should occupy 40–60% of the section's visual weight.
+- **Every section gets one dominant artifact.** No exceptions. Text supports, artifact leads.
+- Artifact should occupy **50–65%** of the section's visual weight.
+- **3-line rule (mandatory):** If any block exceeds 3 consecutive lines of text without an artifact, icon, data point, or whitespace break → **cut text**, do not add decoration.
+- One artifact per section. Don't compete for attention.
 
 ## Icons
 
@@ -149,9 +176,11 @@ Negative: no 3D, no isometric, no photography, no color, no gradients, no shadin
 
 **Do:**
 - Semantic tokens only. No Tailwind raw colors (`bg-black`, `text-yellow-500`).
-- Three voices: Newsreader → H1/H2, system sans → body, JetBrains Mono → UI/code.
+- Three voices: Newsreader → H1/H2, Inter → body, JetBrains Mono → UI/code.
 - Borders for separation (1px `base-300`). Never shadows.
-- Phosphor green only as agent dot + active ledger bullets.
+- Phosphor green only as agent dot + active ledger bullets + micro-accent in dither images (<3%).
+- **Every section MUST have a dominant visual artifact.** Use the decision tree: Dither Image → Lucide Icon → DataBlock → Cut Text.
+- All generated images follow the **Dither + Classical Textures** graphic line (halftone grain, Greco-Roman fragments, monochrome + sparse green).
 - Visual artifacts lead. Text supports. **Cut text, not add decoration.**
 - Lucide icons 20px in `text-secondary`.
 
@@ -170,3 +199,5 @@ Negative: no 3D, no isometric, no photography, no color, no gradients, no shadin
 - No decorative images, 3D renders, illustrations, abstract blobs.
 - No icons >20px or in green.
 - No walls of text (>3 lines without visual break).
+- **No blueprint, terminal, CLI, or ledger-style images.** All generated images use the Dither + Classical Textures graphic line.
+- **No sections without a visual artifact.** Every section gets one. Zero exceptions.
