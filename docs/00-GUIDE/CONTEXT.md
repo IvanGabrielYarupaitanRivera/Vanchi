@@ -157,7 +157,7 @@ El proyecto esta **en produccion activa**, desplegado en Vercel + Convex Cloud.
 - Asistente IA v2 con ruta `/chat` (Convex Agent, tabla unica `documentosV2`, Vercel AI Gateway, typing animation, scroll suave)
 - CRUD admin protegido (`/admin/documentos`) — listar, crear, editar, eliminar
 - Base de conocimiento poblada con 26 documentos (sobre-mi, stack, servicios, precios, proyectos, legal)
-- Hub de documentacion completo (`docs/`) con 39 archivos
+- Hub de documentacion completo (`docs/`) con 40 archivos
 - Route groups: `(main)/` portfolio, `(chat)/chat/` asistente, `(protegido)/` admin guard
 - SEO/GEO: `llms.txt` y `llms-full.txt` en produccion
 - **UI Component Library**: `src/lib/components/ui/` con Dual-Layer Architecture (Componente importable + `.agent.md` con anti-patrones)
