@@ -8,6 +8,7 @@
 	import Services from '$lib/components/home/Services.svelte';
 	import AboutMe from '$lib/components/home/AboutMe.svelte';
 	import WhatsappContact from '$lib/components/home/WhatsappContact.svelte';
+	import heroBgImage from '$lib/assets/images/home/hero-image.avif';
 
 	const personStructuredData = {
 		'@context': 'https://schema.org',
@@ -92,6 +93,7 @@
 	action_secondary_onclick={() => goto(resolve('/(chat)/chat'))}
 	status_active={true}
 	italic_word="sola"
+	hero_bg_image={heroBgImage}
 />
 <SocialProof />
 <FeaturedProjects />
