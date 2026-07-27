@@ -18,7 +18,8 @@
 2. `NAVIGATION.md` — saber qué más leer según tu tarea
 3. `WORKFLOW.md` — entender cómo trabajamos
 4. `STACK-PATTERNS.md` — antes de escribir código
-5. `LECCIONES-APRENDIDAS/` — cuando quieras evitar errores pasados
+5. `REGLAS-DEL-AGENTE.md` — conducta ante incertidumbre técnica
+6. `LECCIONES-APRENDIDAS/` — cuando quieras evitar errores pasados
 
 ---
 
