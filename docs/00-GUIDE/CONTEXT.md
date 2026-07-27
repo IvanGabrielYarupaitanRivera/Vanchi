@@ -39,11 +39,11 @@
 Vanchi/
 ├── src/
 │   ├── convex/                 # Backend Convex (agentes, schema, entidades)
-│   │   ├── schema.ts           # documentosV2 + tablas v1 legacy
+│   │   ├── README.md           # Documentacion del backend Convex
+│   │   ├── schema.ts           # documentosV2
 │   │   ├── admin.ts            # validarPassword, verificarPassword
 │   │   ├── agentV2/            # Agent minimalista (config, tools, conversations)
 │   │   ├── entidades/documentosV2/  # CRUD queries + mutations
-│   │   ├── agent/              # V1 legacy (RAG, intacto)
 │   │   └── convex.config.ts    # Env vars declaradas
 │   ├── lib/
 │   │   ├── assets/
@@ -69,15 +69,15 @@ Vanchi/
 │   │   │       ├── SystemStatus/    # SystemStatus.svelte + SystemStatus.agent.md
 │   │   │       ├── CommandAction/   # CommandAction.svelte + CommandAction.agent.md
 │   │   │       ├── DataBlock/       # DataBlock.svelte + DataBlock.agent.md (contenedor universal de cards)
+│   │   │       ├── Dropdown/        # Dropdown.svelte + Dropdown.agent.md (menu desplegable)
 │   │   │       └── SectionLayout/   # SectionLayout.svelte + SectionLayout.agent.md (esqueleto de seccion)
-│   │   ├── server/convex.ts    # Cliente Convex para SSR
-│   │   └── chat/               # chat.ts (markdown, LS, helpers)
+│   │   └── server/convex.ts    # Cliente Convex para SSR
 │   ├── routes/
 │   │   ├── +layout.svelte      # Layout raiz (Convex setup)
 │   │   ├── +error.svelte       # Error 404/500
 │   │   ├── layout.css          # Tokens CSS globales
-│   │   ├── (main)/             # Portfolio + Admin (Header + Footer + CommandBar)
-│   │   │   ├── +layout.svelte  # Header + CommandBar + Footer
+│   │   ├── (main)/             # Portfolio + Admin (Header + Footer)
+│   │   │   ├── +layout.svelte  # Header + Footer, max-w-450
 │   │   │   ├── +page.svelte    # Home
 │   │   │   ├── proyectos/      # Listado + detalle dinamico
 │   │   │   ├── servicios/      # Listado + subrutas (agentes-ia, automatizacion, consultoria)
@@ -95,7 +95,11 @@ Vanchi/
 │   │   │   │   ├── +page.svelte        # Index
 │   │   │   │   ├── heroes/            # Hero X1 definitive
 │   │   │   │   ├── system-status/     # SystemStatus S6 definitive
-│   │   │   │   └── command-action/    # CommandAction winning variants
+│   │   │   │   ├── command-action/    # CommandAction winning variants
+│   │   │   │   ├── data-block/        # DataBlock variants lab
+│   │   │   │   ├── dropdown/          # Dropdown variants lab
+│   │   │   │   └── section-layout/    # SectionLayout variants lab
+│   │   │   ├── transparencia/  # Transparencia y disclosure
 │   │   │   └── ...             # Politicas, sitemap, paginas estaticas
 │   │   └── (chat)/             # Asistente IA (sin Header/Footer)
 │   │       └── chat/
@@ -161,6 +165,7 @@ El proyecto esta **en produccion activa**, desplegado en Vercel + Convex Cloud.
 - **SystemStatus**: Componente S6 con DaisyUI status
 - **CommandAction**: 4 niveles (primary, outline-primary, ghost, secondary). Soporta `href` (link) y `onclick` (button). Auto-detecta links externos → `target="_blank"` + `rel="noopener noreferrer"`. Props `target`/`rel` override.
 - **Hero profile**: Estructura identica a primary con columna de imagen
+- **Dropdown**: Menu desplegable (click, hover) con items configurables — usado en Header y admin
 - **DataBlock**: Contenedor universal de cards (default, compact, elevated) — reemplaza ~20 cards manuales
 - **SectionLayout**: Esqueleto de seccion con eyebrow + grid 5/7 (primary) o 1 columna (secondary) — unifica las 5 secciones de la home
 - **Chat redesign**: Estados de carga neutros, diferenciacion visual user/agent, mobile detection coarse pointer
@@ -168,7 +173,6 @@ El proyecto esta **en produccion activa**, desplegado en Vercel + Convex Cloud.
 
 **Pendiente:**
 
-- (Opcional) Eliminar tablas v1 legacy (documents, chunks, embeddings) sin regresion
 - Home sections refactorizadas con SectionLayout + DataBlock + CommandAction (5 secciones).
 - IndexList, GridTwo components (especificados en `todo-ui-components.md`)
 

@@ -66,7 +66,6 @@
 ├── Me.svelte           → Datos: estáticos en el componente
 ├── AboutMe.svelte      → Datos: estáticos en el componente
 ├── Services.svelte     → Datos: lib/constants/services.ts
-├── CardService.svelte  → Datos: de Services (map loop)
 ├── FeaturedProjects.svelte → Datos: lib/constants/projects.ts
 ├── CardProject.svelte  → Datos: de FeaturedProjects (map loop)
 ├── Marquee.svelte      → Datos: logos estáticos

@@ -34,12 +34,12 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Se completo la migracion de las 15 rutas a ui/Hero/, se agrego el nivel profile con estructura identica a primary + columna de imagen.
 
 **Archivos afectados:**
--  — Nuevo nivel profile con imagen
--  — Documentacion actualizada
--  — Migrado a ui/Hero level=profile
--  — Migrado a ui/Hero level=secondary
--  — Eliminado
--  — Eliminado
+- `src/lib/components/ui/Hero/Hero.svelte` — Nuevo nivel profile con imagen
+- `src/lib/components/ui/Hero/Hero.agent.md` — Documentacion actualizada
+- `src/routes/(main)/ivan-yarupaitan-rivera/+page.svelte` — Migrado a ui/Hero level=profile
+- `src/routes/(main)/proyectos/+page.svelte` — Migrado a ui/Hero level=secondary
+- `src/lib/components/ivan-yarupaitan-rivera/Hero.svelte` — Eliminado
+- `src/lib/components/proyectos/Hero.svelte` — Eliminado
 
 ## 2026-06-22
 
@@ -48,9 +48,9 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Chat tenia 23 violaciones de diseno detectadas. Admin docs necesitaba identidad The Invisible Ledger.
 
 **Archivos afectados:**
--  — Mobile coarse pointer detection
--  — Eliminado (no usado)
--  — Redisenado
+- `src/lib/components/chat/ChatInput.svelte` — Mobile coarse pointer detection
+- `src/lib/components/chat/ChatMessages.svelte` — Eliminado (no usado)
+- `src/routes/(main)/admin/(protegido)/documentos/+page.svelte` — Redisenado
 
 ## 2026-06-21
 
@@ -59,12 +59,12 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Sistema de componentes importables con documentacion para agentes IA.
 
 **Archivos afectados:**
--  — Arquitectura Dual-Layer
--  — Hero.svelte + Hero.agent.md
--  — SystemStatus.svelte + .agent.md
--  — CommandAction.svelte + .agent.md
--  — Dev routes para UI components
--  — Especificacion
+- `src/lib/components/ui/README.md` — Arquitectura Dual-Layer
+- `src/lib/components/ui/Hero/` — Hero.svelte + Hero.agent.md
+- `src/lib/components/ui/SystemStatus/` — SystemStatus.svelte + .agent.md
+- `src/lib/components/ui/CommandAction/` — CommandAction.svelte + .agent.md
+- `src/routes/(main)/dev/` — Dev routes para UI components
+- `tasks/archived/todo-ui-components.md` — Especificacion
 
 ## 2026-06-20
 
@@ -73,8 +73,8 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Se aplico rewrite editorial de Gemini (indices numerados, E-E-A-T badge, // INDEX.SRC, // LEGAL.PRT).
 
 **Archivos afectados:**
--  — Gemini rewrite
--  — Gemini rewrite, E-E-A-T badge
+- `src/lib/components/Header.svelte` — Gemini rewrite
+- `src/lib/components/Footer.svelte` — Gemini rewrite, E-E-A-T badge
 
 ## 2026-06-19
 
@@ -83,10 +83,19 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Correccion de voseo, keywords regionales, GaaS en body visible.
 
 **Archivos afectados:**
--  — Contenido real
--  — Contenido real
--  — Contenido real
--  — Chat copy rewrite
+- `src/lib/components/servicios/agentes-ia/Body.svelte` — Contenido real
+- `src/lib/components/servicios/automatizacion/Body.svelte` — Contenido real
+- `src/lib/components/servicios/consultoria/Body.svelte` — Contenido real
+- `src/routes/(chat)/chat/+page.svelte` — Chat copy rewrite
 
 ## 2026-06-17
 
+**Que cambio:** Lecciones aprendidas (Convex sync dev→prod, GaaS metodologia, resolve() rutas dinamicas, sitemap lastmod, Vercel redirects 301).
+
+**Por que:** Documentar decisiones tecnicas y patrones descubiertos durante el desarrollo.
+
+**Archivos afectados:**
+- `docs/00-GUIDE/LECCIONES-APRENDIDAS/` — 5 nuevas lecciones
+- `src/routes/(main)/sitemap.xml/+server.ts` — lastmod actualizado
+- `vercel.json` — 9 redirecciones 301
+- `src/convex/entidades/documentosV2/literals.ts` — Literal "gaas" agregado

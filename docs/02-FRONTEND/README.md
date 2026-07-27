@@ -33,6 +33,7 @@
 | `/servicios/agentes-ia`            | `(main)/servicios/agentes-ia/+page.svelte`               | Servicio de Agentes IA               |
 | `/servicios/automatizacion`        | `(main)/servicios/automatizacion/+page.svelte`           | Servicio de Automatizacion           |
 | `/servicios/consultoria`           | `(main)/servicios/consultoria/+page.svelte`              | Servicio de Consultoria              |
+| `/servicios/[servicio]`            | `(main)/servicios/[servicio]/+page.svelte`               | Detalle dinamico de servicio         |
 | `/sectores`                        | `(main)/sectores/+page.svelte`                           | Listado de sectores                  |
 | `/sectores/[sector]`               | `(main)/sectores/[sector]/+page.svelte`                  | Detalle dinamico de sector           |
 | `/sectores/educacion`              | `(main)/sectores/educacion/+page.svelte`                 | Sector Educacion                     |
@@ -47,6 +48,10 @@
 | `/dev/heroes`                      | `(main)/dev/heroes/+page.svelte`                         | Hero X1 definitive                   |
 | `/dev/system-status`               | `(main)/dev/system-status/+page.svelte`                  | SystemStatus S6 definitive           |
 | `/dev/command-action`              | `(main)/dev/command-action/+page.svelte`                 | CommandAction winning variants       |
+| `/dev/data-block`                  | `(main)/dev/data-block/+page.svelte`                     | DataBlock variants lab               |
+| `/dev/dropdown`                    | `(main)/dev/dropdown/+page.svelte`                       | Dropdown variants lab                |
+| `/dev/section-layout`              | `(main)/dev/section-layout/+page.svelte`                 | SectionLayout variants lab           |
+| `/transparencia`                   | `(main)/transparencia/+page.svelte`                      | Transparencia y disclosure           |
 | `/politica-de-privacidad`          | `(main)/politica-de-privacidad/+page.svelte`             | Politica de privacidad               |
 | `/condiciones-del-servicio`        | `(main)/condiciones-del-servicio/+page.svelte`           | Terminos y condiciones               |
 | `/eliminacion-de-datos-de-usuario` | `(main)/eliminacion-de-datos-de-usuario/+page.svelte`    | Eliminacion de datos                 |
@@ -61,7 +66,7 @@ Los layouts usan **route groups** de SvelteKit (carpetas entre parentesis, invis
 | Archivo                      | Proposito                                                                                 |
 | ---------------------------- | ----------------------------------------------------------------------------------------- |
 | `+layout.svelte` (raiz)      | Layout raiz: solo inicializa Convex. Renderiza `{@render children()}`                     |
-| `(main)/+layout.svelte`      | Portfolio + Admin: Header, CommandBar, Footer, `min-h-dvh flex-col`                       |
+| `(main)/+layout.svelte`      | Portfolio + Admin: Header, Footer, `min-h-dvh flex-col`, `max-w-450`                      |
 | `(chat)/chat/+layout.svelte` | Asistente IA: `fixed inset-x-0 top-0 h-[100dvh]`, sin Header/Footer, maneja teclado movil |
 | `+error.svelte`              | Pagina de error personalizada                                                             |
 | `layout.css`                 | Tokens CSS globales del design system                                                     |
@@ -88,6 +93,7 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 | `SystemStatus.svelte`  | `lib/components/ui/SystemStatus/`  | `status`, `label`                                                                                                   | active, idle, error                        |
 | `CommandAction.svelte` | `lib/components/ui/CommandAction/` | `level`, `label`, `href` (link), `onclick` (button), `icon`, `target`, `rel`. Auto-detect externos                  | primary, outline-primary, ghost, secondary |
 | `DataBlock.svelte`     | `lib/components/ui/DataBlock/`     | `level`, `padding`, `hover`, `children`                                                                             | default, compact, elevated                 |
+| `Dropdown.svelte`      | `lib/components/ui/Dropdown/`      | `label`, `items` (array de opciones), `position`, `children`                                                        | click, hover                               |
 | `SectionLayout.svelte` | `lib/components/ui/SectionLayout/` | `variant`, `number`, `label`, `title`, `italic_word`, `description`, `children`, `children_left`                    | primary (grid 5/7), secondary (1 columna)  |
 
 ### Reglas de la UI Component Library
@@ -110,6 +116,8 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 | `Services.svelte`         | `lib/components/home/` | Servicios ofrecidos                           | SectionLayout + DataBlock |
 | `AboutMe.svelte`          | `lib/components/home/` | Seccion "Sobre mi"                            | SectionLayout + DataBlock |
 | `WhatsappContact.svelte`  | `lib/components/home/` | Seccion de contacto WhatsApp                  | SectionLayout + DataBlock |
+| `CardProject.svelte`       | `lib/components/home/` | Card de proyecto (usado en FeaturedProjects)  | DataBlock                 |
+| `Me.svelte`                | `lib/components/home/` | Seccion personal "Me"                         | SectionLayout + DataBlock |
 | `Marquee.svelte`          | `lib/components/home/` | Carrusel / marquee de logos                   | —                         |
 
 ---
@@ -146,7 +154,17 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 | --------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
 | `ServiceCards.svelte` | `lib/components/servicios/`                                               | Grid de servicios                                  |
 | `Footer.svelte`       | `lib/components/servicios/`                                               | Footer de servicios                                |
-| `Hero.svelte`         | `lib/components/servicios/agentes-ia/`, `automatizacion/`, `consultoria/` | Heroes legados de subrutas (migrados a `ui/Hero/`) |
+
+### Subrutas de servicios
+
+Cada subruta (`agentes-ia/`, `automatizacion/`, `consultoria/`) contiene:
+
+| Componente      | Proposito                  |
+| --------------- | -------------------------- |
+| `Body.svelte`   | Cuerpo de la subruta       |
+| `Footer.svelte` | Footer de la subruta       |
+
+> **Nota:** Los Heroes fueron migrados a `ui/Hero/` con el nivel adecuado. Los `Hero.svelte` legacy fueron eliminados.
 
 ---
 
@@ -156,7 +174,17 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 | -------------------- | -------------------------------------------------------- | -------------------------------------------------- |
 | `SectorCards.svelte` | `lib/components/sectores/`                               | Grid de sectores                                   |
 | `Footer.svelte`      | `lib/components/sectores/`                               | Footer de sectores                                 |
-| `Hero.svelte`        | `lib/components/sectores/educacion/`, `legal/`, `salud/` | Heroes legados de subrutas (migrados a `ui/Hero/`) |
+
+### Subrutas de sectores
+
+Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
+
+| Componente      | Proposito                  |
+| --------------- | -------------------------- |
+| `Body.svelte`   | Cuerpo de la subruta       |
+| `Footer.svelte` | Footer de la subruta       |
+
+> **Nota:** Los Heroes fueron migrados a `ui/Hero/` con el nivel adecuado. Los `Hero.svelte` legacy fueron eliminados.
 
 ---
 
@@ -169,6 +197,19 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 | `PaymentModel.svelte` | `lib/components/precios/` | Modelo de pago       |
 | `PriceSheet.svelte`   | `lib/components/precios/` | Tabla de precios     |
 | `Footer.svelte`       | `lib/components/precios/` | Footer de precios    |
+
+---
+
+## Componentes de Soluciones Legales
+
+| Componente                  | Ruta                                | Proposito                              |
+| --------------------------- | ----------------------------------- | -------------------------------------- |
+| `ComparisonSection.svelte`  | `lib/components/soluciones-legales/` | Comparativa de servicios legales       |
+| `FaqSection.svelte`         | `lib/components/soluciones-legales/` | Preguntas frecuentes                   |
+| `PhaseBentoGrid.svelte`     | `lib/components/soluciones-legales/` | Grid bento de fases del servicio       |
+| `PhaseDetails.svelte`       | `lib/components/soluciones-legales/` | Detalle expandido de cada fase         |
+| `SecurityBlock.svelte`      | `lib/components/soluciones-legales/` | Bloque de seguridad y confianza        |
+| `TrustAndFaq.svelte`        | `lib/components/soluciones-legales/` | Confianza + FAQ combinados             |
 
 ---
 

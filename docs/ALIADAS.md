@@ -19,6 +19,8 @@
 | [`design-taste-frontend`](../.agents/skills/design-taste-frontend/SKILL.md) | UI engineering, métricas visuales, CSS hardware acceleration |
 | [`frontend-design`](../.agents/skills/frontend-design/SKILL.md) | Crear interfaces de alta calidad de diseño |
 | [`full-output-enforcement`](../.agents/skills/full-output-enforcement/SKILL.md) | Evitar truncamiento en outputs largos (código completo) |
+| [`gemini-ui-ux-review`](../.agents/skills/gemini-ui-ux-review/SKILL.md) | Revision de UI/UX con criterios de calidad visual y diseño |
+| [`geo-best-practices`](../.agents/skills/geo-best-practices/SKILL.md) | Optimizacion GEO: llms.txt, llms-full.txt, crawlers de IA |
 | [`gpt-taste`](../.agents/skills/gpt-taste/SKILL.md) | Motion design con GSAP, bento grids, layouts editoriales |
 | [`redesign-existing-projects`](../.agents/skills/redesign-existing-projects/SKILL.md) | Rediseñar sitios existentes a calidad premium |
 | [`seo`](../.agents/skills/seo/SKILL.md) | Optimizar SEO, meta tags, structured data, sitemaps |
@@ -27,6 +29,7 @@
 | [`svelte5-best-practices`](../.agents/skills/svelte5-best-practices/SKILL.md) | Runes, snippets, SvelteKit patterns, migración Svelte 4 → 5 |
 | [`sveltekit-convex-integration`](../.agents/skills/sveltekit-convex-integration/SKILL.md) | **Skill específica de Vanchi** — Patrones correctos SvelteKit 5 + Convex: useQuery reactivo, SSR sin flash, tipado extremo a extremo, prohibición de $effect + .then()
 | [`tailwind-best-practices`](../.agents/skills/tailwind-best-practices/SKILL.md) | Guías de Tailwind CSS para el proyecto |
+| [`tailwind-css`](../.agents/skills/tailwind-css/SKILL.md) | Tailwind CSS v4: utilidades, configuracion, patrones |
 | [`tailwind-css-patterns`](../.agents/skills/tailwind-css-patterns/SKILL.md) | Patrones responsive, layout, flexbox, grid, spacing |
 | [`typescript-advanced-types`](../.agents/skills/typescript-advanced-types/SKILL.md) | Tipos avanzados: genéricos, condicionales, mapped types |
 | [`vanchi-design-system`](../.agents/skills/vanchi-design-system/SKILL.md) | **Skill específica de Vanchi** — aplicar DESIGN.md |

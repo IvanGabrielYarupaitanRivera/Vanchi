@@ -66,7 +66,10 @@ Vanchi/
 │   │   │   ├── ui/             # ← COMPONENT LIBRARY (Dual-Layer)
 │   │   │   │   ├── Hero/       # Hero.svelte + Hero.agent.md
 │   │   │   │   ├── SystemStatus/ # SystemStatus.svelte + .agent.md
-│   │   │   │   └── CommandAction/ # CommandAction.svelte + .agent.md
+│   │   │   │   ├── CommandAction/ # CommandAction.svelte + .agent.md
+│   │   │   │   ├── DataBlock/   # DataBlock.svelte + .agent.md
+│   │   │   │   ├── Dropdown/    # Dropdown.svelte + .agent.md
+│   │   │   │   └── SectionLayout/ # SectionLayout.svelte + .agent.md
 │   │   │   ├── chat/           # Componentes del asistente IA v2
 │   │   │   ├── home/           # AboutMe, Services, FeaturedProjects
 │   │   │   ├── proyectos/      # Body, Footer, project/
@@ -95,7 +98,14 @@ Vanchi/
 │       │   ├── metodologia/
 │       │   ├── soluciones-legales/
 │       │   ├── ivan-yarupaitan-rivera/
-│       │   └── dev/            # UI component labs
+│       │   ├── dev/            # UI component labs
+│       │   │   ├── +page.svelte        # Index
+│       │   │   ├── heroes/
+│       │   │   ├── system-status/
+│       │   │   ├── command-action/
+│       │   │   ├── data-block/
+│       │   │   ├── dropdown/
+│       │   │   └── section-layout/
 │       └── (chat)/             # Asistente IA (layout aislado)
 │           └── chat/
 │               ├── +layout.svelte  # h-[100dvh] + visualViewport

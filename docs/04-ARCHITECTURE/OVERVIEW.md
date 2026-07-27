@@ -67,7 +67,7 @@
 Routes (route groups)
 ├── +layout.svelte (raíz)    → Convex setup + {@render children()}
 ├── +error.svelte             → Error 404/500
-├── (main)/+layout.svelte     → Portfolio: Header + Footer + CommandBar
+├── (main)/+layout.svelte     → Portfolio: Header + Footer
 ├── (main)/+page.svelte       → Home
 ├── (main)/proyectos/         → Listado + detalle dinámico
 ├── (main)/admin/login/       → Login con cookie httpOnly
@@ -79,10 +79,10 @@ Components
 ├── lib/components/Header.svelte      → Nav pill premium
 ├── lib/components/Footer.svelte      → Footer con links + redes
 ├── lib/components/SEO.svelte         → Meta tags por página
-├── lib/components/chat/              → ChatHeader, ChatInput, ChatMessages, ChatSuggestions
+├── lib/components/chat/              → ChatHeader, ChatInput, ChatSuggestions
 ├── lib/components/home/              → Hero, Services, FeaturedProjects, AboutMe, etc.
-├── lib/components/proyectos/         → CardProject, OurProjects, StatsProjects
-└── lib/components/soluciones-legales/ → PhaseBentoGrid, FAQ, etc.
+├── lib/components/proyectos/         → Body, Footer, project/ (Context, Role, etc.)
+└── lib/components/soluciones-legales/ → ComparisonSection, FaqSection, PhaseBentoGrid, etc.
 ```
 
 ### Capa 2 — Backend Serverless (Convex Cloud)
@@ -90,9 +90,6 @@ Components
 ```
 Schema
 ├── documentosV2     → Tabla única de conocimiento (categoría, subcategoría, etiquetas, contenido)
-├── documents (v1)   → Legacy (RAG original, sin uso activo)
-├── chunks (v1)      → Legacy
-└── embeddings (v1)  → Legacy
 
 Agent (@convex-dev/agent)
 ├── agentV2/
