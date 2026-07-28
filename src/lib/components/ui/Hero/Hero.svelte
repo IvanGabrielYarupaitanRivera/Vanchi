@@ -77,7 +77,7 @@
 				style="background-image: url('{hero_bg_image}');"
 				aria-hidden="true"
 			></div>
-			<div class="absolute inset-0 bg-black/75" aria-hidden="true"></div>
+			<div class="absolute inset-0 bg-black/45" aria-hidden="true"></div>
 		{/if}
 
 		<!-- Corner brackets -->
