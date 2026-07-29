@@ -132,6 +132,12 @@ body {
 	border-color: var(--color-base-300);
 }
 
+/* ─── GLOBAL: Botones usan fuente mono de sistema ─── */
+
+.btn {
+	font-family: var(--font-mono);
+}
+
 /* newsreader-regular - latin */
 @font-face {
 	font-display: swap;
