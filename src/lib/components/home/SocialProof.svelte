@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { ArrowUpRight } from '@lucide/svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
-	import socialProofBg from '$lib/assets/images/home/social-proof-bg.jpeg';
-	import goreJuninImg from '$lib/assets/images/home/gore-junin.jpeg';
-	import uRooseveltImg from '$lib/assets/images/home/universidad-roosevelt.jpeg';
-	import encapImg from '$lib/assets/images/home/encap.jpeg';
+	import socialProofBg from '$lib/assets/images/home/evidencia-bg.avif';
+	import goreJuninImg from '$lib/assets/images/home/evidencia-gore-junin.avif';
+	import uRooseveltImg from '$lib/assets/images/home/evidencia-roosevelt.avif';
+	import encapImg from '$lib/assets/images/home/evidencia-encap.avif';
 
 	const bgBook = socialProofBg;
 
