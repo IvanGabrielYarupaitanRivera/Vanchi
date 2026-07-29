@@ -71,6 +71,7 @@ body {
 }
 
 @theme {
+	--color-base-400: oklch(25% 0.005 260);
 	--font-serif: 'Newsreader', serif;
 	--font-mono: 'JetBrains Mono', monospace;
 	--font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
