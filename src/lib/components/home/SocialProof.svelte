@@ -66,7 +66,7 @@
 		<!-- Row 3: tres cards -->
 		<div class="mt-16 grid gap-4 lg:grid-cols-3">
 			{#each clients as client (client.name)}
-				<div
+				<article
 					class="flex flex-col items-start gap-4 overflow-hidden border-2 border-base-400 bg-base-200"
 				>
 					<!-- Imagen de la tarjeta: full width, 4:3 -->
@@ -96,7 +96,7 @@
 							/>
 						</div>
 					</div>
-				</div>
+				</article>
 			{/each}
 		</div>
 	</div>
