@@ -3,8 +3,8 @@
 	import { ArrowUpRight } from '@lucide/svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
 	import { PROJECTS } from '$lib/constants/projects';
-	import bgCtaBanner from '$lib/assets/images/home/ctaBanner/bg-ctabanner.jpeg';
-	import detectiveCtaImg from '$lib/assets/images/home/ctaBanner/detective-cta.jpeg';
+	import bgCtaBanner from '$lib/assets/images/home/ctaBanner/bg-ctabanner.avif';
+	import detectiveCtaImg from '$lib/assets/images/home/ctaBanner/detective-cta.avif';
 
 	/**
 	 * @component CtaBanner
