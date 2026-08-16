@@ -42,25 +42,20 @@
 	{/if}
 
 	<div class="relative mx-auto max-w-6xl px-4 py-20">
-		<!-- Row 1: eyebrow -->
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 // EVIDENCIA</span>
-		</div>
-
-		<!-- Row 2: 3 columnas — título | descripción | vacío (para la imagen de fondo) -->
-		<div class="grid gap-8 lg:grid-cols-3">
-			<div>
-				<h2 class="vanchi-display text-3xl lg:text-5xl">
-					Seis proyectos pagados por clientes reales
-				</h2>
+		<!-- Header: centrado en una sola columna -->
+		<div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+			<div class="mb-6 flex items-center gap-2.5">
+				<span class="vanchi-agent-dot animate-pulse"></span>
+				<span class="vanchi-eyebrow">01 // EVIDENCIA</span>
 			</div>
-			<p class="text-sm leading-relaxed text-base-content/70 lg:text-base">
+			<h2 class="vanchi-display text-3xl lg:text-5xl">
+				Seis proyectos pagados por clientes reales
+			</h2>
+			<p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-content/70 lg:text-base">
 				Gobierno Regional de Junín, Universidad Roosevelt, ENCAP, colegios y estudios jurídicos.
 				Empresa de IA en Junín con resultados comprobables. No son ejercicios. Son sistemas que
 				funcionan en producción.
 			</p>
-			<!-- vacío: deja ver la imagen de fondo -->
 		</div>
 
 		<!-- Row 3: tres cards -->
