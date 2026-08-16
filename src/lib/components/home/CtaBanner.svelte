@@ -41,8 +41,7 @@
 			<h2 class="vanchi-display text-3xl lg:text-5xl">Todo mi registro</h2>
 			<p class="max-w-lg text-sm leading-relaxed text-base-content/70 lg:text-base">
 				Cada proyecto documentado de punta a punta: el problema, las decisiones, el stack y los
-				resultados medibles. Del tutor de ENCAP al agente de Molaric, sin adornos ni promesas vacías
-				— solo sistemas que funcionan en producción.
+				resultados medibles.
 			</p>
 			<div class="mt-2">
 				<CommandAction
