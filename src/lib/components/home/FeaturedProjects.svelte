@@ -101,14 +101,5 @@
 				</article>
 			{/each}
 		</div>
-
-		<div class="mt-10">
-			<CommandAction
-				level="outline-primary"
-				label="Explorar todos los proyectos"
-				href={resolve('/(main)/proyectos')}
-				icon={ArrowUpRight}
-			/>
-		</div>
 	</div>
 </section>
