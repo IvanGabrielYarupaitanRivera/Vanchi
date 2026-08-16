@@ -43,7 +43,7 @@
 
 	<div class="relative mx-auto max-w-6xl px-4 py-20">
 		<!-- Header: centrado en una sola columna -->
-		<div class="mx-auto flex max-w-3xl flex-col items-center text-center">
+		<header class="mx-auto flex max-w-3xl flex-col items-center text-center">
 			<div class="mb-6 flex items-center gap-2.5">
 				<span class="vanchi-agent-dot animate-pulse"></span>
 				<span class="vanchi-eyebrow">01 // EVIDENCIA</span>
@@ -56,7 +56,7 @@
 				Empresa de IA en Junín con resultados comprobables. No son ejercicios. Son sistemas que
 				funcionan en producción.
 			</p>
-		</div>
+		</header>
 
 		<!-- Row 3: tres cards -->
 		<div class="mt-16 grid gap-4 lg:grid-cols-3">
@@ -74,9 +74,9 @@
 
 					<div class="flex flex-col items-start gap-4 px-6 pb-8">
 						<!-- Fila 2: nombre de la institucion -->
-						<span class="font-mono text-sm font-medium text-base-content">
+						<h3 class="font-mono text-sm font-medium text-base-content">
 							{client.name}
-						</span>
+						</h3>
 
 						<!-- Fila 3: descripcion + boton -->
 						<div class="flex flex-col gap-3">
