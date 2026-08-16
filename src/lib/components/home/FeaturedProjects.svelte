@@ -1,8 +1,11 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { ArrowUpRight, Sparkles } from '@lucide/svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
-	import DataBlock from '$lib/components/ui/DataBlock/DataBlock.svelte';
+	import heroFeaturedBg from '$lib/assets/images/home/featuredProjects/hero-featured-projects.png';
+	import tutorEncapImg from '$lib/assets/images/home/featuredProjects/tutor-encap-ia.jpeg';
+	import junin360Img from '$lib/assets/images/home/featuredProjects/junin360-gore-junin.jpeg';
+	import molaricImg from '$lib/assets/images/home/featuredProjects/molaric-agente-inteligente.jpeg';
 
 	const projects = [
 		{
@@ -11,7 +14,8 @@
 			client: 'ENCAP',
 			name: 'Tutor AI 24/7 para plataforma educativa',
 			result: '95% satisfacción. 80% menos tiempo de respuesta. En producción activa.',
-			featured: true
+			featured: true,
+			image: tutorEncapImg
 		},
 		{
 			slug: 'junin360' as const,
@@ -19,7 +23,8 @@
 			client: 'Gobierno Regional de Junín',
 			name: 'Sistema de gestión de informes de control',
 			result: '50% reducción en tiempo de gestión. Notificaciones WhatsApp y email.',
-			featured: false
+			featured: false,
+			image: junin360Img
 		},
 		{
 			slug: 'molaric' as const,
@@ -27,13 +32,24 @@
 			client: 'Molaric',
 			name: 'Agente IA para clínicas dentales vía WhatsApp',
 			result: 'El fracaso comercial que más me enseñó sobre agentes autónomos.',
-			featured: false
+			featured: false,
+			image: molaricImg
 		}
 	] as const;
 </script>
 
-<section class="w-full border-t vanchi-hairline">
-	<div class="mx-auto max-w-6xl px-4 py-20">
+<section class="relative overflow-hidden">
+	<!-- Background: ocupa todo el fondo del componente -->
+	{#if heroFeaturedBg}
+		<div
+			class="pointer-events-none absolute inset-0 mask-[linear-gradient(to_right,transparent_0%,black_15%,black_85%,transparent_100%)] opacity-30"
+			aria-hidden="true"
+		>
+			<img src={heroFeaturedBg} alt="" class="h-full w-full object-cover" />
+		</div>
+	{/if}
+
+	<div class="relative mx-auto max-w-6xl px-4 py-20">
 		<!-- Header: centrado en una sola columna (igual a SocialProof) -->
 		<header class="mx-auto flex max-w-3xl flex-col items-center text-center">
 			<div class="mb-6 flex items-center gap-2.5">
@@ -47,36 +63,42 @@
 			</p>
 		</header>
 
-		<!-- Cards -->
-		<div class="mt-16 flex flex-col gap-px">
+		<!-- Cards: mismo estilo que SocialProof -->
+		<div class="mt-16 grid gap-4 lg:grid-cols-3">
 			{#each projects as project (project.slug)}
-				<a
-					href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-					class="block"
+				<article
+					class="flex flex-col items-start gap-4 overflow-hidden border-2 border-base-400 bg-base-200"
 				>
-					<DataBlock level="compact" hover={true}>
-						<div class="flex items-start justify-between gap-6">
-							<div>
-								<span
-									class="mb-3 block font-mono text-xs font-medium tracking-[0.15em] text-secondary"
-								>
-									EXPEDIENTE {project.id} // {project.client.toUpperCase()}
-									{#if project.featured}
-										<Sparkles class="ml-1.5 inline h-3 w-3 text-accent/60" aria-hidden="true" />
-									{/if}
-								</span>
-								<p class="font-mono text-sm font-medium text-base-content">{project.name}</p>
-								<p class="mt-1 max-w-md font-mono text-xs leading-relaxed text-base-content/60">
-									{project.result}
-								</p>
-							</div>
-							<span
-								class="hidden shrink-0 font-mono text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1 lg:inline"
-								>Ver caso →</span
-							>
+					<!-- Imagen de la tarjeta: full width, 4:3 -->
+					<img
+						src={project.image}
+						alt=""
+						class="aspect-4/3 w-full object-cover"
+						aria-hidden="true"
+					/>
+
+					<div class="flex flex-col items-start gap-4 px-6 pb-8">
+						<!-- Título -->
+						<h3 class="font-mono text-sm font-medium text-base-content">
+							{project.name}
+						</h3>
+
+						<!-- Descripción + botón -->
+						<div class="flex flex-col gap-3">
+							<p class="max-w-xs font-mono text-xs leading-relaxed text-base-content/60">
+								{project.result}
+							</p>
+							<CommandAction
+								level="outline-primary"
+								label="Ver caso"
+								href={resolve('/(main)/proyectos/[projectId]', {
+									projectId: project.slug
+								})}
+								icon={ArrowUpRight}
+							/>
 						</div>
-					</DataBlock>
-				</a>
+					</div>
+				</article>
 			{/each}
 		</div>
 
