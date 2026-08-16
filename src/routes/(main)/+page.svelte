@@ -5,6 +5,7 @@
 	import Hero from '$lib/components/ui/Hero/Hero.svelte';
 	import SocialProof from '$lib/components/home/SocialProof.svelte';
 	import FeaturedProjects from '$lib/components/home/FeaturedProjects.svelte';
+	import CtaBanner from '$lib/components/home/CtaBanner.svelte';
 	import Services from '$lib/components/home/Services.svelte';
 	import AboutMe from '$lib/components/home/AboutMe.svelte';
 	import WhatsappContact from '$lib/components/home/WhatsappContact.svelte';
@@ -51,7 +52,8 @@
 		'@type': 'SoftwareApplication',
 		'@id': 'https://www.vanchi.pro/#gaas',
 		name: 'Generative Agent as a Service',
-		description: 'Metodología de software autónomo donde los agentes de IA trabajan en background sin intervención humana.',
+		description:
+			'Metodología de software autónomo donde los agentes de IA trabajan en background sin intervención humana.',
 		author: { '@id': 'https://www.vanchi.pro/#person' },
 		offers: {
 			'@type': 'Offer',
@@ -97,6 +99,7 @@
 />
 <SocialProof />
 <FeaturedProjects />
+<CtaBanner />
 <Services />
 <AboutMe />
 <WhatsappContact />
