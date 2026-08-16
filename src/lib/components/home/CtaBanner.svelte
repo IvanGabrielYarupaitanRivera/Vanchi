@@ -30,19 +30,23 @@
 	</div>
 
 	<div class="relative mx-auto grid w-full max-w-6xl lg:grid-cols-6">
-		<!-- Texto: cols 1-2 -->
+		<!-- Texto: cols 1-4, centrado -->
 		<div
-			class="flex flex-col items-start justify-center gap-5 px-4 py-16 lg:col-span-2 lg:px-8 lg:py-24"
+			class="flex flex-col items-center justify-center gap-6 px-4 py-16 text-center lg:col-span-4 lg:px-8 lg:py-24"
 		>
-			<div class="flex items-center gap-2.5">
+			<div class="flex items-center justify-center gap-2.5">
 				<span class="vanchi-agent-dot animate-pulse"></span>
 				<span class="vanchi-eyebrow">ARCHIVO COMPLETO // {PROJECTS.length} PROYECTOS</span>
 			</div>
 			<h2 class="vanchi-display text-3xl lg:text-5xl">Todo mi registro</h2>
-
-			<div class=" ">
+			<p class="max-w-lg text-sm leading-relaxed text-base-content/70 lg:text-base">
+				Cada proyecto documentado de punta a punta: el problema, las decisiones, el stack y los
+				resultados medibles. Del tutor de ENCAP al agente de Molaric, sin adornos ni promesas vacías
+				— solo sistemas que funcionan en producción.
+			</p>
+			<div class="mt-2">
 				<CommandAction
-					level="outline-primary"
+					level="primary"
 					label="Ver todos los proyectos"
 					href={resolve('/(main)/proyectos')}
 					icon={ArrowUpRight}
@@ -50,12 +54,12 @@
 			</div>
 		</div>
 
-		<!-- Detective: cols 3-6, proporcion 4:3 respetada (object-contain, sin deformar) -->
-		<div class="relative flex items-center justify-center lg:col-span-4">
+		<!-- Detective: cols 5-6, proporcion 3:4 respetada (object-contain, sin deformar) -->
+		<div class="relative flex items-center justify-center lg:col-span-2">
 			<img
 				src={detectiveCtaImg}
 				alt="Ilustración de un detective de espaldas abriendo su abrigo como archivo clasificado"
-				class="aspect-4/3 h-full w-full object-contain"
+				class="aspect-3/4 h-full w-full object-contain"
 			/>
 		</div>
 	</div>
