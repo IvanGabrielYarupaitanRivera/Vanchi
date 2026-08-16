@@ -2,10 +2,10 @@
 	import { resolve } from '$app/paths';
 	import { ArrowUpRight } from '@lucide/svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
-	import heroFeaturedBg from '$lib/assets/images/home/featuredProjects/hero-featured-projects.png';
-	import tutorEncapImg from '$lib/assets/images/home/featuredProjects/tutor-encap-ia.jpeg';
-	import junin360Img from '$lib/assets/images/home/featuredProjects/junin360-gore-junin.jpeg';
-	import molaricImg from '$lib/assets/images/home/featuredProjects/molaric-agente-inteligente.jpeg';
+	import heroFeaturedBg from '$lib/assets/images/home/featuredProjects/tutor-encap-ia.avif';
+	import tutorEncapImg from '$lib/assets/images/home/featuredProjects/tutor-encap-ia.avif';
+	import junin360Img from '$lib/assets/images/home/featuredProjects/junin360-gore-junin.avif';
+	import molaricImg from '$lib/assets/images/home/featuredProjects/molaric-agente-inteligente.avif';
 
 	const projects = [
 		{
@@ -104,8 +104,8 @@
 
 		<div class="mt-10">
 			<CommandAction
-				level="primary"
-				label="Ver todos los proyectos"
+				level="outline-primary"
+				label="Explorar todos los proyectos"
 				href={resolve('/(main)/proyectos')}
 				icon={ArrowUpRight}
 			/>
