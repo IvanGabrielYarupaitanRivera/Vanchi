@@ -2,7 +2,7 @@
 	import { resolve } from '$app/paths';
 	import { ArrowUpRight } from '@lucide/svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
-	import heroFeaturedBg from '$lib/assets/images/home/featuredProjects/tutor-encap-ia.avif';
+	import heroFeaturedBg from '$lib/assets/images/home/featuredProjects/hero-featured-projects.avif';
 	import tutorEncapImg from '$lib/assets/images/home/featuredProjects/tutor-encap-ia.avif';
 	import junin360Img from '$lib/assets/images/home/featuredProjects/junin360-gore-junin.avif';
 	import molaricImg from '$lib/assets/images/home/featuredProjects/molaric-agente-inteligente.avif';
