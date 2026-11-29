@@ -330,6 +330,13 @@
       "sourceType": "github",
       "computedHash": "c359b90d6dac172ce05639f3391e505512135f7b208c6496f0897504f03e0684"
     },
+    "sveltekit-best-practices": {
+      "source": "ofershap/sveltekit-best-practices",
+      "commit": "080c0a9cdd9f4c06b70b6318cea508afb4c40bcf",
+      "sourceType": "github",
+      "skillPath": "skills/sveltekit-best-practices/SKILL.md",
+      "computedHash": "6f9e24e9803c1744b784c85200cffcd1eef4b94d5a2b9f55eb2990d66855f6a8"
+    },
     "tailwind-best-practices": {
       "source": "mastra-ai/mastra",
       "sourceType": "github",
