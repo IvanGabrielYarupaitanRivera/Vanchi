@@ -1,30 +1,30 @@
 # 🤖 REGLAS DE EJECUCION PARA AGENTE: Dropdown.svelte
 
-Lista colapsable de items. Cada item es un acordeón independiente activado por `input[type=checkbox]` de DaisyUI.
+Lista colapsable de items. Cada item es un acordeón independiente activado por `input[type=checkbox]` (compatibilidad DaisyUI en retirada).
 Debe **importarse**, nunca recrearse manualmente.
 
 ## 📐 Interfaz de Tipos
 
 ```typescript
 interface DropdownItem {
-  title: string;    // Texto del encabezado (collapse-title)
-  content: string;  // Texto del contenido colapsado (collapse-content)
+	title: string; // Texto del encabezado (collapse-title)
+	content: string; // Texto del contenido colapsado (collapse-content)
 }
 
 interface DropdownProps {
-  items: readonly DropdownItem[];
-  with_borders?: boolean;  // default: true. true = bordes completos, false = solo borde inferior
-  class?: string;           // Clases extra (opcional)
+	items: readonly DropdownItem[];
+	with_borders?: boolean; // default: true. true = bordes completos, false = solo borde inferior
+	class?: string; // Clases extra (opcional)
 }
 ```
 
 ## 📊 Comportamiento
 
-| Prop | Default | Descripción |
-|---|---|---|
-| `items` | — (requerido) | Array de `{ title, content }`. Cada item es un collapse independiente |
-| `with_borders` | `true` | `true` = cada item tiene borde completo (border). `false` = solo borde inferior (border-b) |
-| `class` | `""` | Clases adicionales al contenedor `.space-y-px` |
+| Prop           | Default       | Descripción                                                                                |
+| -------------- | ------------- | ------------------------------------------------------------------------------------------ |
+| `items`        | — (requerido) | Array de `{ title, content }`. Cada item es un collapse independiente                      |
+| `with_borders` | `true`        | `true` = cada item tiene borde completo (border). `false` = solo borde inferior (border-b) |
+| `class`        | `""`          | Clases adicionales al contenedor `.space-y-px`                                             |
 
 ## 📋 Reglas de uso
 
@@ -45,31 +45,36 @@ interface DropdownProps {
 ## 💻 Ejemplos
 
 ### FAQ con SectionLayout
+
 ```svelte
 <script lang="ts">
-  import SectionLayout from '$lib/components/ui/SectionLayout/SectionLayout.svelte';
-  import Dropdown from '$lib/components/ui/Dropdown/Dropdown.svelte';
+	import SectionLayout from '$lib/components/ui/SectionLayout/SectionLayout.svelte';
+	import Dropdown from '$lib/components/ui/Dropdown/Dropdown.svelte';
 </script>
 
 <SectionLayout variant="secondary" number="03" label="FAQ">
-  <Dropdown
-    items={[
-      { title: "¿Cómo contratar una consultoría?", content: "Completa el formulario de contacto..." },
-      { title: "¿Cuánto dura un proyecto típico?", content: "Depende del alcance..." }
-    ]}
-  />
+	<Dropdown
+		items={[
+			{
+				title: '¿Cómo contratar una consultoría?',
+				content: 'Completa el formulario de contacto...'
+			},
+			{ title: '¿Cuánto dura un proyecto típico?', content: 'Depende del alcance...' }
+		]}
+	/>
 </SectionLayout>
 ```
 
 ### Sin bordes laterales (solo borde inferior)
+
 ```svelte
-<div class="vanchi-container p-6 rounded">
-  <Dropdown
-    with_borders={false}
-    items={[
-      { title: "Requisitos técnicos", content: "Node.js 18+, Bun runtime..." },
-      { title: "Stack recomendado", content: "SvelteKit, Convex, Tailwind..." }
-    ]}
-  />
+<div class="rounded vanchi-container p-6">
+	<Dropdown
+		with_borders={false}
+		items={[
+			{ title: 'Requisitos técnicos', content: 'Node.js 18+, Bun runtime...' },
+			{ title: 'Stack recomendado', content: 'SvelteKit, Convex, Tailwind...' }
+		]}
+	/>
 </div>
 ```

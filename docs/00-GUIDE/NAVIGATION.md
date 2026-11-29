@@ -25,7 +25,7 @@
 3. `docs/07-DESIGN/README.md`
 4. `STACK-PATTERNS.md`
 5. `src/lib/components/ui/README.md`
-6. Skills `vanchi-design-system`, `daisyui`, `tailwind-css-patterns`, `accessibility`.
+6. Skills `tailwind-css-patterns`; diseño en `docs/07-DESIGN/README.md`.
 
 ## Tarea: feature / spec nueva
 

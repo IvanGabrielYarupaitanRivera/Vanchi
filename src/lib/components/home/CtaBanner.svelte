@@ -20,10 +20,10 @@
 	 */
 </script>
 
-<section class="relative w-full overflow-hidden bg-black">
+<section class="relative w-full overflow-hidden border-y border-base-300 bg-base-200">
 	<!-- Fondo: ladrillos dither pixel, fundido suave solo en los extremos de los 4 bordes -->
 	<div
-		class="pointer-events-none absolute inset-0 mask-y-from-80% mask-y-to-95% mask-x-from-80% mask-x-to-95% opacity-40"
+		class="pointer-events-none absolute inset-0 mask-y-from-80% mask-y-to-95% mask-x-from-80% mask-x-to-95% opacity-10"
 		aria-hidden="true"
 	>
 		<img src={bgCtaBanner} alt="" class="h-full w-full object-cover" />
@@ -38,7 +38,7 @@
 				<span class="vanchi-agent-dot animate-pulse"></span>
 				<span class="vanchi-eyebrow">ARCHIVO COMPLETO // {PROJECTS.length} PROYECTOS</span>
 			</div>
-			<h2 class="vanchi-display text-3xl lg:text-5xl">Todo mi registro</h2>
+			<h2 class="vanchi-display text-3xl text-base-content lg:text-5xl">Todo mi registro</h2>
 			<p class="max-w-lg text-sm leading-relaxed text-base-content/70 lg:text-base">
 				Cada proyecto documentado de punta a punta: el problema, las decisiones, el stack y los
 				resultados medibles.

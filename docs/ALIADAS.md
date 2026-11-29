@@ -13,31 +13,30 @@
 
 ## Skills relevantes para Vanchi
 
-| Skill | Cuándo usarla |
-|-------|---------------|
-| `find-skills` | Descubrir/instalar skills desde skills.sh |
-| `vanchi-design-system` | Diseño Vanchi / The Invisible Ledger |
-| `redesign-existing-projects` | Rediseñar proyecto existente |
-| `full-output-enforcement` | Outputs largos sin truncar |
-| `svelte-code-writer` | Crear/editar Svelte 5 + docs; usar Svelte MCP |
-| `svelte-core-bestpractices` | Reactividad, eventos, estilos, integración |
-| `svelte5-best-practices` | Runes, snippets, SvelteKit, TS |
-| `sveltekit-convex-integration` | SvelteKit 5 + Convex, SSR, reactivo, tipado |
-| `convex` | Convex general |
-| `convex-create-component` | Componentes Convex reutilizables |
-| `convex-migration-helper` | Migraciones schema/datos widen-migrate-narrow |
-| `convex-performance-audit` | Reads, writes, OCC, suscripciones |
-| `convex-quickstart` | Nuevo Convex / agregar Convex |
-| `convex-setup-auth` | Auth Convex (no confundir con admin password actual) |
-| `tailwind-best-practices` | Tailwind en Vanchi |
-| `tailwind-css-patterns` | Patrones responsive/layout/tokens |
-| `daisyui` | DaisyUI v5 |
-| `typescript-advanced-types` | Tipos avanzados |
-| `seo` | SEO meta/sitemap/structured data |
-| `geo-best-practices` | GEO llms.txt/crawlers IA |
-| `frontend-design` / `design-taste-frontend` / `gpt-taste` | Calidad UI (no romper Vanchi) |
-| `vite` | Vite config/plugins/SSR |
-| `full-output-enforcement` | Completitud |
+| Skill                                                     | Cuándo usarla                                        |
+| --------------------------------------------------------- | ---------------------------------------------------- |
+| `find-skills`                                             | Descubrir/instalar skills desde skills.sh            |
+| `vanchi-design-system`                                    | Diseño Vanchi / The Invisible Ledger                 |
+| `redesign-existing-projects`                              | Rediseñar proyecto existente                         |
+| `full-output-enforcement`                                 | Outputs largos sin truncar                           |
+| `svelte-code-writer`                                      | Crear/editar Svelte 5 + docs; usar Svelte MCP        |
+| `svelte-core-bestpractices`                               | Reactividad, eventos, estilos, integración           |
+| `svelte5-best-practices`                                  | Runes, snippets, SvelteKit, TS                       |
+| `sveltekit-convex-integration`                            | SvelteKit 5 + Convex, SSR, reactivo, tipado          |
+| `convex`                                                  | Convex general                                       |
+| `convex-create-component`                                 | Componentes Convex reutilizables                     |
+| `convex-migration-helper`                                 | Migraciones schema/datos widen-migrate-narrow        |
+| `convex-performance-audit`                                | Reads, writes, OCC, suscripciones                    |
+| `convex-quickstart`                                       | Nuevo Convex / agregar Convex                        |
+| `convex-setup-auth`                                       | Auth Convex (no confundir con admin password actual) |
+| `tailwind-best-practices`                                 | Tailwind en Vanchi                                   |
+| `tailwind-css-patterns`                                   | Patrones responsive/layout/tokens                    |
+| `typescript-advanced-types`                               | Tipos avanzados                                      |
+| `seo`                                                     | SEO meta/sitemap/structured data                     |
+| `geo-best-practices`                                      | GEO llms.txt/crawlers IA                             |
+| `frontend-design` / `design-taste-frontend` / `gpt-taste` | Calidad UI (no romper Vanchi)                        |
+| `vite`                                                    | Vite config/plugins/SSR                              |
+| `full-output-enforcement`                                 | Completitud                                          |
 
 ## No usar / no inventar
 

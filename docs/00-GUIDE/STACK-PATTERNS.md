@@ -11,9 +11,9 @@ Usar SvelteKit 2 + Svelte 5.
 
 ```svelte
 <script lang="ts">
-  let { name = "default" } = $props();
-  let count = $state(0);
-  let doubled = $derived(count * 2);
+	let { name = 'default' } = $props();
+	let count = $state(0);
+	let doubled = $derived(count * 2);
 </script>
 ```
 
@@ -42,7 +42,7 @@ Svelte: si se crea/edita `.svelte`, `.svelte.ts`, `.svelte.js`, usar `svelte-cod
 
 ✅ Reglas:
 
-- Solo tokens DaisyUI para colores.
+- Solo tokens semánticos Paper Ledger para colores.
 - No colores raw de Tailwind: `bg-black`, `text-yellow-500`, `text-gray-500`, etc.
 - Mobile-first.
 - Breakpoint único desktop: **solo `lg:`**. No `md:`.
@@ -59,18 +59,19 @@ Svelte: si se crea/edita `.svelte`, `.svelte.ts`, `.svelte.js`, usar `svelte-cod
 - border-radius >4px salvo agent dot.
 - gradientes/glass/blur/transparencias.
 
-## 4. DaisyUI v5
+## 4. Paper Ledger tokens
 
 Tokens semánticos: `base-100`, `base-200`, `base-300`, `base-content`, `primary`, `secondary`, `neutral`, `accent`, `info`, `success`, `warning`, `error`.
 
-- `primary` = chalk white monocromo intencional.
-- `secondary` = muted grey.
+- `base-100` = papel cálido; no blanco puro.
+- `base-content` = tinta sumi; no negro puro.
+- `primary` = tinta.
+- `secondary` = gris cálido.
 - `neutral` = superficie elevada; máx 1 por página.
-- `accent` = phosphor green; solo agent dot + active ledger bullets + micro-acentos permitidos por `DESIGN.md`. No uso genérico.
-- Componentes preferidos: `btn`, `card`, `input`, `navbar`, `footer`.
+- `accent` = matcha; solo agent dot + bullets activos + micro-acento permitido por `DESIGN.md`.
 - Utilidades Vanchi: `vanchi-container`, `vanchi-display`, `vanchi-reading`, `vanchi-eyebrow`, `vanchi-agent-dot`, `vanchi-hairline`.
-- No usar `vanchi-glass`, `vanchi-panel`, `vanchi-panel-hero`.
-- No sombras. No gradientes. No raw colors.
+- No sombras. No gradientes. No glass. No raw colors.
+- **DaisyUI está en retirada:** no usar en código nuevo; ver `docs/07-DESIGN/MIGRATION-DAISYUI.md`.
 
 ## 5. UI Component Library
 

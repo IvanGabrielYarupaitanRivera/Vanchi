@@ -8,25 +8,25 @@
 
 ## Stack tecnológico real
 
-| Capa | Tecnología |
-|------|------------|
-| Framework | SvelteKit 2 |
-| UI runtime | Svelte 5 (runes, snippets) |
-| Lenguaje | TypeScript 5.x |
-| Estilos | Tailwind CSS v4 |
-| Componentes UI | DaisyUI v5 + `src/lib/components/ui/` Dual-Layer |
-| Iconos | `@lucide/svelte` 0.577.x |
-| Runtime / PM | Bun 1.3.x |
-| Backend | Convex Cloud |
-| Agente IA | `@convex-dev/agent` v0.6+ |
-| LLM Gateway | Vercel AI Gateway |
-| Modelo LLM | `inception/mercury-2` |
-| Hosting frontend | Vercel adapter |
-| Hosting backend | Convex Cloud |
-| SEO/GEO | `static/llms.txt`, `static/llms-full.txt`, `sitemap.xml` dinámico |
-| Imágenes | `@sveltejs/enhanced-img`; AVIF/WebP cuando aplique |
+| Capa             | Tecnología                                                                                         |
+| ---------------- | -------------------------------------------------------------------------------------------------- |
+| Framework        | SvelteKit 2                                                                                        |
+| UI runtime       | Svelte 5 (runes, snippets)                                                                         |
+| Lenguaje         | TypeScript 5.x                                                                                     |
+| Estilos          | Tailwind CSS v4                                                                                    |
+| Componentes UI   | `src/lib/components/ui/` Dual-Layer + Tailwind v4; DaisyUI en retirada                             |
+| Iconos           | `@lucide/svelte` 0.577.x                                                                           |
+| Runtime / PM     | Bun 1.3.x                                                                                          |
+| Backend          | Convex Cloud                                                                                       |
+| Agente IA        | `@convex-dev/agent` v0.6+                                                                          |
+| LLM Gateway      | Vercel AI Gateway                                                                                  |
+| Modelo LLM       | `inception/mercury-2`                                                                              |
+| Hosting frontend | Vercel adapter                                                                                     |
+| Hosting backend  | Convex Cloud                                                                                       |
+| SEO/GEO          | `static/llms.txt`, `static/llms-full.txt`, `sitemap.xml` dinámico                                  |
+| Imágenes         | `@sveltejs/enhanced-img`; AVIF/WebP cuando aplique                                                 |
 | Skills / agentes | `.agents/`, `.agents/skills/`, `.agents/copilot-instructions.md`, `.agents/WORKFLOW.md`, skills.sh |
-| No usado | `.github` para instrucciones/workflow/skills |
+| No usado         | `.github` para instrucciones/workflow/skills                                                       |
 
 ## Estructura real
 
@@ -113,17 +113,17 @@ Vanchi/
 
 ## Identidad visual resumen
 
-Dark-only **The Invisible Ledger**. Tokens reales en `src/routes/layout.css`. No sombras, no gradientes, no glass, no raw colors, radius máx 4px salvo agent dot.
+**Paper Ledger / Japanese Editorial Light**. Tokens reales en `src/routes/layout.css`. No sombras, no gradientes, no glass, no raw colors, radius máx 4px salvo agent dot.
 
-| Token | Hex referencia | Uso |
-|-------|----------------|-----|
-| `base-100` | `#14191E` | Fondo |
-| `base-200` | `#1A2127` | Cards |
-| `base-300` | `#242B33` | Bordes 1px |
-| `base-content` | `#EBEDF0` | Texto |
-| `primary` | `#EBEDF0` | Monocromo |
-| `secondary` | `#8892A0` | Metadata |
-| `accent` | `#00C288` | Agent dot + active ledger bullets + permitido en DESIGN |
+| Token          | Hex referencia | Uso                                                     |
+| -------------- | -------------- | ------------------------------------------------------- |
+| `base-100`     | `#14191E`      | Fondo                                                   |
+| `base-200`     | `#1A2127`      | Cards                                                   |
+| `base-300`     | `#242B33`      | Bordes 1px                                              |
+| `base-content` | `#EBEDF0`      | Texto                                                   |
+| `primary`      | `#EBEDF0`      | Monocromo                                               |
+| `secondary`    | `#8892A0`      | Metadata                                                |
+| `accent`       | `#00C288`      | Agent dot + active ledger bullets + permitido en DESIGN |
 
 Tipografía real: **Newsreader** H1/H2, **Inter** body, **JetBrains Mono** H3/nav/botones/labels/inputs/código/timestamps. Fuente completa: `DESIGN.md`.
 

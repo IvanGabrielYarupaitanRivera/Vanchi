@@ -20,9 +20,9 @@ Si se crea/edita Svelte, usar `svelte-code-writer` + Svelte MCP.
 
 ## Regla 3 — Tokens, no colores raw
 
-✅ Tokens DaisyUI; `DESIGN.md`; `layout.css`.
+✅ Tokens Paper Ledger; `DESIGN.md`; `layout.css`.
 ❌ No `bg-black`, `text-yellow-500`, `text-gray-500`, gradientes, sombras, glass, raw colors.
-No sombras; radius máx 4px salvo agent dot; dark-only.
+No sombras; radius máx 4px salvo agent dot; Paper Ledger light.
 
 ## Regla 4 — Mobile-first, solo `lg:`
 

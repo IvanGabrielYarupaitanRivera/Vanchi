@@ -42,7 +42,7 @@
 	<!-- Background: ocupa todo el fondo del componente -->
 	{#if heroFeaturedBg}
 		<div
-			class="pointer-events-none absolute inset-0 mask-[linear-gradient(to_right,transparent_0%,black_15%,black_85%,transparent_100%)] opacity-30"
+			class="pointer-events-none absolute inset-0 mask-[linear-gradient(to_right,transparent_0%,black_15%,black_85%,transparent_100%)] opacity-10 mix-blend-multiply"
 			aria-hidden="true"
 		>
 			<img src={heroFeaturedBg} alt="" class="h-full w-full object-cover" />

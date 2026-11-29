@@ -1,7 +1,8 @@
 # 🧠 Vanchi UI — Sistema de Componentes de Doble Capa
 
 > **¿Qué es esto?** Una biblioteca de componentes Svelte 5 diseñada bajo la **Arquitectura de Doble Capa (Dual-Layer)**:
-> - **Capa 1 (Componentes):** Contenedores estrictos que encapsulan las reglas visuales de The Invisible Ledger. SE IMPORTAN.
+>
+> - **Capa 1 (Componentes):** Contenedores estrictos que encapsulan las reglas visuales de Paper Ledger. SE IMPORTAN.
 > - **Capa 2 (Snippets):** El agente inyecta contenido personalizado usando `{#snippet}` de Svelte 5.
 >
 > **Filosofía:** No confiar en que el agente recuerde reglas visuales. Forzarlas desde el componente.
@@ -10,11 +11,11 @@
 
 ## 📋 ¿Por qué esta arquitectura?
 
-| Enfoque | Problema |
-|---|---|
+| Enfoque                                      | Problema                                                          |
+| -------------------------------------------- | ----------------------------------------------------------------- |
 | ❌ Copiar y adaptar el código en cada página | 12 fuentes de verdad. Cambiar un padding = modificar 12 archivos. |
-| ❌ Componentes tradicionales con 50 props | Rígidos, limitan la variabilidad visual |
-| ✅ **Doble Capa (importar + snippets)** | Reglas forzadas + contenido flexible |
+| ❌ Componentes tradicionales con 50 props    | Rígidos, limitan la variabilidad visual                           |
+| ✅ **Doble Capa (importar + snippets)**      | Reglas forzadas + contenido flexible                              |
 
 ---
 
@@ -22,28 +23,29 @@
 
 Estas reglas están **encapsuladas en los componentes**. El agente NO puede romperlas aunque quiera:
 
-- ✅ Dark mode solo. Superficies sólidas (`bg-base-100`, `bg-base-200`).
+- ✅ Paper Ledger light. Superficies sólidas (`bg-base-100`, `bg-base-200`).
 - ✅ 3 voces tipográficas: Newsreader (H1/H2), Inter (body), JetBrains Mono (UI/code).
 - ✅ Separación: solo bordes 1px `border-base-300`. Sin sombras.
 - ✅ border-radius: máximo 4px (`rounded`). Sin `rounded-full` (excepto agent dot).
 - ✅ Sin gold, sin gradientes, sin glass, sin blur, sin backdrop-filter.
-- ✅ Phosphor green solo como dot de 6px vía `SystemStatus` + bullets activos en ledger.
+- ✅ Matcha solo como dot de 6px vía `SystemStatus` + bullets activos en ledger.
 - ✅ Motion mínimo: `duration-200`, `hover:-translate-y-0.5`.
 - ✅ Composición asimétrica. Nunca 3 elementos iguales en fila.
-- ✅ Solo tokens DaisyUI (`base-content`, `secondary`, `accent`, etc.). Sin colores fijos.
+- ✅ Solo tokens Paper Ledger (`base-content`, `secondary`, `accent`, etc.). Sin colores fijos.
+- ✅ DaisyUI es legacy: no crear componentes nuevos con clases DaisyUI.
 
 ---
 
 ## 📦 Inventario de componentes
 
-| Componente | Propósito | Niveles / Variants | Snippets |
-|---|---|---|---|
-| `Hero/` | Encabezado de expediente | `primary`, `secondary`, `profile`, `tertiary` | Contenido vía props |
-| `SystemStatus/` | Dot indicador de estado | `active`, `idle`, `error` | — |
-| `CommandAction/` | Botón/link CTA | `primary`, `outline-primary`, `ghost`, `secondary` | `href` (renderiza `<a>`), `onclick` (renderiza `<button>`), `icon`, `target`, `rel`. Links externos auto-detectados → nueva pestaña |
-| `DataBlock/` | Contenedor universal de cards | `default`, `compact`, `elevated` | `children`, `hover`, `padding` |
-| `SectionLayout/` | Esqueleto de sección con eyebrow | `primary` (grid 5/7), `secondary` (1 columna) | `children`, `children_left` |
-| `Dropdown/` | Lista colapsable de items (acordeón) | `with_borders` (toggle) | — |
+| Componente       | Propósito                            | Niveles / Variants                                 | Snippets                                                                                                                            |
+| ---------------- | ------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Hero/`          | Encabezado de expediente             | `primary`, `secondary`, `profile`, `tertiary`      | Contenido vía props                                                                                                                 |
+| `SystemStatus/`  | Dot indicador de estado              | `active`, `idle`, `error`                          | —                                                                                                                                   |
+| `CommandAction/` | Botón/link CTA                       | `primary`, `outline-primary`, `ghost`, `secondary` | `href` (renderiza `<a>`), `onclick` (renderiza `<button>`), `icon`, `target`, `rel`. Links externos auto-detectados → nueva pestaña |
+| `DataBlock/`     | Contenedor universal de cards        | `default`, `compact`, `elevated`                   | `children`, `hover`, `padding`                                                                                                      |
+| `SectionLayout/` | Esqueleto de sección con eyebrow     | `primary` (grid 5/7), `secondary` (1 columna)      | `children`, `children_left`                                                                                                         |
+| `Dropdown/`      | Lista colapsable de items (acordeón) | `with_borders` (toggle)                            | —                                                                                                                                   |
 
 ---
 
@@ -90,11 +92,11 @@ Estas reglas están **encapsuladas en los componentes**. El agente NO puede romp
 
 ## 📐 Niveles de profundidad
 
-| Nivel | Cuándo | Rutas |
-|---|---|---|
-| `primary` | Landing principal | `/` (Home) |
-| `secondary` | Páginas de sección | `/servicios`, `/sectores`, `/proyectos`, etc. |
-| `tertiary` | Sub-páginas, legales | Políticas, detalles |
+| Nivel       | Cuándo               | Rutas                                         |
+| ----------- | -------------------- | --------------------------------------------- |
+| `primary`   | Landing principal    | `/` (Home)                                    |
+| `secondary` | Páginas de sección   | `/servicios`, `/sectores`, `/proyectos`, etc. |
+| `tertiary`  | Sub-páginas, legales | Políticas, detalles                           |
 
 ---
 

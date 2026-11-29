@@ -19,7 +19,7 @@
 				class="flex items-center gap-3 font-bold tracking-wider text-base-content duration-100 hover:opacity-80"
 				aria-label="Vanchi Home"
 			>
-				<enhanced:img src={icon} alt="Vanchi" class="h-6" />
+				<enhanced:img src={icon} alt="Vanchi" class="h-6 brightness-0" />
 			</a>
 		</div>
 

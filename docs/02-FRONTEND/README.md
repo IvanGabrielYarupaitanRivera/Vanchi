@@ -6,14 +6,14 @@
 
 ## Stack del frontend
 
-| Capa                 | Tecnologia                                         |
-| -------------------- | -------------------------------------------------- |
-| Framework            | SvelteKit 2                                        |
-| UI runtime           | Svelte 5 (runes)                                   |
-| Estilos              | Tailwind CSS v4 + DaisyUI v5                       |
-| UI Component Library | `src/lib/components/ui/` (Dual-Layer Architecture) |
-| Iconos               | Lucide Svelte                                      |
-| Imagenes             | `@sveltejs/enhanced-img`                           |
+| Capa                 | Tecnologia                                           |
+| -------------------- | ---------------------------------------------------- |
+| Framework            | SvelteKit 2                                          |
+| UI runtime           | Svelte 5 (runes)                                     |
+| Estilos              | Tailwind CSS v4 + Paper Ledger (DaisyUI en retirada) |
+| UI Component Library | `src/lib/components/ui/` (Dual-Layer Architecture)   |
+| Iconos               | Lucide Svelte                                        |
+| Imagenes             | `@sveltejs/enhanced-img`                             |
 
 ---
 
@@ -102,7 +102,7 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 - Cada componente tiene `.agent.md` con ejemplos y anti-patrones
 - Usar snippets (`{#snippet children()}`) para contenido flexible
 - `action_onclick` callback para navegacion (con `goto(resolve(...))`)
-- Solo tokens DaisyUI para colores
+- Solo tokens semánticos Paper Ledger para colores
 
 ---
 
@@ -116,8 +116,8 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 | `Services.svelte`         | `lib/components/home/` | Servicios ofrecidos                           | SectionLayout + DataBlock |
 | `AboutMe.svelte`          | `lib/components/home/` | Seccion "Sobre mi"                            | SectionLayout + DataBlock |
 | `WhatsappContact.svelte`  | `lib/components/home/` | Seccion de contacto WhatsApp                  | SectionLayout + DataBlock |
-| `CardProject.svelte`       | `lib/components/home/` | Card de proyecto (usado en FeaturedProjects)  | DataBlock                 |
-| `Me.svelte`                | `lib/components/home/` | Seccion personal "Me"                         | SectionLayout + DataBlock |
+| `CardProject.svelte`      | `lib/components/home/` | Card de proyecto (usado en FeaturedProjects)  | DataBlock                 |
+| `Me.svelte`               | `lib/components/home/` | Seccion personal "Me"                         | SectionLayout + DataBlock |
 | `Marquee.svelte`          | `lib/components/home/` | Carrusel / marquee de logos                   | —                         |
 
 ---
@@ -150,19 +150,19 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 
 ## Componentes de Servicios
 
-| Componente            | Ruta                                                                      | Proposito                                          |
-| --------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
-| `ServiceCards.svelte` | `lib/components/servicios/`                                               | Grid de servicios                                  |
-| `Footer.svelte`       | `lib/components/servicios/`                                               | Footer de servicios                                |
+| Componente            | Ruta                        | Proposito           |
+| --------------------- | --------------------------- | ------------------- |
+| `ServiceCards.svelte` | `lib/components/servicios/` | Grid de servicios   |
+| `Footer.svelte`       | `lib/components/servicios/` | Footer de servicios |
 
 ### Subrutas de servicios
 
 Cada subruta (`agentes-ia/`, `automatizacion/`, `consultoria/`) contiene:
 
-| Componente      | Proposito                  |
-| --------------- | -------------------------- |
-| `Body.svelte`   | Cuerpo de la subruta       |
-| `Footer.svelte` | Footer de la subruta       |
+| Componente      | Proposito            |
+| --------------- | -------------------- |
+| `Body.svelte`   | Cuerpo de la subruta |
+| `Footer.svelte` | Footer de la subruta |
 
 > **Nota:** Los Heroes fueron migrados a `ui/Hero/` con el nivel adecuado. Los `Hero.svelte` legacy fueron eliminados.
 
@@ -170,19 +170,19 @@ Cada subruta (`agentes-ia/`, `automatizacion/`, `consultoria/`) contiene:
 
 ## Componentes de Sectores
 
-| Componente           | Ruta                                                     | Proposito                                          |
-| -------------------- | -------------------------------------------------------- | -------------------------------------------------- |
-| `SectorCards.svelte` | `lib/components/sectores/`                               | Grid de sectores                                   |
-| `Footer.svelte`      | `lib/components/sectores/`                               | Footer de sectores                                 |
+| Componente           | Ruta                       | Proposito          |
+| -------------------- | -------------------------- | ------------------ |
+| `SectorCards.svelte` | `lib/components/sectores/` | Grid de sectores   |
+| `Footer.svelte`      | `lib/components/sectores/` | Footer de sectores |
 
 ### Subrutas de sectores
 
 Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 
-| Componente      | Proposito                  |
-| --------------- | -------------------------- |
-| `Body.svelte`   | Cuerpo de la subruta       |
-| `Footer.svelte` | Footer de la subruta       |
+| Componente      | Proposito            |
+| --------------- | -------------------- |
+| `Body.svelte`   | Cuerpo de la subruta |
+| `Footer.svelte` | Footer de la subruta |
 
 > **Nota:** Los Heroes fueron migrados a `ui/Hero/` con el nivel adecuado. Los `Hero.svelte` legacy fueron eliminados.
 
@@ -202,14 +202,14 @@ Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 
 ## Componentes de Soluciones Legales
 
-| Componente                  | Ruta                                | Proposito                              |
-| --------------------------- | ----------------------------------- | -------------------------------------- |
-| `ComparisonSection.svelte`  | `lib/components/soluciones-legales/` | Comparativa de servicios legales       |
-| `FaqSection.svelte`         | `lib/components/soluciones-legales/` | Preguntas frecuentes                   |
-| `PhaseBentoGrid.svelte`     | `lib/components/soluciones-legales/` | Grid bento de fases del servicio       |
-| `PhaseDetails.svelte`       | `lib/components/soluciones-legales/` | Detalle expandido de cada fase         |
-| `SecurityBlock.svelte`      | `lib/components/soluciones-legales/` | Bloque de seguridad y confianza        |
-| `TrustAndFaq.svelte`        | `lib/components/soluciones-legales/` | Confianza + FAQ combinados             |
+| Componente                 | Ruta                                 | Proposito                        |
+| -------------------------- | ------------------------------------ | -------------------------------- |
+| `ComparisonSection.svelte` | `lib/components/soluciones-legales/` | Comparativa de servicios legales |
+| `FaqSection.svelte`        | `lib/components/soluciones-legales/` | Preguntas frecuentes             |
+| `PhaseBentoGrid.svelte`    | `lib/components/soluciones-legales/` | Grid bento de fases del servicio |
+| `PhaseDetails.svelte`      | `lib/components/soluciones-legales/` | Detalle expandido de cada fase   |
+| `SecurityBlock.svelte`     | `lib/components/soluciones-legales/` | Bloque de seguridad y confianza  |
+| `TrustAndFaq.svelte`       | `lib/components/soluciones-legales/` | Confianza + FAQ combinados       |
 
 ---
 
@@ -265,7 +265,7 @@ Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 ```svelte
 <script lang="ts">
 	// Runes mode
-	let { ... } = $props();
+	let { title = 'default' } = $props();
 </script>
 
 <div class="bg-base-100">
@@ -329,15 +329,15 @@ El proyecto usa el design system definido en [`/DESIGN.md`](../../DESIGN.md) en 
 
 Para consulta rapida de tokens:
 
-| Token              | Valor                  | Uso                                 |
-| ------------------ | ---------------------- | ----------------------------------- |
-| `base-100`         | `oklch(11% 0.005 260)` | Fondo charcoal ink solido           |
-| `base-content`     | `oklch(94% 0.005 90)`  | Texto chalk white                   |
-| `primary`          | `oklch(92% 0.005 90)`  | Chalk white (monocromo intencional) |
-| `secondary`        | `oklch(60% 0.01 260)`  | Metadatos, labels                   |
-| `accent`           | `oklch(72% 0.22 165)`  | Phosphor green (solo indicadores)   |
-| Tipografia UI      | JetBrains Mono         | Body, nav, botones, labels          |
-| Tipografia display | Newsreader             | Titulos editoriales H1/H2           |
+| Token              | Valor          | Uso                        |
+| ------------------ | -------------- | -------------------------- |
+| `base-100`         | `#F7F3EA`      | Papel cálido               |
+| `base-content`     | `#17130F`      | Tinta sumi                 |
+| `primary`          | `#17130F`      | Tinta (CTA principal)      |
+| `secondary`        | `#6F675C`      | Metadatos, labels          |
+| `accent`           | `#5E7A65`      | Matcha (solo indicadores)  |
+| Tipografia UI      | JetBrains Mono | Body, nav, botones, labels |
+| Tipografia display | Newsreader     | Titulos editoriales H1/H2  |
 
 > Documentacion completa: [`07-DESIGN/README.md`](../07-DESIGN/README.md) y [`/DESIGN.md`](../../DESIGN.md).
 

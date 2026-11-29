@@ -128,12 +128,12 @@ Vanchi/
 > ⚠️ **Las reglas completas del stack están en [`00-GUIDE/STACK-PATTERNS.md`](./00-GUIDE/STACK-PATTERNS.md).**
 > Aquí solo un recordatorio mínimo.
 
-| Concepto    | Regla                                             |
-| ----------- | ------------------------------------------------- |
-| Colores     | Solo tokens DaisyUI (`base-100`, `primary`, etc.) |
-| Breakpoint  | Solo `lg:` para escritorio                        |
-| Layout      | Mobile-first, `max-w-5xl` a `max-w-6xl` centrado  |
-| Animaciones | `transition-all duration-300 ease-out`            |
+| Concepto    | Regla                                                  |
+| ----------- | ------------------------------------------------------ |
+| Colores     | Solo tokens Paper Ledger (`base-100`, `primary`, etc.) |
+| Breakpoint  | Solo `lg:` para escritorio                             |
+| Layout      | Mobile-first, `max-w-5xl` a `max-w-6xl` centrado       |
+| Animaciones | `transition-all duration-300 ease-out`                 |
 
 ### Tipografía
 

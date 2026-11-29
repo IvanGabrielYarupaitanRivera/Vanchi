@@ -17,7 +17,7 @@ Convex agent skills for common tasks can be installed by running
 ## Fuentes de verdad
 
 - **Stack / estructura:** `docs/00-GUIDE/CONTEXT.md`
-- **Reglas Svelte 5 / Tailwind / DaisyUI:** `docs/00-GUIDE/STACK-PATTERNS.md`
+- **Reglas Svelte 5 / Tailwind / Paper Ledger:** `docs/00-GUIDE/STACK-PATTERNS.md`
 - **Sistema de diseño:** `DESIGN.md` + `src/routes/layout.css`
 - **Instrucciones antes de codificar:** `.agents/copilot-instructions.md`
 - **Hub de skills / workflow:** `.agents/README.md` + `.agents/WORKFLOW.md`
@@ -57,6 +57,7 @@ Usar **`.agents/`** como home de skills e instrucciones de agente.
 - TypeScript estricto; `lang="ts"`; interfaces para props.
 - Eventos `onclick`, `oninput`, `onsubmit`; no `on:click`.
 - No `export let`, no `$:`, no slots Svelte 4, no stores salvo justificación.
-- Tailwind v4 + DaisyUI v5; solo tokens semánticos; mobile-first; solo `lg:`.
+- Tailwind v4 + Paper Ledger; tokens semánticos; mobile-first; solo `lg:`.
+- DaisyUI está en retirada: no usar en código nuevo. Ver `docs/07-DESIGN/MIGRATION-DAISYUI.md`.
 - Sin sombras, sin gradientes, sin glass, sin colores raw, border-radius máximo 4px salvo agent dot.
 - Vercel AI Gateway para LLM; Convex Cloud para backend; Bun; Vercel.

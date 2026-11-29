@@ -73,11 +73,11 @@
 		<!-- Background image with dark overlay -->
 		{#if hero_bg_image}
 			<div
-				class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+				class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15"
 				style="background-image: url('{hero_bg_image}');"
 				aria-hidden="true"
 			></div>
-			<div class="absolute inset-0 bg-black/45" aria-hidden="true"></div>
+			<div class="absolute inset-0 bg-base-100/55" aria-hidden="true"></div>
 		{/if}
 
 		<!-- Corner brackets -->

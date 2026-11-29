@@ -19,19 +19,19 @@ Todos los niveles excepto tertiary incluyen:
 type HeroLevel = 'primary' | 'secondary' | 'profile' | 'tertiary';
 
 interface HeroProps {
-  level: HeroLevel;
-  title: string;
-  subtitle?: string;
-  italic_word?: string;
-  action_label?: string;
-  action_onclick?: () => void;
-  action_secondary_label?: string;
-  action_secondary_onclick?: () => void;
-  status_active?: boolean;        // solo primary
-  image?: string;                  // solo profile
-  image_alt?: string;              // solo profile
-  image_caption?: string;          // solo profile
-  children?: Snippet;              // contenido extra entre subtitle y botones
+	level: HeroLevel;
+	title: string;
+	subtitle?: string;
+	italic_word?: string;
+	action_label?: string;
+	action_onclick?: () => void;
+	action_secondary_label?: string;
+	action_secondary_onclick?: () => void;
+	status_active?: boolean; // solo primary
+	image?: string; // solo profile
+	image_alt?: string; // solo profile
+	image_caption?: string; // solo profile
+	children?: Snippet; // contenido extra entre subtitle y botones
 }
 ```
 
@@ -46,7 +46,7 @@ interface HeroProps {
 
 ## ❌ ANTI-PATRONES
 
-- NO pasar colores fijos. Usar solo tokens DaisyUI.
+- NO pasar colores fijos. Usar solo tokens Paper Ledger.
 - NO `rounded-full`, `rounded-lg`, `rounded-xl`.
 - Si `level="tertiary"`, NO pasar action_label, action_onclick, status_active ni image.
 - NO usar `{@html}` para italicas. Usar `italic_word`.
