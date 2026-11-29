@@ -1,72 +1,79 @@
-# 📚 Vanchi — Documentation Hub
+# Vanchi — Documentation Hub
 
-> Portal central de documentación del proyecto **Vanchi**.
-> Diseñado para que agentes de IA (pi) y desarrolladores humanos encuentren rápido el contexto que necesitan.
+> **Portal central de documentación.** Reemplaza cualquier flujo antiguo basado en `.github`.
+> Workflow, instrucciones y skills para agentes viven en **`.agents/`**.
+> Fuentes de verdad: `AGENTS.md`, `.agents/copilot-instructions.md`, `.agents/README.md`, `.agents/WORKFLOW.md`, `.agents/skills/`, `DESIGN.md`, `src/routes/layout.css`, `src/convex/_generated/ai/guidelines.md`.
 
-## 📁 Estructura completa
+## Empezar aquí
+
+1. **`AGENTS.md`** — instrucciones raíz.
+2. **`.agents/copilot-instructions.md`** — antes de codificar.
+3. **`.agents/README.md`** — hub `.agents`, skills, no `.github`.
+4. **`.agents/WORKFLOW.md`** — Spec → Code → Verify.
+5. **`docs/00-GUIDE/CONTEXT.md`** — stack, estado actual, estructura.
+6. **`docs/00-GUIDE/NAVIGATION.md`** — qué leer según tarea.
+7. **`docs/00-GUIDE/STACK-PATTERNS.md`** — reglas obligatorias.
+8. **`docs/ALIADAS.md`** — skills disponibles.
+
+## Estructura
 
 ```
 docs/
-├── README.md                           # ← ESTE ARCHIVO — Portal de entrada
-├── AGENT-QUICKSTART.md                 # 🤖 Reglas de oro para el agente (5 reglas)
-├── ALIADAS.md                          # Aliados IA: qué consultar según el problema
-├── CHEATSHEET.md                       # Referencia rápida: comandos, helpers, convenciones
-├── CHANGELOG.md                        # 📜 Historial de cambios del proyecto
-├── 00-GUIDE/                           # 🔴 Guía principal (LEER PRIMERO)
-│   ├── README.md                       #   Presentación de la guía
-│   ├── CONTEXT.md                      #   Contexto del proyecto (⬅️ empezar aquí)
-│   ├── NAVIGATION.md                   #   GPS: qué leer según la tarea
-│   ├── WORKFLOW.md                     #   Ciclo Spec → Code → Verify
-│   ├── STACK-PATTERNS.md               #   Reglas obligatorias del stack
-│   ├── REGLAS-DEL-AGENTE.md            #   Conducta del agente antes de codificar
-│   └── LECCIONES-APRENDIDAS/           #   Decisiones clave (1 archivo = 1 lección)
-│       ├── README.md                   #     Índice de lecciones
-│       └── YYYY-MM-DD-TITULO.md        #     Lección individual
-├── 01-PROJECT/                         # 🟡 Visión del proyecto
-│   ├── README.md                       #   Visión general
-│   ├── VISION.md                       #   Propósito y objetivos
-│   └── ROADMAP.md                      #   Hitos planificados
-├── 02-FRONTEND/                        # 🟡 Frontend
-│   └── README.md                       #   Rutas, componentes, patrones UI
-├── 04-ARCHITECTURE/                    # 🟡 Arquitectura
-│   ├── README.md                       #   Decisiones arquitectónicas
-│   ├── OVERVIEW.md                     #   Diagrama general del sistema
-│   ├── DATA-FLOW.md                    #   Flujos de datos
-│   └── ADR.md                          #   Architecture Decision Records
-├── 05-SETUP/                           # 🟢 Setup (una vez)
-│   ├── README.md                       #   Cómo levantar el proyecto
-│   ├── LOCAL-DEV.md                    #   Desarrollo local paso a paso
-│   ├── ENV.md                          #   Variables de entorno
-│   └── INTEGRATIONS.md                 #   Servicios externos (Vercel, etc.)
-├── 06-BUSINESS-RULES/                  # 🟡 Reglas de negocio
-│   ├── README.md                       #   Reglas + principios core
-│   └── CORE-PRINCIPLES.md              #   KISS, Single Responsibility, MVP
-└── 07-DESIGN/                          # 🟡 Design system
-    └── README.md                       #   Design tokens (referencia a DESIGN.md)
-└── 08-FILOSOFIA-AGENTE/                # 🤖 Filosofía del agente
-    └── README.md                       #   Principios: autonomía, minimalismo, proactividad
+├── README.md                           # portal central
+├── AGENT-QUICKSTART.md                 # reglas de oro para agentes
+├── ALIADAS.md                          # skills y aliados IA; apunta a .agents/skills
+├── CHEATSHEET.md                       # comandos, helpers, convenciones
+├── CHANGELOG.md                        # historial de cambios significativos
+├── 00-GUIDE/                           # guía principal
+│   ├── README.md
+│   ├── CONTEXT.md                      # contexto real del proyecto
+│   ├── NAVIGATION.md                   # GPS documental
+│   ├── WORKFLOW.md                     # Spec → Code → Verify
+│   ├── STACK-PATTERNS.md               # reglas obligatorias
+│   ├── REGLAS-DEL-AGENTE.md            # conducta del agente
+│   └── LECCIONES-APRENDIDAS/           # 1 archivo = 1 lección
+├── 01-PROJECT/                         # visión, roadmap
+├── 02-FRONTEND/                        # rutas, componentes, patrones UI
+├── 04-ARCHITECTURE/                    # overview, data-flow, ADR
+├── 05-SETUP/                           # local-dev, env, integrations
+├── 06-BUSINESS-RULES/                  # principios y reglas
+├── 07-DESIGN/                          # referencia rápida de design system
+└── 08-FILOSOFIA-AGENTE/                # filosofía del agente
 ```
 
-### 📋 Referencia rápida
+> **Nota:** no existe `03-BACKEND` porque el backend vive en Convex dentro del mismo repo; la arquitectura Convex está en `src/convex/README.md`, `docs/04-ARCHITECTURE/`, `src/convex/_generated/ai/guidelines.md`, y skills `.agents/skills/convex*`. El salto `02` → `04` es intencional y no implica carpeta faltante.
 
-- [`AGENT-QUICKSTART.md`](./AGENT-QUICKSTART.md) — 🤖 5 reglas de oro para empezar rápido
-- [`CHANGELOG.md`](./CHANGELOG.md) — 📜 Historial de cambios del proyecto
-- [`CHEATSHEET.md`](./CHEATSHEET.md) — Comandos, helpers y convenciones en 1 página
-- [`ALIADAS.md`](./ALIADAS.md) — Skills y aliados IA
+## No `.github`
 
-### 📁 Documentación externa
+- No se usa `.github/copilot-instructions.md`.
+- No se usa `.github/workflows`.
+- No se guardan skills en `.github`.
+- Instrucciones/workflow/skills → **`.agents/`**.
+- `.github/copilot-instructions.md` fue reemplazado por **`.agents/copilot-instructions.md`**.
 
-| Archivo                     | Ubicación                                                    |
-| --------------------------- | ------------------------------------------------------------ |
-| Design System completo      | [`/DESIGN.md`](../DESIGN.md) (raíz del proyecto)             |
-| Especificaciones activas    | [`/tasks/`](../tasks/) (raíz del proyecto)                   |
-| Especificaciones archivadas | [`/tasks/archived/`](../tasks/archived/) (raíz del proyecto) |
+## Otros docs reales
 
----
+| Archivo | Ubicación |
+|---------|-----------|
+| `AGENTS.md` | raíz |
+| `.agents/copilot-instructions.md` | raíz `.agents` |
+| `.agents/WORKFLOW.md` | raíz `.agents` |
+| `.agents/skills/` | raíz `.agents` |
+| `skills-lock.json` | raíz |
+| `DESIGN.md` | raíz |
+| `README.md` | raíz |
+| `src/lib/components/ui/README.md` | UI Component Library |
+| `src/convex/README.md` | backend Convex |
+| `src/convex/_generated/ai/guidelines.md` | Convex generated, no editar |
+| `tasks/` | specs activas |
+| `tasks/archived/` | specs archivadas |
 
-| Especificaciones archivadas   | [`/tasks/archived/`](../../tasks/archived/)           |
+## Reglas documentales
 
----
-
-> **Primera vez aqui?** Empieza por [`00-GUIDE/CONTEXT.md`](./00-GUIDE/CONTEXT.md).
-> **Que cambio recientemente?** Revisa [`CHANGELOG.md`](./CHANGELOG.md).
+- Español; Markdown; enlaces relativos; nombres MAYÚSCULA.
+- No inventar versiones, rutas, componentes ni resultados.
+- No documentar `.github`.
+- No editar `src/convex/_generated/*`.
+- Cambios significativos → `CHANGELOG.md`.
+- Nueva lección → `00-GUIDE/LECCIONES-APRENDIDAS/YYYY-MM-DD-TITULO.md` + índice.
+- Nueva skill → `.agents/skills/<skill>/SKILL.md` + `skills-lock.json` si se instala con CLI.

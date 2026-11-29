@@ -1,63 +1,55 @@
-# 🤖 AGENT-QUICKSTART — Reglas de oro para el agente
+# AGENT-QUICKSTART — Reglas de oro
 
-> 6 reglas que **todo agente debe saber** antes de escribir UNA sola línea de código en Vanchi.
-> Lee esto primero si no tienes tiempo para leer todo `CONTEXT.md`.
+> 6 reglas que todo agente debe saber antes de escribir una sola línea de código en Vanchi.
+> **No `.github`.** Reglas/workflow/skills viven en `.agents/`.
 
----
+## Regla 0 — Humildad técnica
 
-## 🔴 Regla 0 — Humildad técnica (LEER PRIMERO)
+Lee `.agents/copilot-instructions.md` y `docs/00-GUIDE/REGLAS-DEL-AGENTE.md`. No inventes APIs, versiones, rutas, skills ni resultados. Si no sabes, revisa docs/skills/Svelte MCP/Convex guidelines o pregunta.
 
-**Lee [`00-GUIDE/REGLAS-DEL-AGENTE.md`](./00-GUIDE/REGLAS-DEL-AGENTE.md) antes de codificar.**
+## Regla 1 — Contexto obligatorio
 
-Si tienes dudas sobre sintaxis, tipos o APIs: **detente y prepara una pregunta para las aliadas.**
-No escribas código que no entiendes al 100%.
+Antes de cualquier tarea lee `docs/00-GUIDE/CONTEXT.md`, `docs/00-GUIDE/STACK-PATTERNS.md`, `.agents/copilot-instructions.md`. Si se toca Convex lee `src/convex/_generated/ai/guidelines.md`. Si se toca UI lee `DESIGN.md`, `src/routes/layout.css`, `src/lib/components/ui/README.md`.
 
----
+## Regla 2 — Svelte 5 runes
 
-## 🔴 Regla 1 — Contexto obligatorio
+✅ `$props()`, `$state()`, `$derived()`, `$effect()`, snippets, `{@render children()}`.
+✅ Eventos `onclick`, `oninput`, `onsubmit`.
+❌ No `export let`, `$:`, `on:click`, slots Svelte 4, stores salvo justificación, `any`.
+Si se crea/edita Svelte, usar `svelte-code-writer` + Svelte MCP.
 
-**Antes de cualquier tarea, lee [`00-GUIDE/CONTEXT.md`](./00-GUIDE/CONTEXT.md).**
-Ahí está el stack, la estructura del proyecto y la identidad visual.
+## Regla 3 — Tokens, no colores raw
 
----
+✅ Tokens DaisyUI; `DESIGN.md`; `layout.css`.
+❌ No `bg-black`, `text-yellow-500`, `text-gray-500`, gradientes, sombras, glass, raw colors.
+No sombras; radius máx 4px salvo agent dot; dark-only.
 
-## 🔴 Regla 2 — Código Svelte 5 con runes
+## Regla 4 — Mobile-first, solo `lg:`
 
-✅ Usar `$props()`, `$state()`, `$derived()`, `$effect()`
-✅ Eventos directos: `onclick`, `oninput`, `onsubmit`
-❌ No usar `export let`, `$:`, stores, `on:click`
+Base mobile. `lg:` desktop. No `md:`. `max-w-5xl`/`max-w-6xl`. No `duration-300`+. Respetar reduced-motion.
 
-Ver [`00-GUIDE/STACK-PATTERNS.md`](./00-GUIDE/STACK-PATTERNS.md) para reglas completas.
+## Regla 5 — `.agents`, no `.github`
 
----
+- `.agents/copilot-instructions.md`
+- `.agents/WORKFLOW.md`
+- `.agents/skills/`
+- `npx skills find [query]`; `npx skills add <owner/repo@skill>`; https://www.skills.sh/
+- No crear ni usar `.github/copilot-instructions.md`, `.github/workflows`, skills en `.github`.
+- `find-skills` instalada.
 
-## 🔴 Regla 3 — Solo tokens DaisyUI, sin colores raw
+## Regla 6 — Workflow
 
-✅ `bg-base-100`, `text-primary`, `border-white/10`
-❌ No usar `bg-black`, `text-yellow-500`, `text-gray-500`
+Spec → Code → Verify. `bun run check`, `bun run lint`, `bun run build`. Cambios significativos → `docs/CHANGELOG.md`. No actualizar librerías salvo pedido. No editar `src/convex/_generated/*`.
 
-Ver [`07-DESIGN/README.md`](./07-DESIGN/README.md) para tokens completos.
+## Checklist pre-código
 
----
-
-## 🔴 Regla 4 — Layout mobile-first, solo `lg:`
-
-- Base = mobile. `lg:` = desktop.
-- Contenido centrado: `max-w-5xl` a `max-w-6xl`
-- Hero: `min-h-[100dvh]`
-
----
-
-## 🔴 Regla 5 — Usa `NAVIGATION.md` como GPS
-
-Antes de empezar, revisa [`00-GUIDE/NAVIGATION.md`](./00-GUIDE/NAVIGATION.md) para saber exactamente qué documentos leer según tu tarea.
-
----
-
-## 📋 Checklist pre-código
-
-- [ ] Leí `CONTEXT.md`?
-- [ ] Revisé `NAVIGATION.md` para mi tarea?
-- [ ] Cargué las skills relevantes (ver `ALIADAS.md`)?
-- [ ] Seguí el ciclo `WORKFLOW.md` (Spec → Code → Verify)?
-- [ ] Registré el cambio en `CHANGELOG.md`?
+- [ ] Leí `.agents/copilot-instructions.md`?
+- [ ] Leí `CONTEXT.md` + `STACK-PATTERNS.md`?
+- [ ] Revisé `NAVIGATION.md`?
+- [ ] Cargué skills relevantes de `.agents/skills`?
+- [ ] Svelte → `svelte-code-writer` + Svelte MCP?
+- [ ] Convex → generated guidelines? no generated edits?
+- [ ] UI → `DESIGN.md` + `layout.css` + UI README?
+- [ ] Sigo `.agents/WORKFLOW.md`?
+- [ ] No `.github`?
+- [ ] Verificación planificada?

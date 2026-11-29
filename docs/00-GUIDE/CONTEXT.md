@@ -1,196 +1,159 @@
 # CONTEXT — Contexto del proyecto
 
-> **LECTURA OBLIGATORIA — LEER PRIMERO ANTES DE CUALQUIER TAREA**
-
----
+> **LECTURA OBLIGATORIA — LEER PRIMERO ANTES DE CUALQUIER TAREA.**
 
 ## Identidad
 
-**Vanchi** es un portafolio web profesional de **Ivan Yarupaitan Rivera**, desarrollador full-stack y consultor tecnologico. El sitio funciona como carta de presentacion, vitrina de proyectos y canal de contacto, e incluye un asistente IA con base de conocimiento propia.
+**Vanchi** es el portafolio profesional de **Ivan Gabriel Yarupaitan Rivera**, desarrollador full-stack y consultor tecnológico. Es carta de presentación, vitrina de proyectos, canal de contacto, páginas de servicios/sectores/precios/metodología/soluciones legales, panel admin de conocimiento, y **asistente IA** con base de conocimiento propia.
 
----
+## Stack tecnológico real
 
-## Stack tecnologico
+| Capa | Tecnología |
+|------|------------|
+| Framework | SvelteKit 2 |
+| UI runtime | Svelte 5 (runes, snippets) |
+| Lenguaje | TypeScript 5.x |
+| Estilos | Tailwind CSS v4 |
+| Componentes UI | DaisyUI v5 + `src/lib/components/ui/` Dual-Layer |
+| Iconos | `@lucide/svelte` 0.577.x |
+| Runtime / PM | Bun 1.3.x |
+| Backend | Convex Cloud |
+| Agente IA | `@convex-dev/agent` v0.6+ |
+| LLM Gateway | Vercel AI Gateway |
+| Modelo LLM | `inception/mercury-2` |
+| Hosting frontend | Vercel adapter |
+| Hosting backend | Convex Cloud |
+| SEO/GEO | `static/llms.txt`, `static/llms-full.txt`, `sitemap.xml` dinámico |
+| Imágenes | `@sveltejs/enhanced-img`; AVIF/WebP cuando aplique |
+| Skills / agentes | `.agents/`, `.agents/skills/`, `.agents/copilot-instructions.md`, `.agents/WORKFLOW.md`, skills.sh |
+| No usado | `.github` para instrucciones/workflow/skills |
 
-| Capa                 | Tecnologia               | Version                 |
-| -------------------- | ------------------------ | ----------------------- |
-| Framework            | SvelteKit                | 2 (Svelte 5)            |
-| Lenguaje             | TypeScript               | 5.x                     |
-| UI runtime           | Svelte                   | 5.x (runes, snippets)   |
-| Estilos              | Tailwind CSS             | v4                      |
-| Componentes UI       | DaisyUI                  | v5                      |
-| UI Component Library | `src/lib/components/ui/` | Dual-Layer Architecture |
-| Iconos               | Lucide Svelte            | 0.577.x                 |
-| Runtime              | Bun                      | 1.3.x                   |
-| Base de datos        | Convex Cloud             | —                       |
-| Agente IA            | `@convex-dev/agent`      | v0.6+                   |
-| LLM Gateway          | Vercel AI Gateway        | —                       |
-| Modelo LLM           | inception/mercury-2      | —                       |
-| Hosting Frontend     | Vercel                   | Adapter                 |
-| Hosting Backend      | Convex Cloud             | —                       |
-| SEO/GEO              | llms.txt / llms-full.txt | Estatico en `static/`   |
-| Imagenes optimizadas | `@sveltejs/enhanced-img` | —                       |
-
----
-
-## Estructura del proyecto
+## Estructura real
 
 ```
 Vanchi/
+├── AGENTS.md
+├── .agents/
+│   ├── copilot-instructions.md
+│   ├── README.md
+│   ├── WORKFLOW.md
+│   └── skills/
+├── docs/
+├── tasks/
 ├── src/
-│   ├── convex/                 # Backend Convex (agentes, schema, entidades)
-│   │   ├── README.md           # Documentacion del backend Convex
-│   │   ├── schema.ts           # documentosV2
-│   │   ├── admin.ts            # validarPassword, verificarPassword
-│   │   ├── agentV2/            # Agent minimalista (config, tools, conversations)
-│   │   ├── entidades/documentosV2/  # CRUD queries + mutations
-│   │   └── convex.config.ts    # Env vars declaradas
+│   ├── convex/
+│   │   ├── schema.ts                 # documentosV2
+│   │   ├── admin.ts                  # validarPassword, verificarPassword
+│   │   ├── agentV2/                  # agente minimalista
+│   │   ├── entidades/documentosV2/   # CRUD queries + mutations
+│   │   ├── convex.config.ts
+│   │   └── _generated/               # generado, no editar
 │   ├── lib/
 │   │   ├── assets/
-│   │   │   ├── icons/          # SVGs: network, technologies, logos
-│   │   │   └── images/         # WebP (hero, projects, pricing, etc.)
 │   │   ├── components/
-│   │   │   ├── Header.svelte   # Navegacion principal
-│   │   │   ├── Footer.svelte   # Footer del sitio
-│   │   │   ├── SEO.svelte      # Meta tags y SEO head
-│   │   │   ├── chat/           # ChatHeader, ChatInput, ChatSuggestions
-│   │   │   ├── home/           # AboutMe, FeaturedProjects, Services, etc.
-│   │   │   ├── proyectos/      # Body, Footer, project/ (Context, Role, etc.)
-│   │   │   ├── contacto/       # Canales, Expectativas, Redes, Footer
-│   │   │   ├── servicios/      # ServiceCards, Footer, subdirectorios (agentes-ia, automatizacion, consultoria)
-│   │   │   ├── sectores/       # SectorCards, Footer, subdirectorios (educacion, legal, salud)
-│   │   │   ├── precios/        # EntryPlan, Faq, PaymentModel, PriceSheet, Footer
-│   │   │   ├── metodologia/    # Body, Footer
-│   │   │   ├── ivan-yarupaitan-rivera/  # Cta, Stack, Story, Footer
-│   │   │   ├── soluciones-legales/  # ComparisonSection, FaqSection, PhaseBentoGrid, etc.
-│   │   │   └── ui/             # ← COMPONENT LIBRARY (Dual-Layer Architecture)
-│   │   │       ├── README.md        # Documentacion para agentes IA
-│   │   │       ├── Hero/            # Hero.svelte + Hero.agent.md (4 niveles)
-│   │   │       ├── SystemStatus/    # SystemStatus.svelte + SystemStatus.agent.md
-│   │   │       ├── CommandAction/   # CommandAction.svelte + CommandAction.agent.md
-│   │   │       ├── DataBlock/       # DataBlock.svelte + DataBlock.agent.md (contenedor universal de cards)
-│   │   │       ├── Dropdown/        # Dropdown.svelte + Dropdown.agent.md (menu desplegable)
-│   │   │       └── SectionLayout/   # SectionLayout.svelte + SectionLayout.agent.md (esqueleto de seccion)
-│   │   └── server/convex.ts    # Cliente Convex para SSR
-│   ├── routes/
-│   │   ├── +layout.svelte      # Layout raiz (Convex setup)
-│   │   ├── +error.svelte       # Error 404/500
-│   │   ├── layout.css          # Tokens CSS globales
-│   │   ├── (main)/             # Portfolio + Admin (Header + Footer)
-│   │   │   ├── +layout.svelte  # Header + Footer, max-w-450
-│   │   │   ├── +page.svelte    # Home
-│   │   │   ├── proyectos/      # Listado + detalle dinamico
-│   │   │   ├── servicios/      # Listado + subrutas (agentes-ia, automatizacion, consultoria)
-│   │   │   ├── sectores/       # Listado + subrutas (educacion, legal, salud)
-│   │   │   ├── precios/        # Modelos de colaboracion
+│   │   │   ├── ui/                   # Dual-Layer Component Library
+│   │   │   ├── home/                 # AboutMe, Services, FeaturedProjects, CtaBanner, etc.
+│   │   │   ├── chat/                 # ChatHeader, ChatInput, ChatSuggestions
+│   │   │   ├── proyectos/
+│   │   │   ├── servicios/
+│   │   │   ├── sectores/
+│   │   │   ├── precios/
+│   │   │   ├── contacto/
+│   │   │   ├── metodologia/
+│   │   │   ├── ivan-yarupaitan-rivera/
 │   │   │   ├── soluciones-legales/
-│   │   │   ├── metodologia/    # Metodologia GaaS
-│   │   │   ├── contacto/       # Contacto y canales
-│   │   │   ├── ivan-yarupaitan-rivera/  # Pagina personal
-│   │   │   ├── admin/
-│   │   │   │   ├── login/      # Login administrativo
-│   │   │   │   └── (protegido)/# Guard de sesion
-│   │   │   │       └── documentos/  # CRUD de documentos
-│   │   │   ├── dev/            # Dev routes para UI components
-│   │   │   │   ├── +page.svelte        # Index
-│   │   │   │   ├── heroes/            # Hero X1 definitive
-│   │   │   │   ├── system-status/     # SystemStatus S6 definitive
-│   │   │   │   ├── command-action/    # CommandAction winning variants
-│   │   │   │   ├── data-block/        # DataBlock variants lab
-│   │   │   │   ├── dropdown/          # Dropdown variants lab
-│   │   │   │   └── section-layout/    # SectionLayout variants lab
-│   │   │   ├── transparencia/  # Transparencia y disclosure
-│   │   │   └── ...             # Politicas, sitemap, paginas estaticas
-│   │   └── (chat)/             # Asistente IA (sin Header/Footer)
-│   │       └── chat/
-│   │           ├── +layout.svelte   # Layout aislado (h-[100dvh])
-│   │           └── +page.svelte     # Chat con typing animation
-├── static/
-│   ├── llms.txt                # Mapa GEO para crawlers de IA
-│   └── llms-full.txt           # Contenido completo de conocimiento
-├── docs/                       # Hub de documentacion
-├── tasks/                      # Especificaciones activas / archivadas
-├── .agents/                    # Skills de IA para pi
-├── DESIGN.md                   # Design system (source of truth visual)
+│   │   │   ├── Header.svelte
+│   │   │   ├── Footer.svelte
+│   │   │   └── SEO.svelte
+│   │   ├── server/convex.ts          # cliente Convex SSR
+│   │   └── ...
+│   └── routes/
+│       ├── +layout.svelte
+│       ├── +error.svelte
+│       ├── layout.css
+│       ├── (main)/                   # portfolio + admin
+│       │   ├── +layout.svelte        # Header + Footer
+│       │   ├── +page.svelte          # Home
+│       │   ├── proyectos/
+│       │   ├── servicios/
+│       │   ├── sectores/
+│       │   ├── precios/
+│       │   ├── soluciones-legales/
+│       │   ├── metodologia/
+│       │   ├── contacto/
+│       │   ├── ivan-yarupaitan-rivera/
+│       │   ├── admin/login/
+│       │   ├── admin/(protegido)/documentos/
+│       │   ├── dev/
+│       │   ├── transparencia/
+│       │   ├── politica-de-privacidad/
+│       │   ├── condiciones-del-servicio/
+│       │   ├── eliminacion-de-datos-de-usuario/
+│       │   ├── sitemap.xml/+server.ts
+│       │   └── ...
+│       └── (chat)/chat/              # asistente IA sin Header/Footer
+├── static/llms.txt
+├── static/llms-full.txt
+├── DESIGN.md
 ├── package.json
+├── bun.lock
+├── skills-lock.json
 ├── svelte.config.js
 ├── vite.config.ts
-├── vercel.json
-└── tsconfig.json
+└── vercel.json
 ```
 
----
+## Fuentes de verdad
 
-## Identidad visual (resumen)
+- **Agente:** `.agents/copilot-instructions.md`, `.agents/README.md`, `.agents/WORKFLOW.md`, `.agents/skills/`, `AGENTS.md`.
+- **Diseño:** `DESIGN.md`, `src/routes/layout.css`, `docs/07-DESIGN/README.md`, `src/lib/components/ui/README.md`, `.agents/skills/vanchi-design-system/SKILL.md`.
+- **Convex:** `src/convex/_generated/ai/guidelines.md`, `src/convex/README.md`, `src/convex/schema.ts`, `.agents/skills/convex*`.
+- **Svelte:** `.agents/skills/svelte-code-writer`, `.agents/skills/svelte-core-bestpractices`, `.agents/skills/svelte5-best-practices`, `.agents/skills/sveltekit-convex-integration`, Svelte MCP.
+- **No `.github`.**
 
-**3 voces tipográficas:**
+## Identidad visual resumen
 
-| Voz | Fuente | Uso |
-|-----|--------|-----|
-| Editorial | Newsreader (serif) | H1, H2, pull quotes |
-| Reading | Inter (sans-serif) | Parrafos, cuerpo |
-| System | JetBrains Mono | H3, nav, botones, labels, codigo, timestamps |
+Dark-only **The Invisible Ledger**. Tokens reales en `src/routes/layout.css`. No sombras, no gradientes, no glass, no raw colors, radius máx 4px salvo agent dot.
 
-**Colores clave:**
+| Token | Hex referencia | Uso |
+|-------|----------------|-----|
+| `base-100` | `#14191E` | Fondo |
+| `base-200` | `#1A2127` | Cards |
+| `base-300` | `#242B33` | Bordes 1px |
+| `base-content` | `#EBEDF0` | Texto |
+| `primary` | `#EBEDF0` | Monocromo |
+| `secondary` | `#8892A0` | Metadata |
+| `accent` | `#00C288` | Agent dot + active ledger bullets + permitido en DESIGN |
 
-| Token | Hex | Uso |
-|-------|-----|-----|
-| `base-100` | `#14191E` | Fondo charcoal ink |
-| `base-content` | `#EBEDF0` | Texto chalk white |
-| `accent` | `#00C288` | Solo dot de agente + bullets activos |
+Tipografía real: **Newsreader** H1/H2, **Inter** body, **JetBrains Mono** H3/nav/botones/labels/inputs/código/timestamps. Fuente completa: `DESIGN.md`.
 
-**Golden rule:** Show, don't tell. Artefactos visuales lideran, texto apoya. >3 lineas sin interrupcion visual → cortar texto.
+## UI Component Library
 
-> **Fuente de verdad completa:** [`/DESIGN.md`](../../DESIGN.md) en la raiz.
+`.agents/skills` + `src/lib/components/ui/` dual-layer: componentes importables + `.agent.md`. Componentes: `Hero`, `SystemStatus`, `CommandAction`, `DataBlock`, `SectionLayout`, `Dropdown`. No reescribir reglas visuales; usar snippets. No crear componentes UI sin pedido.
 
----
+## Convex real
 
-## Estado actual del proyecto
+- Tabla única `documentosV2`; no RAG/vector search salvo ADR nueva.
+- `agentV2` minimalista; tool `buscarDocumentos`.
+- Admin CRUD `documentosV2`; password maestra `ADMIN_PASSWORD`; cookie `admin_session`.
+- `AI_GATEWAY_API_KEY` en Convex Dashboard; nunca frontend.
+- `src/convex/_generated/*` no editar.
 
-El proyecto esta **en produccion activa**, desplegado en Vercel + Convex Cloud.
+## Estado actual
 
-**Completado:**
+- Producción activa Vercel + Convex Cloud.
+- Home incluye `CtaBanner` y assets AVIF en `src/lib/assets/images/home/ctaBanner/`.
+- UI heroes migrados a `ui/Hero`.
+- `find-skills` instalada en `.agents/skills/find-skills`.
+- **Rediseño documental completo + `.agents`, sin `.github`.**
+- `bun run check` baseline anterior: 0 errores/0 warnings antes de este rediseño docs.
 
-- Landing page, proyectos, precios, soluciones-legales, paginas legales
-- Metodologia GaaS, contacto, ivan-yarupaitan-rivera
-- Servicios (agentes-ia, automatizacion, consultoria), sectores (educacion, legal, salud)
-- Asistente IA v2 con ruta `/chat` (Convex Agent, tabla unica `documentosV2`, Vercel AI Gateway, typing animation, scroll suave)
-- CRUD admin protegido (`/admin/documentos`) — listar, crear, editar, eliminar
-- Base de conocimiento poblada con 26 documentos (sobre-mi, stack, servicios, precios, proyectos, legal)
-- Hub de documentacion completo (`docs/`) con 40 archivos
-- Route groups: `(main)/` portfolio, `(chat)/chat/` asistente, `(protegido)/` admin guard
-- SEO/GEO: `llms.txt` y `llms-full.txt` en produccion
-- **UI Component Library**: `src/lib/components/ui/` con Dual-Layer Architecture (Componente importable + `.agent.md` con anti-patrones)
-- **Hero**: 4 niveles (primary, secondary, profile, tertiary) — migradas las 15 rutas del portafolio
-- **SystemStatus**: Componente S6 con DaisyUI status
-- **CommandAction**: 4 niveles (primary, outline-primary, ghost, secondary). Soporta `href` (link) y `onclick` (button). Auto-detecta links externos → `target="_blank"` + `rel="noopener noreferrer"`. Props `target`/`rel` override.
-- **Hero profile**: Estructura identica a primary con columna de imagen
-- **Dropdown**: Menu desplegable (click, hover) con items configurables — usado en Header y admin
-- **DataBlock**: Contenedor universal de cards (default, compact, elevated) — reemplaza ~20 cards manuales
-- **SectionLayout**: Esqueleto de seccion con eyebrow + grid 5/7 (primary) o 1 columna (secondary) — unifica las 5 secciones de la home
-- **Chat redesign**: Estados de carga neutros, diferenciacion visual user/agent, mobile detection coarse pointer
-- **Footer & Header**: Editorial Gemini rewrite con indices numerados, E-E-A-T badge
+## Enlaces
 
-**Pendiente:**
-
-- Home sections refactorizadas con SectionLayout + DataBlock + CommandAction (5 secciones).
-- IndexList, GridTwo components (especificados en `todo-ui-components.md`)
-
----
-
-## Enlaces de navegacion
-
-| Si necesitas...               | Ve a...                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------- |
-| Entender el proyecto          | Este documento                                                              |
-| Arrancar rapido como agente   | [`/docs/AGENT-QUICKSTART.md`](../AGENT-QUICKSTART.md)                       |
-| Saber que leer segun tu tarea | [`NAVIGATION.md`](./NAVIGATION.md)                                          |
-| El ciclo de trabajo           | [`WORKFLOW.md`](./WORKFLOW.md)                                              |
-| Reglas del stack              | [`STACK-PATTERNS.md`](./STACK-PATTERNS.md)                                  |
-| Comandos rapidos              | [`/docs/CHEATSHEET.md`](../CHEATSHEET.md)                                   |
-| Skills / aliados IA           | [`/docs/ALIADAS.md`](../ALIADAS.md)                                         |
-| Historial de cambios          | [`/docs/CHANGELOG.md`](../CHANGELOG.md)                                     |
-| Design system completo        | [`/DESIGN.md`](../../DESIGN.md)                                             |
-| UI Component Library          | [`/src/lib/components/ui/README.md`](../../src/lib/components/ui/README.md) |
-| Filosofia del agente          | [`08-FILOSOFIA-AGENTE/README.md`](../08-FILOSOFIA-AGENTE/README.md)         |
-| Especificaciones archivadas   | [`/tasks/archived/`](../../tasks/archived/)                                 |
+- `docs/README.md`
+- `docs/00-GUIDE/NAVIGATION.md`
+- `docs/00-GUIDE/STACK-PATTERNS.md`
+- `docs/ALIADAS.md`
+- `.agents/copilot-instructions.md`
+- `.agents/WORKFLOW.md`
+- `docs/CHANGELOG.md`

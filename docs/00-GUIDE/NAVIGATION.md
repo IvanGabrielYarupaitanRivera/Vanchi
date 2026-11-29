@@ -1,138 +1,82 @@
-# 🧭 NAVIGATION — GPS documental
+# NAVIGATION — GPS documental
 
-> ¿Qué leer según la tarea que vas a realizar?
+> ¿Qué leer según la tarea? No usar `.github`. Skills en `.agents/skills/`.
 
----
+## Siempre
 
-## Tarea 1: Crear una nueva página / ruta
+1. `.agents/copilot-instructions.md`
+2. `docs/00-GUIDE/CONTEXT.md`
+3. `docs/00-GUIDE/STACK-PATTERNS.md`
+4. `.agents/WORKFLOW.md`
 
-**Secuencia de lectura:**
+## Tarea: crear página / ruta
 
-1. [`CONTEXT.md`](./CONTEXT.md) — entender el proyecto (si no lo has hecho)
-2. [`STACK-PATTERNS.md`](./STACK-PATTERNS.md) — reglas del stack
-3. [`/docs/07-DESIGN/README.md`](../07-DESIGN/README.md) — tokens visuales
-4. [`/docs/02-FRONTEND/README.md`](../02-FRONTEND/README.md) — rutas existentes, patrones
+1. `CONTEXT.md`
+2. `STACK-PATTERNS.md`
+3. `docs/07-DESIGN/README.md` + `DESIGN.md`
+4. `docs/02-FRONTEND/README.md`
+5. `.agents/skills/svelte-code-writer`, `.agents/skills/svelte5-best-practices`, `.agents/skills/vanchi-design-system`, `.agents/skills/tailwind-best-practices`
+6. Svelte MCP obligatorio.
 
-**Skills a cargar:**
-- `svelte5-best-practices` — runes, snippets, SvelteKit
-- `vanchi-design-system` — aplicar DESIGN.md
-- `tailwind-best-practices` — estilos consistentes
+## Tarea: modificar diseño visual
 
-**Referencias externas:**
-- `/src/routes/` — ejemplos de rutas existentes
+1. `DESIGN.md`
+2. `src/routes/layout.css`
+3. `docs/07-DESIGN/README.md`
+4. `STACK-PATTERNS.md`
+5. `src/lib/components/ui/README.md`
+6. Skills `vanchi-design-system`, `daisyui`, `tailwind-css-patterns`, `accessibility`.
 
----
+## Tarea: feature / spec nueva
 
-## Tarea 2: Modificar diseño visual (colores, tipografía, layout)
+1. `.agents/WORKFLOW.md` / `docs/00-GUIDE/WORKFLOW.md`
+2. `CONTEXT.md`
+3. `NAVIGATION.md`
+4. `tasks/todo-TEMPLATE.md`
+5. docs relevantes
+6. skills relevantes; `full-output-enforcement` si output largo.
 
-**Secuencia de lectura:**
+## Tarea: debuggear / entender código
 
-1. [`/DESIGN.md`](../../DESIGN.md) — fuente de verdad del design system
-2. [`/docs/07-DESIGN/README.md`](../07-DESIGN/README.md) — tokens extraídos
-3. [`/docs/00-GUIDE/STACK-PATTERNS.md`](./STACK-PATTERNS.md) — cómo aplicar estilos
+1. `CONTEXT.md`
+2. `docs/04-ARCHITECTURE/README.md`, `OVERVIEW.md`, `DATA-FLOW.md`
+3. `docs/00-GUIDE/LECCIONES-APRENDIDAS/`
+4. skills `svelte-core-bestpractices`, `typescript-advanced-types`, `convex*` según aplique.
 
-**Skills a cargar:**
-- `vanchi-design-system` — aplicar identidad Vanchi
-- `daisyui` — componentes DaisyUI
-- `tailwind-css-patterns` — layout responsive
-- `design-taste-frontend` — calidad de UI
+## Tarea: Convex
 
-**Referencias externas:**
-- `/src/routes/layout.css` — tokens reales del proyecto
+1. `src/convex/_generated/ai/guidelines.md`
+2. `src/convex/README.md`
+3. `src/convex/schema.ts`
+4. `docs/04-ARCHITECTURE/DATA-FLOW.md`
+5. `.agents/skills/convex*`, `.agents/skills/sveltekit-convex-integration`
+6. No editar generated.
 
----
+## Tarea: SEO / GEO
 
-## Tarea 3: Agregar una feature o especificación nueva
+1. `STACK-PATTERNS.md`
+2. `docs/02-FRONTEND/README.md`
+3. `docs/04-ARCHITECTURE/DATA-FLOW.md`
+4. `docs/05-SETUP/INTEGRATIONS.md`
+5. `docs/CHEATSHEET.md`
+6. `static/llms.txt`, `static/llms-full.txt`, `src/routes/(main)/sitemap.xml/+server.ts`, `vercel.json`
+7. Skills `seo`, `geo-best-practices`, `vanchi-design-system`.
 
-**Secuencia de lectura:**
+## Tarea: documentación
 
-1. [`WORKFLOW.md`](./WORKFLOW.md) — ciclo Spec → Code → Verify
-2. [`CONTEXT.md`](./CONTEXT.md) — contexto del proyecto
-3. [`NAVIGATION.md`](./NAVIGATION.md) — este documento (para encontrar más docs)
-4. [`/tasks/todo-TEMPLATE.md`](../../tasks/todo-TEMPLATE.md) — template para crear la spec
-5. Los docs relevantes según la feature
+1. `docs/README.md`
+2. Archivo específico
+3. `docs/00-GUIDE/WORKFLOW.md`
+4. `.agents/copilot-instructions.md`
+5. Sin `.github`.
+6. Español; Markdown; enlaces relativos; MAYÚSCULA.
+7. Actualizar árbol `docs/README.md`, `CHANGELOG.md`, índices.
 
-**Skills a cargar:**
-- Las que apliquen según la naturaleza de la feature
-- `full-output-enforcement` — si se genera código largo
+## Tarea: skills
 
----
-
-## Tarea 4: Debuggear o entender código existente
-
-**Secuencia de lectura:**
-
-1. [`CONTEXT.md`](./CONTEXT.md) — entender estructura
-2. [`/docs/04-ARCHITECTURE/README.md`](../04-ARCHITECTURE/README.md) — flujos de datos y decisiones
-3. [`/docs/00-GUIDE/LECCIONES-APRENDIDAS/`](./LECCIONES-APRENDIDAS/) — errores pasados
-
-**Skills a cargar:**
-- `svelte-core-bestpractices` — entender patrones Svelte
-- `typescript-advanced-types` — si hay tipos complejos
-
----
-
-## Tarea 5: Mejorar SEO del portafolio
-
-**Secuencia de lectura:**
-
-1. [`STACK-PATTERNS.md`](./STACK-PATTERNS.md) — reglas del stack (rendimiento, imágenes)
-2. [`/docs/02-FRONTEND/README.md`](../02-FRONTEND/README.md) — SEO.svelte, sitemap, meta tags
-3. [`/docs/04-ARCHITECTURE/DATA-FLOW.md`](../04-ARCHITECTURE/DATA-FLOW.md) — flujo del sitemap dinámico
-4. [`/docs/05-SETUP/INTEGRATIONS.md`](../05-SETUP/INTEGRATIONS.md) — headers de seguridad Vercel
-5. [`/docs/06-BUSINESS-RULES/CORE-PRINCIPLES.md`](../06-BUSINESS-RULES/CORE-PRINCIPLES.md) — rendimiento como feature
-6. [`/docs/CHEATSHEET.md`](../CHEATSHEET.md) — sección SEO con checklist rápido
-
-**Skills a cargar:**
-- `seo` — optimizar meta tags, structured data, sitemaps
-- `vanchi-design-system` — mantener coherencia visual
-
-**Referencias externas:**
-- `/src/lib/components/SEO.svelte` — componente de meta tags
-- `/src/routes/sitemap.xml/+server.ts` — generación de sitemap
-- `/DESIGN.md` — coherencia visual en OG images
-- `vercel.json` — headers de seguridad
-
----
-
-## Tarea 6: Agregar / modificar documentación
-
-**Secuencia de lectura:**
-
-1. [`/docs/README.md`](../README.md) — estructura del hub
-2. El archivo específico que se va a modificar
-3. [`/docs/00-GUIDE/WORKFLOW.md`](./WORKFLOW.md) — ciclo de trabajo
-
-**Nota:** Documentar en el mismo estilo que los archivos existentes. Markdown, enlaces relativos, español, nombres de archivo en MAYÚSCULA.
-
----
-
-## Tarea 7: Agregar un nuevo documento al hub `docs/`
-
-**Secuencia de lectura:**
-
-1. [`/docs/README.md`](../README.md) — entender la estructura actual del hub
-2. [`/docs/CHANGELOG.md`](../CHANGELOG.md) — ver el historial de cambios recientes
-
-**Pasos para agregar un nuevo archivo:**
-
-1. Identificar la carpeta temática correcta según el contenido:
-   - ¿Es una guía general? → `00-GUIDE/`
-   - ¿Es del frontend? → `02-FRONTEND/`
-   - ¿Es arquitectura? → `04-ARCHITECTURE/`
-   - ¿Es setup/infra? → `05-SETUP/`
-   - ¿Es regla de negocio? → `06-BUSINESS-RULES/`
-   - ¿Es diseño? → `07-DESIGN/`
-2. Nombrar el archivo en MAYÚSCULA (ej: `SEO.md`, `ANALYTICS.md`)
-3. Agregar un README.md en la carpeta (si no existe) que enumere los archivos
-4. Actualizar el árbol de [`/docs/README.md`](../README.md) con el nuevo archivo
-5. Agregar una entrada en [`/docs/CHANGELOG.md`](../CHANGELOG.md)
-6. Si el documento se relaciona con otras carpetas, actualizar la sección "🔗 Relaciones con otras carpetas" en los READMEs afectados
-7. Verificar que todos los enlaces relativos funcionan
-
-**Skills a cargar:**
-- `vanchi-design-system` — mantener consistencia visual
-
-**Referencias externas:**
-- `/docs/README.md` — árbol maestro del hub
-- `/docs/CHANGELOG.md` — registro de cambios
+1. `.agents/README.md`
+2. `.agents/skills/`
+3. `docs/ALIADAS.md`
+4. `npx skills find [query]`
+5. https://www.skills.sh/
+6. No crear skills en `.github`.

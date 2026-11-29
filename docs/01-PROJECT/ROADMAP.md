@@ -1,37 +1,36 @@
-# 🗺️ ROADMAP — Hitos planificados
+# ROADMAP — Hitos planificados
 
-> Dirección futura del proyecto Vanchi.
-> Los hitos se listan del más próximo al más lejano.
+> Dinámico; se actualiza con prioridades reales. No inventar fechas.
 
----
+## Corto plazo
 
-## Corto plazo (próximos sprints)
-
-- [x] Completar el hub de documentacion `docs/` (TASK-001)
-- [x] Agregar proyecto Molaric al portafolio (TASK-002)
-- [x] Implementar asistente IA v2 con Convex Agent (TASK-004)
-- [x] Poblar base de conocimiento (26 documentos)
-- [x] SEO/GEO: llms.txt y llms-full.txt
-- [ ] Revisar y mejorar la pagina de proyectos con metricas de impacto
-- [ ] Optimizar imagenes y assets para mejorar Lighthouse scores
-
----
+- [x] Hub docs `docs/`.
+- [x] Asistente IA v2 Convex Agent.
+- [x] Base de conocimiento `documentosV2`.
+- [x] SEO/GEO `llms.txt` + `llms-full.txt`.
+- [x] UI Component Library dual-layer.
+- [x] `CtaBanner` home + AVIF.
+- [x] **Rediseño documental + `.agents`, sin `.github`.**
+- [x] `find-skills` instalada.
+- [ ] Verificar enlaces docs tras rediseño.
+- [ ] Revisar librerías desactualizadas separado de docs; no mezclar majors.
+- [ ] Mejorar proyectos con métricas reales.
+- [ ] Optimizar assets/Lighthouse.
 
 ## Mediano plazo
 
-- [ ] Agregar modo interactivo en casos de estudio (prototipos embebidos)
-- [ ] Mejorar la página de precios con tablas comparativas más claras
-- [ ] Integrar analytics para entender comportamiento de usuarios
-
----
+- [ ] Prototipos embebidos en casos de estudio.
+- [ ] Precios más claros.
+- [ ] Analytics.
+- [ ] Skills adicionales solo si aportan.
 
 ## Largo plazo
 
-- [ ] Blog técnico con artículos sobre desarrollo, tecnología y casos de estudio
-- [ ] Sección de testimonios de clientes (si el autor los recopila)
-- [ ] Internacionalización (i18n) para audiencia en inglés
-- [ ] Dark mode ya implementado (único modo) — mantener así
+- [ ] Blog técnico.
+- [ ] Testimonios reales.
+- [ ] i18n.
+- [ ] Mantener dark-only.
 
----
+## No `.github`
 
-> **Nota:** Este roadmap es dinámico. Se actualiza a medida que cambian las prioridades del autor.
+No reintroducir `.github/workflows`, `.github/copilot-instructions.md`, skills en `.github`. Usar `.agents/`.

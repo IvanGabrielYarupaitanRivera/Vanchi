@@ -1,107 +1,120 @@
-# ⚙️ STACK-PATTERNS — Reglas obligatorias del stack
+# STACK-PATTERNS — Reglas obligatorias del stack
 
-> Reglas que **todo código** escrito en Vanchi debe seguir.
-> Ignorarlas puede romper consistencia, rendimiento o despliegue.
+> Todo código en Vanchi debe seguir estas reglas. Ignorarlas rompe consistencia, rendimiento o despliegue.
+> **No `.github`.** Reglas de agente en `.agents/copilot-instructions.md`.
 
----
+## 1. SvelteKit 5 runes
 
-## 1. SvelteKit 5 — Runes mode
+Usar SvelteKit 2 + Svelte 5.
 
-El proyecto usa **Svelte 5 con runes** (`$state`, `$derived`, `$effect`, `$props`).
-
-✅ **Siempre usar:**
+✅ Siempre:
 
 ```svelte
 <script lang="ts">
-	let { name = "default" } = $props();
-	let count = $state(0);
-	let doubled = $derived(count * 2);
+  let { name = "default" } = $props();
+  let count = $state(0);
+  let doubled = $derived(count * 2);
 </script>
 ```
 
-❌ **No usar (legacy Svelte 4):**
-- `export let` para props
-- `$:` reactive statements
-- Stores de Svelte (`writable`, `derived`) — salvo casos justificados
-- Slots de Svelte 4 — usar `{@render children()}` snippets
+❌ No usar Svelte 4:
 
-### Eventos
-✅ Usar atributos de evento directamente: `onclick`, `oninput`, `onsubmit`
-❌ No usar `on:click`, `on:input`
+- `export let`
+- `$:`
+- slots Svelte 4; usar `{@render children()}` + snippets
+- stores `writable`/`derived` salvo justificación
 
----
+Eventos: `onclick`, `oninput`, `onsubmit`. No `on:click`, `on:input`.
 
-## 2. Tailwind CSS v4
+Svelte: si se crea/edita `.svelte`, `.svelte.ts`, `.svelte.js`, usar `svelte-code-writer` + Svelte MCP; no inventar runes/APIs.
 
-✅ **Reglas:**
-- Usar **solo tokens DaisyUI** para colores (`bg-base-100`, `text-primary`, etc.)
-- No usar colores raw de Tailwind como `bg-black`, `text-yellow-500`, `text-gray-500`
-- Breakpoint unico para escritorio: **solo `lg:`**
-- Mobile-first: escribir estilos base (mobile) y añadir `lg:` para desktop
-- Contenido centrado: `max-w-5xl` o `max-w-6xl` con `mx-auto`
-- Animaciones: `transition-all duration-200 ease-out`
-- Respetar `prefers-reduced-motion`: matar transiciones/animaciones
+## 2. TypeScript estricto
 
-❌ **No usar:**
-- `md:` como breakpoint de composicion
-- `@apply` en archivos CSS (preferir clases en el template)
-- Colores hardcodeados
-- `duration-300` o superior
+- `lang="ts"`.
+- `interface` para props de componentes.
+- Tipos explícitos en server endpoints.
+- No `any`.
+- No `$effect` + `.then()` para cargar datos.
+- Preferir `resolve()` para rutas internas.
+- Convex types generated; no editar `src/convex/_generated/*`.
 
----
+## 3. Tailwind CSS v4
 
-## 3. DaisyUI v5
+✅ Reglas:
 
-✅ **Siempre usar los tokens semanticos:**
-- `base-100`, `base-200`, `base-300` — superficies
-- `base-content` — texto principal
-- `primary` — chalk white (monocromo intencional, identico a base-content)
-- `secondary` — muted grey (metadatos, timestamps)
-- `neutral` — superficies elevadas (max 1 por pagina)
-- `accent` — phosphor green (SOLO dot de agente + bullets activos de ledger)
+- Solo tokens DaisyUI para colores.
+- No colores raw de Tailwind: `bg-black`, `text-yellow-500`, `text-gray-500`, etc.
+- Mobile-first.
+- Breakpoint único desktop: **solo `lg:`**. No `md:`.
+- Contenedor `max-w-5xl` o `max-w-6xl` + `mx-auto`.
+- Animaciones `transition-all duration-200 ease-out`.
+- `prefers-reduced-motion`: matar transiciones/animaciones.
 
-✅ **Componentes preferidos:** `btn`, `card`, `input`, `navbar`, `footer`
-✅ **Utilidades Vanchi:** `vanchi-container`, `vanchi-display`, `vanchi-reading`, `vanchi-eyebrow`, `vanchi-agent-dot`, `vanchi-hairline`
+❌ No usar:
 
-❌ **No usar:** 
-- Componentes con estilos por defecto que choquen con el design system
-- `vanchi-glass`, `vanchi-panel`, `vanchi-panel-hero` — eliminados
-- Sombras (`shadow-*`) en ningun elemento
-- Border-radius > 4px (excepto agent dot)
+- `@apply`.
+- colores hardcodeados.
+- `duration-300`+.
+- sombras `shadow-*`.
+- border-radius >4px salvo agent dot.
+- gradientes/glass/blur/transparencias.
 
----
+## 4. DaisyUI v5
 
-## 4. TypeScript — Tipado estricto
+Tokens semánticos: `base-100`, `base-200`, `base-300`, `base-content`, `primary`, `secondary`, `neutral`, `accent`, `info`, `success`, `warning`, `error`.
 
-✅ **Siempre:**
-- Tipar props de componentes con interfaces
-- Usar `lang="ts"` en todos los `<script>`
-- Preferir `interface` sobre `type` para props de componentes
-- Usar tipos explícitos en server endpoints
+- `primary` = chalk white monocromo intencional.
+- `secondary` = muted grey.
+- `neutral` = superficie elevada; máx 1 por página.
+- `accent` = phosphor green; solo agent dot + active ledger bullets + micro-acentos permitidos por `DESIGN.md`. No uso genérico.
+- Componentes preferidos: `btn`, `card`, `input`, `navbar`, `footer`.
+- Utilidades Vanchi: `vanchi-container`, `vanchi-display`, `vanchi-reading`, `vanchi-eyebrow`, `vanchi-agent-dot`, `vanchi-hairline`.
+- No usar `vanchi-glass`, `vanchi-panel`, `vanchi-panel-hero`.
+- No sombras. No gradientes. No raw colors.
 
----
+## 5. UI Component Library
 
-## 5. Layout — Mobile-first, lg: only
+- `src/lib/components/ui/`.
+- Dual-layer: componente + `.agent.md`.
+- Leer README + `.agent.md`.
+- Importar; no reescribir.
+- Snippets para contenido.
+- Componentes: `Hero`, `SystemStatus`, `CommandAction`, `DataBlock`, `SectionLayout`, `Dropdown`.
+- No crear UI nueva sin pedido.
 
-| Regla | Detalle |
-|-------|---------|
-| Mobile first | El layout base es para mobile. `lg:` añade columnas / espaciado |
-| Breakpoint único | Solo `lg:` (1024px) para cambios de composición |
-| Hero sections | `min-h-[100dvh]` en pantallas grandes |
-| Contenedor | `max-w-5xl` o `max-w-6xl` con `mx-auto` |
+## 6. Convex
 
----
+- Leer `src/convex/_generated/ai/guidelines.md`.
+- No editar `src/convex/_generated/*`.
+- Schema `documentosV2`; validators siempre.
+- No `filter`; `withIndex`; bounded queries; no `.collect().length`.
+- No `ctx.db` en actions.
+- No `"use node"` con queries/mutations.
+- No inventar auth OAuth; admin actual password maestra.
+- No reintroducir RAG/vector sin ADR.
 
-## 6. Imágenes
+## 7. Imágenes
 
-- Usar formato **WebP** para imágenes raster
-- Usar `@sveltejs/enhanced-img` para optimización cuando aplique
-- Imágenes en `/src/lib/assets/images/` organizadas por sección
+- `@sveltejs/enhanced-img`.
+- Preferir **AVIF/WebP**; PNG/JPEG solo si no hay optimización.
+- Organizar en `src/lib/assets/images/`.
+- No imágenes decorativas innecesarias.
+- No gradientes/glass en imágenes salvo `DESIGN.md`.
 
----
+## 8. Despliegue Vercel
 
-## 7. Despliegue — Vercel
+- `@sveltejs/adapter-vercel`.
+- No Node-only APIs en edge/serverless.
+- Sitemap dinámico en `src/routes/(main)/sitemap.xml/+server.ts`.
+- Convex separado en Convex Cloud.
+- No `.github` workflows; no añadir CI en `.github`.
 
-- El adapter configurado es `@sveltejs/adapter-vercel`
-- No usar funcionalidades de node que no corran en edge / serverless
-- Sitemap generado dinámicamente en `src/routes/sitemap.xml/+server.ts`
+## 9. Agente / skills
+
+- No `.github`.
+- `.agents/copilot-instructions.md`.
+- `.agents/WORKFLOW.md`.
+- `.agents/skills/`.
+- `npx skills find [query]`; `npx skills add <owner/repo@skill>`.
+- `find-skills`.
+- Convex skills `npx convex ai-files install` si se necesitan.

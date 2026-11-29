@@ -1,69 +1,48 @@
-# 🔄 WORKFLOW — Ciclo Spec → Code → Verify
+# WORKFLOW — Spec → Code → Verify
 
-> El flujo de trabajo estándar para cualquier tarea en Vanchi.
+> Flujo estándar. No usar `.github`. Operativo en `.agents/WORKFLOW.md`.
 
----
+## Fase 1 — Spec
 
-## Fase 1: Spec (Especificación)
+Antes de código significativo, crear spec en `tasks/` con `tasks/todo-TEMPLATE.md`.
 
-Antes de escribir código, se crea una especificación en `tasks/`.
+- **Objetivo**
+- **Contexto**
+- **Alcance / no-alcance**
+- **Criterios de verificación**
+- **Pasos secuenciales**
+- **Archivos afectados**
+- **Riesgos / rollback**
 
-**Pasos:**
-1. Usar el template [`/tasks/todo-TEMPLATE.md`](../../tasks/todo-TEMPLATE.md)
-2. Definir: **Objetivo** → **Contexto** → **Criterios de verificación** → **Pasos secuenciales**
-3. Nombrar el archivo: `todo-nombre-descriptivo.md`
-4. Estado: `Pendiente`
+Nombre `todo-nombre-descriptivo.md`; estado `Pendiente`.
 
----
+## Fase 2 — Code
 
-## Fase 2: Code (Implementación)
+1. Leer `.agents/copilot-instructions.md`, `AGENTS.md`, `CONTEXT.md`, `NAVIGATION.md`.
+2. Cargar skills relevantes de `.agents/skills/`.
+3. Convex → `src/convex/_generated/ai/guidelines.md`; no editar generated.
+4. Svelte → `svelte-code-writer` + Svelte MCP.
+5. UI → `DESIGN.md`, `layout.css`, `ui/README.md`, `vanchi-design-system`.
+6. Implementar siguiendo spec; marcar pasos.
+7. No actualizar librerías salvo pedido; no tocar `.github`.
 
-El agente consulta la spec y los docs relevantes.
+## Fase 3 — Verify
 
-**Pasos:**
-1. Leer [`CONTEXT.md`](./CONTEXT.md) si no se ha hecho
-2. Leer [`NAVIGATION.md`](./NAVIGATION.md) para saber qué docs cargar
-3. Cargar skills relevantes (ver [`ALIADAS.md`](../ALIADAS.md))
-4. Implementar siguiendo los pasos de la spec
-5. Marcar cada paso como completado en la spec
-
----
-
-## Fase 3: Verify (Verificación)
-
-Validar que todo funciona.
-
-**Pasos:**
-1. Ejecutar `bun run check` (type-check + lint)
-2. Ejecutar `bun run build` (build de producción)
-3. Verificar visualmente en `bun dev`
-4. Confirmar criterios de la spec
-5. Si todo OK → mover spec a `tasks/archived/`
-
----
-
-## Diagrama
-
-```
-┌──────────┐     ┌──────────┐     ┌──────────┐
-│   SPEC   │ ──► │   CODE   │ ──► │  VERIFY  │
-│ tasks/   │     │ src/     │     │ check +  │
-│ *.md     │     │ docs/    │     │ build    │
-└──────────┘     └──────────┘     └──────────┘
-      │                              │
-      │                              ▼
-      │                        ┌──────────┐
-      └────────────────────────►│ ARCHIVE  │
-                                │ tasks/   │
-                                │ archived/│
-                                └──────────┘
+```bash
+bun run check
+bun run lint
+bun run build
 ```
 
----
+- Docs: verificar enlaces; `git grep -n "\.github"`; `git diff --check`.
+- Convex: no generated edits; tipos ok.
+- Svelte: confirmar con Svelte MCP / `svelte-code-writer`.
+- UI: `DESIGN.md`, no sombras/gradientes/glass, solo `lg:`, tokens, accesibilidad.
+- Librerías: `bun outdated`; no `bun update` sin pedido; majors aparte.
+- Si falla → volver a Code.
 
-## Reglas
+## Fase 4 — Archive
 
-- No saltarse la fase **Spec** para cambios significativos
-- Las specs completadas **nunca se borran**, se archivan
-- Cada cambio significativo se registra en [`CHANGELOG.md`](../CHANGELOG.md)
-- Si algo falla en Verify, se vuelve a Code
+- Cambio significativo → `docs/CHANGELOG.md`.
+- No borrar specs; mover a `tasks/archived/`.
+- Añadir lección si hay aprendizaje.

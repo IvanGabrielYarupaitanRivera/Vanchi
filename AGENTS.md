@@ -12,8 +12,51 @@ Convex agent skills for common tasks can be installed by running
 
 <!-- convex-ai-end -->
 
-Before coding in this project, read these files first:
-- `docs/00-GUIDE/CONTEXT.md` — Stack, route groups, estructura del proyecto
-- `docs/00-GUIDE/STACK-PATTERNS.md` — Reglas Svelte 5, Tailwind, DaisyUI
-- `.github/copilot-instructions.md` — Sistema de diseno y buenas practicas
-- `src/lib/components/ui/README.md` — UI Component Library (Dual-Layer Architecture)
+# Vanchi — Instrucciones para agentes
+
+## Fuentes de verdad
+
+- **Stack / estructura:** `docs/00-GUIDE/CONTEXT.md`
+- **Reglas Svelte 5 / Tailwind / DaisyUI:** `docs/00-GUIDE/STACK-PATTERNS.md`
+- **Sistema de diseño:** `DESIGN.md` + `src/routes/layout.css`
+- **Instrucciones antes de codificar:** `.agents/copilot-instructions.md`
+- **Hub de skills / workflow:** `.agents/README.md` + `.agents/WORKFLOW.md`
+- **Skills instaladas:** `.agents/skills/` (usar `find-skills` para descubrir más en https://www.skills.sh/)
+- **UI Component Library:** `src/lib/components/ui/README.md` (Dual-Layer Architecture)
+- **Convex:** `src/convex/README.md` + `src/convex/_generated/ai/guidelines.md`
+- **Docs hub:** `docs/README.md` + `docs/00-GUIDE/NAVIGATION.md`
+
+## Antes de codificar
+
+Leer en este orden:
+
+1. `.agents/copilot-instructions.md`
+2. `docs/00-GUIDE/CONTEXT.md`
+3. `docs/00-GUIDE/STACK-PATTERNS.md`
+4. `docs/00-GUIDE/NAVIGATION.md`
+5. `src/lib/components/ui/README.md` si se toca UI
+6. `src/convex/_generated/ai/guidelines.md` si se toca Convex
+
+## No usar `.github`
+
+Este workflow **no usa `.github`** para instrucciones, skills, agentes ni workflows.
+No crear `.github/copilot-instructions.md`, no añadir reglas en `.github/workflows`, no referenciar `.github`.
+Usar **`.agents/`** como home de skills e instrucciones de agente.
+
+## Skills
+
+- Instalar skills con `npx skills add <owner/repo> --skill <nombre>`.
+- Buscar skills con `npx skills find [query]` o en https://www.skills.sh/.
+- `find-skills` está instalada en `.agents/skills/find-skills`.
+- No inventar skills; verificar fuente e instalaciones antes de recomendar.
+- `src/convex/_generated/*` es generado: no editar a mano.
+
+## Estilo
+
+- SvelteKit 2 + Svelte 5 runes.
+- TypeScript estricto; `lang="ts"`; interfaces para props.
+- Eventos `onclick`, `oninput`, `onsubmit`; no `on:click`.
+- No `export let`, no `$:`, no slots Svelte 4, no stores salvo justificación.
+- Tailwind v4 + DaisyUI v5; solo tokens semánticos; mobile-first; solo `lg:`.
+- Sin sombras, sin gradientes, sin glass, sin colores raw, border-radius máximo 4px salvo agent dot.
+- Vercel AI Gateway para LLM; Convex Cloud para backend; Bun; Vercel.
