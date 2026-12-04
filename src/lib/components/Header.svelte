@@ -1,196 +1,280 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { ArrowUpRight, Menu, Sparkles, X } from '@lucide/svelte';
-	import { blur, fly } from 'svelte/transition';
+	import { fly } from 'svelte/transition';
 	import icon from '$lib/assets/icons/icon.svg';
-	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
 
 	let mobileOpen = $state(false);
+	let menuButton: HTMLButtonElement | undefined = $state();
+	let menuPanel: HTMLDivElement | undefined = $state();
+	let headerElement: HTMLElement | undefined = $state();
+
+	function isActive(path: string) {
+		if (path === '/') return page.url.pathname === '/';
+		return page.url.pathname === path || page.url.pathname.startsWith(`${path}/`);
+	}
+
+	function closeMenu(restoreFocus = true) {
+		mobileOpen = false;
+		if (restoreFocus) menuButton?.focus();
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape' && mobileOpen) closeMenu();
+	}
+
+	function handleWindowClick(event: MouseEvent) {
+		if (!mobileOpen) return;
+		const target = event.target;
+		if (target instanceof Node && headerElement && !headerElement.contains(target)) {
+			closeMenu(false);
+		}
+	}
+
+	$effect(() => {
+		if (mobileOpen) menuPanel?.focus();
+	});
 </script>
 
-<header class="sticky top-0 z-50 w-full border-b vanchi-hairline bg-base-200 font-mono text-xs">
-	<div class="navbar mx-auto min-h-14 max-w-5xl px-4">
-		<!-- START: Logo + dot -->
-		<div class="navbar-start gap-3">
+<svelte:window onkeydown={handleKeydown} onclick={handleWindowClick} />
+
+<header
+	bind:this={headerElement}
+	class="sticky top-0 z-50 w-full bg-transparent px-3 pt-3 pb-2 font-sans text-base-100 lg:px-4 lg:pt-4"
+>
+	<div
+		class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border border-base-content bg-base-content px-3 text-base-100 lg:h-16 lg:gap-8 lg:px-5"
+	>
+		<!-- Marca -->
+		<a
+			href={resolve('/')}
+			onclick={() => (mobileOpen = false)}
+			class="group flex shrink-0 items-center gap-3 text-base-100"
+			aria-label="Vanchi — Inicio"
+		>
+			<enhanced:img src={icon} alt="" class="h-6 w-auto" />
+			<span class="font-display text-sm font-bold tracking-normal">VANCHI</span>
+		</a>
+
+		<!-- Navegación desktop -->
+		<nav
+			class="hidden flex-1 items-center justify-center gap-7 lg:flex"
+			aria-label="Navegación principal"
+		>
 			<a
 				href={resolve('/')}
-				class="flex items-center gap-3 font-bold tracking-wider text-base-content duration-100 hover:opacity-80"
-				aria-label="Vanchi Home"
+				aria-current={isActive('/') ? 'page' : undefined}
+				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive('/')
+					? 'text-base-100'
+					: 'text-base-100/65 hover:text-base-100'}"
 			>
-				<enhanced:img src={icon} alt="Vanchi" class="h-6 brightness-0" />
+				Inicio
+				{#if isActive('/')}
+					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
+				{/if}
+			</a>
+			<a
+				href={resolve('/(main)/servicios')}
+				aria-current={isActive('/servicios') ? 'page' : undefined}
+				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
+					'/servicios'
+				)
+					? 'text-base-100'
+					: 'text-base-100/65 hover:text-base-100'}"
+			>
+				Servicios
+				{#if isActive('/servicios')}
+					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
+				{/if}
+			</a>
+			<a
+				href={resolve('/(main)/proyectos')}
+				aria-current={isActive('/proyectos') ? 'page' : undefined}
+				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
+					'/proyectos'
+				)
+					? 'text-base-100'
+					: 'text-base-100/65 hover:text-base-100'}"
+			>
+				Proyectos
+				{#if isActive('/proyectos')}
+					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
+				{/if}
+			</a>
+			<a
+				href={resolve('/(main)/sectores')}
+				aria-current={isActive('/sectores') ? 'page' : undefined}
+				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
+					'/sectores'
+				)
+					? 'text-base-100'
+					: 'text-base-100/65 hover:text-base-100'}"
+			>
+				Sectores
+				{#if isActive('/sectores')}
+					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
+				{/if}
+			</a>
+			<a
+				href={resolve('/(main)/precios')}
+				aria-current={isActive('/precios') ? 'page' : undefined}
+				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
+					'/precios'
+				)
+					? 'text-base-100'
+					: 'text-base-100/65 hover:text-base-100'}"
+			>
+				Precios
+				{#if isActive('/precios')}
+					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
+				{/if}
+			</a>
+		</nav>
+
+		<!-- Acciones desktop -->
+		<div class="hidden items-center gap-2 lg:flex">
+			<a
+				href={resolve('/(chat)/chat')}
+				class="inline-flex h-9 items-center gap-2 rounded-full border border-base-100/30 px-4 text-sm font-medium text-base-100 transition-colors duration-200 hover:border-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-100"
+			>
+				<Sparkles class="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+				Chat
+			</a>
+			<a
+				href={resolve('/(main)/contacto')}
+				class="inline-flex h-9 items-center gap-2 rounded-full border border-base-100 bg-base-100 px-4 text-sm font-medium text-base-content transition-colors duration-200 hover:bg-base-100/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-100"
+			>
+				Hablemos
+				<ArrowUpRight class="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
 			</a>
 		</div>
 
-		<!-- CENTER: Nav — visible solo lg+ -->
-		<div class="navbar-center hidden lg:flex">
-			<nav class="flex items-center gap-6 tracking-[0.12em] uppercase">
-				<a
-					href={resolve('/')}
-					class="transition-opacity duration-100 {page.url.pathname === '/'
-						? 'font-bold text-base-content'
-						: 'text-base-content/60 hover:text-base-content'}"
-				>
-					Inicio
-				</a>
-				<a
-					href={resolve('/(main)/servicios')}
-					class="transition-opacity duration-100 {page.url.pathname.startsWith('/servicios')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60 hover:text-base-content'}"
-				>
-					Servicios
-				</a>
-				<a
-					href={resolve('/(main)/proyectos')}
-					class="transition-opacity duration-100 {page.url.pathname.startsWith('/proyectos')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60 hover:text-base-content'}"
-				>
-					Proyectos
-				</a>
-				<a
-					href={resolve('/(main)/sectores')}
-					class="transition-opacity duration-100 {page.url.pathname.startsWith('/sectores')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60 hover:text-base-content'}"
-				>
-					Sectores
-				</a>
-				<a
-					href={resolve('/(main)/precios')}
-					class="transition-opacity duration-100 {page.url.pathname.startsWith('/precios')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60 hover:text-base-content'}"
-				>
-					Precios
-				</a>
-			</nav>
-		</div>
-
-		<!-- END: Botones + hamburguesa -->
-		<div class="navbar-end gap-2">
-			<div class="hidden lg:block">
-				<CommandAction
-					size="sm"
-					level="outline-primary"
-					icon={Sparkles}
-					label="Chat"
-					href={resolve('/(chat)/chat')}
-				/>
-			</div>
-
-			<div class="hidden lg:block">
-				<CommandAction
-					size="sm"
-					level="primary"
-					icon={ArrowUpRight}
-					label="Contacto"
-					href={resolve('/(main)/contacto')}
-				/>
-			</div>
-
-			<button
-				class="btn h-9 min-h-0 w-9 border border-base-300 p-0 text-base-content btn-ghost lg:hidden"
-				onclick={() => (mobileOpen = !mobileOpen)}
-				aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-			>
-				{#if mobileOpen}
-					<X class="h-4 w-4" />
-				{:else}
-					<Menu class="h-4 w-4" />
-				{/if}
-			</button>
-		</div>
+		<!-- Menú mobile -->
+		<button
+			bind:this={menuButton}
+			type="button"
+			class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-base-100/30 px-4 text-sm font-medium text-base-100 transition-colors duration-200 hover:border-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-100 lg:hidden"
+			aria-expanded={mobileOpen}
+			aria-controls="mobile-menu"
+			onclick={() => (mobileOpen = !mobileOpen)}
+		>
+			<span>{mobileOpen ? 'Cerrar' : 'Menú'}</span>
+			{#if mobileOpen}
+				<X class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+			{:else}
+				<Menu class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+			{/if}
+		</button>
 	</div>
 
+	<!-- Panel mobile: overlay, sin layout shift -->
 	{#if mobileOpen}
 		<div
-			class="fixed inset-x-0 top-14 bottom-0 z-40 bg-base-100/10 backdrop-blur-lg lg:hidden"
-			role="presentation"
-			transition:blur={{ duration: 100 }}
-			onclick={() => (mobileOpen = false)}
-		></div>
-
-		<div
-			class="absolute top-full right-0 left-0 z-50 flex w-full flex-col gap-6 border-t border-base-300 bg-base-200 px-6 py-8 lg:hidden"
-			transition:fly={{ y: -20, duration: 200 }}
+			id="mobile-menu"
+			bind:this={menuPanel}
+			tabindex="-1"
+			transition:fly={{ y: -6, duration: 160 }}
+			class="absolute inset-x-3 top-full z-40 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-base-content bg-base-content text-base-100 lg:hidden"
 		>
-			<nav class="flex flex-col gap-4 text-sm tracking-[0.12em] uppercase">
+			<nav class="mx-auto max-w-6xl px-5" aria-label="Navegación mobile">
 				<a
 					href={resolve('/')}
-					class={page.url.pathname === '/' ? 'font-bold text-base-content' : 'text-base-content/60'}
+					aria-current={isActive('/') ? 'page' : undefined}
 					onclick={() => (mobileOpen = false)}
+					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
+						'/'
+					)
+						? 'text-base-100'
+						: 'text-base-100/70 hover:text-base-100'}"
 				>
 					Inicio
+					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
 				</a>
 				<a
 					href={resolve('/(main)/servicios')}
-					class={page.url.pathname.startsWith('/servicios')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60'}
+					aria-current={isActive('/servicios') ? 'page' : undefined}
 					onclick={() => (mobileOpen = false)}
+					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
+						'/servicios'
+					)
+						? 'text-base-100'
+						: 'text-base-100/70 hover:text-base-100'}"
 				>
 					Servicios
+					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
 				</a>
 				<a
 					href={resolve('/(main)/proyectos')}
-					class={page.url.pathname.startsWith('/proyectos')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60'}
+					aria-current={isActive('/proyectos') ? 'page' : undefined}
 					onclick={() => (mobileOpen = false)}
+					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
+						'/proyectos'
+					)
+						? 'text-base-100'
+						: 'text-base-100/70 hover:text-base-100'}"
 				>
 					Proyectos
+					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
 				</a>
 				<a
 					href={resolve('/(main)/sectores')}
-					class={page.url.pathname.startsWith('/sectores')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60'}
+					aria-current={isActive('/sectores') ? 'page' : undefined}
 					onclick={() => (mobileOpen = false)}
+					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
+						'/sectores'
+					)
+						? 'text-base-100'
+						: 'text-base-100/70 hover:text-base-100'}"
 				>
 					Sectores
+					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
 				</a>
 				<a
 					href={resolve('/(main)/precios')}
-					class={page.url.pathname.startsWith('/precios')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60'}
+					aria-current={isActive('/precios') ? 'page' : undefined}
 					onclick={() => (mobileOpen = false)}
+					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
+						'/precios'
+					)
+						? 'text-base-100'
+						: 'text-base-100/70 hover:text-base-100'}"
 				>
 					Precios
+					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
 				</a>
 				<a
 					href={resolve('/(main)/contacto')}
-					class={page.url.pathname.startsWith('/contacto')
-						? 'font-bold text-base-content'
-						: 'text-base-content/60'}
+					aria-current={isActive('/contacto') ? 'page' : undefined}
 					onclick={() => (mobileOpen = false)}
+					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
+						'/contacto'
+					)
+						? 'text-base-100'
+						: 'text-base-100/70 hover:text-base-100'}"
 				>
 					Contacto
+					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
 				</a>
 			</nav>
 
-			<div class="flex flex-col gap-2 [&_.btn]:w-full">
-				<CommandAction
-					level="outline-primary"
-					icon={Sparkles}
-					label="Hablar con el agente"
-					onclick={() => {
-						mobileOpen = false;
-						goto(resolve('/(chat)/chat'));
-					}}
-				/>
-				<CommandAction
-					level="primary"
-					icon={ArrowUpRight}
-					label="Contacto"
-					onclick={() => {
-						mobileOpen = false;
-						goto(resolve('/(main)/contacto'));
-					}}
-				/>
+			<div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5">
+				<a
+					href={resolve('/(main)/contacto')}
+					onclick={() => (mobileOpen = false)}
+					class="inline-flex h-11 w-full items-center justify-between rounded-full border border-base-100 bg-base-100 px-5 text-sm font-medium text-base-content transition-colors duration-200 hover:bg-base-100/90"
+				>
+					Hablemos
+					<ArrowUpRight class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+				</a>
+				<a
+					href={resolve('/(chat)/chat')}
+					onclick={() => (mobileOpen = false)}
+					class="inline-flex h-11 w-full items-center justify-between rounded-full border border-base-100/30 px-5 text-sm font-medium text-base-100 transition-colors duration-200 hover:border-base-100"
+				>
+					Abrir chat
+					<Sparkles class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+				</a>
 			</div>
 		</div>
 	{/if}
