@@ -5,16 +5,19 @@ description: Drive the user's real Edge browser via the OpenCode Browse extensio
 
 # Browse — Vanchi project usage
 
-Follows the global `browse` skill. This file adds project-only rules. On conflict,
-project rules win.
+Follows the global `browse` skill (tool syntax, loops, download pattern, troubleshooting).
+This file adds project-only rules. On conflict, project rules win.
+
+**More info on the tool itself:** https://github.com/anomalyco/browse ·
+https://opencode.ai/product/browse
 
 ## Flow project
 
 - Project: `https://flow.google.com/project/98babe8c-7d2c-4960-9e22-a2593f1b3cad`
 - Model: Imagen, x3 variants. Download ONLY the chosen one.
 - Prompt box: `div[aria-label="¿Qué quieres crear?"]` (contenteditable, no stable
-  ref — use the coordinates + selector pattern from the global skill).
-- Generate: click the arrow / `Iniciar generación`, or press Enter in the box.
+  ref — coordinates + selector pattern from the global skill).
+- Generate: click the arrow / `Iniciar generación`, or Enter in the box.
 - Aspect: 3:4 vertical for hero artifacts, 16:9 wide for section backgrounds.
 - High-res variant: replace `=sNUMBER-rw` with `=s2048-rw`, prefix
   `data:image/webp;base64,`.
@@ -27,7 +30,8 @@ project rules win.
   - hero: `src/lib/assets/images/home/hero/`
   - home sections: `src/lib/assets/images/home/`
 - Approved temp: `C:\\Users\\Admin\\AppData\\Local\\Temp\\opencode`.
-- Sticker cutouts: `sharp.trim({threshold: 12})` for outer page-white.
+- Background removal / smart cutouts: `rembg` (pip, Python 3.12) → transparent PNG
+  → `sharp.trim()` transparent margins → AVIF with alpha.
 
 ## Imagery rules (Paper Ledger)
 
