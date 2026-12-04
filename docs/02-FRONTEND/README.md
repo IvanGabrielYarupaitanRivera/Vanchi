@@ -329,15 +329,15 @@ El proyecto usa el design system definido en [`/DESIGN.md`](../../DESIGN.md) en 
 
 Para consulta rapida de tokens:
 
-| Token              | Valor          | Uso                        |
-| ------------------ | -------------- | -------------------------- |
-| `base-100`         | `#F7F3EA`      | Papel cálido               |
-| `base-content`     | `#17130F`      | Tinta sumi                 |
-| `primary`          | `#17130F`      | Tinta (CTA principal)      |
-| `secondary`        | `#6F675C`      | Metadatos, labels          |
-| `accent`           | `#5E7A65`      | Matcha (solo indicadores)  |
-| Tipografia UI      | JetBrains Mono | Body, nav, botones, labels |
-| Tipografia display | Newsreader     | Titulos editoriales H1/H2  |
+| Token              | Valor     | Uso                        |
+| ------------------ | --------- | -------------------------- |
+| `base-100`         | `#F7F3EA` | Papel cálido               |
+| `base-content`     | `#17130F` | Tinta sumi                 |
+| `primary`          | `#17130F` | Tinta (CTA principal)      |
+| `secondary`        | `#6F675C` | Metadatos, labels          |
+| `accent`           | `#5E7A65` | Matcha (solo indicadores)  |
+| Tipografia UI      | Inter     | Body, nav, botones, labels |
+| Tipografia display | Manrope   | Titulos H1/H2              |
 
 > Documentacion completa: [`07-DESIGN/README.md`](../07-DESIGN/README.md) y [`/DESIGN.md`](../../DESIGN.md).
 

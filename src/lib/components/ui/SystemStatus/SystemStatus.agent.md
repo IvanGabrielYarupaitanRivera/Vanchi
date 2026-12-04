@@ -36,13 +36,13 @@ interface SystemStatusProps {
 </script>
 
 <!-- Activo -->
-<SystemStatus status="active" label="SYSTEM // ONLINE" />
+<SystemStatus status="active" label="Online" />
 
 <!-- Inactivo -->
-<SystemStatus status="idle" label="SYSTEM // IDLE" />
+<SystemStatus status="idle" label="Inactivo" />
 
 <!-- Error -->
-<SystemStatus status="error" label="SYSTEM // ERROR" />
+<SystemStatus status="error" label="Error" />
 
 <!-- Solo dot -->
 <SystemStatus status="active" />

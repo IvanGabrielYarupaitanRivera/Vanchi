@@ -59,5 +59,5 @@ Usar **`.agents/`** como home de skills e instrucciones de agente.
 - No `export let`, no `$:`, no slots Svelte 4, no stores salvo justificación.
 - Tailwind v4 + Paper Ledger; tokens semánticos; mobile-first; solo `lg:`.
 - DaisyUI está en retirada: no usar en código nuevo. Ver `docs/07-DESIGN/MIGRATION-DAISYUI.md`.
-- Sin sombras, sin gradientes, sin glass, sin colores raw, border-radius máximo 4px salvo agent dot.
+- Sin sombras, sin gradientes, sin glass, sin colores raw. Radius: 8px controles, 16px cards/panels, full para pills y agent dot.
 - Vercel AI Gateway para LLM; Convex Cloud para backend; Bun; Vercel.

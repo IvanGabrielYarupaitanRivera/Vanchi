@@ -35,10 +35,11 @@ Vanchi deja el dark-only y pasa a un **archivo editorial claro**: papel cálido,
 4. **Un solo acento.** Matcha por defecto; beni solo para error/alertas.
 5. **Sin sombras, sin glass, sin gradientes, sin transparencias.**
 6. **Separación con 1px borders y espacio**, nunca con sombras.
-7. **Radius 4px máximo.** Agent dot 6px es la única excepción circular.
+7. **Radius:** 8px controles, 16px cards/paneles, full pills. Agent dot 6px.
 8. **Mobile-first, solo `lg:`.** Sin `md:`.
 9. **No 3 cards idénticas en fila.** Si hay 3, deben tener jerarquía o datos distintos.
 10. **No DaisyUI en código nuevo.** Si se toca un componente, migrar sus clases.
+11. **Claridad para personas:** lenguaje directo, sin jerga técnica, sin etiquetas de terminal, sin `//`, sin mono, sin “SYSTEM”.
 
 ## Relación con el resto del repo
 

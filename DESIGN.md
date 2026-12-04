@@ -14,6 +14,8 @@ theme: 'Paper Ledger'
 
 **No usar:** cerezos, torii, anime, kanji/katakana decorativos, olas, grullas, rising sun.
 
+**Claridad Cloudflare-inspired:** la interfaz debe explicar en lenguaje humano, con foco en beneficios, no en mecanismos internos. Sin mono, sin `//`, sin etiquetas SYSTEM.
+
 ## Colors (semantic tokens only — never Tailwind raw colors)
 
 | Token               | Hex       | Role                                          |
@@ -49,28 +51,27 @@ theme: 'Paper Ledger'
 - No surface transparency. Opacity only for secondary text/borders.
 - Never `bg-white/5` or `border-white/10`.
 
-## Typography — Three Voices
+## Typography — Two Voices
 
-| Voice         | Font                 | Use for                                            |
-| ------------- | -------------------- | -------------------------------------------------- |
-| **Editorial** | `Newsreader` (serif) | H1, H2, pull quotes                                |
-| **Reading**   | Inter (sans-serif)   | Body paragraphs                                    |
-| **System**    | `JetBrains Mono`     | H3, nav, buttons, labels, inputs, code, timestamps |
+| Voice          | Font                     | Use for                                            |
+| -------------- | ------------------------ | -------------------------------------------------- |
+| **Display**    | `Manrope` (rounded sans) | H1, H2, pull quotes                                |
+| **Reading/UI** | **Inter** (sans)         | Body, H3, nav, buttons, labels, inputs, timestamps |
 
 ### Scale
 
-| Level | Font           | Mobile              | Desktop              | Tracking  |
-| ----- | -------------- | ------------------- | -------------------- | --------- |
-| H1    | Newsreader     | `text-5xl`          | `lg:text-7xl`        | `-0.02em` |
-| H2    | Newsreader     | `text-3xl`          | `lg:text-5xl`        | `-0.01em` |
-| H3    | JetBrains Mono | `text-xl` uppercase | `text-2xl` uppercase | `0.15em`  |
-| Body  | Inter          | `text-sm`           | `lg:text-base`       | normal    |
-| Label | JetBrains Mono | `text-xs` uppercase | `text-xs` uppercase  | `0.18em`  |
+| Level | Font    | Mobile                  | Desktop                  | Tracking  |
+| ----- | ------- | ----------------------- | ------------------------ | --------- |
+| H1    | Manrope | `text-5xl`              | `lg:text-7xl`            | `-0.02em` |
+| H2    | Manrope | `text-3xl`              | `lg:text-5xl`            | `-0.01em` |
+| H3    | Inter   | `text-xl` font-semibold | `text-2xl` font-semibold | normal    |
+| Body  | Inter   | `text-sm`               | `lg:text-base`           | normal    |
+| Label | Inter   | `text-xs` font-medium   | `text-xs` font-medium    | normal    |
 
 - Body `line-height: 1.7`, max-width `60ch–68ch`.
-- H3 always uppercase, wide tracking — a mechanical section label, not a heading.
+- H3 uses Inter semibold, normal case. No labels mecánicos ni tracking de terminal.
 - Italic allowed on **one word** per H1/H2. Never on body.
-- No mono for body paragraphs.
+- No monospace en UI; tipografía humana.
 - No gradient text.
 
 ## Imagery — Visual Artifacts
@@ -79,13 +80,13 @@ theme: 'Paper Ledger'
 
 Images are evidence, not decoration. Each artifact answers: _"What evidence did the system leave?"_
 
-### Graphic Line: Paper, Ink, Halftone
+### Graphic Line: Stippled Operations
 
-- **Technique:** halftone / dither / grain / paper texture / B/N photography.
-- **Motif:** paper, stone, architecture, documents, ledgers, hands, tools, process.
-- **Palette:** paper `#F7F3EA`, ink `#17130F`, matcha micro-accent `#5E7A65` (<3%).
-- **Tone:** editorial, sober, warm, precise.
-- **Never:** green 3D organic renders, gradients, glow, glass, stock decoration.
+- **Technique:** stippling / pointillism / fine halftone made of ink dots; editorial illustration.
+- **Motif:** hands, domino chains, cause-and-effect sequences, flows, simple systems, process.
+- **Palette:** warm ivory paper, ink dots, matcha micro-dots marking the chain reaction.
+- **Tone:** human, calm, precise, premium.
+- **Never:** circuits, terminals, robots, detective/pixel art, green 3D renders, gradients, glow, glass, generic still life, stock decoration.
 - **Never:** cherry blossoms, torii, anime, decorative kanji, rising sun.
 
 ### Artifact Rules
@@ -112,31 +113,31 @@ Images are evidence, not decoration. Each artifact answers: _"What evidence did 
 
 ## Elevation & Shapes
 
-| Element       | Rule                                                         |
-| ------------- | ------------------------------------------------------------ |
-| Page          | `bg-base-100`, no border                                     |
-| Container     | `bg-base-200` + `border-base-300` (1px solid)                |
-| Elevated      | `bg-neutral` + `border-base-300` (1px solid) — max 1/page    |
-| Border radius | **4px max** on everything                                    |
-| Agent dot     | 6px circle, `rounded-full`, `bg-accent` — the ONLY exception |
+| Element       | Rule                                                      |
+| ------------- | --------------------------------------------------------- |
+| Page          | `bg-base-100`, no border                                  |
+| Container     | `bg-base-200` + `border-base-300` (1px solid)             |
+| Elevated      | `bg-neutral` + `border-base-300` (1px solid) — max 1/page |
+| Border radius | 8px controls, 16px cards/panels, full pills               |
+| Agent dot     | 6px circle, `rounded-full`, `bg-accent`                   |
 
 **No shadows. No glass. No transparency. Separation = borders, always.**
 
 ## Components
 
-**Navbar:** Sticky, `bg-base-100`, `border-b base-300` 1px. Active link = weight change, no background.
+**Header:** Sticky wrapper transparente; pill flotante `bg-base-content text-base-100`, `rounded-full`, sin bloque full-width ni borde inferior. Desktop: índice centrado; activo = underline 1px. Mobile: panel absolute overlay `rounded-2xl`, sin layout shift. 44px touch target.
 
-**Primary CTA:** `btn bg-base-content text-base-100`. Hover: `-translate-y-0.5`. `duration-200`.
+**Primary CTA:** pill `rounded-full bg-base-content text-base-100`. Hover: `-translate-y-0.5`. `duration-200`.
 
-**Secondary CTA:** `btn bg-transparent border-base-300 text-base-content`. Hover: `border-base-content`.
+**Secondary CTA:** pill `rounded-full bg-transparent border-base-300 text-base-content`. Hover: `border-base-content`.
 
-**Card:** `bg-base-200 border-base-300 rounded` (4px). One idea per card. Never 3 in a row.
+**Card:** `bg-base-200 border-base-300 rounded-2xl` (16px). One idea per card. Never 3 in a row.
 
 **Agent dot:** `span w-[6px] h-[6px] rounded-full`. Matcha = running (`bg-accent`), grey = idle (`bg-secondary`), beni = error (`bg-error`). Opacity pulse only.
 
 **Data Ledger:** Monochrome rows, 1px `base-300` dividers. No zebra, no colored rows.
 
-**Form:** Label = JetBrains Mono uppercase `text-xs text-secondary`. Input = `bg-base-200 border-base-300 rounded`. Focus = `border-base-content`.
+**Form:** Label = Inter `text-sm text-secondary`. Input = `bg-base-200 border-base-300 rounded-lg`. Focus = `border-base-content`.
 
 **Footer:** `bg-base-200`. Minimal. Legal links only.
 
@@ -161,12 +162,12 @@ Images are evidence, not decoration. Each artifact answers: _"What evidence did 
 
 - Semantic Paper Ledger tokens only.
 - Paper + ink + matcha, one accent.
-- Newsreader → H1/H2, Inter → body, JetBrains Mono → UI/code.
+- Manrope → H1/H2, Inter → UI/body. Sin monospace.
 - Borders for separation (1px `base-300`). Never shadows.
 - Every section has a dominant artifact or data point.
 - Lucide icons 20px in `text-secondary`.
 - Mobile-first, only `lg:`.
-- Radius 4px max.
+- Radius: 8px controls, 16px cards/panels, full pills.
 - Respect accessibility and contrast.
 
 **Don't:**
@@ -174,7 +175,7 @@ Images are evidence, not decoration. Each artifact answers: _"What evidence did 
 - No dark-only, no theme toggle.
 - No black/white raw colors.
 - No gold, yellow metal, gradients, glass, blur, backdrop-filter.
-- No border-radius > 4px (except agent dot).
+- No radius arbitrario fuera de la escala.
 - No shadows.
 - No 3 identical cards in a row.
 - No Bento Grid, dashboard widgets.

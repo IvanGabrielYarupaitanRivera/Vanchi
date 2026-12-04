@@ -24,9 +24,9 @@
 Estas reglas están **encapsuladas en los componentes**. El agente NO puede romperlas aunque quiera:
 
 - ✅ Paper Ledger light. Superficies sólidas (`bg-base-100`, `bg-base-200`).
-- ✅ 3 voces tipográficas: Newsreader (H1/H2), Inter (body), JetBrains Mono (UI/code).
+- ✅ 2 voces tipográficas: Manrope (H1/H2), Inter (UI/body). Sin monospace.
 - ✅ Separación: solo bordes 1px `border-base-300`. Sin sombras.
-- ✅ border-radius: máximo 4px (`rounded`). Sin `rounded-full` (excepto agent dot).
+- ✅ radius: 8px controles, 16px cards/paneles, `rounded-full` para pills/agent dot.
 - ✅ Sin gold, sin gradientes, sin glass, sin blur, sin backdrop-filter.
 - ✅ Matcha solo como dot de 6px vía `SystemStatus` + bullets activos en ledger.
 - ✅ Motion mínimo: `duration-200`, `hover:-translate-y-0.5`.

@@ -47,8 +47,8 @@
 | Card       | `bg-base-200` + `border-base-300` 1px                  |
 | Input      | `bg-base-200` + `border-base-300` 1px                  |
 | Focus      | `border-base-content`                                  |
-| Radius     | `4px` / `0.25rem` máximo                               |
-| Agent dot  | 6px circle; única excepción circular                   |
+| Radius     | 8px controles, 16px cards/paneles, full pills          |
+| Agent dot  | 6px circle; pills también usan full                    |
 
 **Sin sombras. Sin glass. Sin transparencia. Separación = borde + espacio.**
 

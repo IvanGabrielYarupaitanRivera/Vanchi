@@ -28,10 +28,10 @@ interface CommandActionProps {
 
 | level | Clase DaisyUI | Pinta | Uso tipico |
 |---|---|---|---|
-| `primary` | `btn btn-primary uppercase` | Chalk/charcoal | CTA principal |
-| `outline-primary` | `btn btn-outline btn-primary uppercase` | Borde chalk | CTA secundario |
-| `ghost` | `btn btn-ghost text-base-content uppercase` | Sin borde | Accion sutil |
-| `secondary` | `btn btn-neutral uppercase` | Gris oscuro | CTA secundario relleno |
+| `primary` | `btn btn-primary rounded-full` | Tinta/paper | CTA principal |
+| `outline-primary` | `btn btn-outline btn-primary rounded-full` | Borde tinta | CTA secundario |
+| `ghost` | `btn btn-ghost text-base-content rounded-full` | Sin borde | Acción sutil |
+| `secondary` | `btn btn-neutral rounded-full` | Superficie neutra | CTA secundario relleno |
 
 ### Tamaños
 
@@ -54,7 +54,7 @@ Si necesitas override, pasa `target` o `rel` explicitamente y tienen prioridad.
 ## ❌ ANTI-PATRONES
 
 * NO pasar colores fijos o clases de Tailwind. Usar solo los 4 niveles.
-* NO modificar el uppercase. El componente lo fuerza.
+* NO usar mayúsculas forzadas ni estética de terminal. El botón es sentence case.
 * NO pasar `href` y `onclick` juntos. `href` tiene prioridad.
 * NO usar `onclick` para navegacion interna. Usar `href` con `resolve()`.
 * NO usar `size="sm"` fuera del header toolbar o acciones inline secundarias.

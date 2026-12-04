@@ -291,7 +291,7 @@
 **Decisión:** Reemplazar el tema dark-only por Paper Ledger / Japanese Editorial Light.
 
 - Papel cálido base-100, tinta sumi base-content, matcha accent.
-- Newsreader + Inter + JetBrains Mono.
+- Manrope + Inter. Sin monospace.
 - Borders 1px, radius 4px, sin sombras/glass/gradientes.
 - DaisyUI queda en retirada; compatibilidad temporal.
 

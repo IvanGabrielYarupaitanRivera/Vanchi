@@ -113,7 +113,7 @@ Vanchi/
 
 ## Identidad visual resumen
 
-**Paper Ledger / Japanese Editorial Light**. Tokens reales en `src/routes/layout.css`. No sombras, no gradientes, no glass, no raw colors, radius máx 4px salvo agent dot.
+**Paper Ledger / Japanese Editorial Light**. Tokens reales en `src/routes/layout.css`. No sombras, no gradientes, no glass, no raw colors. Radius: 8px controles, 16px cards/panels, full pills y agent dot.
 
 | Token          | Hex referencia | Uso                                                     |
 | -------------- | -------------- | ------------------------------------------------------- |
@@ -125,7 +125,7 @@ Vanchi/
 | `secondary`    | `#8892A0`      | Metadata                                                |
 | `accent`       | `#00C288`      | Agent dot + active ledger bullets + permitido en DESIGN |
 
-Tipografía real: **Newsreader** H1/H2, **Inter** body, **JetBrains Mono** H3/nav/botones/labels/inputs/código/timestamps. Fuente completa: `DESIGN.md`.
+Tipografía real: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente completa: `DESIGN.md`.
 
 ## UI Component Library
 

@@ -63,7 +63,7 @@ Uso tipico en hijos:
 </script>
 
 <DataBlock>
-  <p class="font-mono text-sm text-base-content/80">Contenido del bloque</p>
+  <p class="font-sans text-sm text-base-content/80">Contenido del bloque</p>
 </DataBlock>
 ```
 
@@ -71,8 +71,8 @@ Uso tipico en hijos:
 ```svelte
 <a href={resolve('/(main)/servicios/[servicio]', { servicio: 'agentes-ia' })} class="block">
   <DataBlock level="compact" hover={true}>
-    <p class="font-mono text-sm text-base-content">Agentes IA</p>
-    <p class="font-mono text-xs text-base-content/60">Agentes autonomos 24/7</p>
+    <p class="font-sans text-sm text-base-content">Agentes IA</p>
+    <p class="font-sans text-xs text-base-content/60">Agentes autonomos 24/7</p>
   </DataBlock>
 </a>
 ```
@@ -81,9 +81,9 @@ Uso tipico en hijos:
 ```svelte
 <a href={resolve('/(main)/servicios/[servicio]', { servicio: 'agentes-ia' })} class="block">
   <DataBlock level="compact" hover={true}>
-    <p class="font-mono text-sm text-base-content">Agentes IA</p>
-    <p class="font-mono text-xs text-base-content/60">Agentes autonomos 24/7</p>
-    <span class="mt-3 inline-block font-mono text-xs text-base-content transition-transform duration-200 group-hover:translate-x-1">→</span>
+    <p class="font-sans text-sm text-base-content">Agentes IA</p>
+    <p class="font-sans text-xs text-base-content/60">Agentes autonomos 24/7</p>
+    <span class="mt-3 inline-block font-sans text-xs text-base-content transition-transform duration-200 group-hover:translate-x-1">→</span>
   </DataBlock>
 </a>
 ```
@@ -94,7 +94,7 @@ Uso tipico en hijos:
 ```svelte
 <DataBlock level="elevated">
   <h2 class="vanchi-display text-3xl">Seccion destacada</h2>
-  <p class="font-mono text-sm text-base-content/80">Este bloque tiene fondo neutral.</p>
+  <p class="font-sans text-sm text-base-content/80">Este bloque tiene fondo neutral.</p>
 </DataBlock>
 ```
 

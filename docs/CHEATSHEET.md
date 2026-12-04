@@ -137,10 +137,10 @@ Vanchi/
 
 ### Tipografía
 
-| Uso       | Font           |
-| --------- | -------------- |
-| Display   | Newsreader     |
-| UI / body | JetBrains Mono |
+| Uso       | Font    |
+| --------- | ------- |
+| Display   | Manrope |
+| UI / body | Inter   |
 
 ---
 

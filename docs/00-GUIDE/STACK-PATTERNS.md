@@ -56,7 +56,7 @@ Svelte: si se crea/edita `.svelte`, `.svelte.ts`, `.svelte.js`, usar `svelte-cod
 - colores hardcodeados.
 - `duration-300`+.
 - sombras `shadow-*`.
-- border-radius >4px salvo agent dot.
+- radius fuera de la escala: 8px controles, 16px cards/panels, full pills y agent dot.
 - gradientes/glass/blur/transparencias.
 
 ## 4. Paper Ledger tokens

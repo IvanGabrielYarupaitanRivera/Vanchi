@@ -22,13 +22,20 @@
 
 - H1 grande + stat, navbar flotante, labels con hairlines, imagen dominante, texto fantasma.
 - Tomar: jerarquía, composición, CTA sobre artefacto.
-- No tomar: 3D verde, pills, radius grande, copy de agencia.
+- No tomar: 3D verde literal, radius excesivo sin jerarquía, copy de agencia.
 
 ### 4. Twinkle — claridad SaaS
 
 - Light, CTA negro, logos, mucho aire.
 - Tomar: claridad, CTA, prueba social.
-- No tomar: gradiente, pills, hero genérico.
+- No tomar: gradiente, hero genérico.
+
+### 5. Stippled Operations — arte generado en Flow
+
+- Puntos finos de tinta sobre ivory.
+- Manos, fichas de dominó, secuencia y reacción en cadena.
+- Tomar: materialidad, proceso, micro-puntos matcha, calma editorial.
+- No tomar: robots, circuitos, still life genérico ni literalidad 3D.
 
 ## Rechazadas
 

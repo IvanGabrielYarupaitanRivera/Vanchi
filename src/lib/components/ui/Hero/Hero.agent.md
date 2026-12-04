@@ -27,7 +27,6 @@ interface HeroProps {
 	action_onclick?: () => void;
 	action_secondary_label?: string;
 	action_secondary_onclick?: () => void;
-	status_active?: boolean; // solo primary
 	image?: string; // solo profile
 	image_alt?: string; // solo profile
 	image_caption?: string; // solo profile
@@ -37,18 +36,18 @@ interface HeroProps {
 
 ## 📊 Comportamiento por Nivel
 
-| Nivel       | Altura           | SystemStatus | Imagen             | Botones                   | italic_word | children                      |
-| ----------- | ---------------- | ------------ | ------------------ | ------------------------- | ----------- | ----------------------------- |
-| `primary`   | `py-32 lg:py-48` | Si arriba    | No                 | primary + outline-primary | Si          | No                            |
-| `secondary` | `py-24 lg:py-40` | No           | No                 | primary + outline-primary | Si          | Si (entre subtitle y botones) |
-| `profile`   | `py-32 lg:py-48` | No           | Si (derecha, fija) | primary + outline-primary | Si          | Si (entre subtitle y botones) |
-| `tertiary`  | `py-8 lg:py-12`  | No           | No                 | No                        | No          | No                            |
+| Nivel       | Altura           | Imagen | Botones                   | italic_word               | children |
+| ----------- | ---------------- | ------ | ------------------------- | ------------------------- | -------- | ----------------------------- |
+| `primary`   | `py-32 lg:py-48` | No     | primary + outline-primary | Si                        | No       |
+| `secondary` | `py-24 lg:py-40` | No     | No                        | primary + outline-primary | Si       | Si (entre subtitle y botones) |
+| `profile`   | `py-32 lg:py-48` | No     | Si (derecha, fija)        | primary + outline-primary | Si       | Si (entre subtitle y botones) |
+| `tertiary`  | `py-8 lg:py-12`  | No     | No                        | No                        | No       | No                            |
 
 ## ❌ ANTI-PATRONES
 
 - NO pasar colores fijos. Usar solo tokens Paper Ledger.
-- NO `rounded-full`, `rounded-lg`, `rounded-xl`.
-- Si `level="tertiary"`, NO pasar action_label, action_onclick, status_active ni image.
+- Pills permitidos con `rounded-full`; el resto usa la escala 8/16px.
+- Si `level="tertiary"`, NO pasar action_label, action_onclick ni image.
 - NO usar `{@html}` para italicas. Usar `italic_word`.
 - Usar `action_onclick` con `goto(resolve(...))`.
 
@@ -66,7 +65,6 @@ interface HeroProps {
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 	action_secondary_label="Consultar"
 	action_secondary_onclick={() => goto(resolve('/(chat)/chat'))}
-	status_active={true}
 />
 ```
 
@@ -86,7 +84,7 @@ interface HeroProps {
 
 ```svelte
 <Hero level="secondary" title={project.meta.title} subtitle={project.meta.tagline}>
-	<div class="flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm text-base-content/50">
+	<div class="flex flex-wrap gap-x-8 gap-y-3 font-sans text-sm text-base-content/50">
 		<span>{project.meta.role}</span>
 		<span>{project.meta.date}</span>
 	</div>
@@ -109,7 +107,7 @@ interface HeroProps {
 	image_caption="Ivan // Huancayo"
 >
 	{#snippet children()}
-		<div class="flex flex-wrap gap-4 font-mono text-sm text-base-content/50">
+		<div class="flex flex-wrap gap-4 font-sans text-sm text-base-content/50">
 			<span>Huancayo, Peru</span>
 			<span>Disponible ahora</span>
 			<span>Full-Stack & IA</span>
