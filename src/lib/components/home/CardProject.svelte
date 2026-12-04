@@ -45,7 +45,7 @@
 	<div class="absolute bottom-0 left-0 z-20 flex w-full flex-col p-8">
 		<!-- Category Label (Reveals on hover) -->
 		<span
-			class="mb-2 translate-y-1 text-xs font-bold tracking-widest text-accent/70 uppercase opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
+			class="mb-2 translate-y-1 text-sm font-bold tracking-normal text-accent/70 opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100"
 		>
 			{project.category}
 		</span>

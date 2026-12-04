@@ -47,7 +47,7 @@
 					class="absolute right-4 bottom-4 max-w-45 rounded-xl border border-white/10 bg-base-100/80 p-4 shadow-2xl backdrop-blur-xl transition-transform duration-500 lg:-right-6 lg:-bottom-6 lg:max-w-55 lg:p-5 lg:group-hover:-translate-y-2"
 				>
 					<div class="mb-2 flex items-center gap-3 lg:mb-3">
-						<span class="text-xs font-bold tracking-wider text-primary/60 uppercase">Enfoque</span>
+						<span class="text-sm font-bold tracking-normal text-primary/60">Enfoque</span>
 					</div>
 					<p class="font-serif text-base leading-tight font-medium lg:text-lg">
 						Construyendo sistemas con la ambición de la IA y el corazón del diseño.
@@ -60,7 +60,7 @@
 				<!-- Etiqueta -->
 				<div class="mb-6 flex items-center gap-2 text-primary/80">
 					<span class="h-px w-8 bg-primary/50"></span>
-					<span class="text-sm font-bold tracking-widest uppercase">Perfil</span>
+					<span class="text-sm font-bold tracking-normal">Perfil</span>
 				</div>
 
 				<!-- Hook Editorial -->
@@ -88,7 +88,7 @@
 
 				<!-- Tech DNA (Skills Minimalistas) -->
 				<div class="mt-10">
-					<h4 class="mb-4 text-xs font-bold tracking-widest text-base-content/40 uppercase">
+					<h4 class="mb-4 text-sm font-bold tracking-normal text-base-content/40">
 						Tech DNA
 					</h4>
 					<div class="flex flex-wrap gap-2">

@@ -15,25 +15,25 @@
 >
 	<div class="flex flex-col gap-px">
 		<DataBlock level="compact" hover={true}>
-			<span class="mb-3 block font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+			<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
 				>FILOSOFÍA</span
 			>
-			<p class="font-mono text-sm leading-relaxed text-base-content/80">
+			<p class="font-sans text-sm leading-relaxed text-base-content/80">
 				El software no debería necesitarte para funcionar. Cada agente que construyo recibe un
 				objetivo, razona, usa herramientas y reporta resultados. Sin que nadie tenga que hacer clic.
 			</p>
 		</DataBlock>
 		<a href={resolve('/(main)/metodologia')} class="block">
 			<DataBlock level="compact" hover={true}>
-				<span class="mb-3 block font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+				<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
 					>MÉTODO</span
 				>
-				<p class="font-mono text-sm leading-relaxed text-base-content/80">
+				<p class="font-sans text-sm leading-relaxed text-base-content/80">
 					GaaS — Generative Agent as a Service. No es SaaS. Es software que trabaja solo. Diez
 					características de ingeniería que todo agente debe cumplir para considerarse autónomo.
 				</p>
 				<span
-					class="mt-3 inline-block font-mono text-xs text-base-content transition-transform duration-100 group-hover:translate-x-1"
+					class="mt-3 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1"
 					>Ver metodología →</span
 				>
 			</DataBlock>

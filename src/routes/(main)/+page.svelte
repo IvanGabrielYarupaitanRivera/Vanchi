@@ -1,15 +1,12 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import SEO from '$lib/components/SEO.svelte';
-	import Hero from '$lib/components/ui/Hero/Hero.svelte';
+	import HomeHero from '$lib/components/home/HomeHero.svelte';
 	import SocialProof from '$lib/components/home/SocialProof.svelte';
 	import FeaturedProjects from '$lib/components/home/FeaturedProjects.svelte';
 	import CtaBanner from '$lib/components/home/CtaBanner.svelte';
 	import Services from '$lib/components/home/Services.svelte';
 	import AboutMe from '$lib/components/home/AboutMe.svelte';
 	import WhatsappContact from '$lib/components/home/WhatsappContact.svelte';
-	import heroBgImage from '$lib/assets/images/home/hero-image.avif';
 
 	const personStructuredData = {
 		'@context': 'https://schema.org',
@@ -85,18 +82,7 @@
 	</svelte:element>
 </svelte:head>
 
-<Hero
-	level="primary"
-	title="Tu empresa debería funcionar sola"
-	subtitle="Construyo agentes de IA que trabajan en background. Tú defines el objetivo, el agente lo ejecuta."
-	action_label="Automatizar mi organización"
-	action_onclick={() => goto(resolve('/(main)/contacto'))}
-	action_secondary_label="Iniciar consulta con agente"
-	action_secondary_onclick={() => goto(resolve('/(chat)/chat'))}
-	status_active={true}
-	italic_word="sola"
-	hero_bg_image={heroBgImage}
-/>
+<HomeHero />
 <SocialProof />
 <FeaturedProjects />
 <CtaBanner />

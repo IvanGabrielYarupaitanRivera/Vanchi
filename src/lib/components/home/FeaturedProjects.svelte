@@ -13,7 +13,7 @@
 			id: '01',
 			client: 'ENCAP',
 			name: 'Tutor AI 24/7 para plataforma educativa',
-			result: '95% satisfacción. 80% menos tiempo de respuesta. En producción activa.',
+			result: 'Un tutor disponible 24/7. 95% de satisfacción y 80% menos tiempo de respuesta.',
 			featured: true,
 			image: tutorEncapImg
 		},
@@ -22,7 +22,7 @@
 			id: '02',
 			client: 'Gobierno Regional de Junín',
 			name: 'Sistema de gestión de informes de control',
-			result: '50% reducción en tiempo de gestión. Notificaciones WhatsApp y email.',
+			result: 'Informes que llegan solos. 50% menos tiempo de gestión y avisos automáticos.',
 			featured: false,
 			image: junin360Img
 		},
@@ -31,7 +31,7 @@
 			id: '03',
 			client: 'Molaric',
 			name: 'Agente IA para clínicas dentales vía WhatsApp',
-			result: 'El fracaso comercial que más me enseñó sobre agentes autónomos.',
+			result: 'Una prueba real de atención automatizada por WhatsApp.',
 			featured: false,
 			image: molaricImg
 		}
@@ -52,14 +52,11 @@
 	<div class="relative mx-auto max-w-6xl px-4 py-20">
 		<!-- Header: centrado en una sola columna (igual a SocialProof) -->
 		<header class="mx-auto flex max-w-3xl flex-col items-center text-center">
-			<div class="mb-6 flex items-center gap-2.5">
-				<span class="vanchi-agent-dot animate-pulse"></span>
-				<span class="vanchi-eyebrow">02 // PROYECTOS</span>
-			</div>
-			<h2 class="vanchi-display text-3xl lg:text-5xl">Tres expedientes de clientes reales</h2>
+			<p class="mb-6 vanchi-eyebrow">Proyectos</p>
+			<h2 class="vanchi-display text-3xl lg:text-5xl">Tres proyectos, tres resultados</h2>
 			<p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-content/70 lg:text-base">
-				Cada proyecto es un sistema que funciona en producción. Ninguno es un demo ni un ejercicio
-				académico.
+				Qué problema había, qué cambió y qué resultado dejó. Proyectos reales, explicados sin
+				tecnicismos.
 			</p>
 		</header>
 
@@ -79,13 +76,13 @@
 
 					<div class="flex flex-col items-start gap-4 px-6 pb-8">
 						<!-- Título -->
-						<h3 class="font-mono text-sm font-medium text-base-content">
+						<h3 class="font-sans text-sm font-medium text-base-content">
 							{project.name}
 						</h3>
 
 						<!-- Descripción + botón -->
 						<div class="flex flex-col gap-3">
-							<p class="max-w-xs font-mono text-xs leading-relaxed text-base-content/60">
+							<p class="max-w-xs font-sans text-sm leading-relaxed text-base-content/60">
 								{project.result}
 							</p>
 							<CommandAction

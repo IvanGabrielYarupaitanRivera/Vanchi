@@ -50,10 +50,10 @@
 				<DataBlock level="compact" hover={true}>
 					<div class="flex items-start justify-between gap-4">
 						<div class="grow">
-							<span class="mb-3 block font-mono text-xs font-medium tracking-[0.15em] text-secondary">[{pain.id}]</span>
-							<p class="font-mono text-sm font-medium text-base-content">{pain.pain}</p>
-							<p class="mt-2 font-mono text-sm leading-relaxed text-base-content/60">{pain.solve}</p>
-							<span class="mt-3 inline-block font-mono text-xs text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
+							<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary">[{pain.id}]</span>
+							<p class="font-sans text-sm font-medium text-base-content">{pain.pain}</p>
+							<p class="mt-2 font-sans text-sm leading-relaxed text-base-content/60">{pain.solve}</p>
+							<span class="mt-3 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
 						</div>
 						<div class="hidden shrink-0 lg:block">
 							<div class="h-5 w-5 text-base-content/20 transition-colors duration-100 group-hover:text-base-content/40">

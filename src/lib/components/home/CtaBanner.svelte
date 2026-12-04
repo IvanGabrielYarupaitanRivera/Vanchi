@@ -2,64 +2,42 @@
 	import { resolve } from '$app/paths';
 	import { ArrowUpRight } from '@lucide/svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
-	import { PROJECTS } from '$lib/constants/projects';
-	import bgCtaBanner from '$lib/assets/images/home/ctaBanner/bg-ctabanner.avif';
-	import detectiveCtaImg from '$lib/assets/images/home/ctaBanner/detective-cta.avif';
-
-	/**
-	 * @component CtaBanner
-	 * @description Banner CTA full-width con artefacto visual (detective pixel art).
-	 * Texto en HTML real (SEO/accesible) en las 4 primeras columnas;
-	 * la ilustración ocupa las 2 últimas columnas, grande y sin marco,
-	 * fundida con el fondo del banner.
-	 *
-	 * Reglas (The Invisible Ledger):
-	 * - Superficie base-500 (matiz oscuro propio del banner).
-	 * - Sin gradientes de color, sin sombras, sin glass. Separacion = bordes 1px.
-	 * - accent (phosphor green) solo en el dot de estado.
-	 */
+	import archImage from '$lib/assets/images/home/hero/cta-automation.avif';
 </script>
 
-<section class="relative w-full overflow-hidden border-y border-base-300 bg-base-200">
-	<!-- Fondo: ladrillos dither pixel, fundido suave solo en los extremos de los 4 bordes -->
+<section class="w-full border-y border-base-300 bg-base-200">
 	<div
-		class="pointer-events-none absolute inset-0 mask-y-from-80% mask-y-to-95% mask-x-from-80% mask-x-to-95% opacity-10"
-		aria-hidden="true"
+		class="mx-auto grid w-full max-w-6xl gap-8 px-5 py-16 lg:grid-cols-12 lg:items-center lg:gap-12 lg:px-8 lg:py-24"
 	>
-		<img src={bgCtaBanner} alt="" class="h-full w-full object-cover" />
-	</div>
-
-	<div class="relative mx-auto grid w-full max-w-6xl lg:grid-cols-6">
-		<!-- Texto: cols 1-4, centrado -->
-		<div
-			class="flex flex-col items-center justify-center gap-6 px-4 py-16 text-center lg:col-span-4 lg:px-8 lg:py-24"
-		>
-			<div class="flex items-center justify-center gap-2.5">
-				<span class="vanchi-agent-dot animate-pulse"></span>
-				<span class="vanchi-eyebrow">ARCHIVO COMPLETO // {PROJECTS.length} PROYECTOS</span>
-			</div>
-			<h2 class="vanchi-display text-3xl text-base-content lg:text-5xl">Todo mi registro</h2>
-			<p class="max-w-lg text-sm leading-relaxed text-base-content/70 lg:text-base">
-				Cada proyecto documentado de punta a punta: el problema, las decisiones, el stack y los
-				resultados medibles.
+		<div class="lg:col-span-6">
+			<p class="mb-4 vanchi-eyebrow">Proyectos</p>
+			<h2
+				class="max-w-lg font-display text-4xl leading-tight font-semibold tracking-[-0.03em] text-base-content lg:text-6xl"
+			>
+				Resultados que puedes revisar.
+			</h2>
+			<p class="mt-6 max-w-lg text-sm leading-relaxed text-base-content/70 lg:text-lg">
+				Qué problema había, qué cambió y qué resultado dejó. Proyectos reales, explicados sin
+				tecnicismos.
 			</p>
-			<div class="mt-2">
+			<div class="mt-8">
 				<CommandAction
 					level="primary"
-					label="Ver todos los proyectos"
+					label="Ver proyectos"
 					href={resolve('/(main)/proyectos')}
 					icon={ArrowUpRight}
 				/>
 			</div>
 		</div>
 
-		<!-- Detective: cols 5-6, proporcion 3:4 respetada (object-contain, sin deformar) -->
-		<div class="relative flex items-center justify-center lg:col-span-2">
-			<img
-				src={detectiveCtaImg}
-				alt="Ilustración de un detective de espaldas abriendo su abrigo como archivo clasificado"
-				class="aspect-3/4 h-full w-full object-contain"
-			/>
+		<div class="lg:col-span-6">
+			<div class="overflow-hidden rounded-[2rem] border border-base-300 bg-base-100">
+				<img
+					src={archImage}
+					alt="Ilustración de puntos con fichas de dominó cayendo en secuencia"
+					class="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+				/>
+			</div>
 		</div>
 	</div>
 </section>

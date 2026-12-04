@@ -79,7 +79,7 @@
 				<!-- Category Tag -->
 				<div class="flex flex-col items-center justify-center gap-1 text-center">
 					<span
-						class="text-xs font-bold text-base-content/30 uppercase transition-all duration-300 group-hover/card:text-primary"
+						class="text-sm font-bold text-base-content/30 transition-all duration-300 group-hover/card:text-primary"
 					>
 						Sector
 					</span>
@@ -119,7 +119,7 @@
 				<!-- Category Tag -->
 				<div class="flex flex-col items-center justify-center gap-1 text-center">
 					<span
-						class="text-xs font-bold text-base-content/30 uppercase transition-all duration-300 group-hover/card:text-primary"
+						class="text-sm font-bold text-base-content/30 transition-all duration-300 group-hover/card:text-primary"
 					>
 						Sector
 					</span>
@@ -159,7 +159,7 @@
 				<!-- Category Tag -->
 				<div class="flex flex-col items-center justify-center gap-1 text-center">
 					<span
-						class="text-xs font-bold text-base-content/30 uppercase transition-all duration-300 group-hover/card:text-primary"
+						class="text-sm font-bold text-base-content/30 transition-all duration-300 group-hover/card:text-primary"
 					>
 						Sector
 					</span>
