@@ -19,7 +19,7 @@
 	<div class="flex min-w-0 items-center gap-2 sm:gap-3">
 		<a
 			href={resolve('/')}
-			class="btn btn-ghost btn-sm gap-1 border border-base-300 px-2 font-mono text-xs text-base-content/50 duration-100 hover:text-base-content sm:px-3"
+			class="btn btn-ghost btn-sm gap-1 border border-base-300 px-2 font-sans text-sm text-base-content/50 duration-100 hover:text-base-content sm:px-3"
 			aria-label="Volver al inicio"
 		>
 			<ArrowLeft size={16} />
@@ -29,8 +29,8 @@
 		<div class="h-5 w-px shrink-0 bg-base-300" role="separator"></div>
 
 		<div class="min-w-0">
-			<h1 class="font-mono text-sm font-bold text-base-content truncate">{title}</h1>
-			<p class="mt-0.5 truncate font-mono text-xs text-base-content/40">{subtitle}</p>
+			<h1 class="font-sans text-sm font-bold text-base-content truncate">{title}</h1>
+			<p class="mt-0.5 truncate font-sans text-sm text-base-content/40">{subtitle}</p>
 		</div>
 	</div>
 

@@ -12,19 +12,22 @@
 			slug: 'junin360',
 			client: 'Gobierno Regional de Junín',
 			name: 'Automatización de notificaciones y gestión de informes',
-			result: 'Sistema que asigna informes de control a responsables, genera notificaciones automáticas por WhatsApp y correo, y da seguimiento hasta la subsanación. 50 % menos tiempo de gestión. 80 % de satisfacción del usuario.'
+			result:
+				'Sistema que asigna informes de control a responsables, genera notificaciones automáticas por WhatsApp y correo, y da seguimiento hasta la subsanación. 50 % menos tiempo de gestión. 80 % de satisfacción del usuario.'
 		},
 		{
 			slug: 'molaric',
 			client: 'Molaric',
 			name: 'Sincronización bidireccional con Google Calendar',
-			result: 'Cada cita agendada vía WhatsApp se sincroniza automáticamente con Google Calendar de la clínica. Recordatorios automáticos 24h antes con confirmación vía WhatsApp. Eliminación de errores de doble reserva.'
+			result:
+				'Cada cita agendada vía WhatsApp se sincroniza automáticamente con Google Calendar de la clínica. Recordatorios automáticos 24h antes con confirmación vía WhatsApp. Eliminación de errores de doble reserva.'
 		},
 		{
 			slug: 'farmape',
 			client: 'Farmape',
 			name: 'Plataforma farmacéutica con calculadora de dosis',
-			result: 'Sistema que integra información de medicamentos, calculadora de dosis automatizada y chatbot para consultas. Automatización del acceso a información farmacéutica validada.'
+			result:
+				'Sistema que integra información de medicamentos, calculadora de dosis automatizada y chatbot para consultas. Automatización del acceso a información farmacéutica validada.'
 		}
 	] as const;
 
@@ -69,16 +72,28 @@
 	title="Tus herramientas no se hablan. Tus procesos se atoran"
 	subtitle="Conecto tus sistemas existentes para que trabajen solos. WhatsApp, Google Calendar, correo electrónico, base de datos, APIs. Todo orquestado."
 	action_label="Automatizar mi proceso"
-	action_onclick={() => goto(resolve("/(main)/contacto"))}
+	action_onclick={() => goto(resolve('/(main)/contacto'))}
 	action_secondary_label="Ver casos por sector"
-	action_secondary_onclick={() => goto(resolve("/(main)/sectores"))}
+	action_secondary_onclick={() => goto(resolve('/(main)/sectores'))}
 />
 
 <Body {projects} />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>

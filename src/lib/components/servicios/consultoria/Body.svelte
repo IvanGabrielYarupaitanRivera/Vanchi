@@ -16,16 +16,16 @@
 	<div class="max-w-5xl mx-auto px-4">
 		<div class="flex items-center gap-2.5 mb-16">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 // CÓMO FUNCIONA</span>
+			<span class="vanchi-eyebrow">01 · CÓMO FUNCIONA</span>
 		</div>
 
 		<div class="flex flex-col gap-px">
 			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
 				<div class="flex items-start gap-8">
-					<span class="hidden shrink-0 font-mono text-xs tracking-[0.15em] text-base-content/80 lg:block">00</span>
+					<span class="hidden shrink-0 font-sans text-sm tracking-normal text-base-content/80 lg:block">00</span>
 					<div>
-						<span class="mb-2 block font-mono text-xs tracking-[0.15em] text-secondary uppercase">Gratuito — Conversación inicial</span>
-						<p class="font-mono text-sm leading-relaxed text-base-content/70 max-w-2xl">
+						<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">Gratuito — Conversación inicial</span>
+						<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-2xl">
 							Sin costo. Sin compromiso. Sin presentación de ventas. Me contás cómo opera
 							tu negocio, qué procesos te frustran, qué te gustaría automatizar. Yo te
 							digo si tiene sentido o no.
@@ -35,10 +35,10 @@
 			</div>
 			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
 				<div class="flex items-start gap-8">
-					<span class="hidden shrink-0 font-mono text-xs tracking-[0.15em] text-base-content/80 lg:block">01</span>
+					<span class="hidden shrink-0 font-sans text-sm tracking-normal text-base-content/80 lg:block">01</span>
 					<div>
-						<span class="mb-2 block font-mono text-xs tracking-[0.15em] text-secondary uppercase">Análisis de operación</span>
-						<p class="font-mono text-sm leading-relaxed text-base-content/70 max-w-2xl">
+						<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">Análisis de operación</span>
+						<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-2xl">
 							Mapeo tus procesos actuales. Identifico tareas repetitivas, cuellos de 
 							botella, herramientas incomunicadas. Priorizo por impacto vs esfuerzo.
 						</p>
@@ -47,10 +47,10 @@
 			</div>
 			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
 				<div class="flex items-start gap-8">
-					<span class="hidden shrink-0 font-mono text-xs tracking-[0.15em] text-base-content/80 lg:block">02</span>
+					<span class="hidden shrink-0 font-sans text-sm tracking-normal text-base-content/80 lg:block">02</span>
 					<div>
-						<span class="mb-2 block font-mono text-xs tracking-[0.15em] text-secondary uppercase">Hoja de ruta</span>
-						<p class="font-mono text-sm leading-relaxed text-base-content/70 max-w-2xl">
+						<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">Hoja de ruta</span>
+						<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-2xl">
 							Te entrego un plan concreto: qué automatizar, con qué herramientas, en 
 							cuánto tiempo, cuánto cuesta. Sin tecnicismos. Sin PowerPoint. 
 							Un documento de una página.
@@ -67,7 +67,7 @@
 	<div class="max-w-5xl mx-auto px-4">
 		<div class="flex items-center gap-2.5 mb-16">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 // ¿NECESITAS CONSULTORÍA?</span>
+			<span class="vanchi-eyebrow">02 · ¿NECESITAS CONSULTORÍA?</span>
 		</div>
 
 		<div class="grid grid-cols-1 gap-px lg:grid-cols-2">
@@ -75,7 +75,7 @@
 				<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
 					Sí, si
 				</h2>
-				<ul class="space-y-3 font-mono text-sm text-base-content/70">
+				<ul class="space-y-3 font-sans text-sm text-base-content/70">
 					<li class="flex items-start gap-2">
 						<span class="text-base-content/40">→</span>
 						<span>No sabés qué procesos se pueden automatizar</span>
@@ -98,7 +98,7 @@
 				<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
 					No, si
 				</h2>
-				<ul class="space-y-3 font-mono text-sm text-base-content/70">
+				<ul class="space-y-3 font-sans text-sm text-base-content/70">
 					<li class="flex items-start gap-2">
 						<span class="text-base-content/40">→</span>
 						<span>Ya sabés exactamente qué necesitas</span>
@@ -122,7 +122,7 @@
 	<div class="max-w-5xl mx-auto px-4">
 		<div class="flex items-center gap-2.5 mb-16">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">03 // CASOS REALES</span>
+			<span class="vanchi-eyebrow">03 · CASOS REALES</span>
 		</div>
 
 		{#each projects as project (project.slug)}
@@ -132,18 +132,18 @@
 			>
 				<div class="flex items-start gap-8">
 					<div class="grow">
-						<span class="mb-3 block font-mono text-xs tracking-[0.15em] text-secondary">
-							{project.client.toUpperCase()}
+						<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">
+							{project.client}
 						</span>
 						<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
 							{project.name}
 						</h2>
-						<p class="font-mono text-sm leading-relaxed text-base-content/60">
+						<p class="font-sans text-sm leading-relaxed text-base-content/60">
 							{project.result}
 						</p>
 					</div>
 					<div class="hidden shrink-0 items-end lg:flex">
-						<span class="font-mono text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
+						<span class="font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
 					</div>
 				</div>
 			</a>

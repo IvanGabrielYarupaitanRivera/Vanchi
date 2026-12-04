@@ -13,8 +13,7 @@
 	const legalRuc = '20615874591';
 	const legalOwner = 'Ivan Yarupaitan Rivera';
 	const legalEmail = 'ivangyr321@gmail.com';
-	const legalAddress =
-		'Cal. Las Estrellas Nro. 153, Urb. Los Eucaliptos, Huancayo, Junín, Perú';
+	const legalAddress = 'Cal. Las Estrellas Nro. 153, Urb. Los Eucaliptos, Huancayo, Junín, Perú';
 	const responseWindow = 'hasta 15 días hábiles';
 
 	const group1 = [
@@ -98,7 +97,7 @@
 		<div class="py-24 lg:py-32">
 			<a
 				href={resolve('/(main)/politica-de-privacidad')}
-				class="inline-flex items-center gap-2 font-mono text-sm text-base-content/60 transition-colors hover:text-base-content"
+				class="inline-flex items-center gap-2 font-sans text-sm text-base-content/60 transition-colors hover:text-base-content"
 			>
 				<ArrowLeft size={14} />
 				Volver a Política de Privacidad
@@ -108,11 +107,13 @@
 				<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
 					Eliminación de <span class="italic">Datos de Usuario</span>
 				</h1>
-				<p class="mt-6 max-w-2xl font-mono text-sm leading-relaxed text-base-content/60">
+				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
 					Este procedimiento explica cómo solicitar la eliminación de datos personales tratados por
 					Vanchi en el marco de su servicio como agencia tecnológica.
 				</p>
-				<div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.15em] text-secondary uppercase">
+				<div
+					class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-sans text-sm tracking-normal text-secondary"
+				>
 					<span>{legalCompany}</span>
 					<span>RUC: {legalRuc}</span>
 					<span>v.{documentVersion}</span>
@@ -129,8 +130,8 @@
 		<div class="flex flex-col gap-px">
 			{#each group1 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -145,8 +146,8 @@
 		<div class="flex flex-col gap-px">
 			{#each group2 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -161,8 +162,8 @@
 		<div class="flex flex-col gap-px">
 			{#each group3 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -175,14 +176,38 @@
 	<!-- Footer links -->
 	<div class="mx-auto max-w-5xl border-t border-base-300 px-4 py-16">
 		<div class="flex flex-wrap justify-center gap-3">
-			<CommandAction level="ghost" label="Ver planes y precios" href={resolve('/(main)/precios')} icon={ArrowUpRight} />
-			<CommandAction level="ghost" label="Metodología GaaS" href={resolve('/(main)/metodologia')} icon={ArrowUpRight} />
-			<CommandAction level="ghost" label="Política de privacidad" href={resolve('/(main)/politica-de-privacidad')} icon={ArrowUpRight} />
-			<CommandAction level="ghost" label="Condiciones del servicio" href={resolve('/(main)/condiciones-del-servicio')} icon={ArrowUpRight} />
+			<CommandAction
+				level="ghost"
+				label="Ver planes y precios"
+				href={resolve('/(main)/precios')}
+				icon={ArrowUpRight}
+			/>
+			<CommandAction
+				level="ghost"
+				label="Metodología GaaS"
+				href={resolve('/(main)/metodologia')}
+				icon={ArrowUpRight}
+			/>
+			<CommandAction
+				level="ghost"
+				label="Política de privacidad"
+				href={resolve('/(main)/politica-de-privacidad')}
+				icon={ArrowUpRight}
+			/>
+			<CommandAction
+				level="ghost"
+				label="Condiciones del servicio"
+				href={resolve('/(main)/condiciones-del-servicio')}
+				icon={ArrowUpRight}
+			/>
 		</div>
-		<p class="mx-auto mt-8 max-w-2xl text-center font-mono text-xs leading-relaxed text-base-content/60">
-			Para iniciar una solicitud, escríbenos a <strong class="text-base-content">{legalEmail}</strong> con el asunto "Eliminación
-			de datos" y adjunta correo registrado + documento firmado para validar titularidad.
+		<p
+			class="mx-auto mt-8 max-w-2xl text-center font-sans text-sm leading-relaxed text-base-content/60"
+		>
+			Para iniciar una solicitud, escríbenos a <strong class="text-base-content"
+				>{legalEmail}</strong
+			> con el asunto "Eliminación de datos" y adjunta correo registrado + documento firmado para validar
+			titularidad.
 		</p>
 	</div>
 </main>

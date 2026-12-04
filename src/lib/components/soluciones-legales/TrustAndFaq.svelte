@@ -7,7 +7,7 @@
 <section class="relative z-10 w-full py-24">
 	<div class="mx-auto w-full max-w-6xl px-4">
 		<div class="mb-14 lg:w-2/3">
-			<span class="mb-2 block text-sm font-bold tracking-widest text-primary uppercase"
+			<span class="mb-2 block text-sm font-bold tracking-normal text-primary"
 				>Confianza para decidir</span
 			>
 			<h2 class="mb-6 text-4xl leading-tight font-bold lg:text-5xl">

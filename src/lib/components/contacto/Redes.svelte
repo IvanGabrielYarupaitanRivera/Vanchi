@@ -6,13 +6,13 @@
 		<div class="grid gap-16 lg:grid-cols-3 lg:gap-24">
 			<!-- Columna izquierda — Manifiesto (1/3) -->
 			<div class="lg:col-span-1">
-				<p class="mb-16 vanchi-eyebrow">03 // VERIFICACIÓN</p>
+				<p class="mb-16 vanchi-eyebrow">03 · VERIFICACIÓN</p>
 
 				<h2 class="mb-8 vanchi-display text-3xl font-normal lg:text-5xl">
 					Presencia<br />Digital
 				</h2>
 
-				<p class="mb-12 max-w-prose font-mono text-sm leading-relaxed text-base-content/60">
+				<p class="mb-12 max-w-prose font-sans text-sm leading-relaxed text-base-content/60">
 					Índice de repositorios activos, registros profesionales y bitácoras de producción de Ivan
 					Yarupaitan.
 				</p>
@@ -30,12 +30,12 @@
 					<div class="flex items-start justify-between gap-6">
 						<div>
 							<span
-								class="mb-4 block font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary"
 							>
-								SRC // 01
+								Fuente
 							</span>
-							<p class="mb-2 font-mono text-sm font-medium text-base-content">GitHub</p>
-							<p class="max-w-xs font-mono text-xs leading-relaxed text-base-content/60">
+							<p class="mb-2 font-sans text-sm font-medium text-base-content">GitHub</p>
+							<p class="max-w-xs font-sans text-sm leading-relaxed text-base-content/60">
 								Repositorios públicos, agentes autónomos, herramientas de código abierto.
 							</p>
 						</div>
@@ -63,12 +63,12 @@
 					<div class="flex items-start justify-between gap-6">
 						<div>
 							<span
-								class="mb-4 block font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary"
 							>
-								PRO // 02
+								Proyecto
 							</span>
-							<p class="mb-2 font-mono text-sm font-medium text-base-content">LinkedIn</p>
-							<p class="max-w-xs font-mono text-xs leading-relaxed text-base-content/60">
+							<p class="mb-2 font-sans text-sm font-medium text-base-content">LinkedIn</p>
+							<p class="max-w-xs font-sans text-sm leading-relaxed text-base-content/60">
 								Verificación de trayectoria profesional, red técnica y entidad jurídica.
 							</p>
 						</div>
@@ -97,11 +97,11 @@
 							class="group card flex justify-between border border-base-300 bg-base-200 px-4 py-3 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
 						>
 							<div class="flex items-center gap-3">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary"
 									>[03]</span
 								>
 								<span
-									class="font-mono text-xs text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
+									class="font-sans text-sm text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
 									>YouTube</span
 								>
 							</div>
@@ -114,11 +114,11 @@
 							class="group card flex justify-between border border-base-300 bg-base-200 px-4 py-3 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
 						>
 							<div class="flex items-center gap-3">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary"
 									>[04]</span
 								>
 								<span
-									class="font-mono text-xs text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
+									class="font-sans text-sm text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
 									>X</span
 								>
 							</div>
@@ -131,11 +131,11 @@
 							class="group card flex justify-between border border-base-300 bg-base-200 px-4 py-3 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
 						>
 							<div class="flex items-center gap-3">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary"
 									>[05]</span
 								>
 								<span
-									class="font-mono text-xs text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
+									class="font-sans text-sm text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
 									>Instagram</span
 								>
 							</div>
@@ -151,11 +151,11 @@
 							class="group card flex justify-between border border-base-300 bg-base-200 px-4 py-3 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
 						>
 							<div class="flex items-center gap-3">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary"
 									>[06]</span
 								>
 								<span
-									class="font-mono text-xs text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
+									class="font-sans text-sm text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
 									>TikTok</span
 								>
 							</div>
@@ -168,11 +168,11 @@
 							class="group card flex justify-between border border-base-300 bg-base-200 px-4 py-3 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content"
 						>
 							<div class="flex items-center gap-3">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary"
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary"
 									>[07]</span
 								>
 								<span
-									class="font-mono text-xs text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
+									class="font-sans text-sm text-base-content/70 transition-colors duration-100 group-hover:text-base-content"
 									>Facebook</span
 								>
 							</div>

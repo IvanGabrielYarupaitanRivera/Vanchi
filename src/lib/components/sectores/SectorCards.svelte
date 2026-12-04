@@ -36,7 +36,7 @@
 		<!-- Cabecera de archivo -->
 		<div class="flex items-center gap-2.5 pb-4 mb-16 vanchi-hairline border-b">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 // SECTORES</span>
+			<span class="vanchi-eyebrow">01 · SECTORES</span>
 		</div>
 
 		<!-- Matriz de datos — el fichero -->
@@ -51,13 +51,13 @@
 						<div class="grid gap-8 lg:grid-cols-3">
 							<!-- Metadata del sector -->
 							<div class="flex flex-col gap-6">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary">
-									EXPEDIENTE {sector.id} // {sector.label.toUpperCase()}
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary">
+									{sector.label}
 								</span>
 								<div class="flex items-center gap-2">
 									<span class="vanchi-agent-dot animate-pulse"></span>
 									<span
-										class="font-mono text-[10px] font-medium tracking-[0.2em] text-accent uppercase"
+										class="font-sans text-sm font-medium tracking-normal text-accent"
 									>
 										{sector.activeCount}
 									</span>
@@ -74,15 +74,15 @@
 								<h2 class="mb-4 vanchi-display text-3xl font-normal lg:text-5xl">
 									{sector.title}
 								</h2>
-								<p class="mb-8 max-w-lg font-mono text-sm leading-relaxed text-base-content/60">
+								<p class="mb-8 max-w-lg font-sans text-sm leading-relaxed text-base-content/60">
 									{sector.pain}
 								</p>
 
 								<!-- Sub-índice de intervenciones -->
 								<div class="space-y-3 border-t border-base-300 pt-4">
 									{#each sector.interventions as item (item.id)}
-										<div class="flex flex-wrap justify-between gap-x-6 gap-y-1 font-mono text-xs">
-											<span class="text-base-content/80">{item.id} // {item.name}</span>
+										<div class="flex flex-wrap justify-between gap-x-6 gap-y-1 font-sans text-sm">
+											<span class="text-base-content/80">{item.name}</span>
 											<span
 												class="text-base-content/50 transition-colors duration-100 group-hover:text-base-content/80"
 												>{item.client}</span
@@ -94,7 +94,7 @@
 
 							<!-- Flecha -->
 							<span
-								class="hidden font-mono text-lg text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100 lg:inline"
+								class="hidden font-sans text-lg text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100 lg:inline"
 							>
 								→
 							</span>
@@ -115,7 +115,7 @@
 								<div class="flex items-center gap-2">
 									<span class="vanchi-agent-dot animate-pulse"></span>
 									<span
-										class="font-mono text-[10px] font-medium tracking-[0.2em] text-accent uppercase"
+										class="font-sans text-sm font-medium tracking-normal text-accent"
 									>
 										{sector.activeCount}
 									</span>
@@ -126,20 +126,20 @@
 									{@render sectorIcon(sector.slug)}
 								</div>
 							</div>
-							<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary">
-								EXPEDIENTE {sector.id} // {sector.label.toUpperCase()}
+							<span class="font-sans text-sm font-medium tracking-normal text-secondary">
+								{sector.label}
 							</span>
 							<h2 class="mt-2 mb-3 vanchi-display text-3xl font-normal lg:text-5xl">
 								{sector.title}
 							</h2>
-							<p class="mb-6 font-mono text-sm leading-relaxed text-base-content/60">
+							<p class="mb-6 font-sans text-sm leading-relaxed text-base-content/60">
 								{sector.pain}
 							</p>
 							<!-- Sub-índice -->
 							<div class="space-y-2 border-t border-base-300 pt-3">
 								{#each sector.interventions as item (item.id)}
-									<div class="flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-xs">
-										<span class="text-base-content/80">{item.id} // {item.name}</span>
+									<div class="flex flex-wrap justify-between gap-x-4 gap-y-1 font-sans text-sm">
+										<span class="text-base-content/80">{item.name}</span>
 										<span
 											class="text-base-content/50 transition-colors duration-100 group-hover:text-base-content/80"
 											>{item.client}</span
@@ -148,7 +148,7 @@
 								{/each}
 							</div>
 							<span
-								class="mt-4 inline-block font-mono text-sm text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+								class="mt-4 inline-block font-sans text-sm text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
 							>
 								→
 							</span>
@@ -163,7 +163,7 @@
 								<div class="flex items-center gap-2">
 									<span class="vanchi-agent-dot animate-pulse"></span>
 									<span
-										class="font-mono text-[10px] font-medium tracking-[0.2em] text-accent uppercase"
+										class="font-sans text-sm font-medium tracking-normal text-accent"
 									>
 										{sector.activeCount}
 									</span>
@@ -174,19 +174,19 @@
 									{@render sectorIcon(sector.slug)}
 								</div>
 							</div>
-							<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary">
-								EXPEDIENTE {sector.id} // {sector.label.toUpperCase()}
+							<span class="font-sans text-sm font-medium tracking-normal text-secondary">
+								{sector.label}
 							</span>
 							<h2 class="mt-2 mb-3 vanchi-display text-3xl font-normal lg:text-5xl">
 								{sector.title}
 							</h2>
-							<p class="mb-6 font-mono text-sm leading-relaxed text-base-content/60">
+							<p class="mb-6 font-sans text-sm leading-relaxed text-base-content/60">
 								{sector.pain}
 							</p>
 							<div class="space-y-2 border-t border-base-300 pt-3">
 								{#each sector.interventions as item (item.id)}
-									<div class="flex flex-wrap justify-between gap-x-4 gap-y-1 font-mono text-xs">
-										<span class="text-base-content/80">{item.id} // {item.name}</span>
+									<div class="flex flex-wrap justify-between gap-x-4 gap-y-1 font-sans text-sm">
+										<span class="text-base-content/80">{item.name}</span>
 										<span
 											class="text-base-content/50 transition-colors duration-100 group-hover:text-base-content/80"
 											>{item.client}</span
@@ -195,7 +195,7 @@
 								{/each}
 							</div>
 							<span
-								class="mt-4 inline-block font-mono text-sm text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+								class="mt-4 inline-block font-sans text-sm text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
 							>
 								→
 							</span>

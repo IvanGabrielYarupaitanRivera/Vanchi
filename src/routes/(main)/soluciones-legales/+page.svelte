@@ -87,9 +87,7 @@
 	description="Moderniza tu estudio jurídico por fases: web profesional, automatización, sistema interno, IA y agentes. Empieza desde S/ 30/mes."
 	keywords="legal tech peru, software para abogados, automatizacion para estudios juridicos, ia para abogados, sistema para despacho legal, vanchi legal"
 	url={legalPageUrl}
-	breadcrumbs={[
-		{ name: 'Soluciones Legales', item: '/soluciones-legales' }
-	]}
+	breadcrumbs={[{ name: 'Soluciones Legales', item: '/soluciones-legales' }]}
 />
 
 <svelte:head>
@@ -105,7 +103,7 @@
 	title="Digitaliza tu despacho legal"
 	subtitle="Moderniza la gestión de tu estudio jurídico con agentes de IA. Automatización de expedientes, seguimiento de plazos y comunicación con clientes."
 	action_label="Conversemos"
-	action_onclick={() => goto(resolve("/(main)/contacto"))}
+	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />
 
 <PhaseBentoGrid />

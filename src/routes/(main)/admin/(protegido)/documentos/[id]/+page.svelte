@@ -10,7 +10,7 @@
 		ETIQUETAS,
 		type Categoria,
 		type Subcategoria,
-		type Etiqueta,
+		type Etiqueta
 	} from '$convex/entidades/documentosV2/literals';
 
 	let { data }: PageProps = $props();
@@ -62,7 +62,7 @@
 				subcategoria: (subcategoria || undefined) as Subcategoria | undefined,
 				contenido,
 				url: url || undefined,
-				etiquetas: etiquetasSeleccionadas as Etiqueta[],
+				etiquetas: etiquetasSeleccionadas as Etiqueta[]
 			});
 			goto(resolve('/(main)/admin/(protegido)/documentos'));
 		} catch (err) {
@@ -82,7 +82,7 @@
 		try {
 			await convex.mutation(api.entidades.documentosV2.mutations.eliminar, {
 				password,
-				id: data.id,
+				id: data.id
 			});
 			goto(resolve('/(main)/admin/(protegido)/documentos'));
 		} catch (err) {
@@ -99,14 +99,13 @@
 <div class="mx-auto max-w-3xl px-4 py-8">
 	<div class="mb-8 flex items-center justify-between">
 		<div>
-			<a href={resolve('/(main)/admin/(protegido)/documentos')} class="text-xs text-base-content/40 hover:text-base-content/60">&larr; Volver</a>
+			<a
+				href={resolve('/(main)/admin/(protegido)/documentos')}
+				class="text-sm text-base-content/40 hover:text-base-content/60">&larr; Volver</a
+			>
 			<h1 class="mt-2 text-2xl font-bold text-base-content">Editar documento</h1>
 		</div>
-		<button
-			onclick={handleDelete}
-			disabled={deleting}
-			class="btn btn-error btn-outline btn-sm"
-		>
+		<button onclick={handleDelete} disabled={deleting} class="btn btn-outline btn-sm btn-error">
 			{deleting ? 'Eliminando...' : 'Eliminar'}
 		</button>
 	</div>
@@ -114,18 +113,13 @@
 	<form onsubmit={handleSubmit} class="space-y-6">
 		<!-- Título -->
 		<label class="block">
-			<span class="mb-1 block text-xs font-bold text-base-content/60 uppercase">Título</span>
-			<input
-				type="text"
-				bind:value={titulo}
-				required
-				class="input w-full"
-			/>
+			<span class="mb-1 block text-sm font-bold text-base-content/60">Título</span>
+			<input type="text" bind:value={titulo} required class="input w-full" />
 		</label>
 
 		<!-- Categoría -->
 		<label class="block">
-			<span class="mb-1 block text-xs font-bold text-base-content/60 uppercase">Categoría</span>
+			<span class="mb-1 block text-sm font-bold text-base-content/60">Categoría</span>
 			<select bind:value={categoria} class="select w-full">
 				{#each categorias as cat (cat)}
 					<option value={cat}>{cat}</option>
@@ -135,7 +129,7 @@
 
 		<!-- Subcategoría -->
 		<label class="block">
-			<span class="mb-1 block text-xs font-bold text-base-content/60 uppercase">Subcategoría (opcional)</span>
+			<span class="mb-1 block text-sm font-bold text-base-content/60">Subcategoría (opcional)</span>
 			<select bind:value={subcategoria} class="select w-full">
 				<option value="">— Sin subcategoría —</option>
 				{#each subcategoriasList as sub (sub)}
@@ -146,24 +140,14 @@
 
 		<!-- Contenido -->
 		<label class="block">
-			<span class="mb-1 block text-xs font-bold text-base-content/60 uppercase">Contenido (Markdown)</span>
-			<textarea
-				bind:value={contenido}
-				required
-				rows="10"
-				class="textarea w-full"
-			></textarea>
+			<span class="mb-1 block text-sm font-bold text-base-content/60">Contenido (Markdown)</span>
+			<textarea bind:value={contenido} required rows="10" class="textarea w-full"></textarea>
 		</label>
 
 		<!-- URL -->
 		<label class="block">
-			<span class="mb-1 block text-xs font-bold text-base-content/60 uppercase">URL (opcional)</span>
-			<input
-				type="url"
-				bind:value={url}
-				placeholder="https://..."
-				class="input w-full"
-			/>
+			<span class="mb-1 block text-sm font-bold text-base-content/60">URL (opcional)</span>
+			<input type="url" bind:value={url} placeholder="https://..." class="input w-full" />
 		</label>
 
 		<!-- Etiquetas -->
@@ -174,7 +158,9 @@
 					<button
 						type="button"
 						onclick={() => toggleEtiqueta(etq)}
-						class="rounded-lg px-3 py-1 text-xs transition-all {etiquetasSeleccionadas.includes(etq) ? 'bg-primary text-base-100' : 'border border-white/10 bg-base-200/50 text-base-content/60 hover:border-primary/30'}"
+						class="rounded-lg px-3 py-1 text-sm transition-all {etiquetasSeleccionadas.includes(etq)
+							? 'bg-primary text-base-100'
+							: 'border border-white/10 bg-base-200/50 text-base-content/60 hover:border-primary/30'}"
 					>
 						{etq}
 					</button>
@@ -183,14 +169,10 @@
 		</fieldset>
 
 		{#if error}
-			<p class="text-xs font-semibold text-red-400">{error}</p>
+			<p class="text-sm font-semibold text-red-400">{error}</p>
 		{/if}
 
-		<button
-			type="submit"
-			disabled={saving}
-			class="btn btn-primary w-full"
-		>
+		<button type="submit" disabled={saving} class="btn w-full btn-primary">
 			{saving ? 'Guardando...' : 'Guardar cambios'}
 		</button>
 	</form>

@@ -12,25 +12,29 @@
 			slug: 'encap',
 			client: 'ENCAP',
 			name: 'Tutor AI para plataforma educativa',
-			result: 'Widget de chat con inteligencia artificial integrado en la plataforma ENCAP. 95 % de satisfacción en estudiantes. 80 % menos tiempo de respuesta a preguntas. El agente conoce cada curso y responde con el contexto específico de la materia.'
+			result:
+				'Widget de chat con inteligencia artificial integrado en la plataforma ENCAP. 95 % de satisfacción en estudiantes. 80 % menos tiempo de respuesta a preguntas. El agente conoce cada curso y responde con el contexto específico de la materia.'
 		},
 		{
 			slug: 'molaric',
 			client: 'Molaric',
 			name: 'Agente IA 24/7 para clínicas dentales vía WhatsApp',
-			result: 'Agente conversacional multi-tenant que agenda, reprograma y cancela citas mediante conversaciones naturales. Sincronización automática con Google Calendar. Recordatorios inteligentes con confirmación. Transcripción de voz para audios de WhatsApp.'
+			result:
+				'Agente conversacional multi-tenant que agenda, reprograma y cancela citas mediante conversaciones naturales. Sincronización automática con Google Calendar. Recordatorios inteligentes con confirmación. Transcripción de voz para audios de WhatsApp.'
 		},
 		{
 			slug: 'mediroosevelt',
 			client: 'MediRoosevelt',
 			name: 'Plataforma de recursos médicos + chatbot IA',
-			result: '1er puesto Expociencia 2025-II. Chatbot con acceso a información médica validada por la Escuela de Medicina Humana. Los estudiantes y docentes consultan recursos académicos en lenguaje natural.'
+			result:
+				'1er puesto Expociencia 2025-II. Chatbot con acceso a información médica validada por la Escuela de Medicina Humana. Los estudiantes y docentes consultan recursos académicos en lenguaje natural.'
 		},
 		{
 			slug: 'obstetraconecta',
 			client: 'Obstetra Conecta',
 			name: 'Plataforma de obstetricia + chatbot gestacional',
-			result: '2do puesto Expociencia 2025-II. Calculadora gestacional y chatbot obstétrico con IA. Recursos educativos para madres gestantes. Validación académica de todas las respuestas.'
+			result:
+				'2do puesto Expociencia 2025-II. Calculadora gestacional y chatbot obstétrico con IA. Recursos educativos para madres gestantes. Validación académica de todas las respuestas.'
 		}
 	] as const;
 
@@ -75,16 +79,28 @@
 	title="Tu equipo pierde horas en tareas que un agente podría hacer solo"
 	subtitle="No es un chatbot. Es un agente autónomo que recibe un objetivo, ejecuta las acciones necesarias y reporta resultados. Sin clics. Sin dashboards."
 	action_label="Implementar un agente"
-	action_onclick={() => goto(resolve("/(main)/contacto"))}
+	action_onclick={() => goto(resolve('/(main)/contacto'))}
 	action_secondary_label="Ver casos por sector"
-	action_secondary_onclick={() => goto(resolve("/(main)/sectores"))}
+	action_secondary_onclick={() => goto(resolve('/(main)/sectores'))}
 />
 
 <Body {projects} />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>

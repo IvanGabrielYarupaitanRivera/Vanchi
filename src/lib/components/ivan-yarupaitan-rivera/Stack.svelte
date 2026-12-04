@@ -32,7 +32,7 @@
 	<div class="max-w-5xl mx-auto px-4">
 		<div class="flex items-center gap-2.5 mb-16">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">03 // HERRAMIENTAS</span>
+			<span class="vanchi-eyebrow">03 · HERRAMIENTAS</span>
 		</div>
 
 		<div class="flex flex-wrap gap-2">
@@ -41,7 +41,7 @@
 					<div class="h-4 w-4 text-base-content/60">
 						<skill.icon size={16} />
 					</div>
-					<span class="font-mono text-xs text-base-content/80">{skill.name}</span>
+					<span class="font-sans text-sm text-base-content/80">{skill.name}</span>
 				</div>
 			{/each}
 		</div>

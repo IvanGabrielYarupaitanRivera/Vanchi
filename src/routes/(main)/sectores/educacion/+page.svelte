@@ -13,21 +13,24 @@
 			id: '001',
 			name: 'Tutor AI integrado en plataforma educativa',
 			client: 'ENCAP',
-			result: 'Agente conversacional 24/7. 95% satisfacción de estudiantes. 80% reducción en tiempo de respuesta. 70% más participación en la plataforma. Cliente real, en uso activo.'
+			result:
+				'Agente conversacional 24/7. 95% satisfacción de estudiantes. 80% reducción en tiempo de respuesta. 70% más participación en la plataforma. Cliente real, en uso activo.'
 		},
 		{
 			slug: 'colegio-educere',
 			id: '002',
 			name: 'Sitio web institucional + formularios de admisión',
 			client: 'Colegio Educere',
-			result: '50% incremento en consultas de admisión. 70% reducción en tasa de rebote. Sitio 100% disponible. Cliente real en Huancayo.'
+			result:
+				'50% incremento en consultas de admisión. 70% reducción en tasa de rebote. Sitio 100% disponible. Cliente real en Huancayo.'
 		},
 		{
 			slug: 'diapis',
 			id: '003',
 			name: 'Plataforma de preguntas interactivas con IA',
 			client: 'Diapis',
-			result: 'Generación de preguntas 5x más rápida. 90% reducción de tiempos muertos en clase. Identificación de áreas de mejora en tiempo real. Usado por estudiantes de la Univ. Roosevelt.'
+			result:
+				'Generación de preguntas 5x más rápida. 90% reducción de tiempos muertos en clase. Identificación de áreas de mejora en tiempo real. Usado por estudiantes de la Univ. Roosevelt.'
 		}
 	] as const;
 
@@ -78,14 +81,26 @@
 	title="Tus administrativos pasan más tiempo llenando planillas que ayudando alumnos"
 	subtitle="Cada hora que un administrativo invierte en papeleo es una hora que un alumno no recibe atención. Agentes que responden dudas 24/7, gestionan matrículas y liberan a tus docentes."
 	action_label="Ver casos"
-	action_onclick={() => goto(resolve("/(main)/proyectos"))}
+	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <Body {projects} />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>

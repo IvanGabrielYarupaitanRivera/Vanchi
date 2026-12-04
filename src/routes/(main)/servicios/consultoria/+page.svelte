@@ -12,13 +12,15 @@
 			slug: 'peralta-asociados',
 			client: 'Peralta Asociados',
 			name: 'Consultoría digital para estudio de abogados en Huancavelica',
-			result: 'Análisis completo de presencia digital. Implementación de sitio web profesional con Astro. Optimización SEO. Integración de Google My Business. 80 % de incremento en captación de clientes online.'
+			result:
+				'Análisis completo de presencia digital. Implementación de sitio web profesional con Astro. Optimización SEO. Integración de Google My Business. 80 % de incremento en captación de clientes online.'
 		},
 		{
 			slug: 'junin360',
 			client: 'Gobierno Regional de Junín',
 			name: 'Consultoría de automatización para gestión de informes',
-			result: 'Diagnóstico de procesos manuales en la gestión de informes de control. Identificación de cuellos de botella. Hoja de ruta para digitalización. Implementación de sistema completo con notificaciones automáticas.'
+			result:
+				'Diagnóstico de procesos manuales en la gestión de informes de control. Identificación de cuellos de botella. Hoja de ruta para digitalización. Implementación de sistema completo con notificaciones automáticas.'
 		}
 	] as const;
 
@@ -63,16 +65,28 @@
 	title="Sabes que necesitas automatizar. No sabes por donde empezar"
 	subtitle="Analizo tu operación actual, identifico los procesos que más tiempo consumen y te entrego una hoja de ruta concreta. Metodologia GaaS. Sin humo."
 	action_label="Agendar consulta gratuita"
-	action_onclick={() => goto(resolve("/(main)/contacto"))}
+	action_onclick={() => goto(resolve('/(main)/contacto'))}
 	action_secondary_label="Conocer GaaS"
-	action_secondary_onclick={() => goto(resolve("/(main)/metodologia"))}
+	action_secondary_onclick={() => goto(resolve('/(main)/metodologia'))}
 />
 
 <Body {projects} />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>

@@ -5,12 +5,13 @@
 	import { Plus, X } from '@lucide/svelte';
 	import { CATEGORIAS, SUBCATEGORIAS } from '$convex/entidades/documentosV2/literals';
 
-	let catFiltro = $state<typeof CATEGORIAS[number] | undefined>(undefined);
-	let subFiltro = $state<typeof SUBCATEGORIAS[number] | undefined>(undefined);
+	let catFiltro = $state<(typeof CATEGORIAS)[number] | undefined>(undefined);
+	let subFiltro = $state<(typeof SUBCATEGORIAS)[number] | undefined>(undefined);
 
-	const query = useQuery(api.entidades.documentosV2.queries.buscar,
-		() => ({ categoria: catFiltro, subcategoria: subFiltro })
-	);
+	const query = useQuery(api.entidades.documentosV2.queries.buscar, () => ({
+		categoria: catFiltro,
+		subcategoria: subFiltro
+	}));
 
 	const totalQuery = useQuery(api.entidades.documentosV2.queries.listar, {});
 
@@ -30,11 +31,11 @@
 	<!-- Header -->
 	<div class="mb-8 flex items-center justify-between">
 		<div>
-			<div class="flex items-center gap-2.5 mb-4">
+			<div class="mb-4 flex items-center gap-2.5">
 				<span class="vanchi-agent-dot animate-pulse"></span>
-				<span class="vanchi-eyebrow">ADMIN // DOCUMENTOS</span>
+				<span class="vanchi-eyebrow">ADMIN · DOCUMENTOS</span>
 			</div>
-			<p class="font-mono text-sm text-base-content/50">
+			<p class="font-sans text-sm text-base-content/50">
 				{totalQuery.data?.length ?? '...'} documentos
 				{#if hayFiltro}
 					— {query.data?.length ?? '...'} filtrados
@@ -43,7 +44,7 @@
 		</div>
 		<a
 			href={resolve('/(main)/admin/(protegido)/documentos/crear')}
-			class="btn min-h-0 h-9 border border-base-content bg-base-content px-3 font-mono text-xs font-bold uppercase tracking-wider text-base-100 duration-100 hover:bg-base-content/90"
+			class="btn h-9 min-h-0 border border-base-content bg-base-content px-3 font-sans text-sm font-bold tracking-normal text-base-100 duration-100 hover:bg-base-content/90"
 		>
 			<Plus class="h-3.5 w-3.5" />
 			Nuevo
@@ -53,18 +54,22 @@
 	<!-- Filtros -->
 	<div class="mb-8 flex flex-wrap items-end gap-4">
 		<div>
-			<span class="mb-1.5 block font-mono text-xs tracking-[0.12em] text-secondary uppercase">Categoría</span>
+			<span class="mb-1.5 block font-sans text-sm tracking-normal text-secondary">Categoría</span>
 			<div class="flex flex-wrap gap-1">
 				<button
 					onclick={() => (catFiltro = undefined)}
-					class="px-3 py-1.5 font-mono text-xs border duration-100 {catFiltro === undefined ? 'border-base-content text-base-content' : 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
+					class="border px-3 py-1.5 font-sans text-sm duration-100 {catFiltro === undefined
+						? 'border-base-content text-base-content'
+						: 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
 				>
 					Todas
 				</button>
 				{#each CATEGORIAS as cat (cat)}
 					<button
 						onclick={() => (catFiltro = cat)}
-						class="px-3 py-1.5 font-mono text-xs border duration-100 {catFiltro === cat ? 'border-base-content text-base-content' : 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
+						class="border px-3 py-1.5 font-sans text-sm duration-100 {catFiltro === cat
+							? 'border-base-content text-base-content'
+							: 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
 					>
 						{cat}
 					</button>
@@ -73,18 +78,23 @@
 		</div>
 
 		<div>
-			<span class="mb-1.5 block font-mono text-xs tracking-[0.12em] text-secondary uppercase">Subcategoría</span>
+			<span class="mb-1.5 block font-sans text-sm tracking-normal text-secondary">Subcategoría</span
+			>
 			<div class="flex flex-wrap gap-1">
 				<button
 					onclick={() => (subFiltro = undefined)}
-					class="px-3 py-1.5 font-mono text-xs border duration-100 {subFiltro === undefined ? 'border-base-content text-base-content' : 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
+					class="border px-3 py-1.5 font-sans text-sm duration-100 {subFiltro === undefined
+						? 'border-base-content text-base-content'
+						: 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
 				>
 					Todas
 				</button>
 				{#each SUBCATEGORIAS as sub (sub)}
 					<button
 						onclick={() => (subFiltro = sub)}
-						class="px-3 py-1.5 font-mono text-xs border duration-100 {subFiltro === sub ? 'border-base-content text-base-content' : 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
+						class="border px-3 py-1.5 font-sans text-sm duration-100 {subFiltro === sub
+							? 'border-base-content text-base-content'
+							: 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
 					>
 						{sub}
 					</button>
@@ -95,7 +105,7 @@
 		{#if hayFiltro}
 			<button
 				onclick={limpiar}
-				class="btn btn-ghost min-h-0 h-8 px-3 font-mono text-xs border border-base-300 text-base-content/50 duration-100 hover:bg-base-300 hover:text-base-content"
+				class="btn h-8 min-h-0 border border-base-300 px-3 font-sans text-sm text-base-content/50 btn-ghost duration-100 hover:bg-base-300 hover:text-base-content"
 			>
 				<X class="h-3 w-3" />
 				Limpiar
@@ -105,18 +115,18 @@
 
 	<!-- Lista -->
 	{#if query.isLoading}
-		<p class="font-mono text-sm text-base-content/40">Cargando documentos...</p>
+		<p class="font-sans text-sm text-base-content/40">Cargando documentos...</p>
 	{:else if query.error}
-		<p class="font-mono text-sm text-error">Error: {query.error.toString()}</p>
+		<p class="font-sans text-sm text-error">Error: {query.error.toString()}</p>
 	{:else if query.data.length === 0}
 		<div class="border border-base-300 bg-base-200 p-8">
-			<p class="font-mono text-sm text-base-content/50">
+			<p class="font-sans text-sm text-base-content/50">
 				{hayFiltro ? 'No hay documentos con esos filtros.' : 'No hay documentos.'}
 			</p>
 			{#if !hayFiltro}
 				<a
 					href={resolve('/(main)/admin/(protegido)/documentos/crear')}
-					class="btn btn-ghost mt-4 min-h-0 h-9 border border-base-300 px-3 font-mono text-xs font-bold uppercase tracking-wider text-base-content/80 duration-100 hover:bg-base-300 hover:text-base-content"
+					class="btn mt-4 h-9 min-h-0 border border-base-300 px-3 font-sans text-sm font-bold tracking-normal text-base-content/80 btn-ghost duration-100 hover:bg-base-300 hover:text-base-content"
 				>
 					Crear el primero
 				</a>
@@ -131,18 +141,18 @@
 				>
 					<div class="flex items-start justify-between gap-4">
 						<div class="min-w-0">
-							<h3 class="font-mono text-sm font-medium text-base-content truncate">
+							<h3 class="truncate font-sans text-sm font-medium text-base-content">
 								{doc.titulo}
 							</h3>
 							<div class="mt-2 flex flex-wrap items-center gap-3">
-								<span class="font-mono text-xs text-secondary">{doc.categoria}</span>
+								<span class="font-sans text-sm text-secondary">{doc.categoria}</span>
 								{#if doc.subcategoria}
-									<span class="font-mono text-xs text-base-content/40">/</span>
-									<span class="font-mono text-xs text-base-content/40">{doc.subcategoria}</span>
+									<span class="font-sans text-sm text-base-content/40">/</span>
+									<span class="font-sans text-sm text-base-content/40">{doc.subcategoria}</span>
 								{/if}
 							</div>
 						</div>
-						<div class="shrink-0 font-mono text-xs text-base-content/30">
+						<div class="shrink-0 font-sans text-sm text-base-content/30">
 							{new Date(doc._creationTime).toLocaleDateString('es-PE', {
 								year: 'numeric',
 								month: 'short',
@@ -153,7 +163,9 @@
 					{#if doc.etiquetas.length > 0}
 						<div class="mt-3 flex flex-wrap gap-2">
 							{#each doc.etiquetas as etiqueta (etiqueta)}
-								<span class="border border-base-300 px-2 py-0.5 font-mono text-[10px] text-base-content/40">
+								<span
+									class="border border-base-300 px-2 py-0.5 font-sans text-sm text-base-content/40"
+								>
 									{etiqueta}
 								</span>
 							{/each}

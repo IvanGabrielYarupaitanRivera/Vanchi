@@ -13,14 +13,16 @@
 			id: '001',
 			name: 'Sistema de gestión de informes de control',
 			client: 'Gobierno Regional de Junín',
-			result: '50% reducción en tiempo de gestión. Notificaciones automatizadas por WhatsApp y email. Generación de PDFs sin intervención manual. Desplegado en easypanel con n8n.'
+			result:
+				'50% reducción en tiempo de gestión. Notificaciones automatizadas por WhatsApp y email. Generación de PDFs sin intervención manual. Desplegado en easypanel con n8n.'
 		},
 		{
 			slug: 'peralta-asociados',
 			id: '002',
 			name: 'Sitio web profesional para estudio jurídico',
 			client: 'Peralta Asociados',
-			result: 'Presencia digital 100%. 80% incremento en captación de clientes. SEO optimizado. Primera experiencia profesional con cliente real en Huancavelica.'
+			result:
+				'Presencia digital 100%. 80% incremento en captación de clientes. SEO optimizado. Primera experiencia profesional con cliente real en Huancavelica.'
 		}
 	] as const;
 
@@ -71,14 +73,26 @@
 	title="Cuántos plazos procesales perdiste este mes"
 	subtitle="Un solo plazo vencido puede costar un caso entero. Agentes que leen, indexan y alertan automáticamente sobre cada folio, cada fecha, cada vencimiento."
 	action_label="Ver casos"
-	action_onclick={() => goto(resolve("/(main)/proyectos"))}
+	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <Body {projects} />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>

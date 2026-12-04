@@ -1,6 +1,6 @@
 <section class="w-full border-t vanchi-hairline py-40">
 	<div class="mx-auto max-w-5xl px-4">
-		<p class="mb-16 vanchi-eyebrow">02 // LIQUIDACIÓN</p>
+		<p class="mb-16 vanchi-eyebrow">02 · LIQUIDACIÓN</p>
 
 		<div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
 			<div>
@@ -18,10 +18,10 @@
 			<div
 				class="card border border-base-300 bg-base-200 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-10"
 			>
-				<p class="mb-8 font-mono text-xs font-medium tracking-[0.15em] text-secondary">
+				<p class="mb-8 font-sans text-sm font-medium tracking-normal text-secondary">
 					EJEMPLO · AGENTE DE CITAS
 				</p>
-				<ol class="space-y-6 font-mono text-sm">
+				<ol class="space-y-6 font-sans text-sm">
 					<li class="flex gap-4">
 						<span class="w-8 shrink-0 text-base-content/30 tabular-nums">01</span>
 						<span class="text-base-content/80">

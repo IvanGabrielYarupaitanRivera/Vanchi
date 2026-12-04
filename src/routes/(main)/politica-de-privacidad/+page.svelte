@@ -116,7 +116,7 @@
 		<div class="py-24 lg:py-32">
 			<a
 				href={resolve('/(main)/precios')}
-				class="inline-flex items-center gap-2 font-mono text-sm text-base-content/60 transition-colors hover:text-base-content"
+				class="inline-flex items-center gap-2 font-sans text-sm text-base-content/60 transition-colors hover:text-base-content"
 			>
 				<ArrowLeft size={14} />
 				Volver a Precios
@@ -126,12 +126,14 @@
 				<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
 					Política de <span class="italic">Privacidad</span>
 				</h1>
-				<p class="mt-6 max-w-2xl font-mono text-sm leading-relaxed text-base-content/60">
+				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
 					En Vanchi operamos como agencia tecnológica bajo el modelo Socio Tecnológico (GaaS). Esta
 					política explica cómo tratamos los datos personales con enfoque de transparencia y
 					responsabilidad.
 				</p>
-				<div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.15em] text-secondary uppercase">
+				<div
+					class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-sans text-sm tracking-normal text-secondary"
+				>
 					<span>{legalCompany}</span>
 					<span>RUC: {legalRuc}</span>
 					<span>v.{documentVersion}</span>
@@ -147,8 +149,8 @@
 		<div class="flex flex-col gap-px">
 			{#each group1 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -163,8 +165,8 @@
 		<div class="flex flex-col gap-px">
 			{#each group2 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -179,8 +181,8 @@
 		<div class="flex flex-col gap-px">
 			{#each group3 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}

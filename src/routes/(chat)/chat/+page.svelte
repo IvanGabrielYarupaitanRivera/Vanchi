@@ -3,7 +3,14 @@
 	import { api } from '$convex/_generated/api';
 	import { tick } from 'svelte';
 	import { browser } from '$app/environment';
-	import { renderMd, setMarkdown, setHtml, getLS, setLS, removeLS } from '$lib/components/chat/chat';
+	import {
+		renderMd,
+		setMarkdown,
+		setHtml,
+		getLS,
+		setLS,
+		removeLS
+	} from '$lib/components/chat/chat';
 	import ChatHeader from '$lib/components/chat/ChatHeader.svelte';
 	import ChatInput from '$lib/components/chat/ChatInput.svelte';
 	import ChatSuggestions from '$lib/components/chat/ChatSuggestions.svelte';
@@ -141,13 +148,17 @@
 
 <svelte:head>
 	<title>Chat con el agente IA — Vanchi</title>
-	<meta name="description" content="Hablá con el agente de IA. Sin demo armada, sin truco. Preguntale sobre proyectos reales, metodologia GaaS, precios o cualquier cosa. Probalo gratis." />
+	<meta
+		name="description"
+		content="Hablá con el agente de IA. Sin demo armada, sin truco. Preguntale sobre proyectos reales, metodologia GaaS, precios o cualquier cosa. Probalo gratis."
+	/>
 	<svelte:element this={'script'} type="application/ld+json">
 		{JSON.stringify({
 			'@context': 'https://schema.org',
 			'@type': 'WebApplication',
 			name: 'Chat con el agente IA de Vanchi',
-			description: 'Agente conversacional de IA que responde preguntas sobre proyectos reales, metodología GaaS, precios y automatización de procesos. Sin demo armada, sin respuestas prefabricadas.',
+			description:
+				'Agente conversacional de IA que responde preguntas sobre proyectos reales, metodología GaaS, precios y automatización de procesos. Sin demo armada, sin respuestas prefabricadas.',
 			url: 'https://www.vanchi.pro/chat',
 			applicationCategory: 'AIApplication',
 			operatingSystem: 'Web',
@@ -205,22 +216,34 @@
 		<div class="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6">
 			<div class="flex w-full max-w-lg flex-col items-center justify-center gap-6 py-8">
 				<ChatSuggestions onSelect={selectSuggestion} />
-				<ChatInput bind:input={input} disabled={isLoading || isTyping} onSend={send} onKeydown={handleKeydown} zeroState={true} />
+				<ChatInput
+					bind:input
+					disabled={isLoading || isTyping}
+					onSend={send}
+					onKeydown={handleKeydown}
+					zeroState={true}
+				/>
 			</div>
 		</div>
 		<div class="px-4 pb-3 sm:px-6 sm:pb-4">
-			<p class="text-center text-xs text-base-content/20">
-			Este agente puede cometer errores. Si necesitas informacion critica, verifica con Ivan directamente.
-		</p>
+			<p class="text-center text-sm text-base-content/20">
+				Este agente puede cometer errores. Si necesitas informacion critica, verifica con Ivan
+				directamente.
+			</p>
 		</div>
 	{:else}
-		<div bind:this={messagesContainer} class="min-h-0 flex-1 overflow-y-auto scroll-smooth px-6 py-4">
+		<div
+			bind:this={messagesContainer}
+			class="min-h-0 flex-1 overflow-y-auto scroll-smooth px-6 py-4"
+		>
 			<div class="flex flex-col gap-5">
 				{#each messages as msg, i (i)}
 					{#if msg.role === 'user'}
 						<div class="flex flex-col items-end">
-							<div class="border border-base-300 bg-base-200 px-4 py-2.5 max-w-[75%] sm:max-w-[65%]">
-								<p class="font-mono text-sm text-base-content">{msg.text}</p>
+							<div
+								class="max-w-[75%] border border-base-300 bg-base-200 px-4 py-2.5 sm:max-w-[65%]"
+							>
+								<p class="font-sans text-sm text-base-content">{msg.text}</p>
 							</div>
 						</div>
 					{:else}
@@ -240,9 +263,12 @@
 							<div class="prose prose-sm max-w-none border-l-2 border-base-300 pl-4 prose-invert">
 								<div use:setHtml={typingHtml}></div>
 								{#if cursorPhase === 'blink'}
-									<span class="inline-block h-[1.1em] w-0.5 animate-pulse bg-base-content align-text-bottom"></span>
+									<span
+										class="inline-block h-[1.1em] w-0.5 animate-pulse bg-base-content align-text-bottom"
+									></span>
 								{:else if cursorPhase === 'fadeout'}
-									<span class="inline-block h-[1.1em] w-0.5 bg-base-content align-text-bottom"></span>
+									<span class="inline-block h-[1.1em] w-0.5 bg-base-content align-text-bottom"
+									></span>
 								{/if}
 							</div>
 						</div>
@@ -257,7 +283,12 @@
 			</div>
 		</div>
 
-		<ChatInput bind:input={input} disabled={isLoading || isTyping} onSend={send} onKeydown={handleKeydown} />
+		<ChatInput
+			bind:input
+			disabled={isLoading || isTyping}
+			onSend={send}
+			onKeydown={handleKeydown}
+		/>
 	{/if}
 </div>
 
@@ -272,7 +303,15 @@
 	}
 
 	@keyframes dot-pulse {
-		0%, 80%, 100% { opacity: 0.2; transform: scale(0.6); }
-		40% { opacity: 1; transform: scale(1); }
+		0%,
+		80%,
+		100% {
+			opacity: 0.2;
+			transform: scale(0.6);
+		}
+		40% {
+			opacity: 1;
+			transform: scale(1);
+		}
 	}
 </style>

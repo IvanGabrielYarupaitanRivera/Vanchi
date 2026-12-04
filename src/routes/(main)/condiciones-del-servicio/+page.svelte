@@ -14,8 +14,7 @@
 	const legalRuc = '20615874591';
 	const legalOwner = 'Ivan Yarupaitan Rivera';
 	const legalEmail = 'ivangyr321@gmail.com';
-	const legalAddress =
-		'Cal. Las Estrellas Nro. 153, Urb. Los Eucaliptos, Huancayo, Junín, Perú';
+	const legalAddress = 'Cal. Las Estrellas Nro. 153, Urb. Los Eucaliptos, Huancayo, Junín, Perú';
 
 	const directQnA = [
 		{
@@ -181,7 +180,7 @@
 		<div class="py-24 lg:py-32">
 			<a
 				href={resolve('/(main)/precios')}
-				class="inline-flex items-center gap-2 font-mono text-sm text-base-content/60 transition-colors hover:text-base-content"
+				class="inline-flex items-center gap-2 font-sans text-sm text-base-content/60 transition-colors hover:text-base-content"
 			>
 				<ArrowLeft size={14} />
 				Volver a Precios
@@ -191,12 +190,14 @@
 				<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
 					Condiciones del <span class="italic">Servicio</span>
 				</h1>
-				<p class="mt-6 max-w-2xl font-mono text-sm leading-relaxed text-base-content/60">
+				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
 					Este documento define las reglas de colaboración comercial y técnica entre Vanchi y sus
 					clientes bajo el modelo de agencia tecnológica con servicio principal Socio Tecnológico
 					(GaaS).
 				</p>
-				<div class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-mono text-xs tracking-[0.15em] text-secondary uppercase">
+				<div
+					class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-sans text-sm tracking-normal text-secondary"
+				>
 					<span>{legalCompany}</span>
 					<span>RUC: {legalRuc}</span>
 					<span>v.{documentVersion}</span>
@@ -212,8 +213,8 @@
 		<div class="flex flex-col gap-px">
 			{#each sectionsGroup1 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -228,8 +229,8 @@
 		<div class="flex flex-col gap-px">
 			{#each sectionsGroup2 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -244,8 +245,8 @@
 		<div class="flex flex-col gap-px">
 			{#each sectionsGroup3 as section (section.title)}
 				<DataBlock level="compact">
-					<h2 class="vanchi-eyebrow mb-4">{section.title}</h2>
-					<div class="space-y-4 font-mono text-sm leading-relaxed text-base-content/80">
+					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
+					<div class="space-y-4 font-sans text-sm leading-relaxed text-base-content/80">
 						{#each section.content as paragraph (paragraph)}
 							<p>{paragraph}</p>
 						{/each}
@@ -257,18 +258,36 @@
 
 	<!-- Grupo 4: Preguntas Frecuentes -->
 	<SectionLayout variant="secondary" number="04" label="PREGUNTAS FRECUENTES">
-		<Dropdown
-			items={directQnA.map((item) => ({ title: item.question, content: item.answer }))}
-		/>
+		<Dropdown items={directQnA.map((item) => ({ title: item.question, content: item.answer }))} />
 	</SectionLayout>
 
 	<!-- Footer links -->
 	<div class="mx-auto max-w-5xl border-t border-base-300 px-4 py-16">
 		<div class="flex flex-wrap justify-center gap-3">
-			<CommandAction level="ghost" label="Ver planes y precios" href={resolve('/(main)/precios')} icon={ArrowUpRight} />
-			<CommandAction level="ghost" label="Metodología GaaS" href={resolve('/(main)/metodologia')} icon={ArrowUpRight} />
-			<CommandAction level="ghost" label="Política de privacidad" href={resolve('/(main)/politica-de-privacidad')} icon={ArrowUpRight} />
-			<CommandAction level="ghost" label="Eliminación de datos" href={resolve('/(main)/eliminacion-de-datos-de-usuario')} icon={ArrowUpRight} />
+			<CommandAction
+				level="ghost"
+				label="Ver planes y precios"
+				href={resolve('/(main)/precios')}
+				icon={ArrowUpRight}
+			/>
+			<CommandAction
+				level="ghost"
+				label="Metodología GaaS"
+				href={resolve('/(main)/metodologia')}
+				icon={ArrowUpRight}
+			/>
+			<CommandAction
+				level="ghost"
+				label="Política de privacidad"
+				href={resolve('/(main)/politica-de-privacidad')}
+				icon={ArrowUpRight}
+			/>
+			<CommandAction
+				level="ghost"
+				label="Eliminación de datos"
+				href={resolve('/(main)/eliminacion-de-datos-de-usuario')}
+				icon={ArrowUpRight}
+			/>
 		</div>
 	</div>
 </main>

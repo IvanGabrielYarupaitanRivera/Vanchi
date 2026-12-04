@@ -3,7 +3,7 @@
 		<div class="grid gap-6 lg:grid-cols-3">
 			<!-- Columna izquierda — 1/3 -->
 			<div class="lg:col-span-1">
-				<p class="mb-16 vanchi-eyebrow">02 // PROTOCOLO</p>
+				<p class="mb-16 vanchi-eyebrow">02 · PROTOCOLO</p>
 				<div class="flex items-start gap-3">
 					<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">
 						<span class="italic">Protocolo</span><br />
@@ -25,10 +25,10 @@
 							01
 						</span>
 						<div>
-							<p class="mb-2 font-mono text-xs font-medium tracking-[0.15em] text-secondary">
+							<p class="mb-2 font-sans text-sm font-medium tracking-normal text-secondary">
 								RESPUESTA RÁPIDA
 							</p>
-							<p class="max-w-sm font-mono text-sm leading-relaxed text-base-content/80">
+							<p class="max-w-sm font-sans text-sm leading-relaxed text-base-content/80">
 								Respondo en menos de 24 horas. Si es fin de semana, el lunes a primera hora.
 							</p>
 						</div>
@@ -41,10 +41,10 @@
 					<div
 						class="card col-span-3 border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
 					>
-						<span class="mb-4 block font-mono text-xs font-medium tracking-[0.15em] text-secondary">
+						<span class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary">
 							[02]
 						</span>
-						<p class="font-mono text-sm leading-relaxed text-base-content/80">
+						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							Preguntas concretas, cero pitches genéricos. Diagnóstico del problema antes de hablar
 							de soluciones.
 						</p>
@@ -54,10 +54,10 @@
 					<div
 						class="card col-span-2 border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
 					>
-						<span class="mb-4 block font-mono text-xs font-medium tracking-[0.15em] text-secondary">
+						<span class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary">
 							[03]
 						</span>
-						<p class="font-mono text-sm leading-relaxed text-base-content/80">
+						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							Videollamada de validación. Sin presión, sin compromiso.
 						</p>
 					</div>

@@ -8,24 +8,24 @@
 </svelte:head>
 
 <div class="min-h-screen bg-base-100">
-	<div class="max-w-5xl mx-auto px-4 py-8">
-		<div class="flex items-center gap-2.5 mb-4">
+	<div class="mx-auto max-w-5xl px-4 py-8">
+		<div class="mb-4 flex items-center gap-2.5">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">DEV // SYSTEM STATUS</span>
+			<span class="vanchi-eyebrow">DEV · SYSTEM STATUS</span>
 		</div>
-		<p class="text-sm text-base-content/40 font-sans mb-12">
+		<p class="mb-12 font-sans text-sm text-base-content/40">
 			Componente SystemStatus.svelte importado. 3 estados.
 		</p>
 	</div>
 
 	<section class="border-t border-base-300">
-		<div class="max-w-5xl mx-auto px-4 py-8">
+		<div class="mx-auto max-w-5xl px-4 py-8">
 			<div class="flex flex-col gap-4">
 				<SystemStatus status="active" label="SYSTEM // ONLINE" />
 				<SystemStatus status="idle" label="SYSTEM // IDLE" />
 				<SystemStatus status="error" label="SYSTEM // ERROR" />
-				<span class="vanchi-eyebrow mt-4">Solo dot (sin label)</span>
-				<div class="flex gap-4 mt-2">
+				<span class="mt-4 vanchi-eyebrow">Solo dot (sin label)</span>
+				<div class="mt-2 flex gap-4">
 					<SystemStatus status="active" />
 					<SystemStatus status="idle" />
 					<SystemStatus status="error" />

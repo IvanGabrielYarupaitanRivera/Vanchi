@@ -28,7 +28,7 @@
 	<div class="max-w-5xl mx-auto px-4">
 		<div class="flex items-center gap-2.5 mb-16">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 // SERVICIOS</span>
+			<span class="vanchi-eyebrow">01 · SERVICIOS</span>
 		</div>
 
 		<div class="flex flex-col gap-px">
@@ -41,19 +41,19 @@
 					>
 						<div class="flex items-start gap-8">
 							<div class="grow">
-								<span class="mb-4 block font-mono text-xs font-medium tracking-[0.15em] text-secondary">
-									{service.id} // {service.title.toUpperCase()}
+								<span class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary">
+									{service.title}
 								</span>
 								<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
 									{service.title}
 								</h2>
-								<p class="mb-4 max-w-xl font-mono text-sm leading-relaxed text-base-content/80">
+								<p class="mb-4 max-w-xl font-sans text-sm leading-relaxed text-base-content/80">
 									<span class="text-base-content">{service.pain}</span>
 								</p>
-								<p class="max-w-xl font-mono text-sm leading-relaxed text-base-content/60">
+								<p class="max-w-xl font-sans text-sm leading-relaxed text-base-content/60">
 									{service.desc}
 								</p>
-								<p class="mt-4 font-mono text-xs text-secondary">
+								<p class="mt-4 font-sans text-sm text-secondary">
 									{#if i === 0 && service.slug === 'agentes-ia'}
 										Caso real: ENCAP <Sparkles class="inline h-3 w-3 text-accent/60" aria-hidden="true" /> — Tutor AI 24/7 con 95% de satisfaccion.
 									{:else}
@@ -66,7 +66,7 @@
 								<div class="h-16 w-16 text-base-content/10 transition-colors duration-100 group-hover:text-base-content/20">
 									{@render serviceIcon(service.slug)}
 								</div>
-								<span class="font-mono text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
+								<span class="font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
 							</div>
 						</div>
 					</a>
@@ -82,8 +82,8 @@
 							class="card bg-base-200 border border-base-300 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-8"
 						>
 							<div class="flex items-start justify-between gap-4 mb-6">
-								<span class="font-mono text-xs font-medium tracking-[0.15em] text-secondary">
-									{service.id} // {service.title.toUpperCase()}
+								<span class="font-sans text-sm font-medium tracking-normal text-secondary">
+									{service.title}
 								</span>
 								<div class="h-5 w-5 text-base-content/25 transition-colors duration-100 group-hover:text-base-content/45">
 									{@render serviceIcon(service.slug)}
@@ -93,15 +93,15 @@
 							<h2 class="vanchi-display mb-3 text-3xl font-normal lg:text-5xl">
 								{service.title}
 							</h2>
-							<p class="mb-3 font-mono text-sm leading-relaxed text-base-content/80">
+							<p class="mb-3 font-sans text-sm leading-relaxed text-base-content/80">
 								<span class="text-base-content">{service.pain}</span>
 							</p>
-							<p class="mb-4 font-mono text-sm leading-relaxed text-base-content/60">
+							<p class="mb-4 font-sans text-sm leading-relaxed text-base-content/60">
 								{service.desc}
 							</p>
-							<p class="font-mono text-xs text-secondary">{service.proof}</p>
+							<p class="font-sans text-sm text-secondary">{service.proof}</p>
 
-							<span class="mt-4 inline-block font-mono text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
+							<span class="mt-4 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
 						</a>
 					{/if}
 				{/each}

@@ -2,7 +2,7 @@
 	/**
 	 * @component SystemStatus.svelte
 	 * @description Indicador de estado del sistema usando DaisyUI status component.
-	 * Unico componente autorizado para usar status-accent (phosphor green).
+	 * Unico componente autorizado para usar status-accent (matcha).
 	 *
 	 * S6 Design:
 	 * - Active/error: text-base-content (alto contraste)
@@ -21,10 +21,7 @@
 		label?: string;
 	}
 
-	let {
-		status = 'active' as SystemStatusValue,
-		label
-	}: SystemStatusProps = $props();
+	let { status = 'active' as SystemStatusValue, label }: SystemStatusProps = $props();
 
 	const dotClass = $derived(
 		status === 'active'
@@ -34,13 +31,11 @@
 				: 'status-secondary'
 	);
 
-	const textClass = $derived(
-		status === 'idle' ? 'text-secondary' : 'text-base-content'
-	);
+	const textClass = $derived(status === 'idle' ? 'text-secondary' : 'text-base-content');
 </script>
 
 {#if label}
-	<span class="inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase {textClass}">
+	<span class="inline-flex items-center gap-2 font-sans text-sm tracking-normal {textClass}">
 		<span class="status {dotClass}"></span>
 		{label}
 	</span>

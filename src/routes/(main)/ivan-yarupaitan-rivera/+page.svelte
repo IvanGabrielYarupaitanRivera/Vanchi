@@ -10,8 +10,18 @@
 	import PageFooter from '$lib/components/ivan-yarupaitan-rivera/Footer.svelte';
 
 	const skills = [
-		'SvelteKit', 'TypeScript', 'Tailwind CSS', 'DaisyUI', 'Convex',
-		'Supabase', 'Bun', 'Astro', 'Gemini AI', 'n8n', 'Vercel', 'Netlify'
+		'SvelteKit',
+		'TypeScript',
+		'Tailwind CSS',
+		'DaisyUI',
+		'Convex',
+		'Supabase',
+		'Bun',
+		'Astro',
+		'Gemini AI',
+		'n8n',
+		'Vercel',
+		'Netlify'
 	];
 
 	const structuredData = {
@@ -45,16 +55,16 @@
 				description:
 					'Ingeniero de Sistemas y Computacion especializado en SvelteKit, TypeScript e integracion de inteligencia artificial.',
 				jobTitle: 'Ingeniero de Sistemas y Computacion',
-			alumniOf: [
-				{
-					'@type': 'CollegeOrUniversity',
-					name: 'Universidad Peruana Los Andes'
-				},
-				{
-					'@type': 'CollegeOrUniversity',
-					name: 'Universidad Continental'
-				}
-			],
+				alumniOf: [
+					{
+						'@type': 'CollegeOrUniversity',
+						name: 'Universidad Peruana Los Andes'
+					},
+					{
+						'@type': 'CollegeOrUniversity',
+						name: 'Universidad Continental'
+					}
+				],
 				knowsLanguage: ['es', 'en'],
 				nationality: {
 					'@type': 'Country',
@@ -95,12 +105,13 @@
 	title="Ivan Gabriel Yarupaitan Rivera"
 	subtitle="Ingeniero de Sistemas y Computacion, desde Peru. Especializado en construir productos digitales que unen ingenieria robusta, inteligencia artificial y diseno editorial."
 	action_label="LinkedIn"
-	action_onclick={() => window.open('https://www.linkedin.com/in/ivan-yarupaitan-rivera/', '_blank')}
+	action_onclick={() =>
+		window.open('https://www.linkedin.com/in/ivan-yarupaitan-rivera/', '_blank')}
 	action_secondary_label="Proyectos"
 	action_secondary_onclick={() => goto(resolve('/(main)/proyectos'))}
 	image={ivan}
 	image_alt="Ivan Gabriel Yarupaitan Rivera"
-	image_caption="Ivan Yarupaitan // Huancayo, Peru"
+	image_caption="Ivan Yarupaitan, Huancayo, Perú"
 />
 <Story />
 <Stack />

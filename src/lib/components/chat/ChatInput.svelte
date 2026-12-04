@@ -49,7 +49,7 @@
 		></textarea>
 		{#if input.trim().length > 0}
 			<button
-				class="btn absolute right-2 bottom-2 h-8 min-h-0 w-8 border border-base-content bg-base-content p-0 font-mono text-xs text-base-100 duration-100 hover:bg-base-content/90"
+				class="btn absolute right-2 bottom-2 h-8 min-h-0 w-8 border border-base-content bg-base-content p-0 font-sans text-sm text-base-100 duration-100 hover:bg-base-content/90"
 				onclick={onSend}
 				{disabled}
 				aria-label="Enviar"
@@ -59,7 +59,7 @@
 		{/if}
 	</div>
 	<div class="mt-2 flex items-center justify-end gap-2">
-		<p class="text-xs text-base-content/25 max-sm:hidden">
+		<p class="text-sm text-base-content/25 max-sm:hidden">
 			{isMobile ? 'Toque el boton para enviar' : 'Enter para enviar · Shift+Enter para salto de linea'}
 		</p>
 	</div>

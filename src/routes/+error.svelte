@@ -21,12 +21,12 @@
 	<article class="max-w-3xl text-center text-base-content">
 		<div class="px-4">
 			<!-- Badge: código de error via SystemStatus -->
-			<div class="vanchi-container mb-12 inline-flex items-center gap-2 rounded px-3 py-1.5">
+			<div class="mb-12 inline-flex items-center gap-2 rounded vanchi-container px-3 py-1.5">
 				<SystemStatus status="error" label="Error {errorCode}" />
 			</div>
 
 			<!-- H1: mensaje principal -->
-			<h1 class="vanchi-display mb-8 text-5xl lg:text-7xl">
+			<h1 class="mb-8 vanchi-display text-5xl lg:text-7xl">
 				{#if isNotFound}
 					Página<br />
 					<span class="italic">no encontrada</span>
@@ -37,7 +37,7 @@
 			</h1>
 
 			<!-- Descripción -->
-			<p class="vanchi-reading mx-auto mb-12 px-4 text-sm lg:text-base">
+			<p class="mx-auto mb-12 vanchi-reading px-4 text-sm lg:text-base">
 				{#if isNotFound}
 					La página que buscas no existe o ha sido movida. Verifica la URL o regresa al inicio para
 					explorar el portafolio.

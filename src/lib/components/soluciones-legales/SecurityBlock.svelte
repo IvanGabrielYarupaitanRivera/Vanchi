@@ -38,7 +38,7 @@
 		<!-- Content -->
 		<div class="flex-1">
 			<div class="mb-8">
-				<span class="mb-2 block text-sm font-bold tracking-widest text-primary uppercase"
+				<span class="mb-2 block text-sm font-bold tracking-normal text-primary"
 					>Seguridad</span
 				>
 				<h3 class="mb-4 text-3xl leading-tight font-bold lg:text-4xl">
@@ -61,7 +61,7 @@
 					>
 						<Icon class="mb-3 text-primary" size={20} />
 						<p class="text-sm font-semibold text-base-content">{feature.label}</p>
-						<p class="mt-1 text-xs leading-relaxed text-base-content/55">{feature.desc}</p>
+						<p class="mt-1 text-sm leading-relaxed text-base-content/55">{feature.desc}</p>
 					</div>
 				{/each}
 			</div>

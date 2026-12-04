@@ -78,7 +78,7 @@
 	<div class="mx-auto w-full max-w-6xl px-4">
 		<!-- Introducción a la flexibilidad -->
 		<div class="mb-16 md:w-2/3">
-			<span class="mb-2 block text-sm font-bold tracking-widest text-primary uppercase"
+			<span class="mb-2 block text-sm font-bold tracking-normal text-primary"
 				>Tu Evolución a Medida</span
 			>
 			<h2 class="mb-6 text-4xl leading-tight font-bold md:text-5xl">
@@ -137,7 +137,7 @@
 
 						<!-- Core module abstract -->
 						<div class="rounded-2xl border border-white/5 bg-base-200/50 p-6 backdrop-blur-sm">
-							<h4 class="mb-2 text-xs font-bold tracking-widest text-primary uppercase">
+							<h4 class="mb-2 text-sm font-bold tracking-normal text-primary">
 								Módulo Base
 							</h4>
 							<p class="text-sm leading-relaxed text-base-content/80">

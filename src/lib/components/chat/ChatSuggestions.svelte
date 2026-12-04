@@ -22,10 +22,10 @@
 		quieras: no es una demo armada con respuestas prefabricadas.
 	</p>
 	<div class="mt-8 space-y-2">
-		<p class="text-xs tracking-wider text-base-content/30 uppercase">Preguntale al agente</p>
+		<p class="text-sm tracking-normal text-base-content/30">Preguntale al agente</p>
 		{#each suggestions as s (s)}
 			<button
-				class="block w-full cursor-pointer border-b border-base-300 py-2 text-left font-mono text-sm text-base-content/70 transition-colors duration-100 hover:text-base-content"
+				class="block w-full cursor-pointer border-b border-base-300 py-2 text-left font-sans text-sm text-base-content/70 transition-colors duration-100 hover:text-base-content"
 				onclick={() => onSelect(s)}
 			>
 				{s}

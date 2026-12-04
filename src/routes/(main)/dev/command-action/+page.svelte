@@ -9,38 +9,43 @@
 </svelte:head>
 
 <div class="min-h-screen bg-base-100">
-	<div class="max-w-5xl mx-auto px-4 py-8">
-		<div class="flex items-center gap-2.5 mb-4">
+	<div class="mx-auto max-w-5xl px-4 py-8">
+		<div class="mb-4 flex items-center gap-2.5">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">DEV // COMMAND ACTION</span>
+			<span class="vanchi-eyebrow">DEV · COMMAND ACTION</span>
 		</div>
-		<p class="text-sm text-base-content/40 font-sans mb-12">
+		<p class="mb-12 font-sans text-sm text-base-content/40">
 			Componente CommandAction.svelte importado. 4 niveles x 2 tamaños.
 		</p>
 	</div>
 
 	<!-- NIVELES — size md -->
 	<section class="border-t border-base-300">
-		<div class="max-w-5xl mx-auto px-4 py-8">
+		<div class="mx-auto max-w-5xl px-4 py-8">
 			<span class="vanchi-eyebrow">size md (default)</span>
 			<div class="mt-6 flex flex-col gap-4">
 				<div class="flex flex-wrap items-center gap-4">
-					<span class="w-28 font-mono text-xs text-base-content/40 uppercase">Primary</span>
+					<span class="w-28 font-sans text-sm text-base-content/40">Primary</span>
 					<CommandAction level="primary" label="ACCION" onclick={() => {}} />
 					<CommandAction level="primary" label="ACCION" icon={ArrowUpRight} onclick={() => {}} />
 				</div>
 				<div class="flex flex-wrap items-center gap-4">
-					<span class="w-28 font-mono text-xs text-base-content/40 uppercase">Outline</span>
+					<span class="w-28 font-sans text-sm text-base-content/40">Outline</span>
 					<CommandAction level="outline-primary" label="ACCION" onclick={() => {}} />
-					<CommandAction level="outline-primary" label="ACCION" icon={ArrowUpRight} onclick={() => {}} />
+					<CommandAction
+						level="outline-primary"
+						label="ACCION"
+						icon={ArrowUpRight}
+						onclick={() => {}}
+					/>
 				</div>
 				<div class="flex flex-wrap items-center gap-4">
-					<span class="w-28 font-mono text-xs text-base-content/40 uppercase">Ghost</span>
+					<span class="w-28 font-sans text-sm text-base-content/40">Ghost</span>
 					<CommandAction level="ghost" label="ACCION" onclick={() => {}} />
 					<CommandAction level="ghost" label="ACCION" icon={ArrowUpRight} onclick={() => {}} />
 				</div>
 				<div class="flex flex-wrap items-center gap-4">
-					<span class="w-28 font-mono text-xs text-base-content/40 uppercase">Secondary</span>
+					<span class="w-28 font-sans text-sm text-base-content/40">Secondary</span>
 					<CommandAction level="secondary" label="ACCION" onclick={() => {}} />
 					<CommandAction level="secondary" label="ACCION" icon={Send} onclick={() => {}} />
 				</div>
@@ -50,18 +55,30 @@
 
 	<!-- NIVELES — size sm -->
 	<section class="border-t border-base-300">
-		<div class="max-w-5xl mx-auto px-4 py-8">
+		<div class="mx-auto max-w-5xl px-4 py-8">
 			<span class="vanchi-eyebrow">size sm (header toolbar)</span>
 			<div class="mt-6 flex flex-col gap-4">
 				<div class="flex flex-wrap items-center gap-4">
-					<span class="w-28 font-mono text-xs text-base-content/40 uppercase">Primary sm</span>
+					<span class="w-28 font-sans text-sm text-base-content/40">Primary sm</span>
 					<CommandAction size="sm" level="primary" label="ACCION" onclick={() => {}} />
-					<CommandAction size="sm" level="primary" label="ACCION" icon={ArrowUpRight} onclick={() => {}} />
+					<CommandAction
+						size="sm"
+						level="primary"
+						label="ACCION"
+						icon={ArrowUpRight}
+						onclick={() => {}}
+					/>
 				</div>
 				<div class="flex flex-wrap items-center gap-4">
-					<span class="w-28 font-mono text-xs text-base-content/40 uppercase">Ghost sm</span>
+					<span class="w-28 font-sans text-sm text-base-content/40">Ghost sm</span>
 					<CommandAction size="sm" level="ghost" label="ACCION" onclick={() => {}} />
-					<CommandAction size="sm" level="ghost" label="ACCION" icon={ArrowUpRight} onclick={() => {}} />
+					<CommandAction
+						size="sm"
+						level="ghost"
+						label="ACCION"
+						icon={ArrowUpRight}
+						onclick={() => {}}
+					/>
 				</div>
 			</div>
 		</div>
@@ -69,11 +86,21 @@
 
 	<!-- LINK externo -->
 	<section class="border-t border-base-300">
-		<div class="max-w-5xl mx-auto px-4 py-8">
+		<div class="mx-auto max-w-5xl px-4 py-8">
 			<span class="vanchi-eyebrow">link externo (auto-detecta target=_blank)</span>
 			<div class="mt-6 flex flex-wrap gap-4">
-				<CommandAction level="primary" label="WhatsApp" icon={Send} href="https://api.whatsapp.com/send/?phone=51985942670" />
-				<CommandAction level="ghost" label="WhatsApp" icon={Send} href="https://api.whatsapp.com/send/?phone=51985942670" />
+				<CommandAction
+					level="primary"
+					label="WhatsApp"
+					icon={Send}
+					href="https://api.whatsapp.com/send/?phone=51985942670"
+				/>
+				<CommandAction
+					level="ghost"
+					label="WhatsApp"
+					icon={Send}
+					href="https://api.whatsapp.com/send/?phone=51985942670"
+				/>
 			</div>
 		</div>
 	</section>

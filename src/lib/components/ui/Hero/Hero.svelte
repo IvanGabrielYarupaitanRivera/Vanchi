@@ -4,13 +4,12 @@
 	 * @description Encabezado de expediente con 4 niveles de profundidad.
 	 *
 	 * Niveles:
-	 * - primary: Home, con SystemStatus, 2 CTAs, fondo con imagen + overlay
-	 * - secondary: Secciones, 2 CTAs, sin SystemStatus
+	 * - primary: Home, 2 CTAs, fondo con imagen + overlay
+	 * - secondary: Secciones, 2 CTAs
 	 * - profile: Pagina personal, con foto a la derecha, 2 CTAs
 	 * - tertiary: Sub-paginas minimalistas
 	 */
 
-	import SystemStatus from '../SystemStatus/SystemStatus.svelte';
 	import CommandAction from '../CommandAction/CommandAction.svelte';
 	import type { Snippet } from 'svelte';
 
@@ -25,7 +24,6 @@
 		action_onclick?: () => void;
 		action_secondary_label?: string;
 		action_secondary_onclick?: () => void;
-		status_active?: boolean;
 		image?: string;
 		image_alt?: string;
 		image_caption?: string;
@@ -42,7 +40,6 @@
 		action_onclick,
 		action_secondary_label,
 		action_secondary_onclick,
-		status_active = false,
 		image,
 		image_alt,
 		image_caption,
@@ -64,7 +61,7 @@
 </script>
 
 <header
-	class="relative w-full border-b border-base-300 bg-base-100 font-mono text-base-content selection:bg-accent selection:text-base-100 {level ===
+	class="relative w-full border-b border-base-300 bg-base-100 font-sans text-base-content selection:bg-accent selection:text-base-100 {level ===
 		'primary' && hero_bg_image
 		? 'min-h-dvh'
 		: ''}"
@@ -102,7 +99,6 @@
 		<div
 			class="relative z-10 mx-auto flex min-h-dvh max-w-5xl flex-col items-center justify-center gap-10 px-6 text-center md:px-12"
 		>
-			<SystemStatus status={status_active ? 'active' : 'idle'} label="SYSTEM // ONLINE" />
 			<h1 class="max-w-5xl vanchi-display text-4xl text-base-content lg:text-8xl">
 				{segments.before}<span class="font-serif text-base-content italic">{segments.match}</span
 				>{segments.after}
@@ -244,7 +240,7 @@
 						/>
 					</div>
 					{#if image_caption}
-						<p class="mt-2 font-mono text-xs text-secondary">{image_caption}</p>
+						<p class="mt-2 font-sans text-sm text-secondary">{image_caption}</p>
 					{/if}
 				</div>
 			</div>
@@ -253,13 +249,11 @@
 		<div
 			class="mx-auto flex w-full max-w-5xl flex-col gap-4 border-x border-base-300 bg-base-100 px-6 py-8 sm:flex-row sm:items-center sm:justify-between md:px-12 lg:py-12"
 		>
-			<h1
-				class="font-mono text-sm font-bold tracking-widest text-base-content uppercase lg:text-base"
-			>
+			<h1 class="font-sans text-sm font-bold tracking-normal text-base-content lg:text-base">
 				// {title}
 			</h1>
 			{#if subtitle}
-				<span class="font-mono text-xs tracking-wider text-base-content/50 uppercase sm:text-right"
+				<span class="font-sans text-sm tracking-normal text-base-content/50 sm:text-right"
 					>{subtitle}</span
 				>
 			{/if}

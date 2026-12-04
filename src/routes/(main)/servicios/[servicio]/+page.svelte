@@ -25,7 +25,7 @@
 	<div class="mx-auto w-full max-w-5xl px-4">
 		<div class="mb-10 flex items-center gap-2.5">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">SERVICIOS · {label.toUpperCase()}</span>
+			<span class="vanchi-eyebrow">SERVICIOS · {label}</span>
 		</div>
 		<h1 class="mb-10 vanchi-display text-5xl leading-[1.05] font-normal lg:text-7xl">
 			{label}<br />
@@ -33,8 +33,8 @@
 			para tu empresa
 		</h1>
 		<p class="max-w-xl text-base leading-relaxed text-base-content/70 lg:text-lg">
-			Implementación de {label.toLowerCase()} con metodología GaaS. Orientado a resultados
-			concretos para empresas en Huancayo, Junín y Perú.
+			Implementación de {label.toLowerCase()} con metodología GaaS. Orientado a resultados concretos
+			para empresas en Huancayo, Junín y Perú.
 		</p>
 	</div>
 </section>

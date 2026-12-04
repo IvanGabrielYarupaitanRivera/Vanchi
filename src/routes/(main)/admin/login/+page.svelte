@@ -10,7 +10,9 @@
 		if (form?.admin_token) {
 			try {
 				localStorage.setItem('admin_password', form.admin_token);
-			} catch { /* incógnito */ }
+			} catch {
+				/* incógnito */
+			}
 			goto(resolve('/(main)/admin/(protegido)/documentos'));
 		}
 	});
@@ -34,12 +36,12 @@
 				type="password"
 				name="password"
 				placeholder="Clave maestra"
-				class="w-full rounded-xl border border-white/10 bg-base-200 px-4 py-2.5 text-sm text-base-content outline-none transition-all placeholder:text-base-content/30 focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
+				class="w-full rounded-xl border border-white/10 bg-base-200 px-4 py-2.5 text-sm text-base-content transition-all outline-none placeholder:text-base-content/30 focus:border-primary/50 focus:ring-1 focus:ring-primary/30"
 				required
 			/>
 
 			{#if form?.error}
-				<p class="text-xs font-semibold text-red-400">{form.error}</p>
+				<p class="text-sm font-semibold text-red-400">{form.error}</p>
 			{/if}
 
 			<button

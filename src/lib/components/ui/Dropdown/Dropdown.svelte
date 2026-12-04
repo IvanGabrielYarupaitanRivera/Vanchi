@@ -34,7 +34,7 @@
 			class="collapse collapse-arrow {with_borders ? 'border border-base-300' : 'border-b border-base-300'} bg-base-200 rounded"
 		>
 			<input type="checkbox" />
-			<div class="collapse-title font-mono text-sm font-medium text-base-content">
+			<div class="collapse-title font-sans text-sm font-medium text-base-content">
 				{item.title}
 			</div>
 			<div class="collapse-content">

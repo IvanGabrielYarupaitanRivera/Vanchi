@@ -7,14 +7,13 @@
 	 * Nunca ambos. Si se pasan ambos, href tiene prioridad.
 	 *
 	 * Niveles:
-	 * - primary: btn-primary (chalk-on-charcoal, filled)
-	 * - outline-primary: btn-outline btn-primary (borde chalk)
+	 * - primary: btn-primary (ink-on-paper, filled)
+	 * - outline-primary: btn-outline btn-primary (borde ink)
 	 * - ghost: btn-ghost text-base-content (sin borde)
-	 * - secondary: btn-neutral (gris oscuro, filled)
+	 * - secondary: btn-neutral (superficie neutra, filled)
 	 *
 	 * ANTI-PATRONES:
 	 * - NO pasar colores fijos. Usar solo los niveles definidos.
-	 * - NO modificar el uppercase. El componente lo fuerza.
 	 */
 
 	import type { Component } from 'svelte';
@@ -46,20 +45,20 @@
 
 	const resolvedTarget = $derived(target ?? (isExternal ? '_blank' : undefined));
 
-	const resolvedRel = $derived(
-		rel ?? (isExternal ? 'external noopener noreferrer' : undefined)
-	);
+	const resolvedRel = $derived(rel ?? (isExternal ? 'external noopener noreferrer' : undefined));
 
 	const btnSize = $derived(size === 'sm' ? 'btn-sm' : '');
 
 	const btnClass = $derived(
-		`${level === 'primary'
-			? 'btn btn-primary'
-			: level === 'outline-primary'
-				? 'btn btn-outline btn-primary'
-				: level === 'ghost'
-					? 'btn btn-ghost text-base-content'
-					: 'btn btn-neutral'} uppercase ${btnSize}`
+		`${
+			level === 'primary'
+				? 'btn btn-primary'
+				: level === 'outline-primary'
+					? 'btn btn-outline btn-primary'
+					: level === 'ghost'
+						? 'btn btn-ghost text-base-content'
+						: 'btn btn-neutral'
+		} rounded-full ${btnSize}`
 	);
 </script>
 

@@ -86,9 +86,7 @@
 	description="El software no debería necesitarte para funcionar. GaaS (Generative Agent as a Service) es la metodología de agentes IA que ejecutan procesos completos sin intervención humana. Outcome-Based, Goal-Driven, 10 características."
 	keywords="software que trabaja solo, que es gaas, software sin intervencion humana, automatizacion real vs dashboard, diferencia entre saas y agentes ia, metodologia agentes autonomos"
 	url="https://www.vanchi.pro/metodologia"
-	breadcrumbs={[
-		{ name: 'Metodologia', item: '/metodologia' }
-	]}
+	breadcrumbs={[{ name: 'Metodologia', item: '/metodologia' }]}
 />
 
 <svelte:head>
@@ -108,8 +106,20 @@
 <Body />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>

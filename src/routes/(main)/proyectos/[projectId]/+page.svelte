@@ -64,7 +64,7 @@
 </svelte:head>
 
 <Hero level="secondary" title={project.meta.title} subtitle={project.meta.tagline}>
-	<div class="flex flex-wrap gap-x-8 gap-y-3 font-mono text-sm text-base-content/50">
+	<div class="flex flex-wrap gap-x-8 gap-y-3 font-sans text-sm text-base-content/50">
 		<span>{project.meta.role}</span>
 		<span>{project.meta.date}</span>
 	</div>
@@ -80,49 +80,41 @@
 
 		<div class="grid grid-cols-1 gap-px lg:grid-cols-2">
 			<div class="border border-base-300 bg-base-200 p-6 lg:p-8">
-				<span class="mb-3 block font-mono text-xs tracking-[0.12em] text-secondary uppercase"
-					>Problema</span
-				>
-				<p class="font-mono text-sm leading-relaxed text-base-content/70">{summary.problem}</p>
+				<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">Problema</span>
+				<p class="font-sans text-sm leading-relaxed text-base-content/70">{summary.problem}</p>
 			</div>
 			<div class="border border-base-300 bg-base-200 p-6 lg:p-8">
-				<span class="mb-3 block font-mono text-xs tracking-[0.12em] text-secondary uppercase"
-					>Solución</span
-				>
-				<p class="font-mono text-sm leading-relaxed text-base-content/70">{summary.solution}</p>
+				<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">Solución</span>
+				<p class="font-sans text-sm leading-relaxed text-base-content/70">{summary.solution}</p>
 			</div>
 			<div class="border border-base-300 bg-base-200 p-6 lg:p-8">
-				<span class="mb-3 block font-mono text-xs tracking-[0.12em] text-secondary uppercase"
-					>Stack</span
-				>
-				<p class="font-mono text-sm leading-relaxed text-base-content/70">{summary.stack}</p>
+				<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">Stack</span>
+				<p class="font-sans text-sm leading-relaxed text-base-content/70">{summary.stack}</p>
 			</div>
 			<div class="border border-base-300 bg-base-200 p-6 lg:p-8">
-				<span class="mb-3 block font-mono text-xs tracking-[0.12em] text-secondary uppercase"
-					>Resultado</span
-				>
-				<p class="font-mono text-sm leading-relaxed text-base-content/70">{summary.result}</p>
+				<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">Resultado</span>
+				<p class="font-sans text-sm leading-relaxed text-base-content/70">{summary.result}</p>
 			</div>
 		</div>
 
 		<div class="mt-8 flex flex-wrap gap-3">
 			<a
 				href={resolve('/(main)/proyectos')}
-				class="btn h-9 min-h-0 border border-base-300 px-3 font-mono text-xs font-bold tracking-wider text-base-content/80 uppercase btn-ghost duration-100 hover:bg-base-300 hover:text-base-content"
+				class="btn h-9 min-h-0 border border-base-300 px-3 font-sans text-sm font-bold tracking-normal text-base-content/80 btn-ghost duration-100 hover:bg-base-300 hover:text-base-content"
 			>
 				← Todos los proyectos
 			</a>
 			{#if project.id === 'encap' || project.id === 'molaric'}
 				<a
 					href={resolve('/(main)/metodologia')}
-					class="btn h-9 min-h-0 border border-base-300 px-3 font-mono text-xs font-bold tracking-wider text-base-content/80 uppercase duration-100 hover:bg-base-300 hover:text-base-content"
+					class="btn h-9 min-h-0 border border-base-300 px-3 font-sans text-sm font-bold tracking-normal text-base-content/80 duration-100 hover:bg-base-300 hover:text-base-content"
 				>
 					Entender GaaS →
 				</a>
 			{/if}
 			<a
 				href={resolve('/(main)/contacto')}
-				class="btn h-9 min-h-0 border border-base-content bg-base-content px-3 font-mono text-xs font-bold tracking-wider text-base-100 uppercase duration-100 hover:bg-base-content/90"
+				class="btn h-9 min-h-0 border border-base-content bg-base-content px-3 font-sans text-sm font-bold tracking-normal text-base-100 duration-100 hover:bg-base-content/90"
 			>
 				Proponer proyecto →
 			</a>

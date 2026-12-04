@@ -11,7 +11,7 @@
 	<div class="mx-auto max-w-5xl px-4 py-8">
 		<div class="mb-4 flex items-center gap-2.5">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">DEV // HERO</span>
+			<span class="vanchi-eyebrow">DEV · HERO</span>
 		</div>
 		<div class="mb-12 flex items-center gap-4">
 			<p class="font-sans text-sm text-base-content/40">
@@ -31,7 +31,6 @@
 			action_onclick={() => {}}
 			action_secondary_label="Secundaria"
 			action_secondary_onclick={() => {}}
-			status_active={true}
 		/>
 	</section>
 

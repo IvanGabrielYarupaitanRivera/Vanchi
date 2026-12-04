@@ -2,10 +2,10 @@
 	<div class="mx-auto max-w-5xl px-4">
 		<div class="mb-16 flex items-center gap-2.5">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 // MI HISTORIA</span>
+			<span class="vanchi-eyebrow">02 · MI HISTORIA</span>
 		</div>
 
-		<div class="max-w-3xl space-y-8 font-mono text-sm leading-relaxed text-base-content/70">
+		<div class="max-w-3xl space-y-8 font-sans text-sm leading-relaxed text-base-content/70">
 			<p>
 				Todo comenzó observando la brecha entre la tecnología y el ciudadano: ¿por qué los sistemas
 				del Estado, que deberían servirnos, son tan difíciles de entender? Esa frustración con la
@@ -45,7 +45,7 @@
 				exacto y ordenado.
 			</p>
 
-			<blockquote class="border-l-2 border-base-300 pl-6 font-mono text-base text-base-content/90">
+			<blockquote class="border-l-2 border-base-300 pl-6 font-sans text-base text-base-content/90">
 				"No busco la complejidad por ego; busco la robustez a través de la arquitectura DDD y la
 				simplicidad de la filosofía KISS."
 			</blockquote>

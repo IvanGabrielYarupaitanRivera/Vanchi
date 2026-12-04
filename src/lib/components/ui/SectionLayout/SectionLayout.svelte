@@ -44,7 +44,7 @@
 		<!-- Eyebrow con dot (siempre presente) -->
 		<div class="mb-16 flex items-center gap-2.5">
 			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">{number} // {label}</span>
+			<span class="vanchi-eyebrow">{number} · {label}</span>
 		</div>
 
 		{#if variant === 'primary'}

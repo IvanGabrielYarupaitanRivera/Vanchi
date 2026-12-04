@@ -13,28 +13,32 @@
 			id: '001',
 			name: 'Plataforma de recursos médicos + chatbot IA',
 			client: 'MediRoosevelt',
-			result: '1° puesto Expociencia 2025-II. Acceso 100% a información médica en cualquier momento. Uso responsable de IA validado por la Escuela de Medicina Humana de la Univ. Roosevelt.'
+			result:
+				'1° puesto Expociencia 2025-II. Acceso 100% a información médica en cualquier momento. Uso responsable de IA validado por la Escuela de Medicina Humana de la Univ. Roosevelt.'
 		},
 		{
 			slug: 'farmape',
 			id: '002',
 			name: 'Plataforma de recursos farmacéuticos + chatbot IA',
 			client: 'Farmape',
-			result: '1° puesto Expociencia 2025-II. Calculadora de dosis, información de medicamentos y chatbot para consultas farmacéuticas con IA responsable.'
+			result:
+				'1° puesto Expociencia 2025-II. Calculadora de dosis, información de medicamentos y chatbot para consultas farmacéuticas con IA responsable.'
 		},
 		{
 			slug: 'obstetraconecta',
 			id: '003',
 			name: 'Plataforma de obstetricia + calculadora gestacional',
 			client: 'Obstetra Conecta',
-			result: '2° puesto Expociencia 2025-II. Calculadora gestacional, chatbot obstétrico y recursos para madres gestantes con IA validada.'
+			result:
+				'2° puesto Expociencia 2025-II. Calculadora gestacional, chatbot obstétrico y recursos para madres gestantes con IA validada.'
 		},
 		{
 			slug: 'molaric',
 			id: '004',
 			name: 'Agente IA 24/7 para clínicas dentales vía WhatsApp',
 			client: 'Molaric',
-			result: 'Agente conversacional multi-tenant con Google Calendar. Agendamiento 24/7, recordatorios automáticos, transcripción de voz. El fracaso comercial que definió GaaS.'
+			result:
+				'Agente conversacional multi-tenant con Google Calendar. Agendamiento 24/7, recordatorios automáticos, transcripción de voz. El fracaso comercial que definió GaaS.'
 		}
 	] as const;
 
@@ -85,14 +89,26 @@
 	title="Tu clínica pierde plata cada vez que un paciente falta a su cita"
 	subtitle="El 30 por ciento de las citas médicas en Perú terminan en ausentismo. Cada una es una hora facturable perdida. Agentes que confirman, reagendan y reducen ese número sin intervención humana."
 	action_label="Ver casos"
-	action_onclick={() => goto(resolve("/(main)/proyectos"))}
+	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <Body {projects} />
 
 <PageFooter {author}>
-	<a href={resolve('/(main)/sectores')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a>
-	<a href={resolve('/(main)/precios')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a>
-	<a href={resolve('/(main)/proyectos')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a>
-	<a href={resolve('/(main)/contacto')} class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a>
+	<a
+		href={resolve('/(main)/sectores')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a
+	>
+	<a
+		href={resolve('/(main)/precios')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a
+	>
+	<a
+		href={resolve('/(main)/proyectos')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a
+	>
+	<a
+		href={resolve('/(main)/contacto')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Contacto</a
+	>
 </PageFooter>
