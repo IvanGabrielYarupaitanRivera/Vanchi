@@ -43,10 +43,10 @@
 	--color-error: oklch(48% 0.14 30);
 	--color-error-content: oklch(96.5% 0.012 85);
 
-	/* RADIUS: 4px máximo */
-	--radius-selector: 0.25rem;
-	--radius-field: 0.25rem;
-	--radius-box: 0.25rem;
+	/* RADIUS: 8px controles, 16px cards/paneles, full pills */
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 1rem;
 
 	--size-selector: 0.25rem;
 	--size-field: 0.25rem;
@@ -58,6 +58,14 @@
 
 :root {
 	color-scheme: light;
+	/* Alto real del header flotante: pt + pill + pb */
+	--header-offset: 4.75rem;
+}
+
+@media (min-width: 1024px) {
+	:root {
+		--header-offset: 5.5rem;
+	}
 }
 
 html {
@@ -73,8 +81,8 @@ body {
 @theme {
 	--color-base-400: oklch(78% 0.018 80);
 	--color-base-500: oklch(90% 0.016 85);
-	--font-serif: 'Newsreader', serif;
-	--font-mono: 'JetBrains Mono', monospace;
+	--font-display: 'Manrope', system-ui, sans-serif;
+	--font-serif: 'Manrope', system-ui, sans-serif; /* legacy alias */
 	--font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -82,6 +90,7 @@ body {
 	background-color: var(--color-base-100);
 	color: var(--color-base-content);
 	font-family: var(--font-sans);
+	font-size: 0.875rem;
 	line-height: 1.7;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
@@ -96,7 +105,7 @@ body {
 /* ─── UTILITIES ──────────────────────────── */
 
 @utility vanchi-display {
-	font-family: var(--font-serif);
+	font-family: var(--font-display);
 	letter-spacing: -0.02em;
 	text-wrap: balance;
 }
@@ -108,11 +117,11 @@ body {
 }
 
 @utility vanchi-eyebrow {
-	font-family: var(--font-mono);
-	font-size: 0.75rem;
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
 	font-weight: 500;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
+	letter-spacing: 0.01em;
+	text-transform: none;
 	color: var(--color-secondary);
 }
 
@@ -133,26 +142,47 @@ body {
 	border-color: var(--color-base-300);
 }
 
-/* ─── GLOBAL: Botones usan fuente mono de sistema ─── */
+@utility vanchi-sky-fade {
+	mask-image: linear-gradient(to bottom, black 0%, black 45%, transparent 85%),
+		linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+	mask-composite: intersect;
+}
+
+@utility vanchi-mountain-fade {
+	mask-image: linear-gradient(to bottom, transparent 0%, black 35%, black 70%, transparent 100%),
+		linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+	mask-composite: intersect;
+}
+
+@utility vanchi-dot-grid {
+	background-image: radial-gradient(circle, var(--color-base-300) 0.75px, transparent 0.75px);
+	background-size: 10px 10px;
+}
+
+/* ─── GLOBAL: Botones usan la voz de UI (Inter) ─── */
+
+@media (min-width: 1024px) {
+	body {
+		font-size: 1rem;
+	}
+}
 
 .btn {
-	font-family: var(--font-mono);
+	font-family: var(--font-sans);
+	font-size: 0.875rem;
 }
 
-/* newsreader-regular - latin */
-@font-face {
-	font-display: swap;
-	font-family: 'Newsreader';
-	font-style: normal;
-	font-weight: 400;
-	src: url('/fonts/newsreader-v26-latin-regular.woff2') format('woff2');
+input,
+textarea,
+select {
+	font-size: 0.875rem;
 }
 
-/* jetbrains-mono-regular - latin */
-@font-face {
-	font-display: swap;
-	font-family: 'JetBrains Mono';
-	font-style: normal;
-	font-weight: 400;
-	src: url('/fonts/jetbrains-mono-v24-latin-regular.woff2') format('woff2');
+@media (min-width: 1024px) {
+	.btn,
+	input,
+	textarea,
+	select {
+		font-size: 1rem;
+	}
 }
