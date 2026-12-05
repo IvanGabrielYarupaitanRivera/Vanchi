@@ -1,12 +1,11 @@
 <script lang="ts">
 	import SEO from '$lib/components/SEO.svelte';
 	import HomeHero from '$lib/components/home/HomeHero.svelte';
-	import SocialProof from '$lib/components/home/SocialProof.svelte';
-	import FeaturedProjects from '$lib/components/home/FeaturedProjects.svelte';
-	import CtaBanner from '$lib/components/home/CtaBanner.svelte';
-	import Services from '$lib/components/home/Services.svelte';
+	import HowItWorks from '$lib/components/home/HowItWorks.svelte';
+	import EncapCase from '$lib/components/home/EncapCase.svelte';
+	import Sectors from '$lib/components/home/Sectors.svelte';
 	import AboutMe from '$lib/components/home/AboutMe.svelte';
-	import WhatsappContact from '$lib/components/home/WhatsappContact.svelte';
+	import FinalCta from '$lib/components/home/FinalCta.svelte';
 
 	const personStructuredData = {
 		'@context': 'https://schema.org',
@@ -34,23 +33,13 @@
 		]
 	};
 
-	const organizationStructuredData = {
-		'@context': 'https://schema.org',
-		'@type': 'Organization',
-		'@id': 'https://www.vanchi.pro/#organization',
-		name: 'Vanchi',
-		url: 'https://www.vanchi.pro',
-		founder: { '@id': 'https://www.vanchi.pro/#person' },
-		areaServed: { '@type': 'Country', name: 'Perú' }
-	};
-
 	const gaasStructuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
 		'@id': 'https://www.vanchi.pro/#gaas',
 		name: 'Generative Agent as a Service',
 		description:
-			'Metodología de software autónomo donde los agentes de IA trabajan en background sin intervención humana.',
+			'Método para implementar empleados digitales con IA que hacen tareas concretas con la supervisión del equipo de la empresa.',
 		author: { '@id': 'https://www.vanchi.pro/#person' },
 		offers: {
 			'@type': 'Offer',
@@ -59,13 +48,12 @@
 	};
 
 	const personJson = JSON.stringify(personStructuredData).replace(/</g, '\\u003c');
-	const orgJson = JSON.stringify(organizationStructuredData).replace(/</g, '\\u003c');
 	const gaasJson = JSON.stringify(gaasStructuredData).replace(/</g, '\\u003c');
 </script>
 
 <SEO
-	title="Vanchi | Automatización de Procesos con Agentes de IA Autónomos"
-	description="Construcción de agentes de IA autónomos con metodología GaaS en Junín y Perú. Automatiza la operación de tu empresa sin intervención humana."
+	title="Vanchi | Empleados digitales con IA para tu empresa"
+	description="Implementamos asistentes de IA que conocen tus documentos y hacen tareas concretas, con la supervisión de tu equipo. Desde Junín para todo el Perú."
 	keywords="Vanchi, Ivan Yarupaitan Rivera, Agentes de IA, Automatización de procesos, Huancayo, IA Junin, GaaS"
 	url="https://www.vanchi.pro/"
 />
@@ -75,17 +63,13 @@
 		{personJson}
 	</svelte:element>
 	<svelte:element this={'script'} type="application/ld+json">
-		{orgJson}
-	</svelte:element>
-	<svelte:element this={'script'} type="application/ld+json">
 		{gaasJson}
 	</svelte:element>
 </svelte:head>
 
 <HomeHero />
-<SocialProof />
-<FeaturedProjects />
-<CtaBanner />
-<Services />
+<HowItWorks />
+<EncapCase />
+<Sectors />
 <AboutMe />
-<WhatsappContact />
+<FinalCta />
