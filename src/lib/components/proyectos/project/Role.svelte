@@ -1,29 +1,26 @@
 <script lang="ts">
+	/**
+	 * @component Role.svelte
+	 * @description 02 · Qué hicimos: el rol en un párrafo y los entregables numerados.
+	 */
 	import type { CaseStudy } from '$lib/types/project';
+	import Chapter from './Chapter.svelte';
 
 	let { myRole }: { myRole: CaseStudy['myRole'] } = $props();
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 · ROL</span>
-		</div>
+<Chapter id="rol" number="02" title="Qué hicimos">
+	<p class="text-base leading-relaxed text-base-content/80 lg:text-lg">{myRole.description}</p>
 
-		<div class="border border-base-300 bg-base-200 p-8 lg:p-10">
-			<h3 class="font-sans text-sm font-medium text-base-content mb-4">Descripción</h3>
-			<p class="font-sans text-sm leading-relaxed text-base-content/70 mb-8">{myRole.description}</p>
-
-			<h3 class="font-sans text-sm font-medium text-base-content mb-4">Entregables</h3>
-			<ul class="space-y-2">
-				{#each myRole.deliverables as d, i (i)}
-					<li class="flex items-start gap-3 font-sans text-sm text-base-content/60">
-						<span class="shrink-0 text-base-content/30">{String(i + 1).padStart(2, '0')}</span>
-						<span>{d}</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</div>
-</section>
+	{#if myRole.deliverables.length > 0}
+		<h3 class="mt-10 text-sm font-medium text-secondary">Entregables</h3>
+		<ol class="mt-4 grid gap-x-8 sm:grid-cols-2">
+			{#each myRole.deliverables as item, i (item)}
+				<li class="flex gap-3 border-t border-base-300 py-3 text-sm text-base-content/80 lg:text-base">
+					<span class="w-5 shrink-0 text-secondary tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+					{item}
+				</li>
+			{/each}
+		</ol>
+	{/if}
+</Chapter>

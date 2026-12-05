@@ -1,39 +1,30 @@
 <script lang="ts">
+	/**
+	 * @component Context.svelte
+	 * @description 01 · El reto: el problema como párrafo principal y las condiciones que debía
+	 * cumplir la solución como lista limpia en dos columnas.
+	 */
+	import { Check } from '@lucide/svelte';
 	import type { CaseStudy } from '$lib/types/project';
+	import Chapter from './Chapter.svelte';
 
 	let { context }: { context: CaseStudy['context'] } = $props();
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · CONTEXTO</span>
-		</div>
+<Chapter id="reto" number="01" title="El reto">
+	<p class="text-lg leading-relaxed text-base-content lg:text-2xl lg:leading-relaxed">
+		{context.problem}
+	</p>
 
-		<div class="border border-base-300 bg-base-200 p-8 lg:p-10 mb-px">
-			<div class="flex items-start gap-6 mb-6">
-				<div class="h-16 w-16 shrink-0 border border-base-300 bg-base-100 p-3">
-					<enhanced:img src={context.logo} alt={context.client} class="h-full w-full object-contain" />
-				</div>
-				<div>
-					<span class="block font-sans text-sm tracking-normal text-secondary mb-1">Cliente</span>
-					<h2 class="vanchi-display text-3xl font-normal">{context.client}</h2>
-				</div>
-			</div>
-
-			<h3 class="font-sans text-sm font-medium text-base-content mb-3">Problema</h3>
-			<p class="font-sans text-sm leading-relaxed text-base-content/70 mb-6">{context.problem}</p>
-
-			<h3 class="font-sans text-sm font-medium text-base-content mb-3">Restricciones</h3>
-			<ul class="space-y-2">
-				{#each context.constraints as c, i (i)}
-					<li class="flex items-start gap-3 font-sans text-sm text-base-content/60">
-						<span class="shrink-0 text-base-content/30">{String(i + 1).padStart(2, '0')}</span>
-						<span>{c}</span>
-					</li>
-				{/each}
-			</ul>
-		</div>
-	</div>
-</section>
+	{#if context.constraints.length > 0}
+		<h3 class="mt-10 text-sm font-medium text-secondary">Lo que debía cumplir</h3>
+		<ul class="mt-4 grid gap-x-8 sm:grid-cols-2">
+			{#each context.constraints as item (item)}
+				<li class="flex gap-3 border-t border-base-300 py-3 text-sm text-base-content/80 lg:text-base">
+					<Check class="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
+					{item}
+				</li>
+			{/each}
+		</ul>
+	{/if}
+</Chapter>

@@ -1,13 +1,23 @@
 <script lang="ts">
+	/**
+	 * @component Body.svelte
+	 * @description /proyectos: título a la izquierda, filtros por categoría y una grilla tipo
+	 * bento con la imagen primero. El primer caso es destacado (2×2 en desktop); el resto son
+	 * tarjetas con imagen, categoría, nombre y una línea. Sin etiquetas técnicas: la página
+	 * promete "sin tecnicismos"; el stack vive en cada caso.
+	 */
 	import { resolve } from '$app/paths';
+	import { ArrowUpRight } from '@lucide/svelte';
 	import { SvelteMap } from 'svelte/reactivity';
+	import { flip } from 'svelte/animate';
+	import { fade } from 'svelte/transition';
 
 	export interface ProjectItem {
 		id: number;
 		title: string;
 		category: string;
 		description: string;
-		tags: string[];
+		image: string;
 		slug: string;
 		date: string;
 	}
@@ -16,122 +26,127 @@
 
 	let selectedCategory = $state<string | undefined>(undefined);
 
-	const categories = $derived.by(() => {
-		const all = new Set(projects.map((p) => p.category));
-		return ['Todos', ...all];
-	});
+	const categories = $derived([...new Set(projects.map((p) => p.category))]);
 
 	const filtered = $derived(
-		!selectedCategory || selectedCategory === 'Todos'
-			? projects
-			: projects.filter((p) => p.category === selectedCategory)
+		selectedCategory ? projects.filter((p) => p.category === selectedCategory) : projects
 	);
+
+	/** El destacado solo tiene sentido si hay con qué llenar la columna de al lado. */
+	const hasFeatured = $derived(filtered.length >= 3);
 
 	const counts = $derived.by(() => {
 		const map = new SvelteMap<string, number>();
-		for (const p of projects) {
-			map.set(p.category, (map.get(p.category) ?? 0) + 1);
-		}
+		for (const p of projects) map.set(p.category, (map.get(p.category) ?? 0) + 1);
 		return map;
 	});
+
+	const pill =
+		'inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content';
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · CASOS DE EXITO</span>
-		</div>
+<section class="w-full px-5 pt-10 pb-20 lg:px-8 lg:pt-16 lg:pb-28">
+	<div class="mx-auto max-w-6xl">
+		<header class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+			<div class="max-w-3xl">
+				<p class="vanchi-eyebrow">Casos</p>
+				<h1
+					class="mt-4 font-display text-4xl leading-[1.05] font-semibold tracking-[-0.03em] text-balance text-base-content lg:text-7xl"
+				>
+					Proyectos reales, <span class="text-accent">sin tecnicismos</span>
+				</h1>
+			</div>
+			<p class="max-w-xs text-base text-base-content/70 lg:pb-2 lg:text-right">
+				Qué problema había y qué cambió, caso por caso.
+			</p>
+		</header>
 
-		<div class="mb-12 flex flex-wrap gap-6 font-sans text-sm text-base-content/50">
-			<span>{projects.length} casos de exito</span>
-			<span>{categories.length - 1} categorias</span>
-			<span>{new Set(projects.flatMap((p) => p.tags)).size} tecnologias</span>
-			<span>Metodologia GaaS</span>
-		</div>
-
-		<div class="mb-10 flex flex-wrap gap-1">
+		<!-- Filtros: en móvil se desplazan en horizontal -->
+		<div
+			class="-mx-5 mt-10 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] lg:mx-0 lg:mt-14 lg:flex-wrap lg:px-0"
+			role="group"
+			aria-label="Filtrar por categoría"
+		>
 			<button
+				type="button"
+				aria-pressed={!selectedCategory}
 				onclick={() => (selectedCategory = undefined)}
-				class="px-3 py-1.5 font-sans text-sm border duration-100 {selectedCategory === undefined || selectedCategory === 'Todos' ? 'border-base-content text-base-content' : 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
+				class="{pill} {!selectedCategory
+					? 'border-base-content bg-base-content text-base-100'
+					: 'border-base-300 text-base-content hover:border-base-content'}"
 			>
-				Todos ({projects.length})
+				Todos <span class="opacity-60">{projects.length}</span>
 			</button>
 			{#each categories as cat (cat)}
-				{@const isActive = cat === selectedCategory}
-				{#if cat !== 'Todos'}
-					<button
-						onclick={() => (selectedCategory = cat)}
-						class="px-3 py-1.5 font-sans text-sm border duration-100 {isActive ? 'border-base-content text-base-content' : 'border-base-300 text-base-content/50 hover:border-base-content hover:text-base-content'}"
-					>
-						{cat} ({counts.get(cat) ?? 0})
-					</button>
-				{/if}
+				{@const active = cat === selectedCategory}
+				<button
+					type="button"
+					aria-pressed={active}
+					onclick={() => (selectedCategory = cat)}
+					class="{pill} {active
+						? 'border-base-content bg-base-content text-base-100'
+						: 'border-base-300 text-base-content hover:border-base-content'}"
+				>
+					{cat} <span class="opacity-60">{counts.get(cat) ?? 0}</span>
+				</button>
 			{/each}
 		</div>
 
-		{#if filtered.length === 0}
-			<p class="font-sans text-sm text-base-content/40">No hay proyectos en esta categoria.</p>
-		{:else}
-			{@const first = filtered[0]}
-			{@const rest = filtered.slice(1)}
-
-			<a
-				href={resolve('/(main)/proyectos/[projectId]', { projectId: first.slug })}
-				class="card bg-base-200 border border-base-300 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-10 mb-px"
-			>
-				<div class="flex items-start gap-8">
-					<div class="grow">
-						<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">
-							{first.category}
-						</span>
-						<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
-							{first.title}
-						</h2>
-						<p class="font-sans text-sm leading-relaxed text-base-content/60 mb-4">
-							{first.description}
-						</p>
-						<div class="flex flex-wrap gap-2">
-							{#each first.tags as tag (tag)}
-								<span class="border border-base-300 px-2 py-0.5 font-sans text-sm text-base-content/40">{tag}</span>
-							{/each}
-						</div>
-					</div>
-					<div class="hidden shrink-0 flex-col items-end justify-between lg:flex">
-						<span class="font-sans text-sm text-base-content/30">{first.date}</span>
-						<span class="font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
-					</div>
-				</div>
-			</a>
-
-			<div class="grid grid-cols-1 gap-px lg:grid-cols-2">
-				{#each rest as project (project.id)}
+		<ul class="mt-6 grid gap-x-3 gap-y-10 lg:mt-8 lg:grid-cols-3 lg:gap-y-12">
+			{#each filtered as project, i (project.id)}
+				{@const featured = hasFeatured && i === 0}
+				<li
+					class="min-w-0 {featured ? 'lg:col-span-2 lg:row-span-2' : ''}"
+					animate:flip={{ duration: 350 }}
+					in:fade={{ duration: 250 }}
+				>
 					<a
 						href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-						class="card bg-base-200 border border-base-300 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-8"
+						class="group flex h-full flex-col focus-visible:outline-none"
 					>
-						<div class="flex items-start justify-between gap-4 mb-4">
-							<span class="font-sans text-sm tracking-normal text-secondary">
-								{project.category}
+						<!-- Imagen -->
+						<div
+							class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 transition-colors duration-300 group-hover:border-base-content/30 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-base-content {featured
+								? 'aspect-4/3 lg:aspect-auto lg:flex-1'
+								: 'aspect-4/3'}"
+						>
+							<img
+								src={project.image}
+								alt="Vista del proyecto {project.title}"
+								loading={i < 3 ? 'eager' : 'lazy'}
+								class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+							/>
+							<span
+								class="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-base-100 text-base-content opacity-0 transition-all duration-300 group-hover:opacity-100 lg:top-4 lg:right-4"
+								aria-hidden="true"
+							>
+								<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} />
 							</span>
-							<span class="font-sans text-sm text-base-content/30">{project.date}</span>
 						</div>
 
-						<h2 class="vanchi-display mb-3 text-3xl font-normal lg:text-5xl">
+						<!-- Texto -->
+						<div class="mt-4 flex items-center gap-2 text-xs text-secondary lg:text-sm">
+							<span class="font-medium text-base-content/80">{project.category}</span>
+							<span aria-hidden="true">·</span>
+							<span>{project.date}</span>
+						</div>
+						<h2
+							class="mt-1.5 font-display leading-tight font-semibold tracking-[-0.02em] text-base-content {featured
+								? 'text-2xl lg:text-4xl'
+								: 'text-xl lg:text-2xl'}"
+						>
 							{project.title}
 						</h2>
-						<p class="font-sans text-sm leading-relaxed text-base-content/60 mb-4 line-clamp-3">
+						<p
+							class="mt-2 text-sm leading-relaxed text-base-content/65 {featured
+								? 'line-clamp-2 max-w-[60ch] lg:text-base'
+								: 'line-clamp-2'}"
+						>
 							{project.description}
 						</p>
-						<div class="flex flex-wrap gap-2">
-							{#each project.tags as tag (tag)}
-								<span class="border border-base-300 px-2 py-0.5 font-sans text-sm text-base-content/40">{tag}</span>
-							{/each}
-						</div>
-						<span class="mt-4 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
 					</a>
-				{/each}
-			</div>
-		{/if}
+				</li>
+			{/each}
+		</ul>
 	</div>
 </section>

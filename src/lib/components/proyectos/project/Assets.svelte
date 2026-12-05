@@ -1,51 +1,56 @@
 <script lang="ts">
+	/**
+	 * @component Assets.svelte
+	 * @description Enlaces del caso (sitio, video, código) como pastillas compactas.
+	 * El sitio en vivo es el principal.
+	 */
+	import { ArrowUpRight, Github, Play } from '@lucide/svelte';
 	import type { CaseStudy } from '$lib/types/project';
-	import { Globe, Youtube, Github } from '@lucide/svelte';
 
 	let { assets }: { assets: CaseStudy['assets'] } = $props();
+
+	const base =
+		'inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-200';
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">08 · RECURSOS</span>
-		</div>
-
-		<div class="flex flex-wrap gap-3">
-			{#if assets.liveUrl}
-				<a
-					href={assets.liveUrl}
-					target="_blank"
-					rel="external noopener noreferrer"
-					class="btn min-h-0 h-10 border border-base-content bg-base-content px-4 font-sans text-sm font-bold tracking-normal text-base-100 duration-100 hover:bg-base-content/90"
-				>
-					<Globe class="h-3.5 w-3.5" />
-					Sitio web
-				</a>
-			{/if}
-			{#if assets.videoYoutube}
-				<a
-					href={assets.videoYoutube}
-					target="_blank"
-					rel="external noopener noreferrer"
-					class="btn btn-ghost min-h-0 h-10 border border-base-300 px-4 font-sans text-sm font-bold tracking-normal text-base-content/80 duration-100 hover:bg-base-300 hover:text-base-content"
-				>
-					<Youtube class="h-3.5 w-3.5" />
-					Video
-				</a>
-			{/if}
-			{#if assets.repoUrl}
-				<a
-					href={assets.repoUrl}
-					target="_blank"
-					rel="external noopener noreferrer"
-					class="btn btn-ghost min-h-0 h-10 border border-base-300 px-4 font-sans text-sm font-bold tracking-normal text-base-content/80 duration-100 hover:bg-base-300 hover:text-base-content"
-				>
-					<Github class="h-3.5 w-3.5" />
-					Código
-				</a>
-			{/if}
-		</div>
+{#if assets.liveUrl || assets.videoYoutube || assets.repoUrl}
+	<div class="flex flex-wrap gap-2">
+		{#if assets.liveUrl}
+			<a
+				href={assets.liveUrl}
+				target="_blank"
+				rel="external noopener noreferrer"
+				class={[base, 'group bg-base-content text-base-100']}
+			>
+				Ver sitio
+				<ArrowUpRight
+					class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+					strokeWidth={1.75}
+					aria-hidden="true"
+				/>
+			</a>
+		{/if}
+		{#if assets.videoYoutube}
+			<a
+				href={assets.videoYoutube}
+				target="_blank"
+				rel="external noopener noreferrer"
+				class={[base, 'border border-base-300 text-base-content hover:border-base-content']}
+			>
+				<Play class="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+				Video
+			</a>
+		{/if}
+		{#if assets.repoUrl}
+			<a
+				href={assets.repoUrl}
+				target="_blank"
+				rel="external noopener noreferrer"
+				class={[base, 'border border-base-300 text-base-content hover:border-base-content']}
+			>
+				<Github class="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+				Código
+			</a>
+		{/if}
 	</div>
-</section>
+{/if}

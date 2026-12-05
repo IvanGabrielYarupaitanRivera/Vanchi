@@ -1,27 +1,29 @@
 <script lang="ts">
+	/**
+	 * @component Tech.svelte
+	 * @description 06 · Tecnología: los logos en una fila de pastillas y el detalle en una línea
+	 * secundaria. Va al final: es para quien quiere el cómo, no el qué.
+	 */
 	import type { CaseStudy } from '$lib/types/project';
+	import Chapter from './Chapter.svelte';
 
 	let { tech }: { tech: CaseStudy['tech'] } = $props();
+
+	const items = $derived(tech.logos.map((Logo, i) => ({ Logo, name: tech.logosNombres[i] })));
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">06 · TECNOLOGÍAS</span>
-		</div>
-
-		<div class="border border-base-300 bg-base-200 p-8 lg:p-10 mb-px">
-			<p class="font-sans text-sm leading-relaxed text-base-content/70">{tech.stackDetails}</p>
-		</div>
-
-		<div class="flex flex-wrap gap-2">
-			{#each tech.logos as Logo, i (tech.logosNombres[i])}
-				<div class="border border-base-300 bg-base-200 flex items-center gap-2 p-3">
-					<Logo size={16} />
-					<span class="font-sans text-sm text-base-content/80">{tech.logosNombres[i]}</span>
-				</div>
-			{/each}
-		</div>
-	</div>
-</section>
+<Chapter id="tecnologia" number="06" title="Tecnología">
+	<ul class="flex flex-wrap gap-2">
+		{#each items as { Logo, name } (name)}
+			<li
+				class="inline-flex h-10 items-center gap-2 rounded-full border border-base-300 bg-base-100 px-4 text-sm text-base-content/80"
+			>
+				<Logo size={16} />
+				{name}
+			</li>
+		{/each}
+	</ul>
+	{#if tech.stackDetails}
+		<p class="mt-6 max-w-2xl text-sm leading-relaxed text-base-content/60">{tech.stackDetails}</p>
+	{/if}
+</Chapter>

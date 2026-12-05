@@ -1,42 +1,53 @@
 <script lang="ts">
+	/**
+	 * @component Research.svelte
+	 * @description 03 · Lo que descubrimos: hallazgos como entradas (título + texto) y la
+	 * conclusión como cita destacada. Los métodos quedan plegados: son detalle, no historia.
+	 */
+	import { Plus } from '@lucide/svelte';
 	import type { CaseStudy } from '$lib/types/project';
+	import Chapter from './Chapter.svelte';
 
 	let { research }: { research: CaseStudy['research'] } = $props();
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">03 · INVESTIGACIÓN</span>
-		</div>
-
-		<div class="space-y-px">
-			<div class="border border-base-300 bg-base-200 p-8 lg:p-10">
-				<h3 class="font-sans text-sm font-medium text-base-content mb-4">Métodos</h3>
-				<ul class="space-y-2">
-					{#each research.methods as m, i (i)}
-						<li class="flex items-start gap-3 font-sans text-sm text-base-content/60">
-							<span class="shrink-0 text-base-content/30">{String(i + 1).padStart(2, '0')}</span>
-							<span>{m}</span>
-						</li>
-					{/each}
-				</ul>
-			</div>
-
-			<div class="grid grid-cols-1 gap-px lg:grid-cols-2">
-				{#each research.findings as f, i (i)}
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="block font-sans text-sm tracking-normal text-secondary mb-3">{f.title}</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/60">{f.desc}</p>
-					</div>
-				{/each}
-			</div>
-
-			<div class="border border-base-300 bg-base-200 p-8 lg:p-10">
-				<h3 class="font-sans text-sm font-medium text-base-content mb-4">Conclusiones</h3>
-				<p class="font-sans text-sm leading-relaxed text-base-content/70">{research.insight}</p>
-			</div>
-		</div>
+<Chapter id="hallazgos" number="03" title="Lo que descubrimos">
+	<div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+		{#each research.findings as finding (finding.title)}
+			<article>
+				<h3 class="font-display text-lg font-semibold tracking-[-0.01em] text-base-content">
+					{finding.title}
+				</h3>
+				<p class="mt-2 text-sm leading-relaxed text-base-content/70">{finding.desc}</p>
+			</article>
+		{/each}
 	</div>
-</section>
+
+	{#if research.insight}
+		<blockquote
+			class="mt-12 border-l-2 border-accent pl-6 font-display text-xl leading-snug font-medium tracking-[-0.01em] text-balance text-base-content lg:text-2xl"
+		>
+			{research.insight}
+		</blockquote>
+	{/if}
+
+	{#if research.methods.length > 0}
+		<details class="group mt-10 border-t border-base-300">
+			<summary
+				class="flex cursor-pointer list-none items-center justify-between py-4 text-sm font-medium text-secondary transition-colors hover:text-base-content [&::-webkit-details-marker]:hidden"
+			>
+				Cómo lo investigamos
+				<Plus
+					class="h-4 w-4 transition-transform duration-200 group-open:rotate-45"
+					strokeWidth={1.75}
+					aria-hidden="true"
+				/>
+			</summary>
+			<ul class="flex flex-col gap-2 pb-4">
+				{#each research.methods as method (method)}
+					<li class="text-sm leading-relaxed text-base-content/70">— {method}</li>
+				{/each}
+			</ul>
+		</details>
+	{/if}
+</Chapter>

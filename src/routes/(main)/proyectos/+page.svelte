@@ -1,8 +1,5 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
-	import { resolve } from '$app/paths';
 	import SEO from '$lib/components/SEO.svelte';
-	import Hero from '$lib/components/ui/Hero/Hero.svelte';
 	import Body from '$lib/components/proyectos/Body.svelte';
 	import PageFooter from '$lib/components/proyectos/Footer.svelte';
 	import { PROJECTS } from '$lib/constants/projects';
@@ -13,7 +10,7 @@
 		title: p.title,
 		category: p.category,
 		description: p.description,
-		tags: p.tags,
+		image: p.image,
 		slug: p.href.replace('/proyectos/', ''),
 		date: p.date
 	}));
@@ -55,14 +52,6 @@
 		{structuredDataJson}
 	</svelte:element>
 </svelte:head>
-
-<Hero
-	level="secondary"
-	title="Casos de éxito en automatización con IA"
-	subtitle="{projects.length} proyectos reales de agentes de IA, automatización de procesos y desarrollo web. Implementación GaaS para empresas en salud, legal y educación en Huancayo, Junín y Peru."
-	action_label="Proponer un proyecto"
-	action_onclick={() => goto(resolve('/(main)/contacto'))}
-/>
 
 <Body {projects} />
 
