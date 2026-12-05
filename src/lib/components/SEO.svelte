@@ -23,10 +23,17 @@
 	const SITE_URL = 'https://www.vanchi.pro';
 	const LEGAL_OWNER = 'Ivan Yarupaitan Rivera';
 	const LEGAL_EMAIL = 'ivangyr321@gmail.com';
+	const CONTACT_PHONE = '+51985942670';
+	const POSTAL_ADDRESS = {
+		'@type': 'PostalAddress',
+		addressLocality: 'Huancayo',
+		addressRegion: 'Junín',
+		addressCountry: 'PE'
+	};
 
 	let {
-		title = 'Vanchi — Automatización de Procesos con Agentes de IA Autónomos',
-		description = 'Construcción de agentes de IA autónomos con metodología GaaS en Junín y Perú. Automatiza la operación de tu empresa sin intervención humana.',
+		title = 'Vanchi — Empleados digitales con IA para tu empresa',
+		description = 'Implementamos asistentes de IA que conocen tus documentos y hacen tareas concretas, con la supervisión de tu equipo. Desde Junín para todo el Perú.',
 		keywords = 'Vanchi, Ivan Yarupaitan Rivera, Agentes de IA, Automatización de procesos, Huancayo, IA Junin, GaaS, SvelteKit, TypeScript',
 		author = 'Vanchi',
 		type = 'website',
@@ -94,6 +101,17 @@
 				legalName: LEGAL_OWNER,
 				url: SITE_URL,
 				email: LEGAL_EMAIL,
+				telephone: CONTACT_PHONE,
+				founder: { '@id': `${SITE_URL}/#person` },
+				contactPoint: {
+					'@type': 'ContactPoint',
+					contactType: 'customer service',
+					telephone: CONTACT_PHONE,
+					email: LEGAL_EMAIL,
+					areaServed: 'PE',
+					availableLanguage: 'es'
+				},
+				address: POSTAL_ADDRESS,
 				areaServed: {
 					'@type': 'Country',
 					name: 'Perú'
@@ -157,13 +175,8 @@
 				url: SITE_URL,
 				email: LEGAL_EMAIL,
 				areaServed: 'Huancayo, Junín, Perú',
-				address: {
-					'@type': 'PostalAddress',
-					addressLocality: 'Huancayo',
-					addressRegion: 'Junín',
-					addressCountry: 'PE'
-				},
-				telephone: '+51985942670'
+				address: POSTAL_ADDRESS,
+				telephone: CONTACT_PHONE
 			},
 			...(breadcrumbData ? [breadcrumbData] : [])
 		]

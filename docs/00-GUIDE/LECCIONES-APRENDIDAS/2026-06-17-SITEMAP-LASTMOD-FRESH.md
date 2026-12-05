@@ -5,6 +5,8 @@
 
 ---
 
+> **Actualización 2026-12-05:** se quitó `lastmod` del sitemap. La fecha fija envejecía sola; se prefiere omitirla antes que publicar una fecha que no refleja cambios reales.
+
 ## El diagnóstico
 
 Revisando el sitemap descubrimos que las fechas `lastmod` eran muy viejas:

@@ -27,6 +27,10 @@ YYYY-MM-DD-TITULO-BREVE.md
 
 ## Lecciones registradas
 
+### 2026-12-05
+
+- [`2026-12-05-COMPATIBILIDAD-CON-AGENTES.md`](./2026-12-05-COMPATIBILIDAD-CON-AGENTES.md) — Prerenderizado y hooks, error de symlink en Windows, sitemap y verificación.
+
 ### 2026-06-04
 
 - [`2026-06-04-CONVEX-COMO-BASE-DE-DATOS.md`](./2026-06-04-CONVEX-COMO-BASE-DE-DATOS.md) — Schema escalable (documentos, chunks, embeddings), vector search solo en actions, seed de embeddings, migraciones widen-migrate-narrow.

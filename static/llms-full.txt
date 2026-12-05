@@ -1,6 +1,6 @@
-# Vanchi - Portafolio Profesional de Ivan Yarupaitan Rivera
+# Vanchi: empleados digitales con IA para empresas
 
-> Vanchi es el portafolio profesional de Ivan Yarupaitan Rivera, desarrollador full-stack y consultor tecnológico especializado en SvelteKit, Convex, Inteligencia Artificial y desarrollo web moderno. Este archivo contiene el contenido completo de la base de conocimiento del sitio.
+> Vanchi es una agencia de Huancayo, Junín (Perú) que implementa asistentes de IA (empleados digitales), dirigida por Ivan Yarupaitan Rivera. Este archivo amplía la información de https://www.vanchi.pro/llms.txt.
 
 ---
 
@@ -135,7 +135,7 @@ Su proceso: reunión inicial, propuesta técnica, desarrollo iterativo con feedb
 
 Stack típico: SvelteKit + Convex + TailwindCSS + TypeScript. Despliegue en Vercel.
 
-URL: https://www.vanchi.pro/#servicios
+URL: https://www.vanchi.pro/servicios
 
 ### Servicios — Inteligencia Artificial y Agentes
 
@@ -145,7 +145,7 @@ Tipos de proyectos: agentes vía WhatsApp que agendan citas, asistentes virtuale
 
 Stack típico: Convex Agent + Vercel AI Gateway + WhatsApp (Kapso) + Deepgram STT.
 
-URL: https://www.vanchi.pro/#servicios
+URL: https://www.vanchi.pro/servicios
 
 ### Servicios — Desarrollo de Sistemas
 
@@ -153,13 +153,13 @@ Ivan desarrolla sistemas complejos con lógica de negocio robusta: ERPs, CRMs, s
 
 Stack típico: SvelteKit + Convex + TailwindCSS + TypeScript + Better Auth.
 
-URL: https://www.vanchi.pro/#servicios
+URL: https://www.vanchi.pro/servicios
 
 ### Servicios — Infraestructura y Soporte
 
 Servicio integral que incluye: administración y optimización de bases de datos, gestión de dominios y hosting, mantenimiento de integraciones, soporte continuo y actualizaciones de seguridad, monitoreo de rendimiento.
 
-URL: https://www.vanchi.pro/#servicios
+URL: https://www.vanchi.pro/servicios
 
 ### Post-entrega, soporte y mantenimiento
 
@@ -167,11 +167,15 @@ Cuando Ivan entrega un proyecto, el trabajo no termina ahí. El soporte post-ent
 
 El costo varía según la complejidad del proyecto. Rango desde S/30/mes para proyectos simples hasta montos mayores para sistemas complejos.
 
-URL: https://www.vanchi.pro/#servicios
+URL: https://www.vanchi.pro/servicios
 
 ---
 
 ## Precios
+
+### Rangos de empleados digitales
+
+Esencial: S/ 2,000 a 4,000. Profesional: S/ 4,000 a 8,000. Enterprise: S/ 8,000 a 15,000 o más. Se paga por hitos de resultado.
 
 ### Modelo de Precios y Colaboración
 
@@ -325,10 +329,10 @@ URL: https://www.vanchi.pro/soluciones-legales
 ## Información Legal
 
 ### Política de Privacidad
-URL: https://vanchi.pro/politica-de-privacidad
+URL: https://www.vanchi.pro/politica-de-privacidad
 
 ### Condiciones del Servicio
-URL: https://vanchi.pro/condiciones-del-servicio
+URL: https://www.vanchi.pro/condiciones-del-servicio
 
 ### Eliminación de Datos de Usuario
-URL: https://vanchi.pro/eliminacion-de-datos-de-usuario
+URL: https://www.vanchi.pro/eliminacion-de-datos-de-usuario

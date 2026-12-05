@@ -42,4 +42,3 @@ Allow: /
 # Sitemaps
 # ==============================================
 Sitemap: https://www.vanchi.pro/sitemap.xml
-Sitemap: https://www.vanchi.pro/llms.txt
