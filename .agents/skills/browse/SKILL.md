@@ -30,8 +30,10 @@ https://opencode.ai/product/browse
   - hero: `src/lib/assets/images/home/hero/`
   - home sections: `src/lib/assets/images/home/`
 - Approved temp: `C:\\Users\\Admin\\AppData\\Local\\Temp\\opencode`.
-- Background removal / smart cutouts: `rembg` (pip, Python 3.12) → transparent PNG
-  → `sharp.trim()` transparent margins → AVIF with alpha.
+- Background removal / smart cutouts: `rembg` (pip, Python 3.12), session
+  `isnet-general-use` (best edges on this machine; default bria model is CC BY-NC
+  and BiRefNet OOMs here) → transparent PNG → `sharp.trim({threshold: 10})`
+  → AVIF with alpha.
 
 ## Imagery rules (Paper Ledger)
 

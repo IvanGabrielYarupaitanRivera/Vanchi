@@ -1,20 +1,17 @@
-# 07-DESIGN — Paper Ledger
+# 07-DESIGN — Clean Corporate
 
-> **Sistema visual oficial:** Paper Ledger / Japanese Editorial Light.
+> **Dirección visual:** limpio, profesional, balanceado. Referencia primaria: Botpress.
 > **Source of truth:** `DESIGN.md` + `src/routes/layout.css`.
 > **DaisyUI:** en retirada. No es parte del sistema. Ver `MIGRATION-DAISYUI.md`.
 
-## Qué es Paper Ledger
+## Qué es
 
-Vanchi deja el dark-only y pasa a un **archivo editorial claro**: papel cálido, tinta sumi, espacio negativo, tipografía editorial y un único acento. La referencia no es “web japonesa” literal; es **wabi-sabi aplicado a producto digital**:
+Vanchi se ve como las empresas que venden IA a empresas: canvas cálido liso,
+tipografía enorme, prueba inmediata y textura solo donde no estorba.
 
-- `ma` — espacio negativo como estructura.
-- `kanso` — simplicidad, quitar antes que añadir.
-- `shizen` — materiales y texturas naturales, sin imitar clichés.
-- `shibui` — sobriedad, belleza contenida.
-- `yugen` — sugerir más que mostrar.
-
-**No usar** como decoración: cerezos, torii, anime, kanji/katakana sin función, olas, grullas, rising sun.
+**Regla madre:** el texto siempre tiene zona garantizada. El fondo del texto es
+papel liso — siempre. La textura vive en los bordes, al lado o debajo. Nunca
+detrás de un titular.
 
 ## Documentos
 
@@ -22,24 +19,25 @@ Vanchi deja el dark-only y pasa a un **archivo editorial claro**: papel cálido,
 | ---------------------- | ---------------------------------------------- |
 | `README.md`            | Este documento: dirección, principios y reglas |
 | `TOKENS.md`            | Paleta, superficies, radius, bordes, motion    |
-| `TYPOGRAPHY.md`        | Tres voces, escala, reglas                     |
-| `COMPONENTS.md`        | Navbar, CTA, cards, formularios, footer        |
+| `TYPOGRAPHY.md`        | Dos voces, escala, reglas                      |
+| `COMPONENTS.md`        | Header, hero, CTA, cards, prueba, formularios  |
 | `MIGRATION-DAISYUI.md` | Plan de retirada de DaisyUI                    |
 | `REFERENCES.md`        | Referencias aprobadas y qué tomar de cada una  |
 
 ## Golden rules
 
-1. **Show, don't tell.** Un artefacto visual domina cada sección; el texto apoya.
+1. **Zona garantizada.** Texto siempre sobre papel liso. Textura en márgenes o aparte.
 2. **Papel, no blanco clínico.** `base-100` es papel cálido.
-3. **Tinta, no negro puro.** `base-content` es sumi.
-4. **Un solo acento.** Matcha por defecto; beni solo para error/alertas.
-5. **Sin sombras, sin glass, sin gradientes, sin transparencias.**
+3. **Tinta, no negro puro.** `base-content` es tinta.
+4. **Un solo acento.** Matcha; segundo tono de titulares. Beni solo error/alertas.
+5. **Sin sombras, sin glass, sin gradientes.**
 6. **Separación con 1px borders y espacio**, nunca con sombras.
 7. **Radius:** 8px controles, 16px cards/paneles, full pills. Agent dot 6px.
 8. **Mobile-first, solo `lg:`.** Sin `md:`.
-9. **No 3 cards idénticas en fila.** Si hay 3, deben tener jerarquía o datos distintos.
-10. **No DaisyUI en código nuevo.** Si se toca un componente, migrar sus clases.
-11. **Claridad para personas:** lenguaje directo, sin jerga técnica, sin etiquetas de terminal, sin `//`, sin mono, sin “SYSTEM”.
+9. **Una prueba por encima del fold.** Rating, clientes o dato. Sin texto de relleno.
+10. **No 3 cards idénticas en fila.** Jerarquía o datos distintos.
+11. **No DaisyUI en código nuevo.** Si se toca un componente, migrar sus clases.
+12. **Claridad para personas:** lenguaje directo, sin jerga técnica, sin etiquetas de terminal, sin `//`, sin mono, sin "SYSTEM".
 
 ## Relación con el resto del repo
 

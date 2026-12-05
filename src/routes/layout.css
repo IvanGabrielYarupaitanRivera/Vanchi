@@ -164,6 +164,14 @@ body {
 	mask-image: linear-gradient(to bottom, black 0%, black 82%, transparent 100%);
 }
 
+@utility vanchi-float-a {
+	animation: vanchi-float 9s ease-in-out infinite;
+}
+
+@utility vanchi-float-b {
+	animation: vanchi-float 13s ease-in-out infinite reverse;
+}
+
 @utility vanchi-dot-grid {
 	background-image: radial-gradient(circle, var(--color-base-300) 0.75px, transparent 0.75px);
 	background-size: 10px 10px;
@@ -194,5 +202,22 @@ select {
 	textarea,
 	select {
 		font-size: 1rem;
+	}
+}
+
+@keyframes vanchi-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-12px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.vanchi-float-a,
+	.vanchi-float-b {
+		animation: none;
 	}
 }

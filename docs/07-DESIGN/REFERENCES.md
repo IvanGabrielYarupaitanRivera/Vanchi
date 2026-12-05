@@ -1,58 +1,68 @@
-# Referencias — Paper Ledger
+# Referencias — Clean Corporate
 
-> Referencias de dirección, no de copia.
-> No usar como plantilla literal.
+> Referencias de dirección. Tomar el patrón, no la plantilla.
 
-## Aprobadas
+## Primaria
 
-### 1. Josh Taylor — portafolio editorial
+### Botpress — `botpress.com` ⭐
 
-- Papel cálido, H1 serif grande, mucho aire.
-- Cards de experiencia con empresa/rol/fecha/resultado.
-- Tomar: tono editorial, ritmo, cards de evidencia.
-- No tomar: exceso de centered layout.
+- Crema, H1 grotesco centrado gigante, rating en una línea, un solo CTA.
+- Formas con textura granulada flotando en los márgenes (halftone sin decirlo).
+- Muro de logos en tarjetas + dato ("95% containment").
+- Tomar: todo el patrón hero. Textura en bordes. Logo wall con dato.
+- No tomar: nada. Es la plantilla mental del hero.
 
-### 2. ArCUS — capital / editorial premium
+## Apoyo
 
-- Off-white, B/N, skyline como artefacto, métricas.
-- Tomar: sobriedad, artefacto visual, fila de métricas.
-- No tomar: tono financiero/corporativo frío.
+### Lindy — `lindy.ai`
 
-### 3. Nexora — layout de agencia
+- Titular dos tonos (tinta + dorado → nuestro tinta + matcha).
+- Caja interactiva con input + píldoras de casos + prueba sobria.
+- Tomar: H1 dos tonos, caja de prueba, prueba en una línea.
+- No tomar: exceso de centered apilado sin aire lateral.
 
-- H1 grande + stat, navbar flotante, labels con hairlines, imagen dominante, texto fantasma.
-- Tomar: jerarquía, composición, CTA sobre artefacto.
-- No tomar: 3D verde literal, radius excesivo sin jerarquía, copy de agencia.
+### Voiceflow — `voiceflow.com`
 
-### 4. Twinkle — claridad SaaS
+- Titular + demo con input (URL → demo) + captura de producto + tarjeta de caso flotante.
+- Tomar: input que promete demo, evidencia debajo, caso flotante.
+- No tomar: frialdad enterprise genérica.
 
-- Light, CTA negro, logos, mucho aire.
-- Tomar: claridad, CTA, prueba social.
-- No tomar: gradiente, hero genérico.
+### Retell — `retellai.com`
 
-### 5. Stippled Operations — arte generado en Flow
+- Serif a la izquierda + demo viva a la derecha (foto + burbujas + botón que llama).
+- Prueba arriba ("2,000+ five-star reviews").
+- Tomar: evidencia viva al lado del titular, prueba en una línea arriba.
+- No tomar: fotografía de stock como protagonista.
 
-- Puntos finos de tinta sobre ivory.
-- Manos, fichas de dominó, secuencia y reacción en cadena.
-- Tomar: materialidad, proceso, micro-puntos matcha, calma editorial.
-- No tomar: robots, circuitos, still life genérico ni literalidad 3D.
+### Fin (Intercom) — `fin.ai`
+
+- Serif fina + forma abstracta + burbuja de chat. Aire extremo.
+- Tomar: aire, burbuja de chat como CTA secundario.
+- No tomar: 3D como protagonista.
+
+## Papel del halftone
+
+El halftone queda como textura de márgenes y material de secciones (cordilleras,
+cielo, dominó como evidencia), generado en Flow. Nunca como fondo de texto.
 
 ## Rechazadas
 
-- Dark-only.
+- Dark-only y theme toggle.
+- Arte a sangre con texto encima.
 - Glass/blur.
 - Gradientes morados/cyan/azul.
 - Bento/dashboard genérico.
-- Dorado “luxury tech”.
+- Dorado "luxury tech".
 - 3D verde orgánico.
 - Cerezos/torii/anime decorativos.
 - Blanco puro + negro puro.
+- Píldoras y texto de relleno sin función.
 
 ## Criterio de selección
 
-1. ¿Parece un archivo editorial, no un SaaS?
-2. ¿El artefacto visual tiene función?
-3. ¿El texto se puede reducir?
-4. ¿Respeta papel/tinta/matcha?
-5. ¿Se sostiene en mobile?
-6. ¿Tiene contraste y foco?
+1. ¿El texto tiene zona garantizada sin pelear con el fondo?
+2. ¿Hay una prueba visible sin scrollear?
+3. ¿La textura decora sin estorbar?
+4. ¿El texto se puede reducir a la mitad?
+5. ¿Respeta papel/tinta/matcha?
+6. ¿Se sostiene en mobile?
