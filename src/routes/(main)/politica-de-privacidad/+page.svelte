@@ -111,7 +111,7 @@
 />
 
 <main>
-	<div class="mx-auto max-w-5xl px-4">
+	<div class="mx-auto max-w-6xl">
 		<!-- Cabecera del documento -->
 		<div class="py-24 lg:py-32">
 			<a
@@ -124,7 +124,7 @@
 
 			<header class="mt-10 border-b border-base-300 pb-10">
 				<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
-					Política de <span class="italic">Privacidad</span>
+					Política de <span class="text-accent">Privacidad</span>
 				</h1>
 				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
 					En Vanchi operamos como agencia tecnológica bajo el modelo Socio Tecnológico (GaaS). Esta
@@ -145,8 +145,8 @@
 	</div>
 
 	<!-- Grupo 1: Tratamiento de Datos -->
-	<SectionLayout variant="secondary" number="01" label="TRATAMIENTO DE DATOS">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="TRATAMIENTO DE DATOS">
+		<div class="flex flex-col gap-3">
 			{#each group1 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -161,8 +161,8 @@
 	</SectionLayout>
 
 	<!-- Grupo 2: Gestión de Datos -->
-	<SectionLayout variant="secondary" number="02" label="GESTIÓN DE DATOS">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="GESTIÓN DE DATOS">
+		<div class="flex flex-col gap-3">
 			{#each group2 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -177,8 +177,8 @@
 	</SectionLayout>
 
 	<!-- Grupo 3: Derechos y Seguridad -->
-	<SectionLayout variant="secondary" number="03" label="DERECHOS Y SEGURIDAD">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="DERECHOS Y SEGURIDAD">
+		<div class="flex flex-col gap-3">
 			{#each group3 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>

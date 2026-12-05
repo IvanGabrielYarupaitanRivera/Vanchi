@@ -24,26 +24,23 @@
 </script>
 
 <div
-	class="relative overflow-hidden rounded-3xl border border-primary/20 bg-base-100/60 p-8 shadow-2xl backdrop-blur-lg lg:p-12"
+	class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-8 lg:p-12"
 >
 	<!-- Background glow -->
 	<div
-		class="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-primary/5 blur-3xl"
-	></div>
-	<div
-		class="pointer-events-none absolute -bottom-12 -left-12 h-48 w-48 rounded-full bg-primary/3 blur-2xl"
+		class="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-base-100"
 	></div>
 
 	<div class="relative flex flex-col gap-10 lg:flex-row lg:items-center">
 		<!-- Content -->
 		<div class="flex-1">
 			<div class="mb-8">
-				<span class="mb-2 block text-sm font-bold tracking-normal text-primary"
+				<span class="mb-2 block text-sm font-bold tracking-normal text-secondary"
 					>Seguridad</span
 				>
 				<h3 class="mb-4 text-3xl leading-tight font-bold lg:text-4xl">
 					Tus datos, blindados. <br />
-					<span class="font-serif text-base-content/50 italic">desde el primer día.</span>
+					<span class="font-display text-base-content/50 ">desde el primer día.</span>
 				</h3>
 				<p class="max-w-xl leading-loose text-base-content/70">
 					Arquitectura diseñada para cumplir con los estándares más exigentes del sector legal
@@ -57,9 +54,9 @@
 				{#each features as feature (feature.id)}
 					{@const Icon = feature.icon}
 					<div
-						class="rounded-xl border border-white/10 bg-base-200/50 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_0_20px_rgba(197,160,89,0.10)]"
+						class="rounded-xl border border-base-300 bg-base-200 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-300"
 					>
-						<Icon class="mb-3 text-primary" size={20} />
+						<Icon class="mb-3 text-secondary" size={20} />
 						<p class="text-sm font-semibold text-base-content">{feature.label}</p>
 						<p class="mt-1 text-sm leading-relaxed text-base-content/55">{feature.desc}</p>
 					</div>
@@ -70,10 +67,10 @@
 		<!-- Decorative shield -->
 		<div class="hidden shrink-0 lg:flex lg:items-center lg:justify-center">
 			<div
-				class="relative flex h-44 w-44 items-center justify-center rounded-full bg-primary/5 ring-1 ring-primary/15"
+				class="relative flex h-44 w-44 items-center justify-center rounded-full bg-base-100"
 			>
-				<div class="absolute inset-0 animate-pulse rounded-full bg-primary/5 blur-xl"></div>
-				<ShieldCheck class="relative text-primary/25" size={88} strokeWidth={0.8} />
+				<div class="absolute inset-0 animate-pulse rounded-full bg-base-100"></div>
+				<ShieldCheck class="relative text-secondary/25" size={88} strokeWidth={0.8} />
 			</div>
 		</div>
 	</div>

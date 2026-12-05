@@ -12,18 +12,15 @@
 	let { projects }: { projects: readonly EducationProject[] } = $props();
 </script>
 
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · DOLOR DEL SECTOR</span>
-		</div>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Dolor del sector</p>
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="mb-8 vanchi-display text-3xl font-normal lg:text-5xl">
+				<h2 class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
 					Docentes saturados,<br />
-					<span class="italic">alumnos</span> esperando
+					<span class="text-accent">alumnos</span> esperando
 				</h2>
 				<p class="font-sans text-sm leading-relaxed text-base-content/60">
 					Tus docentes quieren enseñar. Pero repiten la misma respuesta 50 veces al día. Un agente
@@ -33,30 +30,21 @@
 			</div>
 			<div class="lg:col-span-7">
 				<div class="flex flex-col gap-6">
-					<div class="card border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
-							>[A]</span
-						>
+					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Consultas repetitivas sin respuesta.</span> Alumnos con
 							dudas fuera de horario, docentes repitiendo la misma explicación decenas de veces. Un agente
 							disponible 24/7 absorbe esa carga.
 						</p>
 					</div>
-					<div class="card border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
-							>[B]</span
-						>
+					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Carga administrativa que entierra la pedagogía.</span>
 							Llenar planillas, actualizar registros, enviar comunicados. Tareas que un agente puede
 							ejecutar mientras el equipo se concentra en los alumnos.
 						</p>
 					</div>
-					<div class="card border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
-							>[C]</span
-						>
+					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Falta de feedback inmediato.</span> Sin datos en tiempo
 							real sobre la comprensión de los alumnos, el docente ajusta a ciegas. Un agente genera
@@ -69,33 +57,30 @@
 	</div>
 </section>
 
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 · CÓMO GaaS LO RESUELVE</span>
-		</div>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Cómo gaas lo resuelve</p>
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">
-					Agentes que<br />
-					<span class="italic">enseñan</span> solos
+				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+					Asistentes que<br />
+					<span class="text-accent">acompañan</span> a cada estudiante
 				</h2>
 				<p class="mt-8 font-sans text-sm leading-relaxed text-base-content/60">
 					Un tutor IA que responde dudas académicas con conocimiento específico de cada curso. Una
 					plataforma que genera preguntas automáticamente desde el contenido de la clase. Un sitio
-					web que gestiona admisiones sin intervención manual. Todo funcionando mientras tus
-					docentes hacen lo que mejor saben: enseñar.
+					web que ordena las consultas de admisión. Mientras tanto, tus docentes hacen lo que mejor
+					saben: enseñar. Y siempre pueden revisar y corregir lo que responde el asistente.
 				</p>
 			</div>
 
 			<div class="lg:col-span-7">
-				<div class="flex flex-col gap-px">
+				<div class="flex flex-col gap-3">
 					{#each projects as project (project.slug)}
 						<a
 							href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-							class="group card border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
+							class="block group border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8 rounded-2xl"
 						>
 							<div class="flex items-start justify-between gap-6">
 								<div>
@@ -110,7 +95,7 @@
 									</p>
 								</div>
 								<span
-									class="hidden shrink-0 font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1 lg:inline"
+									class="hidden shrink-0 font-sans text-sm text-base-content transition-transform duration-200 group-hover:translate-x-1 lg:inline"
 								>
 									Ver caso →
 								</span>
@@ -124,7 +109,7 @@
 						href="https://api.whatsapp.com/send/?phone=51985942670&text=Hola%20Ivan,%20quiero%20automatizar%20procesos%20en%20mi%20institucion%20educativa."
 						target="_blank"
 						rel="external noopener noreferrer"
-						class="btn border-0 bg-base-content font-sans text-sm text-base-100 hover:opacity-90"
+						class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-base-content bg-base-content px-5 text-sm font-medium text-base-100 transition-all duration-200 hover:-translate-y-0.5"
 					>
 						Consultar por WhatsApp →
 					</a>

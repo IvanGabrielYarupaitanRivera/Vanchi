@@ -6,16 +6,15 @@
 	import Body from '$lib/components/metodologia/Body.svelte';
 	import PageFooter from '$lib/components/metodologia/Footer.svelte';
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
 				'@type': 'TechArticle',
-				name: 'GaaS — Generative Agent as a Service: Metodología de implementación de agentes de IA autónomos',
+				name: 'Cómo implementamos empleados digitales con IA: el método de Vanchi',
 				description:
-					'Metodología de implementación de agentes de IA autónomos orientados a resultados. Outcome-Based, Goal-Driven, Reasoning Loop, Tool Use, Persistent Memory, Self-Improvement, Multi-Agent, Proactive, Guardrails y Human-in-the-Loop.',
+					'Método de cinco pasos para implementar asistentes de IA en empresas: elegir el puesto, enseñarle la empresa, probarlo con el equipo, ponerlo a trabajar con supervisión y mejorarlo con el uso.',
 				url: 'https://www.vanchi.pro/metodologia',
 				author: {
 					'@type': 'Person',
@@ -27,7 +26,7 @@
 					'@type': 'Thing',
 					name: 'Generative Agent as a Service (GaaS)',
 					description:
-						'Paradigma de implementación de software donde agentes de IA autónomos ejecutan procesos completos orientados a resultados medibles, sin intervención humana constante. Definido por 10 características: Outcome-Based, Goal-Driven, Reasoning Loop, Tool Use, Persistent Memory, Self-Improvement, Multi-Agent, Proactive, Guardrails y Human-in-the-Loop.'
+						'Forma de implementar IA en la que la empresa recibe trabajo hecho por asistentes especializados, supervisados por su propio equipo, en lugar de un software más que operar.'
 				}
 			},
 			{
@@ -35,42 +34,42 @@
 				mainEntity: [
 					{
 						'@type': 'Question',
+						name: '¿Qué es un empleado digital?',
+						acceptedAnswer: {
+							'@type': 'Answer',
+							text: 'Es un asistente de IA preparado para una tarea concreta de tu empresa. Conoce tus documentos, trabaja con tus herramientas y le reporta a tu equipo, que supervisa y toma las decisiones importantes.'
+						}
+					},
+					{
+						'@type': 'Question',
 						name: '¿Qué es GaaS?',
 						acceptedAnswer: {
 							'@type': 'Answer',
-							text: 'GaaS (Generative Agent as a Service) es una metodología de software donde agentes de IA autónomos ejecutan procesos completos sin intervención humana. A diferencia del SaaS tradicional, no entregas una herramienta que alguien debe operar: entregas un objetivo y el agente lo completa solo.'
+							text: 'GaaS (Generative Agent as a Service) es el nombre interno de nuestro método: en lugar de entregar un software que alguien debe operar, entregamos asistentes que hacen el trabajo y que tu equipo supervisa.'
 						}
 					},
 					{
 						'@type': 'Question',
-						name: '¿Cuál es la diferencia entre SaaS y GaaS?',
+						name: '¿El empleado digital reemplaza a mi equipo?',
 						acceptedAnswer: {
 							'@type': 'Answer',
-							text: 'SaaS entrega software que alguien debe operar (un dashboard, una interfaz, clics). GaaS entrega resultados: defines un objetivo y un agente de IA lo ejecuta de principio a fin. SaaS es una herramienta; GaaS es un trabajador autónomo.'
+							text: 'No. Se encarga de lo repetitivo para que tu equipo se concentre en lo que requiere criterio. Las decisiones sensibles, como pagos, diagnósticos o plazos, siempre pasan por una persona.'
 						}
 					},
 					{
 						'@type': 'Question',
-						name: '¿Cómo funciona GaaS?',
+						name: '¿En qué sectores funciona?',
 						acceptedAnswer: {
 							'@type': 'Answer',
-							text: 'Un agente GaaS recibe un objetivo de negocio (ej: gestionar citas médicas), analiza el contexto, genera sus propios pasos, usa herramientas externas (WhatsApp, Google Calendar, base de datos) y ejecuta el proceso completo. Solo pide intervención humana cuando es estrictamente necesario.'
+							text: 'Hoy trabajamos sobre todo con educación, salud, legal y sector público. Sirve en cualquier empresa con tareas repetitivas y mucha carga administrativa.'
 						}
 					},
 					{
 						'@type': 'Question',
-						name: '¿Qué industrias pueden usar GaaS?',
+						name: '¿Cuánto cuesta?',
 						acceptedAnswer: {
 							'@type': 'Answer',
-							text: 'GaaS es especialmente efectivo en salud (gestión de citas, recordatorios), legal (seguimiento de expedientes, plazos procesales) y educación (tutores IA, automatización de matrículas). Cualquier industria con procesos repetitivos y alta carga administrativa puede beneficiarse.'
-						}
-					},
-					{
-						'@type': 'Question',
-						name: '¿Cuánto cuesta implementar GaaS?',
-						acceptedAnswer: {
-							'@type': 'Answer',
-							text: 'Los precios son outcome-based (por resultados), no por horas. Los rangos van desde USD 2,000 para agentes simples hasta USD 15,000+ para orquestaciones multi-agente. Cada proyecto se estructura en hitos de resultado medible.'
+							text: 'Los proyectos se pagan por hitos de resultado, no por horas. Los rangos van desde S/ 2,000 para un asistente con una sola tarea hasta S/ 15,000 o más para varios asistentes coordinados.'
 						}
 					}
 				]
@@ -82,11 +81,11 @@
 </script>
 
 <SEO
-	title="GaaS: Metodologia de agentes IA autonomos | Vanchi"
-	description="El software no debería necesitarte para funcionar. GaaS (Generative Agent as a Service) es la metodología de agentes IA que ejecutan procesos completos sin intervención humana. Outcome-Based, Goal-Driven, 10 características."
-	keywords="software que trabaja solo, que es gaas, software sin intervencion humana, automatizacion real vs dashboard, diferencia entre saas y agentes ia, metodologia agentes autonomos"
+	title="Cómo implementamos empleados digitales con IA | Vanchi"
+	description="Nuestro método en cinco pasos: elegimos el puesto, le enseñamos tu empresa, lo probamos con tu equipo y lo ponemos a trabajar con supervisión. Tecnología que trabaja, personas que deciden."
+	keywords="como implementar ia en mi empresa, empleado digital ia, asistente de ia para empresas peru, que es gaas, ia con supervision humana"
 	url="https://www.vanchi.pro/metodologia"
-	breadcrumbs={[{ name: 'Metodologia', item: '/metodologia' }]}
+	breadcrumbs={[{ name: 'Método', item: '/metodologia' }]}
 />
 
 <svelte:head>
@@ -97,15 +96,17 @@
 
 <Hero
 	level="secondary"
-	title="El software no debería necesitarte para funcionar"
-	subtitle="Compraste un SaaS. Capacitaste a tu equipo. Y aún así todo depende de que alguien haga clic. GaaS es software que recibe un objetivo y lo ejecuta solo."
-	action_label="Conocer GaaS"
+	eyebrow="Método"
+	title="Tecnología que trabaja, personas que deciden"
+	italic_word="personas que deciden"
+	subtitle="Así construimos cada empleado digital: un objetivo claro, tus documentos como base y tu equipo supervisando cada paso importante."
+	action_label="Agenda una conversación"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />
 
 <Body />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

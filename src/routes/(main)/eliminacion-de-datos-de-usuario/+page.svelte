@@ -92,7 +92,7 @@
 />
 
 <main>
-	<div class="mx-auto max-w-5xl px-4">
+	<div class="mx-auto max-w-6xl">
 		<!-- Cabecera del documento -->
 		<div class="py-24 lg:py-32">
 			<a
@@ -105,7 +105,7 @@
 
 			<header class="mt-10 border-b border-base-300 pb-10">
 				<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
-					Eliminación de <span class="italic">Datos de Usuario</span>
+					Eliminación de <span class="text-accent">Datos de Usuario</span>
 				</h1>
 				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
 					Este procedimiento explica cómo solicitar la eliminación de datos personales tratados por
@@ -126,8 +126,8 @@
 	</div>
 
 	<!-- Grupo 1: Solicitud -->
-	<SectionLayout variant="secondary" number="01" label="SOLICITUD">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="SOLICITUD">
+		<div class="flex flex-col gap-3">
 			{#each group1 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -142,8 +142,8 @@
 	</SectionLayout>
 
 	<!-- Grupo 2: Ejecución -->
-	<SectionLayout variant="secondary" number="02" label="EJECUCIÓN">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="EJECUCIÓN">
+		<div class="flex flex-col gap-3">
 			{#each group2 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -158,8 +158,8 @@
 	</SectionLayout>
 
 	<!-- Grupo 3: Excepciones y Alcance -->
-	<SectionLayout variant="secondary" number="03" label="EXCEPCIONES Y ALCANCE">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="EXCEPCIONES Y ALCANCE">
+		<div class="flex flex-col gap-3">
 			{#each group3 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>

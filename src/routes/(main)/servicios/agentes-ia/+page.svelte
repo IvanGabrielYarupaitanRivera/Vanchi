@@ -11,41 +11,40 @@
 		{
 			slug: 'encap',
 			client: 'ENCAP',
-			name: 'Tutor AI para plataforma educativa',
+			name: 'Tutor de IA para la plataforma educativa',
 			result:
-				'Widget de chat con inteligencia artificial integrado en la plataforma ENCAP. 95 % de satisfacción en estudiantes. 80 % menos tiempo de respuesta a preguntas. El agente conoce cada curso y responde con el contexto específico de la materia.'
+				'Chat integrado en la plataforma de ENCAP que conoce cada curso y responde las dudas de los estudiantes con el contexto de la materia, a cualquier hora.'
 		},
 		{
 			slug: 'molaric',
-			client: 'Molaric',
-			name: 'Agente IA 24/7 para clínicas dentales vía WhatsApp',
+			client: 'Molaric · Prototipo propio',
+			name: 'Recepcionista por WhatsApp para clínicas dentales',
 			result:
-				'Agente conversacional multi-tenant que agenda, reprograma y cancela citas mediante conversaciones naturales. Sincronización automática con Google Calendar. Recordatorios inteligentes con confirmación. Transcripción de voz para audios de WhatsApp.'
+				'Prueba de un asistente que agenda, reprograma y cancela citas conversando por WhatsApp, sincroniza con Google Calendar, envía recordatorios y entiende audios.'
 		},
 		{
 			slug: 'mediroosevelt',
 			client: 'MediRoosevelt',
 			name: 'Plataforma de recursos médicos + chatbot IA',
 			result:
-				'1er puesto Expociencia 2025-II. Chatbot con acceso a información médica validada por la Escuela de Medicina Humana. Los estudiantes y docentes consultan recursos académicos en lenguaje natural.'
+				'Primer puesto en Expociencia 2025-II. Asistente con información médica validada por la Escuela de Medicina Humana, para que estudiantes y docentes consulten recursos académicos con sus propias palabras.'
 		},
 		{
 			slug: 'obstetraconecta',
 			client: 'Obstetra Conecta',
 			name: 'Plataforma de obstetricia + chatbot gestacional',
 			result:
-				'2do puesto Expociencia 2025-II. Calculadora gestacional y chatbot obstétrico con IA. Recursos educativos para madres gestantes. Validación académica de todas las respuestas.'
+				'Segundo puesto en Expociencia 2025-II. Calculadora gestacional y asistente de obstetricia con recursos educativos para madres gestantes, con respuestas validadas por la escuela.'
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
 		name: 'Desarrollo de Agentes de IA autónomos para empresas | Vanchi',
 		description:
-			'Agentes de IA goal-oriented que ejecutan procesos completos sin intervención humana. Implementación GaaS para empresas en Huancayo, Junín y Perú. Casos reales: ENCAP, Molaric, MediRoosevelt.',
+			'Empleados digitales con IA que conocen los documentos de tu empresa, hacen tareas concretas y trabajan con la supervisión de tu equipo. Para empresas en Huancayo, Junín y todo el Perú.',
 		url: 'https://www.vanchi.pro/servicios/agentes-ia',
 		provider: {
 			'@type': 'Person',
@@ -58,13 +57,13 @@
 </script>
 
 <SEO
-	title="Agentes de IA autonomos para tu empresa | Vanchi"
-	description="¿Tu equipo pierde horas en tareas repetitivas? Implemento agentes de IA que trabajan solos: responden clientes, agendan citas, procesan datos. Goal-oriented, sin dashboards. Metodología GaaS en Huancayo, Junín y Perú."
+	title="Empleados digitales con IA para tu empresa | Vanchi"
+	description="¿Tu equipo pierde horas en tareas repetitivas? Implementamos empleados digitales con IA que atienden clientes, agendan citas y ordenan información, con la supervisión de tu equipo. Huancayo, Junín y todo el Perú."
 	keywords="agente ia autonomo para empresas, automatizar procesos con agentes de inteligencia artificial, agente virtual para negocio huancayo, implementar agente ia peru, outsourcing de ia para pymes"
 	url="https://www.vanchi.pro/servicios/agentes-ia"
 	breadcrumbs={[
 		{ name: 'Servicios', item: '/servicios' },
-		{ name: 'Agentes IA', item: '/servicios/agentes-ia' }
+		{ name: 'Empleados digitales', item: '/servicios/agentes-ia' }
 	]}
 />
 
@@ -76,9 +75,11 @@
 
 <Hero
 	level="secondary"
-	title="Tu equipo pierde horas en tareas que un agente podría hacer solo"
-	subtitle="No es un chatbot. Es un agente autónomo que recibe un objetivo, ejecuta las acciones necesarias y reporta resultados. Sin clics. Sin dashboards."
-	action_label="Implementar un agente"
+	eyebrow="Servicios · Empleados digitales"
+	title="Un empleado digital para las tareas que se repiten"
+	italic_word="las tareas que se repiten"
+	subtitle="No es un chatbot genérico. Es un asistente que conoce tus documentos, hace una tarea concreta y le reporta a tu equipo."
+	action_label="Agenda una conversación"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 	action_secondary_label="Ver casos por sector"
 	action_secondary_onclick={() => goto(resolve('/(main)/sectores'))}
@@ -86,7 +87,7 @@
 
 <Body {projects} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

@@ -1,152 +1,63 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
+	import ServiceDetail from '$lib/components/servicios/ServiceDetail.svelte';
+	import type { DetailProject } from '$lib/components/servicios/ServiceDetail.svelte';
 
-	export interface ConsultingProject {
-		slug: string;
-		client: string;
-		name: string;
-		result: string;
-	}
+	export type ConsultingProject = DetailProject;
 
 	let { projects }: { projects: readonly ConsultingProject[] } = $props();
+
+	const intro = {
+		label: 'Qué recibes',
+		title: 'Claridad antes de',
+		accent: 'invertir',
+		text: 'No todo se debe automatizar, y no todo a la vez. Te ayudamos a elegir por dónde empezar para que la primera inversión en IA tenga sentido para tu negocio.',
+		points: [
+			{
+				title: 'Un diagnóstico honesto',
+				text: 'Qué tareas conviene automatizar, cuáles no, y por qué. Si la IA no es la respuesta, te lo decimos.'
+			},
+			{
+				title: 'Prioridades claras',
+				text: 'Ordenamos las oportunidades por impacto y esfuerzo para empezar por la que antes se nota.'
+			},
+			{
+				title: 'Una hoja de ruta de una página',
+				text: 'Qué hacer, con qué herramientas, en qué orden y cuánto cuesta aproximadamente. Sin tecnicismos.'
+			}
+		]
+	} as const;
+
+	const steps = {
+		title: 'Tres pasos,',
+		accent: 'sin presentaciones largas',
+		items: [
+			{
+				title: 'Conversación inicial sin costo',
+				text: 'Nos cuentas cómo trabaja tu equipo y qué te quita tiempo. Te decimos con franqueza si tiene sentido seguir.'
+			},
+			{
+				title: 'Análisis de tu operación',
+				text: 'Revisamos tus procesos, detectamos tareas repetitivas y herramientas que no se comunican entre sí.'
+			},
+			{
+				title: 'Hoja de ruta',
+				text: 'Te entregamos el plan por escrito. Puedes ejecutarlo con nosotros, con tu equipo o con quien prefieras.'
+			}
+		]
+	} as const;
+
+	const fit = {
+		yes: [
+			'No sabes qué procesos se pueden automatizar',
+			'Probaste herramientas y no resolvieron el problema',
+			'Tu equipo pasa más tiempo operando sistemas que haciendo su trabajo',
+			'Necesitas un presupuesto real antes de decidir'
+		],
+		no: [
+			'Ya sabes exactamente qué tarea quieres automatizar',
+			'Tu proceso está claro y solo necesitas que lo construyamos'
+		]
+	} as const;
 </script>
 
-<!-- Cómo funciona la consultoría -->
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · CÓMO FUNCIONA</span>
-		</div>
-
-		<div class="flex flex-col gap-px">
-			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
-				<div class="flex items-start gap-8">
-					<span class="hidden shrink-0 font-sans text-sm tracking-normal text-base-content/80 lg:block">00</span>
-					<div>
-						<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">Gratuito — Conversación inicial</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-2xl">
-							Sin costo. Sin compromiso. Sin presentación de ventas. Me contás cómo opera
-							tu negocio, qué procesos te frustran, qué te gustaría automatizar. Yo te
-							digo si tiene sentido o no.
-						</p>
-					</div>
-				</div>
-			</div>
-			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
-				<div class="flex items-start gap-8">
-					<span class="hidden shrink-0 font-sans text-sm tracking-normal text-base-content/80 lg:block">01</span>
-					<div>
-						<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">Análisis de operación</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-2xl">
-							Mapeo tus procesos actuales. Identifico tareas repetitivas, cuellos de 
-							botella, herramientas incomunicadas. Priorizo por impacto vs esfuerzo.
-						</p>
-					</div>
-				</div>
-			</div>
-			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
-				<div class="flex items-start gap-8">
-					<span class="hidden shrink-0 font-sans text-sm tracking-normal text-base-content/80 lg:block">02</span>
-					<div>
-						<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">Hoja de ruta</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-2xl">
-							Te entrego un plan concreto: qué automatizar, con qué herramientas, en 
-							cuánto tiempo, cuánto cuesta. Sin tecnicismos. Sin PowerPoint. 
-							Un documento de una página.
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- Cuándo contratar consultoría -->
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 · ¿NECESITAS CONSULTORÍA?</span>
-		</div>
-
-		<div class="grid grid-cols-1 gap-px lg:grid-cols-2">
-			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
-				<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
-					Sí, si
-				</h2>
-				<ul class="space-y-3 font-sans text-sm text-base-content/70">
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>No sabés qué procesos se pueden automatizar</span>
-					</li>
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>Probaste herramientas SaaS y no resolvieron nada</span>
-					</li>
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>Tu equipo pasa más tiempo operando software que haciendo su trabajo</span>
-					</li>
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>Necesitás un presupuesto real antes de decidir</span>
-					</li>
-				</ul>
-			</div>
-			<div class="bg-base-200 border border-base-300 p-8 lg:p-10">
-				<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
-					No, si
-				</h2>
-				<ul class="space-y-3 font-sans text-sm text-base-content/70">
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>Ya sabés exactamente qué necesitas</span>
-					</li>
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>Querés ir directo a implementación</span>
-					</li>
-					<li class="flex items-start gap-2">
-						<span class="text-base-content/40">→</span>
-						<span>Tu proceso está claro, solo necesitás que lo construya</span>
-					</li>
-				</ul>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- Casos de consultoría -->
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">03 · CASOS REALES</span>
-		</div>
-
-		{#each projects as project (project.slug)}
-			<a
-				href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-				class="card bg-base-200 border border-base-300 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-10 mb-px"
-			>
-				<div class="flex items-start gap-8">
-					<div class="grow">
-						<span class="mb-3 block font-sans text-sm tracking-normal text-secondary">
-							{project.client}
-						</span>
-						<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
-							{project.name}
-						</h2>
-						<p class="font-sans text-sm leading-relaxed text-base-content/60">
-							{project.result}
-						</p>
-					</div>
-					<div class="hidden shrink-0 items-end lg:flex">
-						<span class="font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
-					</div>
-				</div>
-			</a>
-		{/each}
-	</div>
-</section>
+<ServiceDetail {intro} {steps} {fit} {projects} />

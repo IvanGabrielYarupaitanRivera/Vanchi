@@ -11,37 +11,36 @@
 		{
 			slug: 'agentes-ia',
 			id: '01',
-			title: 'Agentes IA',
-			pain: '¿Tu personal pierde horas en tareas repetitivas?',
-			desc: 'Agentes autónomos que responden clientes, agendan citas, procesan datos y gestionan flujos completos. Sin que nadie tenga que operarlos.',
-			proof: 'Caso real: ENCAP — Tutor AI 24/7 con 95% de satisfacción.'
+			title: 'Empleados digitales',
+			pain: '¿Tu equipo pierde horas respondiendo lo mismo?',
+			desc: 'Asistentes de IA que atienden consultas, agendan citas, ordenan información y siguen pendientes. Trabajan con tus documentos y tu equipo supervisa lo que hacen.',
+			proof: 'Ejemplo: tutor de ENCAP'
 		},
 		{
 			slug: 'automatizacion',
 			id: '02',
 			title: 'Automatización',
-			pain: '¿Tus sistemas actuales no se comunican entre sí?',
-			desc: 'Conecto tus herramientas existentes para que trabajen solas. WhatsApp + Google Calendar + base de datos + notificaciones. Todo orquestado.',
-			proof: 'Caso real: Junín360 — 50% menos tiempo de gestión con notificaciones automáticas.'
+			pain: '¿Tus sistemas no se comunican entre sí?',
+			desc: 'Conectamos las herramientas que ya usas, como WhatsApp, Google Calendar, hojas de cálculo o tu base de datos, para que la información fluya sin copiar y pegar.',
+			proof: 'Ejemplo: avisos de Junin360'
 		},
 		{
 			slug: 'consultoria',
 			id: '03',
 			title: 'Consultoría',
-			pain: '¿No sabés por dónde empezar a automatizar?',
-			desc: 'Te ayudo a identificar qué procesos automatizar primero. Análisis de tu operación, detección de cuellos de botella y hoja de ruta concreta.',
-			proof: 'Sin compromiso. Primera consulta sin costo.'
+			pain: '¿No sabes por dónde empezar?',
+			desc: 'Revisamos tu operación, detectamos qué tareas conviene automatizar primero y te entregamos una hoja de ruta concreta.',
+			proof: 'Primera conversación sin costo'
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
 		name: 'Servicios de implementación de agentes de IA para empresas | Vanchi',
 		description:
-			'Agentes de IA autónomos, automatización de procesos y consultoría de inteligencia artificial para empresas en Huancayo, Junín y Perú. Implementación GaaS orientada a resultados.',
+			'Empleados digitales con IA, automatización de procesos y consultoría de inteligencia artificial para empresas en Huancayo, Junín y Perú. Implementación GaaS orientada a resultados.',
 		url: 'https://www.vanchi.pro/servicios',
 		provider: {
 			'@type': 'Person',
@@ -62,7 +61,7 @@
 
 <SEO
 	title="Agentes de IA, Automatizacion y Consultoria | Vanchi"
-	description="¿Tu personal pierde horas en tareas repetitivas? Agentes de IA autónomos, automatización de procesos y consultoría de inteligencia artificial. Implementación GaaS en Huancayo, Junín y Perú."
+	description="¿Tu personal pierde horas en tareas repetitivas? Empleados digitales con IA, automatización de procesos y consultoría de inteligencia artificial. Implementación GaaS en Huancayo, Junín y Perú."
 	keywords="servicios de automatizacion inteligente para empresas, como automatizar procesos repetitivos de mi negocio, soluciones de ia para pymes huancayo, que procesos de mi empresa puedo automatizar"
 	url="https://www.vanchi.pro/servicios"
 	breadcrumbs={[{ name: 'Servicios', item: '/servicios' }]}
@@ -76,15 +75,17 @@
 
 <Hero
 	level="secondary"
-	title="Deja de operar software. Empieza a recibir resultados"
-	subtitle="No vendo licencias. Construyo agentes de IA que ejecutan procesos completos sin que nadie tenga que hacer clic. Tú defines el objetivo. El agente lo completa."
-	action_label="Conversemos"
+	eyebrow="Servicios"
+	title="Pon la IA a trabajar en tu empresa"
+	italic_word="a trabajar"
+	subtitle="Implementamos empleados digitales, conectamos tus sistemas y te ayudamos a decidir por dónde empezar. Tu equipo mantiene el control."
+	action_label="Agenda una conversación"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />
 
 <ServiceCards {services} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

@@ -1,68 +1,42 @@
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<div class="grid gap-6 lg:grid-cols-3">
-			<!-- Columna izquierda — 1/3 -->
-			<div class="lg:col-span-1">
-				<p class="mb-16 vanchi-eyebrow">02 · PROTOCOLO</p>
-				<div class="flex items-start gap-3">
-					<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">
-						<span class="italic">Protocolo</span><br />
-						de respuesta
-					</h2>
-				</div>
-			</div>
+<script lang="ts">
+	/**
+	 * @component Expectativas.svelte
+	 * @description Qué pasa después de escribir: tres pasos en una franja, unidos por una línea.
+	 */
+	import { MessageCircle, MessagesSquare, Video } from '@lucide/svelte';
 
-			<!-- Columna derecha — 2/3, registro indexado -->
-			<div class="flex flex-col gap-px lg:col-span-2">
-				<!-- Fila 01 — card dominante, ancho completo -->
-				<div
-					class="card border border-base-300 bg-base-200 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-10"
-				>
-					<div class="flex items-start gap-8">
-						<span
-							class="shrink-0 vanchi-display text-5xl font-normal text-base-content/20 italic tabular-nums lg:text-7xl"
-						>
-							01
-						</span>
-						<div>
-							<p class="mb-2 font-sans text-sm font-medium tracking-normal text-secondary">
-								RESPUESTA RÁPIDA
-							</p>
-							<p class="max-w-sm font-sans text-sm leading-relaxed text-base-content/80">
-								Respondo en menos de 24 horas. Si es fin de semana, el lunes a primera hora.
-							</p>
-						</div>
-					</div>
-				</div>
+	const steps = [
+		{ icon: MessageCircle, title: 'Nos escribes', line: 'Qué quieres automatizar.' },
+		{ icon: MessagesSquare, title: 'Te respondemos', line: 'En menos de 24 h, con preguntas.' },
+		{ icon: Video, title: 'Videollamada', line: 'Validamos juntos, sin compromiso.' }
+	];
+</script>
 
-				<!-- Sub-grid inferior — asimetría 60% / 40% -->
-				<div class="grid grid-cols-5 gap-px">
-					<!-- Fila 02 — 60% (3 de 5 columnas) -->
-					<div
-						class="card col-span-3 border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
+<section class="w-full px-5 pb-16 lg:px-8 lg:pb-24">
+	<div class="mx-auto max-w-6xl">
+		<p class="vanchi-eyebrow">Qué pasa después</p>
+		<ol class="relative mt-6 grid gap-6 lg:mt-8 lg:grid-cols-3 lg:gap-3">
+			<!-- Línea que une los pasos (desktop) -->
+			<span
+				class="absolute top-5 right-[16.66%] left-[16.66%] hidden h-px bg-base-300 lg:block"
+				aria-hidden="true"
+			></span>
+			{#each steps as step, i (step.title)}
+				{@const Icon = step.icon}
+				<li class="relative flex items-center gap-4 lg:flex-col lg:text-center">
+					<span
+						class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-base-300 bg-base-100 text-base-content"
 					>
-						<span class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary">
-							[02]
-						</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/80">
-							Preguntas concretas, cero pitches genéricos. Diagnóstico del problema antes de hablar
-							de soluciones.
+						<Icon class="h-4.5 w-4.5" strokeWidth={1.75} aria-hidden="true" />
+					</span>
+					<div>
+						<p class="font-display text-lg font-semibold tracking-[-0.01em] text-base-content">
+							<span class="mr-1.5 text-sm text-secondary tabular-nums">0{i + 1}</span>{step.title}
 						</p>
+						<p class="mt-0.5 text-sm text-base-content/60">{step.line}</p>
 					</div>
-
-					<!-- Fila 03 — 40% (2 de 5 columnas) -->
-					<div
-						class="card col-span-2 border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
-					>
-						<span class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary">
-							[03]
-						</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/80">
-							Videollamada de validación. Sin presión, sin compromiso.
-						</p>
-					</div>
-				</div>
-			</div>
-		</div>
+				</li>
+			{/each}
+		</ol>
 	</div>
 </section>

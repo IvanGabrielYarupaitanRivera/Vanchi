@@ -109,9 +109,9 @@
 <Hero level="tertiary" title="Transparencia" subtitle="Información Corporativa y Fiscal — SUNAT" />
 
 <main>
-	<div class="mx-auto max-w-5xl px-4">
+	<div class="mx-auto max-w-6xl">
 		<!-- Sección introductoria -->
-		<SectionLayout variant="secondary" number="00" label="SOBRE ESTA PÁGINA">
+		<SectionLayout variant="secondary" label="SOBRE ESTA PÁGINA">
 			<p class="max-w-3xl font-sans text-sm leading-relaxed text-base-content/60">
 				Datos oficiales de {legalCompany} registrados ante SUNAT con RUC {legalRuc}. Toda la
 				información es pública y verificable en SUNAT. Esta página existe para que clientes,
@@ -121,8 +121,8 @@
 		</SectionLayout>
 
 		<!-- 01 — Identificación -->
-		<SectionLayout variant="secondary" number="01" label="IDENTIFICACIÓN">
-			<div class="flex flex-col gap-px">
+		<SectionLayout variant="secondary" label="IDENTIFICACIÓN">
+			<div class="flex flex-col gap-3">
 				<DataBlock level="compact">
 					<div>
 						<span class="mb-1 block font-sans text-sm tracking-normal text-secondary"
@@ -157,7 +157,7 @@
 		</SectionLayout>
 
 		<!-- 02 — CEO y Fundador -->
-		<SectionLayout variant="secondary" number="02" label="CEO Y FUNDADOR">
+		<SectionLayout variant="secondary" label="CEO Y FUNDADOR">
 			<DataBlock level="elevated">
 				<div class="flex flex-col gap-5">
 					<div class="grid gap-5 sm:grid-cols-2">
@@ -207,7 +207,7 @@
 		</SectionLayout>
 
 		<!-- 03 — Domicilio Fiscal -->
-		<SectionLayout variant="secondary" number="03" label="DOMICILIO FISCAL">
+		<SectionLayout variant="secondary" label="DOMICILIO FISCAL">
 			<DataBlock level="compact">
 				<div class="flex flex-col gap-4">
 					<div>
@@ -242,8 +242,8 @@
 		</SectionLayout>
 
 		<!-- 04 — Estado SUNAT -->
-		<SectionLayout variant="secondary" number="04" label="ESTADO SUNAT">
-			<div class="flex flex-col gap-px">
+		<SectionLayout variant="secondary" label="ESTADO SUNAT">
+			<div class="flex flex-col gap-3">
 				<DataBlock level="compact">
 					<div>
 						<span class="mb-1 block font-sans text-sm tracking-normal text-secondary"
@@ -280,8 +280,8 @@
 		</SectionLayout>
 
 		<!-- 05 — Actividades Económicas -->
-		<SectionLayout variant="secondary" number="05" label="ACTIVIDADES ECONÓMICAS">
-			<div class="flex flex-col gap-px">
+		<SectionLayout variant="secondary" label="ACTIVIDADES ECONÓMICAS">
+			<div class="flex flex-col gap-3">
 				{#each activities as activity (activity.code)}
 					<DataBlock level="compact">
 						<div>
@@ -298,7 +298,7 @@
 		</SectionLayout>
 
 		<!-- 06 — Contacto Oficial -->
-		<SectionLayout variant="secondary" number="06" label="CONTACTO OFICIAL">
+		<SectionLayout variant="secondary" label="CONTACTO OFICIAL">
 			<DataBlock level="compact">
 				<div class="grid gap-5 sm:grid-cols-2">
 					<div>
@@ -317,7 +317,7 @@
 		</SectionLayout>
 
 		<!-- 07 — Documentos legales relacionados -->
-		<SectionLayout variant="secondary" number="07" label="DOCUMENTOS RELACIONADOS">
+		<SectionLayout variant="secondary" label="DOCUMENTOS RELACIONADOS">
 			<div class="flex flex-wrap gap-3">
 				<CommandAction
 					level="ghost"

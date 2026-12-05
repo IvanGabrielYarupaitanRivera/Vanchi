@@ -6,7 +6,6 @@
 	import ivan from '$lib/assets/images/ivan.webp';
 	import Story from '$lib/components/ivan-yarupaitan-rivera/Story.svelte';
 	import Stack from '$lib/components/ivan-yarupaitan-rivera/Stack.svelte';
-	import Cta from '$lib/components/ivan-yarupaitan-rivera/Cta.svelte';
 	import PageFooter from '$lib/components/ivan-yarupaitan-rivera/Footer.svelte';
 
 	const skills = [
@@ -102,8 +101,10 @@
 
 <Hero
 	level="profile"
+	eyebrow="Fundador de Vanchi"
 	title="Ivan Gabriel Yarupaitan Rivera"
-	subtitle="Ingeniero de Sistemas y Computacion, desde Peru. Especializado en construir productos digitales que unen ingenieria robusta, inteligencia artificial y diseno editorial."
+	italic_word="Yarupaitan Rivera"
+	subtitle="Ingeniero de Sistemas y Computación, desde Huancayo. Construye empleados digitales con IA que trabajan junto a los equipos de las empresas, con ingeniería sólida y diseño cuidado."
 	action_label="LinkedIn"
 	action_onclick={() =>
 		window.open('https://www.linkedin.com/in/ivan-yarupaitan-rivera/', '_blank')}
@@ -115,5 +116,4 @@
 />
 <Story />
 <Stack />
-<Cta />
 <PageFooter />

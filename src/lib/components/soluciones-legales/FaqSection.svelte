@@ -30,7 +30,7 @@
 		<span class="vanchi-eyebrow">Resolvemos tus dudas</span>
 		<h3 class="mt-2 vanchi-display text-2xl font-normal lg:text-4xl">
 			Todo lo que necesitas saber,<br />
-			<span class="italic">antes de decidir.</span>
+			<span class="text-accent">antes de decidir.</span>
 		</h3>
 	</div>
 
@@ -48,7 +48,7 @@
 			Al contratar, aceptas nuestras
 			<a
 				href={resolve('/(main)/condiciones-del-servicio')}
-				class="text-base-content/60 underline underline-offset-2 transition-colors duration-150 hover:text-base-content"
+				class="text-base-content/60 underline underline-offset-2 transition-colors duration-200 hover:text-base-content"
 			>
 				Condiciones del Servicio
 			</a>.

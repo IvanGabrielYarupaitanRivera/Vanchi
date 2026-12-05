@@ -14,7 +14,7 @@
 			name: 'Plataforma de recursos médicos + chatbot IA',
 			client: 'MediRoosevelt',
 			result:
-				'1° puesto Expociencia 2025-II. Acceso 100% a información médica en cualquier momento. Uso responsable de IA validado por la Escuela de Medicina Humana de la Univ. Roosevelt.'
+				'Primer puesto en Expociencia 2025-II. Información médica disponible en cualquier momento, con un uso responsable de la IA validado por la Escuela de Medicina Humana de la Universidad Roosevelt.'
 		},
 		{
 			slug: 'farmape',
@@ -38,11 +38,10 @@
 			name: 'Agente IA 24/7 para clínicas dentales vía WhatsApp',
 			client: 'Molaric',
 			result:
-				'Agente conversacional multi-tenant con Google Calendar. Agendamiento 24/7, recordatorios automáticos, transcripción de voz. El fracaso comercial que definió GaaS.'
+				'Prototipo propio: recepcionista por WhatsApp con Google Calendar, recordatorios y audios. No consiguió clientes, pero nos enseñó a diseñar para cómo trabaja el equipo.'
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -55,7 +54,7 @@
 			'@type': 'MedicalBusiness',
 			name: 'Automatización de procesos médicos con IA',
 			description:
-				'Agentes de IA autónomos para el sector salud: confirmación de citas, gestión de inventario farmacéutico, chatbots de consulta médica y telemedicina asistida.'
+				'Asistentes de IA supervisados para el sector salud: confirmación de citas, gestión de inventario farmacéutico, chatbots de consulta médica y telemedicina asistida.'
 		},
 		provider: {
 			'@type': 'Person',
@@ -86,15 +85,17 @@
 
 <Hero
 	level="secondary"
-	title="Tu clínica pierde plata cada vez que un paciente falta a su cita"
-	subtitle="El 30 por ciento de las citas médicas en Perú terminan en ausentismo. Cada una es una hora facturable perdida. Agentes que confirman, reagendan y reducen ese número sin intervención humana."
+	eyebrow="Sectores · Salud"
+	title="Menos citas perdidas, más pacientes atendidos"
+	italic_word="más pacientes atendidos"
+	subtitle="Una recepción que confirma, reagenda y recuerda las citas por WhatsApp, también fuera del horario de atención. Tu equipo mantiene el control de la agenda."
 	action_label="Ver casos"
 	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <Body {projects} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

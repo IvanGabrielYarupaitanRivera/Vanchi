@@ -28,16 +28,13 @@
 	];
 </script>
 
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">03 · HERRAMIENTAS</span>
-		</div>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Herramientas</p>
 
 		<div class="flex flex-wrap gap-2">
 			{#each skills as skill (skill.name)}
-				<div class="border border-base-300 bg-base-200 flex items-center gap-2 p-3">
+				<div class="border border-base-300 bg-base-200 flex items-center gap-2 p-3 rounded-2xl">
 					<div class="h-4 w-4 text-base-content/60">
 						<skill.icon size={16} />
 					</div>

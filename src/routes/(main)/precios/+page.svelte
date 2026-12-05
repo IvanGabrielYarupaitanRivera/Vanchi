@@ -16,7 +16,7 @@
 			price: 'S/ 2,000 – 4,000',
 			desc: 'Un agente, una herramienta, un canal. Ideal para automatizar un proceso puntual.',
 			features: [
-				'Agente autónomo con 1 herramienta (WhatsApp, Google Calendar, etc.)',
+				'Un empleado digital con 1 herramienta (WhatsApp, Google Calendar, etc.)',
 				'1 canal de entrada/salida',
 				'Dashboard de supervisión básico',
 				'Soporte 30 días post-entrega',
@@ -41,7 +41,7 @@
 			num: '03',
 			name: 'Enterprise',
 			price: 'S/ 8,000 – 15,000+',
-			desc: 'Orquestación multi-agente. Para operaciones complejas con múltiples flujos autónomos.',
+			desc: 'Varios empleados digitales coordinados. Para operaciones complejas con muchos flujos.',
 			features: [
 				'Orquestación de múltiples agentes especializados',
 				'Workflows duraderos y event-driven',
@@ -77,7 +77,7 @@
 		{
 			question: '¿Qué pasa si el agente se equivoca?',
 			answer:
-				'Todos los agentes incluyen un dashboard de supervisión humana. El agente trabaja solo, pero puedes auditar cada decisión. En los planes Profesional y Enterprise incluyo Human-in-the-Loop: el agente se pausa y te consulta antes de ejecutar decisiones críticas. Nunca pierdes el control.'
+				'Todos incluyen un panel de supervisión donde tu equipo revisa cada conversación y cada acción, y puede corregirla. En los planes Profesional y Enterprise, además, el asistente se detiene y consulta a una persona antes de cualquier decisión crítica. Nunca pierdes el control.'
 		}
 	] as const;
 
@@ -137,14 +137,13 @@
 		/</g,
 		'\\u003c'
 	);
-	const author = 'Ivan Yarupaitan Rivera';
 	const whatsappUrl =
 		'https://api.whatsapp.com/send/?phone=51985942670&text=Hola,%20quiero%20informacion%20sobre%20los%20agentes%20de%20IA.';
 </script>
 
 <SEO
 	title="Cuanto cuesta implementar IA en tu empresa | Vanchi"
-	description="Agentes de IA autónomos desde S/ 2,000 hasta S/ 15,000+. Precios transparentes con pago por hitos de resultado, no por horas. Sin costos ocultos."
+	description="Empleados digitales con IA desde S/ 2,000 hasta S/ 15,000+. Precios transparentes con pago por hitos de resultado, no por horas. Sin costos ocultos."
 	keywords="cuanto cuesta implementar inteligencia artificial, precio de agente virtual para empresa, costo de automatizar procesos con ia, implementar ia peru precio, agente ia para pymes costo"
 	url="https://www.vanchi.pro/precios"
 	breadcrumbs={[{ name: 'Precios', item: '/precios' }]}
@@ -161,8 +160,10 @@
 
 <Hero
 	level="secondary"
-	title="Cuánto cuesta implementar Inteligencia Artificial en tu empresa"
-	subtitle="Tres rangos. Pago por hitos de resultado. Sin costos ocultos, sin letras chicas. Cada agente se construye para resolver un problema concreto de tu negocio."
+	eyebrow="Precios"
+	title="Cuánto cuesta un empleado digital"
+	italic_word="empleado digital"
+	subtitle="Tres rangos claros y pagos por hitos de resultado. Sin costos ocultos. Cada asistente se construye para resolver una tarea concreta de tu negocio."
 	action_label="Conversemos"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />
@@ -175,7 +176,7 @@
 
 <EntryPlan />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/proyectos')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Proyectos</a

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Stethoscope, Scale, GraduationCap } from '@lucide/svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 
 	export interface Intervention {
 		id: string;
@@ -21,188 +21,47 @@
 	let { sectors }: { sectors: readonly Sector[] } = $props();
 </script>
 
-{#snippet sectorIcon(slug: string)}
-	{#if slug === 'salud'}
-		<Stethoscope class="h-full w-full" stroke-width="1" aria-hidden="true" />
-	{:else if slug === 'legal'}
-		<Scale class="h-full w-full" stroke-width="1" aria-hidden="true" />
-	{:else if slug === 'educacion'}
-		<GraduationCap class="h-full w-full" stroke-width="1" aria-hidden="true" />
-	{/if}
-{/snippet}
-
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<!-- Cabecera de archivo -->
-		<div class="flex items-center gap-2.5 pb-4 mb-16 vanchi-hairline border-b">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · SECTORES</span>
-		</div>
-
-		<!-- Matriz de datos — el fichero -->
-		<div class="flex flex-col gap-px overflow-hidden border border-base-300 bg-base-300">
-			<!-- EXPEDIENTE 01: SALUD (Full Width) -->
-			{#each sectors as sector, i (sector.slug)}
-				{#if i === 0}
+<section class="w-full px-5 pb-24 lg:px-8 lg:pb-32">
+	<ul class="mx-auto flex max-w-6xl flex-col gap-3">
+		{#each sectors as sector (sector.slug)}
+			<li
+				class="grid gap-8 rounded-2xl border border-base-300 bg-base-200 p-6 lg:grid-cols-12 lg:gap-10 lg:p-10"
+			>
+				<div class="flex flex-col lg:col-span-5">
+					<p class="text-sm text-secondary">{sector.label}</p>
+					<h2
+						class="mt-3 font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-base-content lg:text-5xl"
+					>
+						{sector.title}
+					</h2>
+					<p class="mt-4 max-w-md text-sm leading-relaxed text-base-content/75 lg:text-base">
+						{sector.pain}
+					</p>
 					<a
 						href={resolve('/(main)/sectores/[sector]', { sector: sector.slug })}
-						class="group card border-0 bg-base-200 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:bg-base-200 lg:p-10"
+						class="mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-base-content underline-offset-4 hover:underline lg:mt-auto lg:pt-8"
 					>
-						<div class="grid gap-8 lg:grid-cols-3">
-							<!-- Metadata del sector -->
-							<div class="flex flex-col gap-6">
-								<span class="font-sans text-sm font-medium tracking-normal text-secondary">
-									{sector.label}
-								</span>
-								<div class="flex items-center gap-2">
-									<span class="vanchi-agent-dot animate-pulse"></span>
-									<span
-										class="font-sans text-sm font-medium tracking-normal text-accent"
-									>
-										{sector.activeCount}
-									</span>
-								</div>
-								<div
-									class="mt-auto h-6 w-6 text-base-content/25 transition-colors duration-100 group-hover:text-base-content/45"
-								>
-									{@render sectorIcon(sector.slug)}
-								</div>
-							</div>
-
-							<!-- Contenido principal -->
-							<div class="flex flex-col lg:col-span-2">
-								<h2 class="mb-4 vanchi-display text-3xl font-normal lg:text-5xl">
-									{sector.title}
-								</h2>
-								<p class="mb-8 max-w-lg font-sans text-sm leading-relaxed text-base-content/60">
-									{sector.pain}
-								</p>
-
-								<!-- Sub-índice de intervenciones -->
-								<div class="space-y-3 border-t border-base-300 pt-4">
-									{#each sector.interventions as item (item.id)}
-										<div class="flex flex-wrap justify-between gap-x-6 gap-y-1 font-sans text-sm">
-											<span class="text-base-content/80">{item.name}</span>
-											<span
-												class="text-base-content/50 transition-colors duration-100 group-hover:text-base-content/80"
-												>{item.client}</span
-											>
-										</div>
-									{/each}
-								</div>
-							</div>
-
-							<!-- Flecha -->
-							<span
-								class="hidden font-sans text-lg text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100 lg:inline"
-							>
-								→
-							</span>
-						</div>
+						Ver {sector.title.toLowerCase()}
+						<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
 					</a>
-				{/if}
-			{/each}
+				</div>
 
-			<!-- Sub-matriz 50/50: Legal + Educación -->
-			<div class="grid grid-cols-1 gap-px lg:grid-cols-4">
-				{#each sectors as sector, i (sector.slug)}
-					{#if i === 1}
-						<a
-							href={resolve('/(main)/sectores/[sector]', { sector: sector.slug })}
-							class="group card border-0 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 lg:col-span-2 lg:p-8"
-						>
-							<div class="mb-8 flex items-start justify-between gap-4">
-								<div class="flex items-center gap-2">
-									<span class="vanchi-agent-dot animate-pulse"></span>
-									<span
-										class="font-sans text-sm font-medium tracking-normal text-accent"
-									>
-										{sector.activeCount}
-									</span>
-								</div>
-								<div
-									class="h-5 w-5 text-base-content/25 transition-colors duration-100 group-hover:text-base-content/45"
-								>
-									{@render sectorIcon(sector.slug)}
-								</div>
-							</div>
-							<span class="font-sans text-sm font-medium tracking-normal text-secondary">
-								{sector.label}
-							</span>
-							<h2 class="mt-2 mb-3 vanchi-display text-3xl font-normal lg:text-5xl">
-								{sector.title}
-							</h2>
-							<p class="mb-6 font-sans text-sm leading-relaxed text-base-content/60">
-								{sector.pain}
-							</p>
-							<!-- Sub-índice -->
-							<div class="space-y-2 border-t border-base-300 pt-3">
-								{#each sector.interventions as item (item.id)}
-									<div class="flex flex-wrap justify-between gap-x-4 gap-y-1 font-sans text-sm">
-										<span class="text-base-content/80">{item.name}</span>
-										<span
-											class="text-base-content/50 transition-colors duration-100 group-hover:text-base-content/80"
-											>{item.client}</span
-										>
-									</div>
-								{/each}
-							</div>
-							<span
-								class="mt-4 inline-block font-sans text-sm text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
+				<div class="lg:col-span-7">
+					<p class="text-sm font-medium text-base-content">
+						Proyectos en este sector · {sector.interventions.length}
+					</p>
+					<ul class="mt-4 border-t border-base-300">
+						{#each sector.interventions as item (item.id)}
+							<li
+								class="flex flex-col gap-1 border-b border-base-300 py-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-6"
 							>
-								→
-							</span>
-						</a>
-					{/if}
-					{#if i === 2}
-						<a
-							href={resolve('/(main)/sectores/[sector]', { sector: sector.slug })}
-							class="group card col-span-2 border-0 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 lg:p-8"
-						>
-							<div class="mb-8 flex items-start justify-between gap-4">
-								<div class="flex items-center gap-2">
-									<span class="vanchi-agent-dot animate-pulse"></span>
-									<span
-										class="font-sans text-sm font-medium tracking-normal text-accent"
-									>
-										{sector.activeCount}
-									</span>
-								</div>
-								<div
-									class="h-5 w-5 text-base-content/25 transition-colors duration-100 group-hover:text-base-content/45"
-								>
-									{@render sectorIcon(sector.slug)}
-								</div>
-							</div>
-							<span class="font-sans text-sm font-medium tracking-normal text-secondary">
-								{sector.label}
-							</span>
-							<h2 class="mt-2 mb-3 vanchi-display text-3xl font-normal lg:text-5xl">
-								{sector.title}
-							</h2>
-							<p class="mb-6 font-sans text-sm leading-relaxed text-base-content/60">
-								{sector.pain}
-							</p>
-							<div class="space-y-2 border-t border-base-300 pt-3">
-								{#each sector.interventions as item (item.id)}
-									<div class="flex flex-wrap justify-between gap-x-4 gap-y-1 font-sans text-sm">
-										<span class="text-base-content/80">{item.name}</span>
-										<span
-											class="text-base-content/50 transition-colors duration-100 group-hover:text-base-content/80"
-											>{item.client}</span
-										>
-									</div>
-								{/each}
-							</div>
-							<span
-								class="mt-4 inline-block font-sans text-sm text-base-content/60 opacity-0 transition-opacity duration-100 group-hover:opacity-100"
-							>
-								→
-							</span>
-						</a>
-					{/if}
-				{/each}
-			</div>
-		</div>
-	</div>
+								<span class="text-sm text-base-content lg:text-base">{item.name}</span>
+								<span class="text-sm text-secondary">{item.client}</span>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			</li>
+		{/each}
+	</ul>
 </section>

@@ -15,8 +15,8 @@
 </script>
 
 <section class="w-full py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<p class="mb-16 vanchi-eyebrow">01 · RANGOS</p>
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Rangos</p>
 
 		{#each tiers as tier, i (tier.num)}
 			<article
@@ -28,7 +28,7 @@
 					<p class="mb-3 font-sans text-sm font-medium tracking-normal text-secondary">
 						{tier.num}
 					</p>
-					<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">{tier.name}</h2>
+					<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">{tier.name}</h2>
 					<p
 						class="mt-6 vanchi-display text-2xl font-normal text-base-content/80 tabular-nums lg:text-3xl"
 					>
@@ -57,7 +57,7 @@
 				href={whatsappUrl}
 				target="_blank"
 				rel="external noopener noreferrer"
-				class="btn border-0 bg-base-content font-sans text-sm text-base-100 hover:opacity-90"
+				class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-base-content bg-base-content px-5 text-sm font-medium text-base-100 transition-all duration-200 hover:-translate-y-0.5"
 			>
 				Consultar por WhatsApp →
 			</a>

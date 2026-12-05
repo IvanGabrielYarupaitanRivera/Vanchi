@@ -13,7 +13,7 @@
 			id: '01',
 			label: 'Clínico',
 			title: 'Salud',
-			pain: 'Saturación en admisión y descontrol de stock. Agentes de triaje autónomo y gestión de suministros sin intervención humana.',
+			pain: 'Admisión saturada y consultas que se repiten. Asistentes que orientan a pacientes, resuelven dudas frecuentes y ayudan a ordenar la agenda.',
 			activeCount: '03 Sistemas Activos',
 			interventions: [
 				{ id: '001', name: 'Recursos médicos + chatbot IA', client: 'MediRoosevelt' },
@@ -26,7 +26,7 @@
 			id: '02',
 			label: 'Jurídico',
 			title: 'Legal',
-			pain: 'Riesgo de pérdida de plazos procesales. Agentes autónomos para auditoría documental y lectura automatizada de folios.',
+			pain: 'Plazos procesales que no pueden vencer. Asistentes que leen documentos, ordenan expedientes y avisan a tiempo.',
 			activeCount: '02 Sistemas Activos',
 			interventions: [
 				{ id: '001', name: 'Gestión de informes', client: 'Gobierno Regional de Junín' },
@@ -38,7 +38,7 @@
 			id: '03',
 			label: 'Académico',
 			title: 'Educación',
-			pain: 'Colapso en canales de soporte y tutorías. Agentes inteligentes para resolución interactiva de consultas 24/7.',
+			pain: 'Canales de soporte colapsados en época de clases. Tutores que responden las dudas de los estudiantes a cualquier hora.',
 			activeCount: '03 Sistemas Activos',
 			interventions: [
 				{ id: '001', name: 'Tutor AI en plataforma educativa', client: 'ENCAP' },
@@ -48,7 +48,6 @@
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -89,15 +88,17 @@
 
 <Hero
 	level="secondary"
-	title="Tu sector necesita automatización urgente"
-	subtitle="Salud, legal, educación. Tres industrias donde los procesos manuales cuestan más que la tecnología. Cada agente se construye para el problema concreto de tu rubro."
+	eyebrow="Sectores"
+	title="Cada sector trabaja distinto. Tu asistente también"
+	italic_word="Tu asistente también"
+	subtitle="Educación, salud y legal tienen sus propios documentos, reglas y formas de atender. Preparamos cada empleado digital para el día a día de tu rubro."
 	action_label="Ver proyectos"
 	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <SectorCards {sectors} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/precios')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Precios</a

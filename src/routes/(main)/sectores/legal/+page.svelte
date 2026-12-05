@@ -14,7 +14,7 @@
 			name: 'Sistema de gestión de informes de control',
 			client: 'Gobierno Regional de Junín',
 			result:
-				'50% reducción en tiempo de gestión. Notificaciones automatizadas por WhatsApp y email. Generación de PDFs sin intervención manual. Desplegado en easypanel con n8n.'
+				'Asigna los informes de control, avisa por WhatsApp y correo y genera los reportes de seguimiento en PDF.'
 		},
 		{
 			slug: 'peralta-asociados',
@@ -22,11 +22,10 @@
 			name: 'Sitio web profesional para estudio jurídico',
 			client: 'Peralta Asociados',
 			result:
-				'Presencia digital 100%. 80% incremento en captación de clientes. SEO optimizado. Primera experiencia profesional con cliente real en Huancavelica.'
+				'Sitio web profesional optimizado para buscadores, para un estudio jurídico de Huancavelica.'
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -39,7 +38,7 @@
 			'@type': 'Thing',
 			name: 'Automatización de procesos legales con IA',
 			description:
-				'Agentes de IA autónomos para el sector legal: indexación semántica de expedientes, seguimiento automatizado de plazos procesales y notificaciones multicanal.'
+				'Asistentes de IA supervisados para el sector legal: indexación semántica de expedientes, seguimiento automatizado de plazos procesales y notificaciones multicanal.'
 		},
 		provider: {
 			'@type': 'Person',
@@ -70,15 +69,17 @@
 
 <Hero
 	level="secondary"
-	title="Cuántos plazos procesales perdiste este mes"
-	subtitle="Un solo plazo vencido puede costar un caso entero. Agentes que leen, indexan y alertan automáticamente sobre cada folio, cada fecha, cada vencimiento."
+	eyebrow="Sectores · Legal"
+	title="Ningún plazo procesal más se te escapa"
+	italic_word="se te escapa"
+	subtitle="Asistentes que leen, ordenan y avisan sobre cada expediente, cada fecha y cada vencimiento. Tus abogados revisan y deciden."
 	action_label="Ver casos"
 	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <Body {projects} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

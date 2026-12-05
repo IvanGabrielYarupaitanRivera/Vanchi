@@ -14,7 +14,7 @@
 			name: 'Tutor AI integrado en plataforma educativa',
 			client: 'ENCAP',
 			result:
-				'Agente conversacional 24/7. 95% satisfacción de estudiantes. 80% reducción en tiempo de respuesta. 70% más participación en la plataforma. Cliente real, en uso activo.'
+				'Tutor de IA disponible a cualquier hora, con el contenido de cada curso. Cliente real, en uso.'
 		},
 		{
 			slug: 'colegio-educere',
@@ -22,7 +22,7 @@
 			name: 'Sitio web institucional + formularios de admisión',
 			client: 'Colegio Educere',
 			result:
-				'50% incremento en consultas de admisión. 70% reducción en tasa de rebote. Sitio 100% disponible. Cliente real en Huancayo.'
+				'Sitio web institucional con la información de admisión clara y siempre disponible. Cliente real en Huancayo.'
 		},
 		{
 			slug: 'diapis',
@@ -30,11 +30,10 @@
 			name: 'Plataforma de preguntas interactivas con IA',
 			client: 'Diapis',
 			result:
-				'Generación de preguntas 5x más rápida. 90% reducción de tiempos muertos en clase. Identificación de áreas de mejora en tiempo real. Usado por estudiantes de la Univ. Roosevelt.'
+				'Proyecto propio: genera preguntas desde el contenido de la clase y muestra en tiempo real qué temas necesitan refuerzo. Probado con estudiantes de la Universidad Roosevelt.'
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -47,7 +46,7 @@
 			'@type': 'EducationalOrganization',
 			name: 'Automatización de procesos educativos con IA',
 			description:
-				'Agentes de IA autónomos para el sector educación: tutores inteligentes 24/7, plataformas de preguntas interactivas y gestión automatizada de admisiones.'
+				'Asistentes de IA supervisados para el sector educación: tutores inteligentes 24/7, plataformas de preguntas interactivas y gestión automatizada de admisiones.'
 		},
 		provider: {
 			'@type': 'Person',
@@ -78,15 +77,17 @@
 
 <Hero
 	level="secondary"
-	title="Tus administrativos pasan más tiempo llenando planillas que ayudando alumnos"
-	subtitle="Cada hora que un administrativo invierte en papeleo es una hora que un alumno no recibe atención. Agentes que responden dudas 24/7, gestionan matrículas y liberan a tus docentes."
+	eyebrow="Sectores · Educación"
+	title="Más tiempo para enseñar, menos para el papeleo"
+	italic_word="menos para el papeleo"
+	subtitle="Asistentes que resuelven dudas de los estudiantes a cualquier hora, ordenan matrículas y liberan a tu equipo administrativo y docente."
 	action_label="Ver casos"
 	action_onclick={() => goto(resolve('/(main)/proyectos'))}
 />
 
 <Body {projects} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

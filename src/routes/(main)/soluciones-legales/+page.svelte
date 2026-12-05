@@ -100,8 +100,10 @@
 
 <Hero
 	level="secondary"
-	title="Digitaliza tu despacho legal"
-	subtitle="Moderniza la gestión de tu estudio jurídico con agentes de IA. Automatización de expedientes, seguimiento de plazos y comunicación con clientes."
+	eyebrow="Soluciones legales"
+	title="Un estudio jurídico más ordenado, con IA"
+	italic_word="con IA"
+	subtitle="Asistentes que organizan expedientes, siguen plazos y responden las consultas frecuentes de tus clientes. Tus abogados supervisan y deciden."
 	action_label="Conversemos"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />

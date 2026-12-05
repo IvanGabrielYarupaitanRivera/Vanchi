@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { Plus } from '@lucide/svelte';
-	import { fade } from 'svelte/transition';
 
 	let activeTab = $state(0);
 
@@ -77,20 +76,20 @@
 <section class="relative z-10 w-full py-24">
 	<div class="mx-auto w-full max-w-6xl px-4">
 		<!-- Introducción a la flexibilidad -->
-		<div class="mb-16 md:w-2/3">
-			<span class="mb-2 block text-sm font-bold tracking-normal text-primary"
+		<div class="mb-16 lg:w-2/3">
+			<span class="mb-2 block text-sm font-bold tracking-normal text-secondary"
 				>Tu Evolución a Medida</span
 			>
-			<h2 class="mb-6 text-4xl leading-tight font-bold md:text-5xl">
+			<h2 class="mb-6 text-4xl leading-tight font-bold lg:text-5xl">
 				Construye tu ecosistema, <br />
-				<span class="font-serif text-base-content/50 italic">a tu propio ritmo.</span>
+				<span class="font-display text-base-content/50 ">a tu propio ritmo.</span>
 			</h2>
 			<p class="text-base leading-loose text-base-content/70">
 				Este framework <strong>no es un camino estricto ni un paquete rígido</strong>. Es un entorno
 				totalmente flexible. Visualízalo como niveles de evolución donde cada fase desbloquea un
 				nuevo "superpoder" para tu estudio. Puedes empezar en la fase que necesites y sumar
 				<span
-					class="badge badge-primary badge-sm gap-1 font-bold ring-1 ring-primary/30"
+					class="inline-flex items-center rounded-full border border-base-300 bg-base-100 px-2.5 py-0.5 text-xs text-secondary gap-1 font-bold"
 					>Add-ons</span
 				> a la carta.
 			</p>
@@ -101,7 +100,7 @@
 			{#each phaseDetails as phase, i (phase.id)}
 				<button
 					role="tab"
-					class="tab font-bold transition-all {activeTab === i ? 'tab-active  text-primary' : ' '}"
+					class="tab font-bold transition-all {activeTab === i ? 'tab-active  text-secondary' : ' '}"
 					onclick={() => (activeTab = i)}
 				>
 					{phase.shortTitle}
@@ -111,21 +110,20 @@
 
 		<!-- Content Area -->
 		<div
-			class="relative overflow-hidden rounded-3xl border border-white/10 bg-base-100/60 p-8 shadow-2xl backdrop-blur-lg md:p-12"
+			class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-8 lg:p-12"
 		>
 			<!-- Efecto de brillo -->
 			<div
-				class="absolute top-0 -right-32 h-96 w-96 -translate-y-1/2 rounded-full bg-primary/5 blur-[80px]"
+				class="absolute top-0 -right-32 h-96 w-96 -translate-y-1/2 rounded-full bg-base-100 blur-[80px]"
 			></div>
 
 			{#key activeTab}
 				<div
-					in:fade={{ duration: 400 }}
 					class="relative z-10 grid w-full grid-cols-1 gap-12 lg:grid-cols-2"
 				>
 					<!-- Info Principal -->
 					<div class="flex flex-col justify-center">
-						<span class="mb-2 block text-6xl leading-none font-black text-white/5"
+						<span class="mb-2 block text-6xl leading-none font-semibold text-base-content/15"
 							>{phaseDetails[activeTab].id}</span
 						>
 						<h3 class="mb-4 text-3xl font-bold text-base-content">
@@ -136,8 +134,8 @@
 						</p>
 
 						<!-- Core module abstract -->
-						<div class="rounded-2xl border border-white/5 bg-base-200/50 p-6 backdrop-blur-sm">
-							<h4 class="mb-2 text-sm font-bold tracking-normal text-primary">
+						<div class="rounded-2xl border border-base-300 bg-base-200 p-6">
+							<h4 class="mb-2 text-sm font-bold tracking-normal text-secondary">
 								Módulo Base
 							</h4>
 							<p class="text-sm leading-relaxed text-base-content/80">
@@ -145,7 +143,7 @@
 							</p>
 							{#if phaseDetails[activeTab].entryPrice}
 								<p
-									class="mt-4 inline-flex w-fit items-center gap-2 rounded-xl border border-primary/30 bg-primary/15 px-3 py-1.5 text-sm font-bold text-primary"
+									class="mt-4 inline-flex w-fit items-center gap-2 rounded-xl border border-base-300 bg-base-100 px-3 py-1.5 text-sm font-bold text-secondary"
 								>
 									🔥 {phaseDetails[activeTab].entryPrice}
 								</p>
@@ -156,7 +154,7 @@
 					<!-- Add-ons -->
 					<div class="flex flex-col justify-center">
 						<h4 class="mb-6 flex items-center gap-2 text-xl font-bold text-base-content">
-							<Plus size={24} class="text-primary" />
+							<Plus size={24} class="text-secondary" />
 							Add-ons Disponibles
 						</h4>
 						<p class="mb-6 text-sm text-base-content/50">
@@ -167,10 +165,10 @@
 						<ul class="flex flex-col gap-3">
 							{#each phaseDetails[activeTab].addons as addon (addon)}
 								<li
-									class="group flex items-center gap-4 rounded-xl border border-white/5 bg-base-100/40 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-base-100/80 hover:shadow-lg hover:shadow-primary/5"
+									class="group flex items-center gap-4 rounded-xl border border-base-300 bg-base-200 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-300 hover:bg-base-200"
 								>
 									<div
-										class="h-2 w-2 rounded-full bg-primary/50 shadow-[0_0_8px_rgba(197,160,89,0.8)] transition-all group-hover:scale-125 group-hover:bg-primary"
+										class="h-2 w-2 rounded-full bg-accent transition-all  "
 									></div>
 									<span class="text-sm font-medium text-base-content/90">{addon}</span>
 								</li>

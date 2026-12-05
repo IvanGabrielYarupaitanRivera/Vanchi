@@ -1,12 +1,12 @@
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<p class="mb-16 vanchi-eyebrow">02 · LIQUIDACIÓN</p>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Liquidación</p>
 
 		<div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
 			<div>
-				<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">
+				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
 					Pagas por<br />
-					<span class="italic">resultados</span>,<br />
+					<span class="text-accent">resultados</span>,<br />
 					no por horas
 				</h2>
 				<p class="mt-8 max-w-prose text-sm leading-relaxed text-base-content/60">
@@ -16,10 +16,10 @@
 			</div>
 
 			<div
-				class="card border border-base-300 bg-base-200 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-10"
+				class="border border-base-300 bg-base-200 p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-10 rounded-2xl"
 			>
 				<p class="mb-8 font-sans text-sm font-medium tracking-normal text-secondary">
-					EJEMPLO · AGENTE DE CITAS
+					Ejemplo · agente de citas
 				</p>
 				<ol class="space-y-6 font-sans text-sm">
 					<li class="flex gap-4">

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Bot, Workflow, Lightbulb, Sparkles } from '@lucide/svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 
 	export interface Service {
 		slug: string;
@@ -14,98 +14,47 @@
 	let { services }: { services: readonly Service[] } = $props();
 </script>
 
-{#snippet serviceIcon(slug: string)}
-	{#if slug === 'agentes-ia'}
-		<Bot class="h-full w-full" stroke-width="1" aria-hidden="true" />
-	{:else if slug === 'automatizacion'}
-		<Workflow class="h-full w-full" stroke-width="1" aria-hidden="true" />
-	{:else if slug === 'consultoria'}
-		<Lightbulb class="h-full w-full" stroke-width="1" aria-hidden="true" />
-	{/if}
-{/snippet}
-
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · SERVICIOS</span>
-		</div>
-
-		<div class="flex flex-col gap-px">
-			<!-- Card dominante: Agentes IA (full-width) -->
-			{#each services as service, i (service.slug)}
-				{#if i === 0}
-					<a
-						href={resolve('/(main)/servicios/[servicio]', { servicio: service.slug })}
-						class="card bg-base-200 border border-base-300 p-8 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-10"
-					>
-						<div class="flex items-start gap-8">
-							<div class="grow">
-								<span class="mb-4 block font-sans text-sm font-medium tracking-normal text-secondary">
-									{service.title}
-								</span>
-								<h2 class="vanchi-display mb-4 text-3xl font-normal lg:text-5xl">
-									{service.title}
-								</h2>
-								<p class="mb-4 max-w-xl font-sans text-sm leading-relaxed text-base-content/80">
-									<span class="text-base-content">{service.pain}</span>
-								</p>
-								<p class="max-w-xl font-sans text-sm leading-relaxed text-base-content/60">
-									{service.desc}
-								</p>
-								<p class="mt-4 font-sans text-sm text-secondary">
-									{#if i === 0 && service.slug === 'agentes-ia'}
-										Caso real: ENCAP <Sparkles class="inline h-3 w-3 text-accent/60" aria-hidden="true" /> — Tutor AI 24/7 con 95% de satisfaccion.
-									{:else}
-										{service.proof}
-									{/if}
-								</p>
-							</div>
-
-							<div class="hidden shrink-0 lg:flex lg:flex-col lg:items-end lg:gap-4">
-								<div class="h-16 w-16 text-base-content/10 transition-colors duration-100 group-hover:text-base-content/20">
-									{@render serviceIcon(service.slug)}
-								</div>
-								<span class="font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
-							</div>
-						</div>
-					</a>
-				{/if}
-			{/each}
-
-			<!-- Sub-grid 50/50: Automatización + Consultoría -->
-			<div class="mt-px grid grid-cols-1 gap-px lg:grid-cols-2">
-				{#each services as service, i (service.slug)}
-					{#if i >= 1}
-						<a
-							href={resolve('/(main)/servicios/[servicio]', { servicio: service.slug })}
-							class="card bg-base-200 border border-base-300 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-8"
+<section class="w-full px-5 pb-24 lg:px-8 lg:pb-32">
+	<ul class="mx-auto flex max-w-6xl flex-col gap-3">
+		{#each services as service, i (service.slug)}
+			<li>
+				<a
+					href={resolve('/(main)/servicios/[servicio]', { servicio: service.slug })}
+					class="group grid gap-6 rounded-2xl border border-base-300 p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none lg:grid-cols-12 lg:gap-10 lg:p-10 {i ===
+					0
+						? 'bg-neutral'
+						: 'bg-base-200'}"
+				>
+					<div class="lg:col-span-5">
+						<p class="text-sm text-secondary">{service.pain}</p>
+						<h2
+							class="mt-3 font-display text-3xl leading-tight font-semibold tracking-[-0.025em] text-base-content lg:text-5xl"
 						>
-							<div class="flex items-start justify-between gap-4 mb-6">
-								<span class="font-sans text-sm font-medium tracking-normal text-secondary">
-									{service.title}
-								</span>
-								<div class="h-5 w-5 text-base-content/25 transition-colors duration-100 group-hover:text-base-content/45">
-									{@render serviceIcon(service.slug)}
-								</div>
-							</div>
-
-							<h2 class="vanchi-display mb-3 text-3xl font-normal lg:text-5xl">
-								{service.title}
-							</h2>
-							<p class="mb-3 font-sans text-sm leading-relaxed text-base-content/80">
-								<span class="text-base-content">{service.pain}</span>
-							</p>
-							<p class="mb-4 font-sans text-sm leading-relaxed text-base-content/60">
-								{service.desc}
-							</p>
-							<p class="font-sans text-sm text-secondary">{service.proof}</p>
-
-							<span class="mt-4 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">→</span>
-						</a>
-					{/if}
-				{/each}
-			</div>
-		</div>
-	</div>
+							{service.title}
+						</h2>
+					</div>
+					<div class="flex flex-col lg:col-span-7">
+						<p class="max-w-[58ch] text-sm leading-relaxed text-base-content/75 lg:text-lg">
+							{service.desc}
+						</p>
+						<div
+							class="mt-6 flex items-center justify-between gap-4 border-t border-base-300 pt-5 lg:mt-auto"
+						>
+							<span class="text-sm font-medium text-base-content">{service.proof}</span>
+							<span
+								class="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-base-content"
+							>
+								Ver servicio
+								<ArrowUpRight
+									class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+									strokeWidth={1.75}
+									aria-hidden="true"
+								/>
+							</span>
+						</div>
+					</div>
+				</a>
+			</li>
+		{/each}
+	</ul>
 </section>

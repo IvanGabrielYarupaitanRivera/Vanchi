@@ -1,195 +1,200 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { Sparkles } from '@lucide/svelte';
+	import { ArrowUpRight } from '@lucide/svelte';
 
-	const characteristics = [
+	const steps = [
 		{
-			id: '01',
-			name: 'Outcome-Based',
-			desc: 'Facturación por métricas de éxito, no por licencias ni horas. Si el agente no resuelve el problema, no pagas.'
+			title: 'Elegimos el puesto',
+			text: 'Conversamos sobre tu operación y escogemos una tarea concreta y repetitiva. Un buen primer puesto se mide fácil: horas ahorradas, consultas atendidas o pendientes resueltos.'
 		},
 		{
-			id: '02',
-			name: 'Goal-Driven',
-			desc: 'Recibe un objetivo global y genera subpasos dinámicamente. Sin árboles de decisión predefinidos.'
+			title: 'Le enseñamos tu empresa',
+			text: 'Reunimos tus documentos, precios, procesos y forma de hablar. Definimos con tu equipo qué puede hacer solo, qué debe consultar y cuándo pasar el caso a una persona.'
 		},
 		{
-			id: '03',
-			name: 'Reasoning Loop',
-			desc: 'Bucle de evaluación continua. Analiza contexto, desglosa problemas y corrige su rumbo automáticamente.'
+			title: 'Lo probamos con quienes conocen el trabajo',
+			text: 'Antes de abrirlo al público, tu equipo lo pone a prueba con casos reales. Corregimos hasta que responde como lo haría alguien de tu empresa.'
 		},
 		{
-			id: '04',
-			name: 'Tool Use',
-			desc: 'Ejecuta funciones, mutaciones y APIs de terceros de forma autónoma. Lee y escribe sin que nadie toque nada.'
+			title: 'Empieza a trabajar, con supervisión',
+			text: 'Atiende por WhatsApp, por tu web o dentro de tus sistemas. Tu equipo ve lo que hace, puede intervenir en cualquier momento y aprueba las decisiones importantes.'
 		},
 		{
-			id: '05',
-			name: 'Persistent Memory',
-			desc: 'Indexación persistente de interacciones previas. Hereda contexto sin reentrenar ni resetear.'
+			title: 'Lo mejoramos con el uso',
+			text: 'Revisamos contigo sus conversaciones y resultados. Ajustamos lo que falla y, cuando el primer puesto funciona, vemos si conviene sumar otro.'
+		}
+	] as const;
+
+	const principles = [
+		{
+			title: 'Una tarea clara',
+			text: 'Cada empleado digital tiene un objetivo concreto. Nada de asistentes que prometen hacerlo todo.'
 		},
 		{
-			id: '06',
-			name: 'Self-Improvement',
-			desc: 'Optimiza sus propios prompts basándose en logs de ejecuciones pasadas. Cada iteración es mejor que la anterior.'
+			title: 'Tus documentos como base',
+			text: 'Responde con la información de tu empresa. Si no sabe algo, lo dice y deriva el caso.'
 		},
 		{
-			id: '07',
-			name: 'Multi-Agent',
-			desc: 'Agentes especializados que heredan estados y se transfieren subtareas. Orquestación, no monolito.'
+			title: 'Las personas deciden',
+			text: 'Pagos, diagnósticos, plazos o decisiones sensibles siempre pasan por alguien de tu equipo.'
 		},
 		{
-			id: '08',
-			name: 'Proactive Interaction',
-			desc: 'Guiado por eventos de fondo. Inicia flujos ante anomalías sin esperar que un humano haga clic.'
+			title: 'Todo queda registrado',
+			text: 'Puedes revisar qué hizo, cuándo y por qué. Así es fácil corregirlo y confiar en él.'
 		},
 		{
-			id: '09',
-			name: 'Guardrails & Alignment',
-			desc: 'Tipado estricto del lado servidor como escudo de seguridad. Cada acción validada antes de ejecutarse.'
+			title: 'Tus datos, protegidos',
+			text: 'Acceso solo a lo que necesita para su tarea, con controles del lado del servidor.'
 		},
 		{
-			id: '10',
-			name: 'Human-in-the-Loop',
-			desc: 'Flujos que pausan ejecución para confirmación humana en decisiones críticas. Nunca pierdes el control.'
+			title: 'Pagas por resultados',
+			text: 'Los proyectos avanzan por hitos que se pueden comprobar, no por horas de trabajo.'
 		}
 	] as const;
 </script>
 
-<!-- Sección 1: El problema -->
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · EL PROBLEMA</span>
+<!-- La diferencia -->
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-16">
+		<div class="lg:col-span-5">
+			<p class="vanchi-eyebrow">La diferencia</p>
+			<h2
+				class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance lg:text-5xl"
+			>
+				Una herramienta espera. <span class="text-accent">Un empleado trabaja.</span>
+			</h2>
+			<p class="mt-5 max-w-md text-sm leading-relaxed text-base-content/70 lg:text-base">
+				Por dentro, a este método lo llamamos GaaS: Generative Agent as a Service. Por fuera, la
+				idea es simple: recibir trabajo hecho, no otro sistema que operar.
+			</p>
 		</div>
-
-		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
-			<div class="lg:col-span-5">
-				<h2 class="vanchi-display text-3xl font-normal lg:text-5xl mb-8">
-					SaaS te da<br />
-					<span class="italic">herramientas</span>
-				</h2>
-				<p class="font-sans text-sm leading-relaxed text-base-content/60">
-					Pero no te da resultados. Compras el software, capacitas a tu equipo, y aún así
-					todo depende de que alguien opere el sistema. El valor no está en la licencia.
-					Está en <span class="text-base-content/80">lo que el software hace solo</span>.
+		<div class="grid gap-3 lg:col-span-7">
+			<div class="rounded-2xl border border-base-300 p-6 lg:p-8">
+				<p class="text-sm text-secondary">Software tradicional</p>
+				<p class="mt-3 text-base leading-relaxed text-base-content/75 lg:text-lg">
+					Pagas una licencia y tu equipo tiene que aprender a usarlo, configurarlo y revisarlo todos
+					los días. El valor depende de cuánto tiempo le dedique alguien.
 				</p>
 			</div>
-			<div class="lg:col-span-7">
-				<div class="flex flex-col gap-6">
-					<div class="card bg-base-200 border border-base-300 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary">SaaS</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/80">
-							<span class="text-base-content">Software as a Service.</span> Pagás una licencia mensual.
-							El software está ahí. Pero necesita que un humano lo opere. Que alguien haga clic, configure,
-							revise. El valor depende de la intervención humana constante.
-						</p>
-					</div>
-					<div class="card bg-base-200 border border-base-300 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary">GaaS</span>
-						<p class="font-sans text-sm leading-relaxed text-base-content/80">
-							<span class="text-base-content">Generative Agent as a Service.</span> Pagás por resultados.
-							El agente recibe un objetivo, razona, usa herramientas, ejecuta y reporta. Sin que nadie
-							tenga que operarlo. El valor está en lo que se completa, no en la licencia.
-						</p>
-					</div>
-				</div>
+			<div class="rounded-2xl border border-base-300 bg-neutral p-6 lg:p-8">
+				<p class="text-sm text-secondary">Empleado digital</p>
+				<p class="mt-3 text-base leading-relaxed text-base-content lg:text-lg">
+					Recibe una tarea, la hace con tus documentos y tus herramientas, y le reporta a tu equipo.
+					Las personas dejan de operar el sistema y pasan a supervisar el resultado.
+				</p>
 			</div>
 		</div>
 	</div>
 </section>
 
-<!-- Sección 2: Las 10 características -->
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 · CARACTERÍSTICAS</span>
+<!-- Pasos -->
+<section class="w-full bg-base-200 px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-16">
+		<div class="lg:col-span-5">
+			<p class="vanchi-eyebrow">Paso a paso</p>
+			<h2
+				class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance lg:text-5xl"
+			>
+				Cinco pasos, <span class="text-accent">sin sorpresas</span>
+			</h2>
+			<p class="mt-5 max-w-md text-sm leading-relaxed text-base-content/70 lg:text-base">
+				Empezamos pequeño, con un solo puesto, y crecemos solo cuando el primero demuestra que
+				funciona.
+			</p>
 		</div>
-
-		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
-			<div class="lg:col-span-5">
-				<h2 class="vanchi-display text-3xl font-normal lg:text-5xl mb-8">
-					Diez reglas<br />
-					<span class="italic">no negociables</span>
-				</h2>
-				<p class="mt-8 font-sans text-sm leading-relaxed text-base-content/60">
-					No son marketing. Son restricciones de ingeniería. Cada agente que construyo debe
-					cumplir estas diez características. Si no las cumple, no es GaaS.
-				</p>
-			</div>
-
-			<div class="lg:col-span-7">
-				<div class="flex flex-col gap-px">
-					{#each characteristics as char (char.id)}
-						<div class="card bg-base-200 border border-base-300 p-6 lg:p-8">
-							<div class="flex items-start gap-6">
-								<span class="shrink-0 font-sans text-sm font-medium tracking-normal text-secondary tabular-nums">
-									{char.id}
-								</span>
-								<div>
-									<p class="font-sans text-sm font-medium text-base-content">{char.name}</p>
-									<p class="mt-1 font-sans text-sm leading-relaxed text-base-content/60">{char.desc}</p>
-								</div>
-							</div>
-						</div>
-					{/each}
-				</div>
-			</div>
-		</div>
+		<ol class="border-t border-base-300 lg:col-span-7">
+			{#each steps as step, i (step.title)}
+				<li class="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-base-300 py-6 lg:py-7">
+					<span
+						class="font-display text-2xl leading-none font-semibold text-base-content/30 tabular-nums"
+						aria-hidden="true">{i + 1}</span
+					>
+					<div>
+						<h3 class="text-lg font-semibold text-base-content lg:text-xl">{step.title}</h3>
+						<p class="mt-2 max-w-[56ch] text-sm leading-relaxed text-base-content/70 lg:text-base">
+							{step.text}
+						</p>
+					</div>
+				</li>
+			{/each}
+		</ol>
 	</div>
 </section>
 
-<!-- Sección 3: Evidencia real -->
-<section class="w-full py-40 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="flex items-center gap-2.5 mb-16">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">03 · EVIDENCIA</span>
+<!-- Principios -->
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<div class="max-w-2xl">
+			<p class="vanchi-eyebrow">Nuestras reglas</p>
+			<h2
+				class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance lg:text-5xl"
+			>
+				Lo que cumple <span class="text-accent">cada empleado digital</span>
+			</h2>
 		</div>
+		<ul class="mt-10 grid gap-x-12 border-t border-base-300 lg:mt-12 lg:grid-cols-2">
+			{#each principles as principle (principle.title)}
+				<li class="border-b border-base-300 py-6">
+					<h3 class="text-lg font-semibold text-base-content">{principle.title}</h3>
+					<p class="mt-1.5 text-sm leading-relaxed text-base-content/70 lg:text-base">
+						{principle.text}
+					</p>
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
 
-		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
-			<div class="lg:col-span-5">
-				<h2 class="vanchi-display text-3xl font-normal lg:text-5xl mb-8">
-					Un éxito y<br />
-					<span class="italic">un fracaso</span>
-				</h2>
-				<p class="font-sans text-sm leading-relaxed text-base-content/60">
-					Teoría sin práctica es humo. Acá tienes las dos caras de GaaS: el proyecto que
-					funciona en producción y el que me enseñó más de lo que cualquier curso podría.
+<!-- Evidencia -->
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-16">
+		<div class="lg:col-span-5">
+			<p class="vanchi-eyebrow">Lo que aprendimos</p>
+			<h2
+				class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance lg:text-5xl"
+			>
+				Un caso en uso y <span class="text-accent">uno que nos enseñó</span>
+			</h2>
+			<p class="mt-5 max-w-md text-sm leading-relaxed text-base-content/70 lg:text-base">
+				Este método no salió de un libro. Salió de proyectos reales, de lo que funcionó y de lo que
+				no.
+			</p>
+		</div>
+		<div class="grid gap-3 lg:col-span-7">
+			<a
+				href={resolve('/(main)/proyectos/[projectId]', { projectId: 'encap' })}
+				class="group block rounded-2xl border border-base-300 bg-base-200 p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none lg:p-8"
+			>
+				<p class="text-sm text-secondary">En uso · ENCAP</p>
+				<h3 class="mt-2 text-lg font-semibold text-base-content lg:text-xl">
+					Un tutor de IA dentro de la plataforma educativa
+				</h3>
+				<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
+					Resuelve las dudas de los estudiantes con el contenido de cada curso, a cualquier hora.
+					Un cliente real que lo usa en su día a día.
 				</p>
-			</div>
-			<div class="lg:col-span-7">
-				<div class="flex flex-col gap-6">
-					<a
-						href={resolve('/(main)/proyectos/[projectId]', { projectId: 'encap' })}
-						class="card bg-base-200 border border-base-300 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-8"
-					>
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary">CASO DE ÉXITO</span>
-						<p class="mb-2 font-sans text-sm font-medium text-base-content">ENCAP <Sparkles class="inline h-3 w-3 text-accent/60" aria-hidden="true" /> — Tutor AI 24/7</p>
-						<p class="max-w-md font-sans text-sm leading-relaxed text-base-content/60">
-							Agente conversacional que resuelve dudas académicas de estudiantes sin un docente
-							conectado. 95% de satisfacción. Cliente real, en producción, facturado.
-						</p>
-						<span class="mt-3 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">Ver caso →</span>
-					</a>
-
-					<a
-						href={resolve('/(main)/proyectos/[projectId]', { projectId: 'molaric' })}
-						class="card bg-base-200 border border-base-300 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content group lg:p-8"
-					>
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary">CASO DE APRENDIZAJE</span>
-						<p class="mb-2 font-sans text-sm font-medium text-base-content">Molaric — El fracaso que definió GaaS</p>
-						<p class="max-w-md font-sans text-sm leading-relaxed text-base-content/60">
-							Agente IA para clínicas dentales vía WhatsApp. No consiguió clientes, pero fue donde
-							entendí que un agente puede reemplazar procesos humanos completos. Técnicamente impecable,
-							comercialmente un fracaso. Y el proyecto que más me enseñó.
-						</p>
-						<span class="mt-3 inline-block font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1">Ver caso →</span>
-					</a>
-				</div>
-			</div>
+				<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
+					Ver caso
+					<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+				</span>
+			</a>
+			<a
+				href={resolve('/(main)/proyectos/[projectId]', { projectId: 'molaric' })}
+				class="group block rounded-2xl border border-base-300 p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none lg:p-8"
+			>
+				<p class="text-sm text-secondary">Prototipo propio · Molaric</p>
+				<h3 class="mt-2 text-lg font-semibold text-base-content lg:text-xl">
+					Una recepcionista por WhatsApp que no consiguió clientes
+				</h3>
+				<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
+					Técnicamente funcionaba, pero nos enseñó lo más importante: la tecnología sola no basta.
+					Un empleado digital tiene que encajar en cómo ya trabaja el equipo, no al revés.
+				</p>
+				<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
+					Ver caso
+					<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+				</span>
+			</a>
 		</div>
 	</div>
 </section>

@@ -1,9 +1,6 @@
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 · MI HISTORIA</span>
-		</div>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Mi historia</p>
 
 		<div class="max-w-3xl space-y-8 font-sans text-sm leading-relaxed text-base-content/70">
 			<p>
@@ -18,7 +15,7 @@
 				<strong class="text-base-content">Huancayo</strong>. Mi viaje hacia la computación comenzó
 				con un programa llamado <strong class="text-base-content">Cheat Engine</strong>. Lo usaba
 				para modificar valores en
-				<em class="text-base-content/90 not-italic">Plantas vs. Zombies</em>: soles infinitos,
+				<em class="text-base-content/90 not-">Plantas vs. Zombies</em>: soles infinitos,
 				plantas que cargaban al instante. Sin saberlo, estaba aprendiendo cómo funciona la memoria
 				de un programa, qué direcciones leer, qué valores modificar. Esa sensación de poder
 				modificar el comportamiento de un sistema con instrucciones precisas me marcó para siempre.
@@ -27,10 +24,10 @@
 			<p>
 				Paralelamente, los juegos clásicos de
 				<strong class="text-base-content">PopCap Games</strong> —
-				<em class="text-base-content/90 not-italic">Bookworm</em>,
-				<em class="text-base-content/90 not-italic">Peggle</em>,
-				<em class="text-base-content/90 not-italic">Chuzzle</em>,
-				<em class="text-base-content/90 not-italic">Feeding Frenzy</em> — despertaron mi curiosidad por
+				<em class="text-base-content/90 not-">Bookworm</em>,
+				<em class="text-base-content/90 not-">Peggle</em>,
+				<em class="text-base-content/90 not-">Chuzzle</em>,
+				<em class="text-base-content/90 not-">Feeding Frenzy</em> — despertaron mi curiosidad por
 				cómo están hechos los videojuegos. Pasaba horas preguntándome qué reglas gobernaban cada nivel,
 				cómo se disparaban las reacciones en cadena, cómo se diseñaba la progresión. Sin saberlo, estaba
 				pensando como ingeniero de sistemas.
@@ -52,9 +49,9 @@
 
 			<p>
 				Para mí, un sistema que "dura" es aquel que respeta la responsabilidad única. Hoy mi enfoque
-				está en la intersección de la ingeniería de software y la IA avanzada. Construyo agentes de
-				IA autónomos con metodología GaaS, capaces de razonar y ejecutar procesos completos sin
-				intervención humana.
+				está en la intersección de la ingeniería de software y la IA avanzada. Construyo empleados digitales
+				con IA que hacen tareas completas dentro de las empresas, siempre con la supervisión de
+				sus equipos.
 			</p>
 
 			<p>

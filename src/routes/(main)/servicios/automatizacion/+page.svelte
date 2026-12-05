@@ -13,25 +13,24 @@
 			client: 'Gobierno Regional de Junín',
 			name: 'Automatización de notificaciones y gestión de informes',
 			result:
-				'Sistema que asigna informes de control a responsables, genera notificaciones automáticas por WhatsApp y correo, y da seguimiento hasta la subsanación. 50 % menos tiempo de gestión. 80 % de satisfacción del usuario.'
+				'Sistema que asigna los informes de control a sus responsables, avisa por WhatsApp y correo, y hace seguimiento hasta que cada observación se subsana.'
 		},
 		{
 			slug: 'molaric',
-			client: 'Molaric',
-			name: 'Sincronización bidireccional con Google Calendar',
+			client: 'Molaric · Prototipo propio',
+			name: 'Citas de WhatsApp sincronizadas con Google Calendar',
 			result:
-				'Cada cita agendada vía WhatsApp se sincroniza automáticamente con Google Calendar de la clínica. Recordatorios automáticos 24h antes con confirmación vía WhatsApp. Eliminación de errores de doble reserva.'
+				'Cada cita agendada por WhatsApp aparece en el calendario de la clínica, con recordatorio y confirmación 24 horas antes para evitar dobles reservas.'
 		},
 		{
 			slug: 'farmape',
 			client: 'Farmape',
 			name: 'Plataforma farmacéutica con calculadora de dosis',
 			result:
-				'Sistema que integra información de medicamentos, calculadora de dosis automatizada y chatbot para consultas. Automatización del acceso a información farmacéutica validada.'
+				'Plataforma que reúne información de medicamentos, una calculadora de dosis y un asistente para consultas, con información farmacéutica validada.'
 		}
 	] as const;
 
-	const author = 'Ivan Yarupaitan Rivera';
 
 	const structuredData = {
 		'@context': 'https://schema.org',
@@ -51,8 +50,8 @@
 </script>
 
 <SEO
-	title="Automatizacion de procesos con IA para empresas | Vanchi"
-	description="¿Tus sistemas no se comunican entre sí? Automatizo flujos completos: WhatsApp, Google Calendar, correo, base de datos. Todo orquestado para que trabaje solo. Metodología GaaS en Junín y Perú."
+	title="Automatización de procesos con IA para empresas | Vanchi"
+	description="¿Tus sistemas no se comunican entre sí? Conectamos WhatsApp, Google Calendar, correo y tu base de datos para que la información fluya sola, con tu equipo al mando. Junín y todo el Perú."
 	keywords="automatizar procesos de mi empresa con ia, integracion whatsapp google calendar automatizada, automatizacion de procesos en junin, workflow automation peru, orquestacion de herramientas ia"
 	url="https://www.vanchi.pro/servicios/automatizacion"
 	breadcrumbs={[
@@ -69,8 +68,10 @@
 
 <Hero
 	level="secondary"
-	title="Tus herramientas no se hablan. Tus procesos se atoran"
-	subtitle="Conecto tus sistemas existentes para que trabajen solos. WhatsApp, Google Calendar, correo electrónico, base de datos, APIs. Todo orquestado."
+	eyebrow="Servicios · Automatización"
+	title="Que tus herramientas trabajen juntas"
+	italic_word="trabajen juntas"
+	subtitle="Conectamos los sistemas que ya usas, como WhatsApp, Google Calendar, correo o tu base de datos, para que la información fluya sola."
 	action_label="Automatizar mi proceso"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 	action_secondary_label="Ver casos por sector"
@@ -79,7 +80,7 @@
 
 <Body {projects} />
 
-<PageFooter {author}>
+<PageFooter>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

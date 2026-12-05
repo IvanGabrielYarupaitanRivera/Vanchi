@@ -12,19 +12,16 @@
 	let { projects }: { projects: readonly HealthProject[] } = $props();
 </script>
 
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">01 · DOLOR DEL SECTOR</span>
-		</div>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Dolor del sector</p>
 
 		<!-- Asimétrico: texto 5 cols + vacío 7 cols -->
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="mb-8 vanchi-display text-3xl font-normal lg:text-5xl">
+				<h2 class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
 					El problema no es<br />
-					<span class="italic">la tecnología</span>
+					<span class="text-accent">la tecnología</span>
 				</h2>
 				<p class="font-sans text-sm leading-relaxed text-base-content/60">
 					Tus sistemas funcionan. Tu personal está capacitado. Pero cuando un paciente no confirma,
@@ -35,33 +32,24 @@
 			</div>
 			<div class="lg:col-span-7">
 				<div class="flex flex-col gap-6">
-					<div class="card border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
-							>[A]</span
-						>
+					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
-							<span class="text-base-content">Ausentismo de pacientes.</span> Entre el 20% y 30% de las
-							citas médicas programadas resultan en inasistencia. Cada cita perdida es una hora facturable
+							<span class="text-base-content">Ausentismo de pacientes.</span> Muchas citas programadas terminan en
+							inasistencia. Cada cita perdida es una hora facturable
 							que no se recupera.
 						</p>
 					</div>
-					<div class="card border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
-							>[B]</span
-						>
+					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Sobrecarga administrativa.</span> El personal dedica horas
 							a confirmar citas, actualizar calendarios y responder consultas repetitivas por teléfono.
 							Tiempo que debería estar en atención al paciente.
 						</p>
 					</div>
-					<div class="card border border-base-300 bg-base-200 p-6 lg:p-8">
-						<span class="mb-3 block font-sans text-sm font-medium tracking-normal text-secondary"
-							>[C]</span
-						>
+					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Pacientes sin respuesta fuera de horario.</span> Tu clínica
-							cierra a las 6pm. Tus pacientes buscan agendar a las 9pm. Sin un canal 24/7, perdés cada
+							cierra a las 6pm. Tus pacientes buscan agendar a las 9pm. Sin un canal 24/7, pierdes cada
 							consulta que llega después del horario laboral.
 						</p>
 					</div>
@@ -71,34 +59,30 @@
 	</div>
 </section>
 
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">02 · CÓMO GaaS LO RESUELVE</span>
-		</div>
+<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
+	<div class="mx-auto max-w-6xl">
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Cómo gaas lo resuelve</p>
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">
-					Agentes que<br />
-					<span class="italic">trabajan</span> solos
+				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+					Una recepción que<br />
+					<span class="text-accent">nunca cierra</span>
 				</h2>
 				<p class="mt-8 font-sans text-sm leading-relaxed text-base-content/60">
-					Un agente de IA no es un SaaS que tu personal tiene que operar. Es software que ejecuta
-					sin que nadie le dé clic. Confirmar citas, consultar disponibilidad en Google Calendar,
-					responder dudas frecuentes... todo ocurre en background mientras tu equipo atiende
-					pacientes.
+					Un empleado digital no es otro sistema que tu personal tenga que operar. Confirma citas,
+					revisa la disponibilidad en Google Calendar y responde dudas frecuentes mientras tu equipo
+					atiende pacientes. La agenda y las decisiones médicas siguen en manos de la clínica.
 				</p>
 			</div>
 
 			<div class="lg:col-span-7">
-				<div class="flex flex-col gap-px">
+				<div class="flex flex-col gap-3">
 					<!-- Proyectos indexados -->
 					{#each projects as project (project.slug)}
 						<a
 							href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-							class="group card border border-base-300 bg-base-200 p-6 transition-all duration-100 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
+							class="block group border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8 rounded-2xl"
 						>
 							<div class="flex items-start justify-between gap-6">
 								<div>
@@ -113,7 +97,7 @@
 									</p>
 								</div>
 								<span
-									class="hidden shrink-0 font-sans text-sm text-base-content transition-transform duration-100 group-hover:translate-x-1 lg:inline"
+									class="hidden shrink-0 font-sans text-sm text-base-content transition-transform duration-200 group-hover:translate-x-1 lg:inline"
 								>
 									Ver caso →
 								</span>
@@ -127,7 +111,7 @@
 						href="https://api.whatsapp.com/send/?phone=51985942670&text=Hola%20Ivan,%20quiero%20automatizar%20la%20gestion%20de%20citas%20de%20mi%20clinica."
 						target="_blank"
 						rel="external noopener noreferrer"
-						class="btn border-0 bg-base-content font-sans text-sm text-base-100 hover:opacity-90"
+						class="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-base-content bg-base-content px-5 text-sm font-medium text-base-100 transition-all duration-200 hover:-translate-y-0.5"
 					>
 						Consultar por WhatsApp →
 					</a>

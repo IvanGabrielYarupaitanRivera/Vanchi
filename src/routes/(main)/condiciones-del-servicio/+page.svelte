@@ -175,7 +175,7 @@
 </svelte:head>
 
 <main>
-	<div class="mx-auto max-w-5xl px-4">
+	<div class="mx-auto max-w-6xl">
 		<!-- Cabecera del documento -->
 		<div class="py-24 lg:py-32">
 			<a
@@ -188,7 +188,7 @@
 
 			<header class="mt-10 border-b border-base-300 pb-10">
 				<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
-					Condiciones del <span class="italic">Servicio</span>
+					Condiciones del <span class="text-accent">Servicio</span>
 				</h1>
 				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
 					Este documento define las reglas de colaboración comercial y técnica entre Vanchi y sus
@@ -209,8 +209,8 @@
 	</div>
 
 	<!-- Grupo 1: Términos del Servicio -->
-	<SectionLayout variant="secondary" number="01" label="TÉRMINOS DEL SERVICIO">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="TÉRMINOS DEL SERVICIO">
+		<div class="flex flex-col gap-3">
 			{#each sectionsGroup1 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -225,8 +225,8 @@
 	</SectionLayout>
 
 	<!-- Grupo 2: Operación y Soporte -->
-	<SectionLayout variant="secondary" number="02" label="OPERACIÓN Y SOPORTE">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="OPERACIÓN Y SOPORTE">
+		<div class="flex flex-col gap-3">
 			{#each sectionsGroup2 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -241,8 +241,8 @@
 	</SectionLayout>
 
 	<!-- Grupo 3: Marco Legal -->
-	<SectionLayout variant="secondary" number="03" label="MARCO LEGAL">
-		<div class="flex flex-col gap-px">
+	<SectionLayout variant="secondary" label="MARCO LEGAL">
+		<div class="flex flex-col gap-3">
 			{#each sectionsGroup3 as section (section.title)}
 				<DataBlock level="compact">
 					<h2 class="mb-4 vanchi-eyebrow">{section.title}</h2>
@@ -257,7 +257,7 @@
 	</SectionLayout>
 
 	<!-- Grupo 4: Preguntas Frecuentes -->
-	<SectionLayout variant="secondary" number="04" label="PREGUNTAS FRECUENTES">
+	<SectionLayout variant="secondary" label="PREGUNTAS FRECUENTES">
 		<Dropdown items={directQnA.map((item) => ({ title: item.question, content: item.answer }))} />
 	</SectionLayout>
 
