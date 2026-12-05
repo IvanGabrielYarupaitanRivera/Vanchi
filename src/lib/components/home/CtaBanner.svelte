@@ -31,11 +31,11 @@
 		</div>
 
 		<div class="lg:col-span-6">
-			<div class="overflow-hidden rounded-[2rem] border border-base-300 bg-base-100">
+			<div class="overflow-hidden rounded-4xl border border-base-300 bg-base-100">
 				<img
 					src={archImage}
 					alt="Ilustración de puntos con fichas de dominó cayendo en secuencia"
-					class="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+					class="aspect-4/3 w-full object-cover lg:aspect-4/5"
 				/>
 			</div>
 		</div>

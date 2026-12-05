@@ -154,6 +154,16 @@ body {
 	mask-composite: intersect;
 }
 
+@utility vanchi-hero-fade {
+	mask-image: linear-gradient(to bottom, transparent 0%, black 22%, black 68%, transparent 100%),
+		linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+	mask-composite: intersect;
+}
+
+@utility vanchi-hero-full {
+	mask-image: linear-gradient(to bottom, black 0%, black 82%, transparent 100%);
+}
+
 @utility vanchi-dot-grid {
 	background-image: radial-gradient(circle, var(--color-base-300) 0.75px, transparent 0.75px);
 	background-size: 10px 10px;
