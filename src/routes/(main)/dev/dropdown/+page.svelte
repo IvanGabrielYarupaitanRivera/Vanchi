@@ -20,7 +20,7 @@
 	</div>
 
 	<!-- Con SectionLayout (modo recomendado) -->
-	<SectionLayout variant="secondary" number="01" label="FAQ">
+	<SectionLayout variant="secondary" label="FAQ">
 		<Dropdown
 			items={[
 				{
@@ -48,7 +48,7 @@
 	</SectionLayout>
 
 	<!-- Sin bordes completos (solo border-b) -->
-	<SectionLayout variant="secondary" number="02" label="DROPDOWN SIN BORDES">
+	<SectionLayout variant="secondary" label="DROPDOWN SIN BORDES">
 		<div class="rounded vanchi-container p-6">
 			<Dropdown
 				with_borders={false}

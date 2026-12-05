@@ -10,7 +10,6 @@ type SectionVariant = 'primary' | 'secondary';
 
 interface SectionLayoutProps {
   variant?: SectionVariant;   // default: 'primary'
-  number: string;              // "01", "02", "A", etc.
   label: string;               // "EVIDENCIA", "PROYECTOS", etc.
   title?: string;              // Solo primary. Texto antes del italic_word
   italic_word?: string;        // Palabra en cursiva (segunda linea con <br>)
@@ -29,7 +28,7 @@ interface SectionLayoutProps {
 
 ## 📋 Reglas de uso
 
-1. **Siempre pasar `number` y `label`.** Son obligatorios.
+1. **Siempre pasar `label`.** Es obligatorio.
 2. **`variant="primary"`** espera `title` e `italic_word`. Si no se pasa `italic_word`, el `<br />` igual se genera pero sin italica.
 3. **`variant="secondary"`** ignora `title`, `italic_word` y `description` si se pasan.
 4. El contenido va dentro via Snippet `{#snippet children()}` o directamente como children.
@@ -52,7 +51,6 @@ interface SectionLayoutProps {
 
 <SectionLayout
   variant="primary"
-  number="01"
   label="EVIDENCIA"
   title="Seis proyectos pagados por clientes reales"
   italic_word="pagados"
@@ -68,7 +66,6 @@ interface SectionLayoutProps {
 ```svelte
 <SectionLayout
   variant="primary"
-  number="04"
   label="AUTOR"
   title="Ivan Yarupaitan Rivera"
   italic_word="Rivera"
@@ -87,7 +84,7 @@ interface SectionLayoutProps {
 
 ### Secondary — Sub-pagina
 ```svelte
-<SectionLayout variant="secondary" number="03" label="FAQ">
+<SectionLayout variant="secondary" label="FAQ">
   <div class="space-y-px">
     <!-- contenido de una columna -->
   </div>

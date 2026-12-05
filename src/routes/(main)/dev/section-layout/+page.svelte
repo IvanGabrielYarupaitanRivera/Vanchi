@@ -22,7 +22,6 @@
 	<!-- PRIMARY -->
 	<SectionLayout
 		variant="primary"
-		number="01"
 		label="EVIDENCIA"
 		title="Seis proyectos pagados por clientes reales"
 		italic_word="pagados"
@@ -38,7 +37,7 @@
 	</SectionLayout>
 
 	<!-- SECONDARY -->
-	<SectionLayout variant="secondary" number="02" label="FAQ">
+	<SectionLayout variant="secondary" label="FAQ">
 		<div class="rounded vanchi-container p-6">
 			<p class="font-sans text-sm text-base-content/70">
 				Modo secondary: una sola columna, sin titulo ni descripcion. Ideal para FAQ, listas,

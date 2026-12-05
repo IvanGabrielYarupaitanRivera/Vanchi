@@ -29,10 +29,10 @@
 			<h1 class="mb-8 vanchi-display text-5xl lg:text-7xl">
 				{#if isNotFound}
 					Página<br />
-					<span class="italic">no encontrada</span>
+					<span class="text-accent">no encontrada</span>
 				{:else}
 					Error del<br />
-					<span class="italic">servidor</span>
+					<span class="text-accent">servidor</span>
 				{/if}
 			</h1>
 

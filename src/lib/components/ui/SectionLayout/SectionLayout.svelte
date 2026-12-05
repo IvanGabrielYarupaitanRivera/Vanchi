@@ -1,26 +1,26 @@
 <script lang="ts">
 	/**
 	 * @component SectionLayout.svelte
-	 * @description Esqueleto unificado para secciones del portafolio.
+	 * @description Esqueleto unificado de sección.
 	 *
 	 * Variants:
-	 * - primary:   Eyebrow + grid 5/7 con titulo/descripcion a la izq
-	 * - secondary: Eyebrow + contenido de una columna
+	 * - primary:   etiqueta + grid 5/7 (título y descripción a la izquierda, contenido a la derecha)
+	 * - secondary: etiqueta + contenido de una columna
+	 *
+	 * `italic_word` se pinta como segundo tono (matcha) del título.
 	 *
 	 * ANTI-PATRONES:
-	 * - NO usar fuera de una seccion con vanchi-hairline border-t.
-	 * - NO pasar colores fijos (usa solo tokens DaisyUI).
-	 * - NO modificar el padding de la seccion manualmente.
-	 * - NO agregar titulo ni descripcion si variant="secondary".
+	 * - NO pasar colores fijos.
+	 * - NO modificar el padding de la sección manualmente.
 	 */
 
 	import type { Snippet } from 'svelte';
+	import { toSentenceCase } from '$lib/utils/label';
 
 	type SectionVariant = 'primary' | 'secondary';
 
 	let {
 		variant = 'primary' as SectionVariant,
-		number,
 		label,
 		title,
 		italic_word,
@@ -29,7 +29,6 @@
 		children_left
 	}: {
 		variant?: SectionVariant;
-		number: string;
 		label: string;
 		title?: string;
 		italic_word?: string;
@@ -37,39 +36,45 @@
 		children: Snippet;
 		children_left?: Snippet;
 	} = $props();
+
+	const eyebrow = $derived(toSentenceCase(label));
 </script>
 
-<section class="w-full border-t vanchi-hairline py-40">
-	<div class="mx-auto max-w-5xl px-4">
-		<!-- Eyebrow con dot (siempre presente) -->
-		<div class="mb-16 flex items-center gap-2.5">
-			<span class="vanchi-agent-dot animate-pulse"></span>
-			<span class="vanchi-eyebrow">{number} · {label}</span>
-		</div>
-
+<section class="w-full px-5 py-24 lg:px-8 lg:py-32">
+	<div class="mx-auto max-w-6xl">
 		{#if variant === 'primary'}
-			<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
+			<div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
 				<div class="lg:col-span-5">
-					{#if title}
-						<h2 class="vanchi-display text-3xl font-normal lg:text-5xl">
-							{title}<br />
-							{#if italic_word}
-								<span class="italic">{italic_word}</span>
-							{/if}
-						</h2>
-					{/if}
-					{#if description}
-						<p class="mt-8 text-sm leading-relaxed text-base-content/60">{description}</p>
-					{/if}
-					{#if children_left}
-						{@render children_left()}
-					{/if}
+					<div class="lg:sticky lg:top-[calc(var(--header-offset)+2rem)]">
+						<p class="vanchi-eyebrow">{eyebrow}</p>
+						{#if title}
+							<h2
+								class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-base-content lg:text-5xl"
+							>
+								{title}
+								{#if italic_word}
+									<span class="text-accent">{italic_word}</span>
+								{/if}
+							</h2>
+						{/if}
+						{#if description}
+							<p
+								class="mt-5 max-w-md text-sm leading-relaxed text-pretty text-base-content/70 lg:text-base"
+							>
+								{description}
+							</p>
+						{/if}
+						{#if children_left}
+							{@render children_left()}
+						{/if}
+					</div>
 				</div>
 				<div class="lg:col-span-7">
 					{@render children()}
 				</div>
 			</div>
 		{:else}
+			<p class="mb-8 vanchi-eyebrow lg:mb-10">{eyebrow}</p>
 			{@render children()}
 		{/if}
 	</div>

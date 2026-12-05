@@ -52,7 +52,7 @@ interface DropdownProps {
 	import Dropdown from '$lib/components/ui/Dropdown/Dropdown.svelte';
 </script>
 
-<SectionLayout variant="secondary" number="03" label="FAQ">
+<SectionLayout variant="secondary" label="FAQ">
 	<Dropdown
 		items={[
 			{

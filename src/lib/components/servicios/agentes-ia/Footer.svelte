@@ -1,28 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { resolve } from '$app/paths';
+	import PageEnd from '$lib/components/PageEnd.svelte';
 
-	let { author, children }: { author: string; children: Snippet } = $props();
+	let { children }: { children: Snippet } = $props();
 </script>
 
-<footer class="w-full py-16 vanchi-hairline border-t">
-	<div class="max-w-5xl mx-auto px-4">
-		<div class="border border-base-300 bg-base-200 p-8 lg:p-10">
-			<span class="mb-2 block font-sans text-sm tracking-normal text-secondary">¿Listo para implementar?</span>
-			<p class="font-sans text-sm leading-relaxed text-base-content/70 max-w-xl mb-6">
-				Primera conversación sin costo. Te explico cómo funciona, analizamos tu caso y
-				definimos el primer agente que podrías implementar.
-			</p>
-			<a
-				href={resolve('/(main)/contacto')}
-				class="btn min-h-0 h-10 border border-base-content bg-base-content px-5 font-sans text-sm font-bold tracking-normal text-base-100 duration-100 hover:bg-base-content/90"
-			>
-				Conversemos →
-			</a>
-		</div>
-		<div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 font-sans text-sm">
-			{@render children()}
-		</div>
-		<p class="mt-8 font-sans text-sm text-secondary">{author}</p>
-	</div>
-</footer>
+<PageEnd
+	{children}
+	title="¿Listo para tu"
+	accent="primer agente?"
+	text="La primera conversación no tiene costo. Analizamos tu caso y definimos el primer empleado digital que podrías implementar."
+/>

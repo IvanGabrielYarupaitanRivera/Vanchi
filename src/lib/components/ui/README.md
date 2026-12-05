@@ -69,14 +69,14 @@ Estas reglas están **encapsuladas en los componentes**. El agente NO puede romp
 
 <Hero level="primary" title="..." subtitle="..." />
 
-<SectionLayout variant="primary" number="01" label="SECCIÓN" title="..." italic_word="...">
+<SectionLayout variant="primary" label="SECCIÓN" title="..." italic_word="...">
   <DataBlock level="compact" hover={true}>
     <!-- contenido -->
   </DataBlock>
 </SectionLayout>
 
 <!-- FAQ con Dropdown -->
-<SectionLayout variant="secondary" number="03" label="FAQ">
+<SectionLayout variant="secondary" label="FAQ">
   <Dropdown
     items={[
       { title: "¿Pregunta frecuente?", content: "Respuesta aquí." }

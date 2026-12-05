@@ -1,20 +1,17 @@
 <script lang="ts">
 	/**
 	 * @component DataBlock.svelte
-	 * @description Contenedor universal que reemplaza todas las variaciones de "card" en el proyecto.
+	 * @description Contenedor universal de cards (16px, borde 1px, sin sombra).
 	 *
 	 * Niveles:
-	 * - default:  border base-300, bg-base-200, p-8 lg:p-10
-	 * - compact:  border base-300, bg-base-200, p-6 lg:p-8
-	 * - elevated: border base-300, bg-neutral,  p-8 lg:p-10  (solo 1 por pagina)
+	 * - default:  bg-base-200, p-6 lg:p-10
+	 * - compact:  bg-base-200, p-5 lg:p-7
+	 * - elevated: bg-neutral,  p-6 lg:p-10  (solo 1 por pagina)
 	 *
-	 * hover=true agrega:
-	 *   group transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content
+	 * hover=true agrega: lift de 2px + borde tinta.
 	 *
 	 * ANTI-PATRONES:
-	 * - NO usar bg-base-100 ni bg-base-300 como fondo directo.
-	 * - NO agregar rounded-full, rounded-lg, shadow, blur o backdrop-filter.
-	 * - NO modificar el padding manualmente desde fuera (usar padding prop).
+	 * - NO agregar shadow, blur o backdrop-filter.
 	 * - NO anidar DataBlocks.
 	 */
 
@@ -34,25 +31,19 @@
 		children: Snippet;
 	} = $props();
 
-	const base = 'card border border-base-300';
-
 	const bg = $derived(level === 'elevated' ? 'bg-neutral' : 'bg-base-200');
 
-	const pad = $derived(
-		!padding
-			? ''
-			: level === 'compact'
-				? 'p-6 lg:p-8'
-				: 'p-8 lg:p-10'
-	);
+	const pad = $derived(!padding ? '' : level === 'compact' ? 'p-5 lg:p-7' : 'p-6 lg:p-10');
 
 	const fx = $derived(
 		hover
-			? 'group transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content'
+			? 'group transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none'
 			: ''
 	);
 
-	const containerClass = $derived([base, bg, pad, fx].filter(Boolean).join(' '));
+	const containerClass = $derived(
+		['relative rounded-2xl border border-base-300', bg, pad, fx].filter(Boolean).join(' ')
+	);
 </script>
 
 <div class={containerClass}>

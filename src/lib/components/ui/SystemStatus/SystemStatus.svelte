@@ -1,15 +1,10 @@
 <script lang="ts">
 	/**
 	 * @component SystemStatus.svelte
-	 * @description Indicador de estado del sistema usando DaisyUI status component.
-	 * Unico componente autorizado para usar status-accent (matcha).
+	 * @description Agent dot de 6px + etiqueta opcional.
+	 * Matcha = activo (pulso de opacidad), gris = inactivo, beni = error.
 	 *
-	 * S6 Design:
-	 * - Active/error: text-base-content (alto contraste)
-	 * - Idle: text-secondary (muted)
-	 *
-	 * ANTI-PATRONES RESTRICTOS:
-	 * - NO usar bg-accent o bg-[#00C288] fuera de este componente.
+	 * ANTI-PATRONES:
 	 * - NO agregar shadow, blur, glow o ring al dot.
 	 * - NO usar para decorar elementos que no sean indicadores de estado.
 	 */
@@ -25,20 +20,21 @@
 
 	const dotClass = $derived(
 		status === 'active'
-			? 'status-accent animate-pulse'
+			? 'bg-accent animate-pulse motion-reduce:animate-none'
 			: status === 'error'
-				? 'status-error'
-				: 'status-secondary'
+				? 'bg-error'
+				: 'bg-secondary'
 	);
 
 	const textClass = $derived(status === 'idle' ? 'text-secondary' : 'text-base-content');
 </script>
 
 {#if label}
-	<span class="inline-flex items-center gap-2 font-sans text-sm tracking-normal {textClass}">
-		<span class="status {dotClass}"></span>
+	<span class="inline-flex items-center gap-2 font-sans text-sm {textClass}">
+		<span class="inline-block h-1.5 w-1.5 shrink-0 rounded-full {dotClass}" aria-hidden="true"
+		></span>
 		{label}
 	</span>
 {:else}
-	<span class="status {dotClass} inline-block"></span>
+	<span class="inline-block h-1.5 w-1.5 rounded-full {dotClass}" aria-hidden="true"></span>
 {/if}

@@ -1,17 +1,22 @@
 <script lang="ts">
 	/**
 	 * @component Hero.svelte
-	 * @description Encabezado de expediente con 4 niveles de profundidad.
+	 * @description Encabezado de página. Canvas liso, texto siempre sobre papel.
 	 *
 	 * Niveles:
-	 * - primary: Home, 2 CTAs, fondo con imagen + overlay
-	 * - secondary: Secciones, 2 CTAs
-	 * - profile: Pagina personal, con foto a la derecha, 2 CTAs
-	 * - tertiary: Sub-paginas minimalistas
+	 * - primary:   centrado y grande (portada alternativa)
+	 * - secondary: centrado, para páginas de sección (con textura opcional en márgenes, solo lg)
+	 * - profile:   texto a la izquierda, foto a la derecha
+	 * - tertiary:  encabezado compacto para páginas legales
+	 *
+	 * `italic_word` se pinta como segundo tono (matcha) dentro del título.
 	 */
 
 	import CommandAction from '../CommandAction/CommandAction.svelte';
+	import { ArrowRight } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
+	import domino from '$lib/assets/images/home/hero/shape-domino.avif';
+	import hand from '$lib/assets/images/home/hero/shape-hand.avif';
 
 	export type HeroLevel = 'primary' | 'secondary' | 'profile' | 'tertiary';
 
@@ -19,6 +24,7 @@
 		level: HeroLevel;
 		title: string;
 		subtitle?: string;
+		eyebrow?: string;
 		italic_word?: string;
 		action_label?: string;
 		action_onclick?: () => void;
@@ -27,7 +33,7 @@
 		image?: string;
 		image_alt?: string;
 		image_caption?: string;
-		hero_bg_image?: string;
+		texture?: boolean;
 		children?: Snippet;
 	}
 
@@ -35,6 +41,7 @@
 		level,
 		title,
 		subtitle,
+		eyebrow,
 		italic_word,
 		action_label,
 		action_onclick,
@@ -43,7 +50,7 @@
 		image,
 		image_alt,
 		image_caption,
-		hero_bg_image,
+		texture = true,
 		children
 	}: HeroProps = $props();
 
@@ -60,203 +67,125 @@
 	});
 </script>
 
-<header
-	class="relative w-full border-b border-base-300 bg-base-100 font-sans text-base-content selection:bg-accent selection:text-base-100 {level ===
-		'primary' && hero_bg_image
-		? 'min-h-dvh'
-		: ''}"
->
-	{#if level === 'primary'}
-		<!-- Background image with dark overlay -->
-		{#if hero_bg_image}
-			<div
-				class="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-15"
-				style="background-image: url('{hero_bg_image}');"
-				aria-hidden="true"
-			></div>
-			<div class="absolute inset-0 bg-base-100/55" aria-hidden="true"></div>
+{#snippet heading(sizeClass: string)}
+	<h1
+		class="font-display leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-base-content {sizeClass}"
+	>
+		{segments.before}{#if segments.match}<span class="text-accent">{segments.match}</span
+			>{/if}{segments.after}
+	</h1>
+{/snippet}
+
+{#snippet actions(center: boolean)}
+	{#if (action_label && action_onclick) || (action_secondary_label && action_secondary_onclick)}
+		<div
+			class="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center {center
+				? 'sm:justify-center'
+				: ''}"
+		>
+			{#if action_label && action_onclick}
+				<CommandAction
+					level="primary"
+					label={action_label}
+					onclick={action_onclick}
+					icon={ArrowRight}
+				/>
+			{/if}
+			{#if action_secondary_label && action_secondary_onclick}
+				<CommandAction
+					level="outline-primary"
+					label={action_secondary_label}
+					onclick={action_secondary_onclick}
+				/>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
+{#if level === 'primary' || level === 'secondary'}
+	<header class="relative overflow-hidden bg-base-100 px-5 lg:px-8">
+		{#if texture && level === 'secondary'}
+			<!-- Textura solo en márgenes y solo en escritorio: nunca detrás del texto -->
+			<div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+				<img
+					src={domino}
+					alt=""
+					class="absolute top-14 left-[max(1rem,calc(50%-36rem))] w-24 -rotate-6 vanchi-float-a opacity-80 mix-blend-multiply"
+					loading="lazy"
+				/>
+				<img
+					src={hand}
+					alt=""
+					class="absolute right-[max(1rem,calc(50%-36rem))] bottom-10 w-24 vanchi-float-b opacity-80 mix-blend-multiply"
+					loading="lazy"
+				/>
+			</div>
 		{/if}
 
-		<!-- Corner brackets -->
 		<div
-			class="pointer-events-none absolute top-0 left-0 z-10 h-5 w-5 border-t-2 border-l-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute bottom-0 left-0 z-10 h-5 w-5 border-b-2 border-l-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute top-0 right-0 z-10 h-5 w-5 border-t-2 border-r-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute right-0 bottom-0 z-10 h-5 w-5 border-r-2 border-b-2 border-secondary"
-			aria-hidden="true"
-		></div>
-
-		<!-- Content: centered -->
-		<div
-			class="relative z-10 mx-auto flex min-h-dvh max-w-5xl flex-col items-center justify-center gap-10 px-6 text-center md:px-12"
+			class="relative mx-auto flex max-w-3xl flex-col items-center gap-6 text-center {level ===
+			'primary'
+				? 'pt-16 pb-24 lg:pt-28 lg:pb-36'
+				: 'pt-14 pb-20 lg:pt-24 lg:pb-28'}"
 		>
-			<h1 class="max-w-5xl vanchi-display text-4xl text-base-content lg:text-8xl">
-				{segments.before}<span class="font-serif text-base-content italic">{segments.match}</span
-				>{segments.after}
-			</h1>
-			{#if subtitle}
-				<p class="max-w-md font-sans text-sm leading-relaxed text-base-content/70 md:text-base">
-					{subtitle}
-				</p>
+			{#if eyebrow}
+				<p class="vanchi-eyebrow">{eyebrow}</p>
 			{/if}
-
-			<div
-				class="flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center"
-			>
-				{#if action_label && action_onclick}
-					<CommandAction level="primary" label={action_label} onclick={action_onclick} />
-				{/if}
-				{#if action_secondary_label && action_secondary_onclick}
-					<CommandAction
-						level="outline-primary"
-						label={action_secondary_label}
-						onclick={action_secondary_onclick}
-					/>
-				{/if}
-			</div>
-		</div>
-	{:else if level === 'secondary'}
-		<div
-			class="pointer-events-none absolute inset-0"
-			style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='%23242B33' stroke-width='1' opacity='0.4'/%3E%3C/svg%3E&quot;), url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='2' fill='%23242B33' opacity='0.25'/%3E%3C/svg%3E&quot;);"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute right-0 bottom-0 h-5 w-5 border-r-2 border-b-2 border-secondary"
-			aria-hidden="true"
-		></div>
-
-		<div
-			class="relative mx-auto flex max-w-5xl flex-col items-start gap-10 px-6 py-24 md:px-12 lg:py-40"
-		>
-			<h1 class="max-w-4xl vanchi-display text-3xl text-base-content lg:text-5xl">
-				{segments.before}<span class="font-serif text-base-content italic">{segments.match}</span
-				>{segments.after}
-			</h1>
+			{@render heading(level === 'primary' ? 'text-5xl lg:text-8xl' : 'text-4xl lg:text-6xl')}
 			{#if subtitle}
-				<p class="max-w-2xl font-sans text-sm leading-relaxed text-base-content/60 md:text-base">
+				<p class="max-w-xl text-sm leading-relaxed text-pretty text-base-content/70 lg:text-lg">
 					{subtitle}
 				</p>
 			{/if}
 			{#if children}
-				{@render children()}
+				<div class="w-full">{@render children()}</div>
 			{/if}
-			<div class="flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center">
-				{#if action_label && action_onclick}
-					<CommandAction level="primary" label={action_label} onclick={action_onclick} />
-				{/if}
-				{#if action_secondary_label && action_secondary_onclick}
-					<CommandAction
-						level="outline-primary"
-						label={action_secondary_label}
-						onclick={action_secondary_onclick}
-					/>
-				{/if}
-			</div>
+			<div class="mt-2 flex w-full justify-center">{@render actions(true)}</div>
 		</div>
-	{:else if level === 'profile'}
+	</header>
+{:else if level === 'profile'}
+	<header class="bg-base-100 px-5 lg:px-8">
 		<div
-			class="pointer-events-none absolute inset-0"
-			style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='%23242B33' stroke-width='1' opacity='0.4'/%3E%3C/svg%3E&quot;), url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='2' fill='%23242B33' opacity='0.25'/%3E%3C/svg%3E&quot;);"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-secondary"
-			aria-hidden="true"
-		></div>
-		<div
-			class="pointer-events-none absolute right-0 bottom-0 h-5 w-5 border-r-2 border-b-2 border-secondary"
-			aria-hidden="true"
-		></div>
-
-		<div
-			class="relative mx-auto flex max-w-5xl flex-col items-start gap-10 px-6 py-32 md:px-12 lg:py-48"
+			class="mx-auto grid max-w-6xl gap-12 pt-14 pb-20 lg:grid-cols-12 lg:items-center lg:gap-16 lg:pt-24 lg:pb-28"
 		>
-			<div class="flex w-full flex-col gap-10 lg:flex-row">
-				<div class="flex flex-1 flex-col items-start gap-10">
-					<h1 class="vanchi-display text-5xl text-base-content lg:text-7xl">
-						{segments.before}<span class="font-serif text-base-content italic"
-							>{segments.match}</span
-						>{segments.after}
-					</h1>
-					{#if subtitle}
-						<p
-							class="max-w-2xl font-sans text-sm leading-relaxed text-base-content/60 md:text-base"
-						>
-							{subtitle}
-						</p>
-					{/if}
-					{#if children}
-						{@render children()}
-					{/if}
-					<div class="flex flex-wrap gap-4">
-						{#if action_label && action_onclick}
-							<CommandAction level="primary" label={action_label} onclick={action_onclick} />
-						{/if}
-						{#if action_secondary_label && action_secondary_onclick}
-							<CommandAction
-								level="outline-primary"
-								label={action_secondary_label}
-								onclick={action_secondary_onclick}
-							/>
-						{/if}
-					</div>
-				</div>
-				<div class="w-72 shrink-0 lg:w-80">
-					<div class="overflow-hidden border border-base-300 bg-base-200">
-						<enhanced:img
-							src={image ?? ''}
-							alt={image_alt ?? ''}
-							class="aspect-3/4 w-full object-cover"
-						/>
+			<div class="flex flex-col items-start gap-6 lg:col-span-7">
+				{#if eyebrow}
+					<p class="vanchi-eyebrow">{eyebrow}</p>
+				{/if}
+				{@render heading('text-5xl lg:text-7xl')}
+				{#if subtitle}
+					<p class="max-w-xl text-sm leading-relaxed text-pretty text-base-content/70 lg:text-lg">
+						{subtitle}
+					</p>
+				{/if}
+				{#if children}
+					{@render children()}
+				{/if}
+				<div class="mt-2 w-full">{@render actions(false)}</div>
+			</div>
+			{#if image}
+				<figure class="lg:col-span-5">
+					<div class="overflow-hidden rounded-2xl border border-base-300 bg-base-200">
+						<img src={image} alt={image_alt ?? ''} class="aspect-4/5 w-full object-cover" />
 					</div>
 					{#if image_caption}
-						<p class="mt-2 font-sans text-sm text-secondary">{image_caption}</p>
+						<figcaption class="mt-3 text-sm text-secondary">{image_caption}</figcaption>
 					{/if}
-				</div>
-			</div>
-		</div>
-	{:else}
-		<div
-			class="mx-auto flex w-full max-w-5xl flex-col gap-4 border-x border-base-300 bg-base-100 px-6 py-8 sm:flex-row sm:items-center sm:justify-between md:px-12 lg:py-12"
-		>
-			<h1 class="font-sans text-sm font-bold tracking-normal text-base-content lg:text-base">
-				// {title}
-			</h1>
-			{#if subtitle}
-				<span class="font-sans text-sm tracking-normal text-base-content/50 sm:text-right"
-					>{subtitle}</span
-				>
+				</figure>
 			{/if}
 		</div>
-	{/if}
-</header>
+	</header>
+{:else}
+	<header class="bg-base-100 px-5 lg:px-8">
+		<div class="mx-auto max-w-3xl border-b border-base-300 pt-14 pb-10 lg:pt-24 lg:pb-14">
+			{#if subtitle}
+				<p class="vanchi-eyebrow">{subtitle}</p>
+			{/if}
+			<h1
+				class="mt-3 font-display text-4xl leading-tight font-semibold tracking-[-0.025em] text-base-content lg:text-5xl"
+			>
+				{title}
+			</h1>
+		</div>
+	</header>
+{/if}

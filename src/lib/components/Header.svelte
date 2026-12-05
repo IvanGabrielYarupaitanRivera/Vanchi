@@ -1,17 +1,39 @@
 <script lang="ts">
+	/**
+	 * @component Header.svelte
+	 * @description Header que cambia de forma al desplazar.
+	 * - Arriba: barra ancha y transparente, integrada con el hero.
+	 * - Al bajar: se compacta en una píldora flotante con fondo y blur.
+	 * - Sobre secciones oscuras (`data-header="dark"`) la píldora se invierte a clara para
+	 *   no perderse; sobre fondo claro es oscura.
+	 * - Móvil: menú a pantalla completa con enlaces grandes que entran escalonados.
+	 * La altura exterior no cambia nunca (el hero usa -mt-19 / lg:-mt-22 para subir debajo).
+	 */
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { ArrowUpRight, Menu, Sparkles, X } from '@lucide/svelte';
-	import { fly } from 'svelte/transition';
+	import { afterNavigate } from '$app/navigation';
+	import { ArrowRight, ArrowUpRight } from '@lucide/svelte';
+	import { fade, fly } from 'svelte/transition';
 	import icon from '$lib/assets/icons/icon.svg';
 
+	const links = [
+		{ route: '/(main)/proyectos', path: '/proyectos', label: 'Casos' },
+		{ route: '/(main)/metodologia', path: '/metodologia', label: 'Método' },
+		{ route: '/(main)/precios', path: '/precios', label: 'Precios' }
+	] as const;
+
 	let mobileOpen = $state(false);
+	let scrolled = $state(false);
+	let overDark = $state(false);
 	let menuButton: HTMLButtonElement | undefined = $state();
 	let menuPanel: HTMLDivElement | undefined = $state();
-	let headerElement: HTMLElement | undefined = $state();
+
+	/** Con fondo (píldora) solo al bajar y con el menú cerrado. */
+	const filled = $derived(scrolled && !mobileOpen);
+	/** Texto claro: menú abierto, píldora oscura sobre fondo claro, o barra sobre fondo oscuro. */
+	const inverse = $derived(mobileOpen || (filled ? !overDark : overDark));
 
 	function isActive(path: string) {
-		if (path === '/') return page.url.pathname === '/';
 		return page.url.pathname === path || page.url.pathname.startsWith(`${path}/`);
 	}
 
@@ -20,260 +42,187 @@
 		if (restoreFocus) menuButton?.focus();
 	}
 
-	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape' && mobileOpen) closeMenu();
-	}
-
-	function handleWindowClick(event: MouseEvent) {
-		if (!mobileOpen) return;
-		const target = event.target;
-		if (target instanceof Node && headerElement && !headerElement.contains(target)) {
-			closeMenu(false);
-		}
+	/** Lee el scroll y qué hay debajo del header (una vez por frame). */
+	function measure() {
+		scrolled = window.scrollY > 16;
+		const probe = 44; // centro vertical aproximado de la píldora
+		overDark = [...document.querySelectorAll<HTMLElement>('[data-header="dark"]')].some((el) => {
+			const rect = el.getBoundingClientRect();
+			return rect.top <= probe && rect.bottom >= probe;
+		});
 	}
 
 	$effect(() => {
-		if (mobileOpen) menuPanel?.focus();
+		let frame = 0;
+		const onScroll = () => {
+			cancelAnimationFrame(frame);
+			frame = requestAnimationFrame(measure);
+		};
+		measure();
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		return () => {
+			cancelAnimationFrame(frame);
+			window.removeEventListener('scroll', onScroll);
+			window.removeEventListener('resize', onScroll);
+		};
+	});
+
+	// Menú abierto: bloquea el scroll del fondo y lleva el foco al panel.
+	$effect(() => {
+		if (!mobileOpen) return;
+		const root = document.documentElement;
+		const previous = root.style.overflow;
+		root.style.overflow = 'hidden';
+		menuPanel?.focus();
+		return () => {
+			root.style.overflow = previous;
+		};
+	});
+
+	afterNavigate(() => {
+		mobileOpen = false;
+		requestAnimationFrame(measure);
 	});
 </script>
 
-<svelte:window onkeydown={handleKeydown} onclick={handleWindowClick} />
+<svelte:window onkeydown={(e) => e.key === 'Escape' && mobileOpen && closeMenu()} />
 
-<header
-	bind:this={headerElement}
-	class="sticky top-0 z-50 w-full bg-transparent px-3 pt-3 pb-2 font-sans text-base-100 lg:px-4 lg:pt-4"
->
+<header class="sticky top-0 z-50 h-19 w-full px-3 pt-3 font-sans lg:h-22 lg:px-6 lg:pt-4">
 	<div
-		class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border border-base-content bg-base-content px-3 text-base-100 lg:h-16 lg:gap-8 lg:px-5"
+		class="relative z-50 mx-auto flex h-14 items-center justify-between gap-4 rounded-full transition-[max-width,background-color,color,padding,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:h-16 {filled
+			? 'max-w-2xl pr-2 pl-5 backdrop-blur-xl lg:pr-2 lg:pl-6'
+			: 'max-w-6xl pr-0 pl-2 lg:pr-0 lg:pl-2'} {filled && inverse
+			? 'bg-base-content/90 ring-1 ring-base-100/10'
+			: ''} {filled && !inverse ? 'bg-base-100/90 ring-1 ring-base-content/10' : ''} {inverse
+			? 'text-base-100'
+			: 'text-base-content'}"
 	>
-		<!-- Marca -->
+		<!-- Marca: el logo se pinta con el color del texto (máscara) -->
 		<a
 			href={resolve('/')}
 			onclick={() => (mobileOpen = false)}
-			class="group flex shrink-0 items-center gap-3 text-base-100"
+			class="flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
 			aria-label="Vanchi — Inicio"
 		>
-			<enhanced:img src={icon} alt="" class="h-6 w-auto" />
-			<span class="font-display text-sm font-bold tracking-normal">VANCHI</span>
+			<span
+				class="h-5 w-7 bg-current lg:h-6 lg:w-8"
+				style:mask={`url("${icon}") center / contain no-repeat`}
+				style:-webkit-mask={`url("${icon}") center / contain no-repeat`}
+				aria-hidden="true"
+			></span>
+			<span class="font-display text-base font-bold tracking-[-0.01em]">Vanchi</span>
 		</a>
 
 		<!-- Navegación desktop -->
 		<nav
-			class="hidden flex-1 items-center justify-center gap-7 lg:flex"
+			class="hidden flex-1 items-center justify-center gap-0.5 lg:flex"
 			aria-label="Navegación principal"
 		>
-			<a
-				href={resolve('/')}
-				aria-current={isActive('/') ? 'page' : undefined}
-				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive('/')
-					? 'text-base-100'
-					: 'text-base-100/65 hover:text-base-100'}"
-			>
-				Inicio
-				{#if isActive('/')}
-					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
-				{/if}
-			</a>
-			<a
-				href={resolve('/(main)/servicios')}
-				aria-current={isActive('/servicios') ? 'page' : undefined}
-				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
-					'/servicios'
-				)
-					? 'text-base-100'
-					: 'text-base-100/65 hover:text-base-100'}"
-			>
-				Servicios
-				{#if isActive('/servicios')}
-					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
-				{/if}
-			</a>
-			<a
-				href={resolve('/(main)/proyectos')}
-				aria-current={isActive('/proyectos') ? 'page' : undefined}
-				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
-					'/proyectos'
-				)
-					? 'text-base-100'
-					: 'text-base-100/65 hover:text-base-100'}"
-			>
-				Proyectos
-				{#if isActive('/proyectos')}
-					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
-				{/if}
-			</a>
-			<a
-				href={resolve('/(main)/sectores')}
-				aria-current={isActive('/sectores') ? 'page' : undefined}
-				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
-					'/sectores'
-				)
-					? 'text-base-100'
-					: 'text-base-100/65 hover:text-base-100'}"
-			>
-				Sectores
-				{#if isActive('/sectores')}
-					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
-				{/if}
-			</a>
-			<a
-				href={resolve('/(main)/precios')}
-				aria-current={isActive('/precios') ? 'page' : undefined}
-				class="relative py-2 text-sm font-medium transition-colors duration-200 {isActive(
-					'/precios'
-				)
-					? 'text-base-100'
-					: 'text-base-100/65 hover:text-base-100'}"
-			>
-				Precios
-				{#if isActive('/precios')}
-					<span class="absolute inset-x-0 -bottom-px h-px bg-base-100" aria-hidden="true"></span>
-				{/if}
-			</a>
+			{#each links as link (link.path)}
+				{@const active = isActive(link.path)}
+				<a
+					href={resolve(link.route)}
+					aria-current={active ? 'page' : undefined}
+					class="group relative rounded-full px-3.5 py-2 text-sm font-medium transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-current {active
+						? 'opacity-100'
+						: 'opacity-65 hover:opacity-100'}"
+				>
+					{link.label}
+					<span
+						class="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current transition-all duration-200 {active
+							? 'scale-100 opacity-100'
+							: 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-40'}"
+						aria-hidden="true"
+					></span>
+				</a>
+			{/each}
 		</nav>
 
 		<!-- Acciones desktop -->
-		<div class="hidden items-center gap-2 lg:flex">
-			<a
-				href={resolve('/(chat)/chat')}
-				class="inline-flex h-9 items-center gap-2 rounded-full border border-base-100/30 px-4 text-sm font-medium text-base-100 transition-colors duration-200 hover:border-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-100"
-			>
-				<Sparkles class="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
-				Chat
-			</a>
+		<div class="hidden items-center gap-1 lg:flex">
 			<a
 				href={resolve('/(main)/contacto')}
-				class="inline-flex h-9 items-center gap-2 rounded-full border border-base-100 bg-base-100 px-4 text-sm font-medium text-base-content transition-colors duration-200 hover:bg-base-100/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-100"
+				class="group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none {inverse
+					? 'bg-base-100 text-base-content'
+					: 'bg-base-content text-base-100'}"
 			>
 				Hablemos
-				<ArrowUpRight class="h-3.5 w-3.5" strokeWidth={1.5} aria-hidden="true" />
+				<ArrowRight
+					class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+					strokeWidth={1.75}
+					aria-hidden="true"
+				/>
 			</a>
 		</div>
 
-		<!-- Menú mobile -->
+		<!-- Botón de menú móvil: dos líneas que se cruzan -->
 		<button
 			bind:this={menuButton}
 			type="button"
-			class="inline-flex h-11 shrink-0 items-center gap-2 rounded-full border border-base-100/30 px-4 text-sm font-medium text-base-100 transition-colors duration-200 hover:border-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-100 lg:hidden"
+			class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:hidden {inverse
+				? 'bg-base-100 text-base-content'
+				: 'bg-base-content text-base-100'}"
 			aria-expanded={mobileOpen}
 			aria-controls="mobile-menu"
+			aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
 			onclick={() => (mobileOpen = !mobileOpen)}
 		>
-			<span>{mobileOpen ? 'Cerrar' : 'Menú'}</span>
-			{#if mobileOpen}
-				<X class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-			{:else}
-				<Menu class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-			{/if}
+			<span
+				class="absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 {mobileOpen
+					? 'rotate-45'
+					: '-translate-y-[3.5px]'}"
+			></span>
+			<span
+				class="absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 {mobileOpen
+					? '-rotate-45'
+					: 'translate-y-[3.5px]'}"
+			></span>
 		</button>
 	</div>
 
-	<!-- Panel mobile: overlay, sin layout shift -->
+	<!-- Menú móvil a pantalla completa -->
 	{#if mobileOpen}
 		<div
 			id="mobile-menu"
 			bind:this={menuPanel}
 			tabindex="-1"
-			transition:fly={{ y: -6, duration: 160 }}
-			class="absolute inset-x-3 top-full z-40 mt-2 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-base-content bg-base-content text-base-100 lg:hidden"
+			transition:fade={{ duration: 220 }}
+			class="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-base-content px-5 pt-28 pb-8 text-base-100 outline-none lg:hidden"
 		>
-			<nav class="mx-auto max-w-6xl px-5" aria-label="Navegación mobile">
-				<a
-					href={resolve('/')}
-					aria-current={isActive('/') ? 'page' : undefined}
-					onclick={() => (mobileOpen = false)}
-					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
-						'/'
-					)
-						? 'text-base-100'
-						: 'text-base-100/70 hover:text-base-100'}"
-				>
-					Inicio
-					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
-				</a>
-				<a
-					href={resolve('/(main)/servicios')}
-					aria-current={isActive('/servicios') ? 'page' : undefined}
-					onclick={() => (mobileOpen = false)}
-					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
-						'/servicios'
-					)
-						? 'text-base-100'
-						: 'text-base-100/70 hover:text-base-100'}"
-				>
-					Servicios
-					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
-				</a>
-				<a
-					href={resolve('/(main)/proyectos')}
-					aria-current={isActive('/proyectos') ? 'page' : undefined}
-					onclick={() => (mobileOpen = false)}
-					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
-						'/proyectos'
-					)
-						? 'text-base-100'
-						: 'text-base-100/70 hover:text-base-100'}"
-				>
-					Proyectos
-					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
-				</a>
-				<a
-					href={resolve('/(main)/sectores')}
-					aria-current={isActive('/sectores') ? 'page' : undefined}
-					onclick={() => (mobileOpen = false)}
-					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
-						'/sectores'
-					)
-						? 'text-base-100'
-						: 'text-base-100/70 hover:text-base-100'}"
-				>
-					Sectores
-					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
-				</a>
-				<a
-					href={resolve('/(main)/precios')}
-					aria-current={isActive('/precios') ? 'page' : undefined}
-					onclick={() => (mobileOpen = false)}
-					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
-						'/precios'
-					)
-						? 'text-base-100'
-						: 'text-base-100/70 hover:text-base-100'}"
-				>
-					Precios
-					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
-				</a>
-				<a
-					href={resolve('/(main)/contacto')}
-					aria-current={isActive('/contacto') ? 'page' : undefined}
-					onclick={() => (mobileOpen = false)}
-					class="flex items-center justify-between border-b border-base-100/15 py-4 text-sm font-medium transition-colors duration-200 {isActive(
-						'/contacto'
-					)
-						? 'text-base-100'
-						: 'text-base-100/70 hover:text-base-100'}"
-				>
-					Contacto
-					<ArrowUpRight class="h-4 w-4 text-base-100/45" strokeWidth={1.5} aria-hidden="true" />
-				</a>
+			<nav aria-label="Navegación móvil" class="flex-1">
+				<ul class="flex flex-col">
+					{#each [{ route: '/', path: '/', label: 'Inicio' } as const, ...links] as link, i (link.path)}
+						{@const active = link.path === '/' ? page.url.pathname === '/' : isActive(link.path)}
+						<li in:fly={{ y: 18, duration: 420, delay: 60 + i * 45 }}>
+							<a
+								href={resolve(link.route)}
+								aria-current={active ? 'page' : undefined}
+								onclick={() => (mobileOpen = false)}
+								class="flex items-center justify-between border-b border-base-100/10 py-4 font-display text-3xl font-semibold tracking-[-0.02em] transition-opacity duration-200 {active
+									? 'opacity-100'
+									: 'opacity-60 hover:opacity-100'}"
+							>
+								{link.label}
+								{#if active}
+									<span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+								{:else}
+									<ArrowUpRight class="h-5 w-5 opacity-50" strokeWidth={1.5} aria-hidden="true" />
+								{/if}
+							</a>
+						</li>
+					{/each}
+				</ul>
 			</nav>
 
-			<div class="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5">
+			<div class="mt-10 grid gap-2" in:fly={{ y: 18, duration: 420, delay: 380 }}>
 				<a
 					href={resolve('/(main)/contacto')}
 					onclick={() => (mobileOpen = false)}
-					class="inline-flex h-11 w-full items-center justify-between rounded-full border border-base-100 bg-base-100 px-5 text-sm font-medium text-base-content transition-colors duration-200 hover:bg-base-100/90"
+					class="inline-flex h-13 w-full items-center justify-center gap-2 rounded-full bg-base-100 px-5 font-medium text-base-content"
 				>
 					Hablemos
-					<ArrowUpRight class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
-				</a>
-				<a
-					href={resolve('/(chat)/chat')}
-					onclick={() => (mobileOpen = false)}
-					class="inline-flex h-11 w-full items-center justify-between rounded-full border border-base-100/30 px-5 text-sm font-medium text-base-100 transition-colors duration-200 hover:border-base-100"
-				>
-					Abrir chat
-					<Sparkles class="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />
+					<ArrowRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
 				</a>
 			</div>
 		</div>
