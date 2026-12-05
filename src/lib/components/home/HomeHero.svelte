@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { ArrowUpRight } from '@lucide/svelte';
-	import heroBg from '$lib/assets/images/home/hero/hero-bg.avif';
+	import heroBg from '$lib/assets/images/home/hero/hero-bg2.avif';
 </script>
 
 <section class="relative mt-[calc(var(--header-offset)*-1)] overflow-hidden bg-base-100">
@@ -14,7 +14,7 @@
 	</div>
 
 	<div
-		class="relative mx-auto flex min-h-[92svh] max-w-6xl flex-col items-center justify-center px-5 pt-[calc(var(--header-offset)+3rem)] pb-24 text-center lg:px-8"
+		class="relative mx-auto flex min-h-[92svh] max-w-6xl flex-col items-center justify-center px-5 pt-[calc(var(--header-offset)+7.5rem)] pb-24 text-center lg:px-8 lg:pt-[calc(var(--header-offset)+3rem)]"
 	>
 		<h1
 			class="mx-auto max-w-5xl font-display text-5xl leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-base-content lg:text-8xl"
