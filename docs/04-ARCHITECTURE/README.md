@@ -9,6 +9,8 @@
 | [`OVERVIEW.md`](./OVERVIEW.md) | Diagrama general del sistema y sus componentes | Cuando empieces a trabajar en el proyecto |
 | [`DATA-FLOW.md`](./DATA-FLOW.md) | Cómo fluyen los datos desde el request hasta el render | Al debuggear o agregar una nueva ruta con datos |
 | [`ADR.md`](./ADR.md) | Architecture Decision Records — decisiones justificadas | Cuando quieras entender por qué se eligió cada tecnología |
+| [`ESTUDIO-ARNESES.md`](./ESTUDIO-ARNESES.md) | Comparación de arneses de agentes y referencia de mercado; decisión pendiente | Antes de elegir con qué construir los puestos |
+| [`MOTOR-DE-PUESTOS.md`](./MOTOR-DE-PUESTOS.md) | Propuesta: empleados con computadora propia en Cloudflare, negocio en Convex | Antes de prototipar el motor |
 
 ---
 
