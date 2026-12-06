@@ -10,7 +10,7 @@
 bun dev             # Iniciar servidor de desarrollo
 bun build           # Build de producción
 bun preview         # Previsualizar build localmente
-bun run check       # Type-check + lint
+bun run check       # Type-check
 bun run prepare     # Sincronizar SvelteKit (svelte-kit sync)
 bun add <pkg>       # Instalar dependencia
 bun remove <pkg>    # Eliminar dependencia
@@ -46,6 +46,7 @@ git stash pop                 # Recuperar cambios guardados
 bun run check        # SvelteKit sync + svelte-check
 bun run lint         # Prettier + ESLint
 bun run format       # Prettier --write
+bun run verify:agentic  # Compatibilidad con agentes
 npx convex dev       # Iniciar backend Convex local
 npx convex deploy    # Desplegar funciones Convex a producción
 npx convex run       # Ejecutar función Convex desde CLI
@@ -71,14 +72,14 @@ Vanchi/
 │   │   │   │   ├── Dropdown/    # Dropdown.svelte + .agent.md
 │   │   │   │   └── SectionLayout/ # SectionLayout.svelte + .agent.md
 │   │   │   ├── chat/           # Componentes del asistente IA v2
-│   │   │   ├── home/           # AboutMe, Services, FeaturedProjects
+│   │   │   ├── home/           # HomeHero, HowItWorks, EncapCase, Sectors
 │   │   │   ├── proyectos/      # Body, Footer, project/
 │   │   │   ├── contacto/       # Canales, Expectativas, Redes
 │   │   │   ├── servicios/      # ServiceCards, Footer, subdirectorios
 │   │   │   ├── sectores/       # SectorCards, Footer, subdirectorios
 │   │   │   ├── precios/        # PriceSheet, PaymentModel, Faq
 │   │   │   ├── metodologia/    # Body, Footer
-│   │   │   ├── ivan-yarupaitan-rivera/ # Story, Stack, Cta
+│   │   │   ├── ivan-yarupaitan-rivera/ # Story, Stack
 │   │   │   ├── soluciones-legales/ # PhaseBentoGrid, FAQ, etc.
 │   │   │   ├── Header.svelte   # Navegación principal
 │   │   │   └── Footer.svelte   # Footer del sitio
@@ -113,7 +114,7 @@ Vanchi/
 ├── static/               # Archivos estáticos
 ├── docs/                 # 📚 Hub de documentación
 ├── tasks/                # 📋 Especificaciones activas / archivadas
-├── .agents/              # Skills de IA para el agente pi
+├── .agents/              # skills instaladas en .agents/skills
 ├── DESIGN.md             # Design system (source of truth visual)
 ├── package.json
 ├── svelte.config.js
@@ -133,7 +134,7 @@ Vanchi/
 | Colores     | Solo tokens Paper Ledger (`base-100`, `primary`, etc.) |
 | Breakpoint  | Solo `lg:` para escritorio                             |
 | Layout      | Mobile-first, `max-w-5xl` a `max-w-6xl` centrado       |
-| Animaciones | `transition-all duration-300 ease-out`                 |
+| Animaciones | `transition-all duration-200 ease-out`                 |
 
 ### Tipografía
 
@@ -152,10 +153,10 @@ Cada página debe tener:
 
 ```html
 <!-- SEO.svelte se encarga de esto -->
-<title>Vanchi — Portafolio Profesional</title>
+<title>Vanchi | Empleados digitales con IA para tu empresa</title>
 <meta
 	name="description"
-	content="Portafolio de Ivan Yarupaitan Rivera, desarrollador full-stack."
+	content="Implementamos asistentes de IA que hacen tareas concretas."
 />
 <meta property="og:title" content="..." />
 <meta property="og:description" content="..." />
@@ -166,14 +167,14 @@ Cada página debe tener:
 
 ### Rendimiento (Core Web Vitals)
 
-- Imágenes en **WebP** optimizadas
+- Imágenes en **AVIF/WebP** optimizadas
 - `@sveltejs/enhanced-img` para lazy loading automático
 - Sin librerías JS pesadas
-- Animaciones solo `transition-all duration-300 ease-out`
+- Animaciones solo `transition-all duration-200 ease-out`
 
 ### Estructura
 
-- Sitemap dinámico en `/sitemap.xml` (generado en build)
+- Sitemap en `/sitemap.xml` (generado en build)
 - Headers de seguridad desde `vercel.json` (HSTS, X-Frame-Options, etc.)
 - URLs limpias (sin `.html`, sin query params)
 - Semantic HTML (`<header>`, `<main>`, `<section>`, `<footer>`)
@@ -186,6 +187,6 @@ Cada página debe tener:
 | -------------------------- | --------------------------------------------------------------------------- |
 | Documentación del proyecto | [`/docs/README.md`](./README.md)                                            |
 | Design System completo     | [`/DESIGN.md`](../DESIGN.md)                                                |
-| UI Component Library       | [`/src/lib/components/ui/README.md`](../../src/lib/components/ui/README.md) |
+| UI Component Library       | [`/src/lib/components/ui/README.md`](../src/lib/components/ui/README.md) |
 | Especificaciones activas   | [`/tasks/`](../tasks/)                                                      |
 | Aliados IA / Skills        | [`ALIADAS.md`](./ALIADAS.md)                                                |

@@ -1,7 +1,7 @@
 # STACK-PATTERNS — Reglas obligatorias del stack
 
 > Todo código en Vanchi debe seguir estas reglas. Ignorarlas rompe consistencia, rendimiento o despliegue.
-> **No `.github`.** Reglas de agente en `.agents/copilot-instructions.md`.
+> **No `.github`.** Reglas de agente en `AGENTS.md`.
 
 ## 1. SvelteKit 5 runes
 
@@ -68,7 +68,7 @@ Tokens semánticos: `base-100`, `base-200`, `base-300`, `base-content`, `primary
 - `primary` = tinta.
 - `secondary` = gris cálido.
 - `neutral` = superficie elevada; máx 1 por página.
-- `accent` = matcha; solo agent dot + bullets activos + micro-acento permitido por `DESIGN.md`.
+- `accent` = matcha; segundo tono de titulares, agent dot y micro-acentos que permita `DESIGN.md`.
 - Utilidades Vanchi: `vanchi-container`, `vanchi-display`, `vanchi-reading`, `vanchi-eyebrow`, `vanchi-agent-dot`, `vanchi-hairline`.
 - No sombras. No gradientes. No glass. No raw colors.
 - **DaisyUI está en retirada:** no usar en código nuevo; ver `docs/07-DESIGN/MIGRATION-DAISYUI.md`.
@@ -106,16 +106,19 @@ Tokens semánticos: `base-100`, `base-200`, `base-300`, `base-content`, `primary
 
 - `@sveltejs/adapter-vercel`.
 - No Node-only APIs en edge/serverless.
-- Sitemap dinámico en `src/routes/(main)/sitemap.xml/+server.ts`.
+- Sitemap prerenderizado en `src/routes/(main)/sitemap.xml/+server.ts`.
+- `hooks.server.ts` no debe leer `event.url.search` al prerenderizar.
 - Convex separado en Convex Cloud.
 - No `.github` workflows; no añadir CI en `.github`.
 
 ## 9. Agente / skills
 
 - No `.github`.
-- `.agents/copilot-instructions.md`.
-- `.agents/WORKFLOW.md`.
-- `.agents/skills/`.
+- Reglas en `AGENTS.md`; flujo en `docs/00-GUIDE/WORKFLOW.md`.
+- Skills instaladas en `.agents/skills/`.
 - `npx skills find [query]`; `npx skills add <owner/repo@skill>`.
-- `find-skills`.
-- Convex skills `npx convex ai-files install` si se necesitan.
+
+## 10. Compatibilidad con agentes
+
+- Si cambian servicios, precios o contacto, actualizar `static/llms.txt`, `static/llms-full.txt` y `src/lib/server/agents/markdown.ts`.
+- Verificar con `bun run verify:agentic`.

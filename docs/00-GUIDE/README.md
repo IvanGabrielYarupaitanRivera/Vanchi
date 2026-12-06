@@ -4,14 +4,15 @@
 
 ## Orden de lectura
 
-1. `.agents/copilot-instructions.md`
-2. `docs/00-GUIDE/CONTEXT.md`
-3. `docs/00-GUIDE/NAVIGATION.md`
-4. `docs/00-GUIDE/WORKFLOW.md`
-5. `docs/00-GUIDE/STACK-PATTERNS.md`
-6. `docs/00-GUIDE/REGLAS-DEL-AGENTE.md`
-7. `.agents/skills/` según tarea
-8. `docs/00-GUIDE/LECCIONES-APRENDIDAS/` cuando aplique
+1. `AGENTS.md`
+2. `docs/01-PROJECT/POSICIONAMIENTO.md`
+3. `docs/00-GUIDE/CONTEXT.md`
+4. `docs/00-GUIDE/NAVIGATION.md`
+5. `docs/00-GUIDE/WORKFLOW.md`
+6. `docs/00-GUIDE/STACK-PATTERNS.md`
+7. `docs/00-GUIDE/REGLAS-DEL-AGENTE.md`
+8. `.agents/skills/` según tarea
+9. `docs/00-GUIDE/LECCIONES-APRENDIDAS/` cuando aplique
 
 ## Archivos
 
@@ -26,4 +27,4 @@
 
 ## No `.github`
 
-Reglas de agente, workflow y skills viven en **`.agents/`**. No usar `.github/copilot-instructions.md`, `.github/workflows`, ni referenciar `.github`.
+Las reglas viven en `AGENTS.md` y `docs/00-GUIDE/`; las skills en `.agents/skills/`. No usar ni referenciar `.github`.

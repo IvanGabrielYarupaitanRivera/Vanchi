@@ -16,11 +16,11 @@ Convex agent skills for common tasks can be installed by running
 
 ## Fuentes de verdad
 
+- **Negocio / qué vende Vanchi:** `docs/01-PROJECT/POSICIONAMIENTO.md`
 - **Stack / estructura:** `docs/00-GUIDE/CONTEXT.md`
 - **Reglas Svelte 5 / Tailwind / Paper Ledger:** `docs/00-GUIDE/STACK-PATTERNS.md`
 - **Sistema de diseño:** `DESIGN.md` + `src/routes/layout.css`
-- **Instrucciones antes de codificar:** `.agents/copilot-instructions.md`
-- **Hub de skills / workflow:** `.agents/README.md` + `.agents/WORKFLOW.md`
+- **Flujo de trabajo:** `docs/00-GUIDE/WORKFLOW.md`
 - **Skills instaladas:** `.agents/skills/` (usar `find-skills` para descubrir más en https://www.skills.sh/)
 - **UI Component Library:** `src/lib/components/ui/README.md` (Dual-Layer Architecture)
 - **Convex:** `src/convex/README.md` + `src/convex/_generated/ai/guidelines.md`
@@ -30,7 +30,7 @@ Convex agent skills for common tasks can be installed by running
 
 Leer en este orden:
 
-1. `.agents/copilot-instructions.md`
+1. `docs/01-PROJECT/POSICIONAMIENTO.md`
 2. `docs/00-GUIDE/CONTEXT.md`
 3. `docs/00-GUIDE/STACK-PATTERNS.md`
 4. `docs/00-GUIDE/NAVIGATION.md`
@@ -41,7 +41,7 @@ Leer en este orden:
 
 Este workflow **no usa `.github`** para instrucciones, skills, agentes ni workflows.
 No crear `.github/copilot-instructions.md`, no añadir reglas en `.github/workflows`, no referenciar `.github`.
-Usar **`.agents/`** como home de skills e instrucciones de agente.
+Usar **`.agents/skills/`** para skills, y `AGENTS.md` + `docs/00-GUIDE/` para instrucciones.
 
 ## Skills
 

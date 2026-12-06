@@ -40,27 +40,32 @@
 
 ---
 
-## 🎯 Dark-only mode
+## 🎯 Un solo tema claro
 
-**Regla:** El proyecto es dark mode exclusivo. No hay modo claro ni toggle.
+**Regla:** El sitio usa el tema claro `paper-ledger`. No hay toggle.
 
-**Razón:**
-
-- La identidad visual de Vanchi sigue Paper Ledger: papel cálido, tinta sumi, Manrope + Inter + JetBrains Mono, matcha como único acento.
-- Mantener un solo modo elimina complejidad de mantenimiento
-- Refuerza la percepción "luxury tech" del proyecto
+**Razón:** un solo tema reduce mantenimiento y sostiene la identidad papel y tinta.
 
 ---
 
 ## 🎯 Un solo acento
 
-**Regla:** El phosphor green (`accent`) solo se usa como indicador de ejecución de agente (6px dot). El resto de la interfaz es monocroma.
+**Regla:** Matcha (`accent`) es el único acento: segundo tono de titulares, agent dot y micro-acentos que permita `DESIGN.md`.
 
-**Práctica:**
+- CTA principal en tinta, no en acento
+- Sin otros colores de acento ni gradientes
 
-- `text-primary` para CTAs, enlaces activos, highlights selectivos
-- No introducir morados, azules, verdes, rosados o naranjas como acentos
-- No usar gradientes de color en la UI general
+---
+
+## 🎯 Texto con zona garantizada
+
+**Regla:** El texto va sobre papel liso. La textura vive en márgenes o como evidencia aparte.
+
+---
+
+## 🎯 Honestidad comercial
+
+**Regla:** No presentar prototipos como casos con clientes ni publicar métricas o testimonios sin verificar.
 
 ---
 
@@ -126,7 +131,7 @@
 
 **Práctica:**
 
-- Imágenes en WebP optimizadas
+- Imágenes en AVIF o WebP optimizadas
 - Sin librerías JS pesadas
 - Sin animaciones costosas que bloqueen el render
 - Lighthouse scores > 90 en todas las categorías

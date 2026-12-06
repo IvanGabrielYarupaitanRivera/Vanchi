@@ -50,6 +50,12 @@ https://www.vanchi.pro
 
 ---
 
+## Is Agentic (auditoría externa)
+
+Sin integración en el código. Ver [`COMPATIBILIDAD-AGENTES.md`](./COMPATIBILIDAD-AGENTES.md).
+
+---
+
 ## GitHub (Control de versiones)
 
 | Ítem | Detalle |

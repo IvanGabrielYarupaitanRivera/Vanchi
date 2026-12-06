@@ -1,6 +1,7 @@
 # 02-FRONTEND — Frontend
 
 > Documentacion de las rutas, componentes y patrones UI del frontend de Vanchi.
+> Refleja la rama `redesign/clean-corporate` al 2026-12-05; el rediseño sigue en curso.
 
 ---
 
@@ -59,6 +60,17 @@
 | `/llms.txt`                        | `static/llms.txt`                                        | Mapa GEO para crawlers de IA         |
 | `/llms-full.txt`                   | `static/llms-full.txt`                                   | Contenido completo de conocimiento   |
 
+### Rutas alternativas (`hooks.server.ts`, redireccion 308)
+
+| Pedida      | Destino                   |
+| ----------- | ------------------------- |
+| `/about`    | `/ivan-yarupaitan-rivera` |
+| `/contact`  | `/contacto`               |
+| `/pricing`  | `/precios`                |
+| `/privacy`  | `/politica-de-privacidad` |
+| `/projects` | `/proyectos`              |
+| `/services` | `/servicios`              |
+
 ### Layouts (Route Groups)
 
 Los layouts usan **route groups** de SvelteKit (carpetas entre parentesis, invisibles en la URL):
@@ -75,11 +87,13 @@ Los layouts usan **route groups** de SvelteKit (carpetas entre parentesis, invis
 
 ## Componentes globales
 
-| Componente      | Ruta              | Proposito                                       |
-| --------------- | ----------------- | ----------------------------------------------- |
-| `Header.svelte` | `lib/components/` | Navegacion principal (Gemini editorial rewrite) |
-| `Footer.svelte` | `lib/components/` | Footer del sitio (Gemini editorial rewrite)     |
-| `SEO.svelte`    | `lib/components/` | Meta tags y SEO head                            |
+| Componente         | Ruta              | Proposito                                                          |
+| ------------------ | ----------------- | ------------------------------------------------------------------ |
+| `Header.svelte`    | `lib/components/` | Navegacion principal, pill flotante                                |
+| `Footer.svelte`    | `lib/components/` | Footer del sitio                                                   |
+| `PageEnd.svelte`   | `lib/components/` | Cierre comun de paginas internas (lo usan los `Footer` de seccion) |
+| `ImageSlot.svelte` | `lib/components/` | Hueco de imagen que detecta el archivo en `assets/images/site/` (hoy sin uso)    |
+| `SEO.svelte`       | `lib/components/` | Meta tags y JSON-LD                                                |
 
 ---
 
@@ -108,17 +122,17 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 
 ## Componentes del Home
 
-| Componente                | Ruta                   | Proposito                                     | Componentes UI que usa    |
-| ------------------------- | ---------------------- | --------------------------------------------- | ------------------------- |
-| `Hero`                    | —                      | Usa `ui/Hero/` directamente en `+page.svelte` | Hero (primary)            |
-| `SocialProof.svelte`      | `lib/components/home/` | Prueba social (logros, clientes)              | SectionLayout + DataBlock |
-| `FeaturedProjects.svelte` | `lib/components/home/` | Proyectos destacados                          | SectionLayout + DataBlock |
-| `Services.svelte`         | `lib/components/home/` | Servicios ofrecidos                           | SectionLayout + DataBlock |
-| `AboutMe.svelte`          | `lib/components/home/` | Seccion "Sobre mi"                            | SectionLayout + DataBlock |
-| `WhatsappContact.svelte`  | `lib/components/home/` | Seccion de contacto WhatsApp                  | SectionLayout + DataBlock |
-| `CardProject.svelte`      | `lib/components/home/` | Card de proyecto (usado en FeaturedProjects)  | DataBlock                 |
-| `Me.svelte`               | `lib/components/home/` | Seccion personal "Me"                         | SectionLayout + DataBlock |
-| `Marquee.svelte`          | `lib/components/home/` | Carrusel / marquee de logos                   | —                         |
+En el orden de `(main)/+page.svelte`:
+
+| Componente              | Proposito                                                       |
+| ----------------------- | --------------------------------------------------------------- |
+| `HomeHero.svelte`       | Hero con paisaje en puntillismo; incluye `ClientShowcase`       |
+| `ClientShowcase.svelte` | Muro de logos con visor de cada sistema                         |
+| `HowItWorks.svelte`     | "Como trabajamos" en tres pasos; usa `StepScene`                |
+| `EncapCase.svelte`      | "Un caso a fondo": ventas por WhatsApp y tutor; usa `EncapSalesScene` |
+| `Sectors.svelte`        | Sectores                                                        |
+| `AboutMe.svelte`        | Quien esta detras                                               |
+| `FinalCta.svelte`       | Cierre con llamada a la accion                                  |
 
 ---
 
@@ -152,7 +166,8 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 
 | Componente            | Ruta                        | Proposito           |
 | --------------------- | --------------------------- | ------------------- |
-| `ServiceCards.svelte` | `lib/components/servicios/` | Grid de servicios   |
+| `ServiceCards.svelte` | `lib/components/servicios/` | Lista de servicios  |
+| `ServiceDetail.svelte` | `lib/components/servicios/` | Plantilla de detalle de servicio |
 | `Footer.svelte`       | `lib/components/servicios/` | Footer de servicios |
 
 ### Subrutas de servicios
@@ -237,7 +252,6 @@ Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 
 | Componente      | Ruta                                     | Proposito           |
 | --------------- | ---------------------------------------- | ------------------- |
-| `Cta.svelte`    | `lib/components/ivan-yarupaitan-rivera/` | Llamado a la accion |
 | `Stack.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Stack tecnologico   |
 | `Story.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Historia personal   |
 | `Footer.svelte` | `lib/components/ivan-yarupaitan-rivera/` | Footer personal     |
@@ -275,28 +289,13 @@ Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 </div>
 ```
 
-### Layout de seccion unificado
+### Secciones
 
-Todas las secciones de la home usan `SectionLayout` + `DataBlock`:
-
-```svelte
-<SectionLayout
-	variant="primary"
-	number="01"
-	label="EVIDENCIA"
-	title="Seis proyectos pagados por clientes reales"
-	italic_word="pagados"
-	description="..."
->
-	<DataBlock level="compact" hover={true}>
-		<!-- contenido -->
-	</DataBlock>
-</SectionLayout>
-```
+La portada usa secciones propias con `max-w-6xl`, eyebrow y H2 en dos tonos. Las paginas internas combinan `ui/Hero`, componentes de seccion y `PageEnd`.
 
 ### Hero unificado
 
-Todas las paginas del portafolio usan el componente `ui/Hero/Hero.svelte` con el nivel adecuado:
+Las paginas con hero estandar usan el componente `ui/Hero/Hero.svelte` con el nivel adecuado:
 
 ```svelte
 <Hero
@@ -312,14 +311,14 @@ Ver [`ui/README.md`](../../src/lib/components/ui/README.md) para documentacion c
 
 ### Navegacion
 
-- `Header.svelte` se renderiza en `+layout.svelte`
-- Solid navbar con bg-base-200, 1px border inferior base-300
-- Active state con vanchi-agent-dot verde
+- `Header.svelte` se renderiza en `(main)/+layout.svelte`
+- Pill flotante; detalle en [`07-DESIGN/COMPONENTS.md`](../07-DESIGN/COMPONENTS.md)
 
 ### SEO
 
 - `SEO.svelte` es un componente que se usa en cada pagina para inyectar meta tags
-- Sitemap generado dinamicamente en `sitemap.xml/+server.ts`
+- Sitemap prerenderizado en `sitemap.xml/+server.ts`
+- Compatibilidad con agentes: [`COMPATIBILIDAD-AGENTES.md`](../05-SETUP/COMPATIBILIDAD-AGENTES.md)
 
 ---
 

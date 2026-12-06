@@ -75,7 +75,7 @@ PUBLIC_CONVEX_URL=https://<tu-deployment>.convex.cloud
 Para el panel admin, se debe configurar `ADMIN_PASSWORD` en Convex Dashboard:
 
 ```bash
-npx convex env set ADMIN_PASSWORD 12345
+npx convex env set ADMIN_PASSWORD <una-clave-larga-y-unica>
 ```
 
 ---
@@ -88,6 +88,7 @@ bun build               # Build de producción
 bun preview             # Previsualizar build localmente
 bun run check           # Type-check (svelte-check)
 bun run lint            # ESLint + Prettier check
+bun run verify:agentic  # Compatibilidad con agentes
 bun run format          # Prettier --write
 npx convex dev          # Iniciar backend Convex local
 npx convex deploy       # Desplegar funciones a producción
@@ -103,6 +104,10 @@ npx convex export       # Exportar datos
 ```bash
 bun run build
 ```
+
+En Windows puede fallar el último paso con `EPERM ... symlink` (adapter de Vercel), después de compilar y prerenderizar.
+
+Si `npx convex dev` falla con `setRawMode EPERM`, usar `bunx convex dev`.
 
 ---
 

@@ -1,6 +1,7 @@
 # Vanchi
 
-> Portafolio profesional de **Ivan Gabriel Yarupaitan Rivera** — desarrollador full-stack y consultor tecnologico.
+> Agencia que pone a trabajar **empleados digitales** (asistentes de IA) en las empresas. La dirige **Ivan Gabriel Yarupaitan Rivera**.
+> Ver [`docs/01-PROJECT/POSICIONAMIENTO.md`](./docs/01-PROJECT/POSICIONAMIENTO.md).
 
 ## Stack
 

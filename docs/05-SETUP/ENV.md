@@ -54,17 +54,4 @@ npx convex deploy --cmd-url-env-var-name PUBLIC_CONVEX_URL --cmd 'npm run build'
 
 ## Archivos `.env`
 
-```
-Vanchi/
-├── .env.local          # Variables locales (NO versionar)
-├── .env.example        # Template con valores vacíos (versionar)
-```
-
-El `.gitignore` ya tiene configurado:
-
-```gitignore
-.env
-.env.*
-!.env.example
-.env.local
-```
+Solo `.env.local`, que no se versiona (`.gitignore` excluye `.env` y `.env.*`). No hay `.env.example` en el repositorio.

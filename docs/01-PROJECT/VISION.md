@@ -1,31 +1,30 @@
 # VISION — Propósito y objetivos
 
-> ¿Por qué existe Vanchi y hacia dónde va?
+> ¿Por qué existe Vanchi y hacia dónde va? El detalle del negocio está en [`POSICIONAMIENTO.md`](./POSICIONAMIENTO.md).
 
 ## Propósito
 
-Vanchi es el portafolio profesional de **Ivan Gabriel Yarupaitan Rivera**, desarrollador full-stack y consultor tecnológico.
+Vanchi es una agencia que **pone a trabajar empleados digitales** en las empresas. La dirige **Ivan Gabriel Yarupaitan Rivera**.
 
-1. Mostrar expertise técnico con proyectos reales y casos de estudio.
-2. Transmitir identidad **The Invisible Ledger**, no SaaS genérico.
-3. Generar leads y oportunidades de colaboración profesional.
-4. Servir como referencia técnica y carta de presentación digital.
-5. Ofrecer asistente IA con base de conocimiento propia, sin inventar contenido.
-6. Mantener documentación/workflow en **`.agents/`**, no `.github`.
+La web sirve para:
+
+1. Explicar qué es un empleado digital y qué puestos se pueden contratar.
+2. Mostrar proyectos reales sin exagerar resultados.
+3. Generar conversaciones de venta.
+4. Ofrecer un asistente IA con base de conocimiento propia, sin inventar contenido.
+5. Ser legible para agentes de IA que investigan o recomiendan servicios.
 
 ## Audiencia
 
-- Clientes potenciales: desarrollo web, consultoría tech, agentes IA, automatización, soluciones legales tech.
-- Reclutadores y empresas tecnológicas.
-- Colegas desarrolladores.
-- Partners estratégicos.
-- Agentes IA que necesitan contexto real del repo.
+- Empresas e instituciones con tareas repetitivas y mucha carga administrativa, empezando por Perú.
+- Sectores con experiencia previa: educación, salud, legal y sector público.
+- Agentes IA que buscan información sobre el servicio.
 
 ## Objetivos
 
-- [ ] Fuente única de verdad del portafolio.
+- [ ] Definir catálogo, alcance y precios de los puestos.
+- [ ] Lograr puestos reutilizables y adaptables a cada empresa.
 - [ ] Casos de estudio con métricas reales; no inventar testimonios.
-- [ ] Velocidad, accesibilidad, SEO/GEO sobresalientes.
-- [ ] Identidad dark-only premium sin desviaciones.
-- [ ] Backend Convex + agente IA mantenibles.
+- [ ] Velocidad, accesibilidad, SEO/GEO y compatibilidad con agentes.
+- [ ] Diseño según `DESIGN.md`.
 - [ ] Docs actualizadas; workflow en `.agents/`.

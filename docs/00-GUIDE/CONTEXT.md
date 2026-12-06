@@ -4,7 +4,7 @@
 
 ## Identidad
 
-**Vanchi** es el portafolio profesional de **Ivan Gabriel Yarupaitan Rivera**, desarrollador full-stack y consultor tecnológico. Es carta de presentación, vitrina de proyectos, canal de contacto, páginas de servicios/sectores/precios/metodología/soluciones legales, panel admin de conocimiento, y **asistente IA** con base de conocimiento propia.
+**Vanchi** es una agencia que pone a trabajar empleados digitales (asistentes de IA) en las empresas, dirigida por **Ivan Gabriel Yarupaitan Rivera**. Fuente de verdad del negocio: [`../01-PROJECT/POSICIONAMIENTO.md`](../01-PROJECT/POSICIONAMIENTO.md). La web es vitrina de proyectos, canal de contacto, páginas de servicios/sectores/precios/metodología/soluciones legales, panel admin de conocimiento, y **asistente IA** con base de conocimiento propia.
 
 ## Stack tecnológico real
 
@@ -25,7 +25,7 @@
 | Hosting backend  | Convex Cloud                                                                                       |
 | SEO/GEO          | `static/llms.txt`, `static/llms-full.txt`, `sitemap.xml` dinámico                                  |
 | Imágenes         | `@sveltejs/enhanced-img`; AVIF/WebP cuando aplique                                                 |
-| Skills / agentes | `.agents/`, `.agents/skills/`, `.agents/copilot-instructions.md`, `.agents/WORKFLOW.md`, skills.sh |
+| Skills / agentes | `.agents/skills/`, `AGENTS.md`, skills.sh |
 | No usado         | `.github` para instrucciones/workflow/skills                                                       |
 
 ## Estructura real
@@ -33,14 +33,13 @@
 ```
 Vanchi/
 ├── AGENTS.md
-├── .agents/
-│   ├── copilot-instructions.md
-│   ├── README.md
-│   ├── WORKFLOW.md
-│   └── skills/
+├── DESIGN.md
+├── .agents/skills/                   # skills instaladas
 ├── docs/
 ├── tasks/
+├── scripts/verify-agentic.mjs        # pruebas de compatibilidad con agentes
 ├── src/
+│   ├── hooks.server.ts               # Markdown para agentes, 404 y rutas alternativas
 │   ├── convex/
 │   │   ├── schema.ts                 # documentosV2
 │   │   ├── admin.ts                  # validarPassword, verificarPassword
@@ -52,84 +51,52 @@ Vanchi/
 │   │   ├── assets/
 │   │   ├── components/
 │   │   │   ├── ui/                   # Dual-Layer Component Library
-│   │   │   ├── home/                 # AboutMe, Services, FeaturedProjects, CtaBanner, etc.
-│   │   │   ├── chat/                 # ChatHeader, ChatInput, ChatSuggestions
-│   │   │   ├── proyectos/
-│   │   │   ├── servicios/
-│   │   │   ├── sectores/
-│   │   │   ├── precios/
-│   │   │   ├── contacto/
-│   │   │   ├── metodologia/
-│   │   │   ├── ivan-yarupaitan-rivera/
-│   │   │   ├── soluciones-legales/
-│   │   │   ├── Header.svelte
-│   │   │   ├── Footer.svelte
-│   │   │   └── SEO.svelte
-│   │   ├── server/convex.ts          # cliente Convex SSR
-│   │   └── ...
+│   │   │   ├── home/                 # HomeHero, ClientShowcase, HowItWorks, EncapCase, Sectors...
+│   │   │   ├── chat/ proyectos/ servicios/ sectores/ precios/
+│   │   │   ├── contacto/ metodologia/ ivan-yarupaitan-rivera/ soluciones-legales/
+│   │   │   └── Header, Footer, PageEnd, ImageSlot, SEO
+│   │   ├── constants/                # contact, projects, services
+│   │   ├── data/projects/            # casos en TypeScript
+│   │   ├── server/                   # convex.ts, agents/markdown.ts
+│   │   └── services/ types/ utils/
 │   └── routes/
-│       ├── +layout.svelte
-│       ├── +error.svelte
-│       ├── layout.css
-│       ├── (main)/                   # portfolio + admin
-│       │   ├── +layout.svelte        # Header + Footer
-│       │   ├── +page.svelte          # Home
-│       │   ├── proyectos/
-│       │   ├── servicios/
-│       │   ├── sectores/
-│       │   ├── precios/
-│       │   ├── soluciones-legales/
-│       │   ├── metodologia/
-│       │   ├── contacto/
-│       │   ├── ivan-yarupaitan-rivera/
-│       │   ├── admin/login/
-│       │   ├── admin/(protegido)/documentos/
-│       │   ├── dev/
-│       │   ├── transparencia/
-│       │   ├── politica-de-privacidad/
-│       │   ├── condiciones-del-servicio/
-│       │   ├── eliminacion-de-datos-de-usuario/
-│       │   ├── sitemap.xml/+server.ts
-│       │   └── ...
+│       ├── +layout.svelte, +error.svelte, layout.css
+│       ├── (main)/                   # web pública + admin
 │       └── (chat)/chat/              # asistente IA sin Header/Footer
-├── static/llms.txt
-├── static/llms-full.txt
-├── DESIGN.md
-├── package.json
-├── bun.lock
-├── skills-lock.json
-├── svelte.config.js
-├── vite.config.ts
-└── vercel.json
+├── static/                           # llms.txt, llms-full.txt, robots.txt
+├── package.json, bun.lock, skills-lock.json
+└── svelte.config.js, vite.config.ts, vercel.json
 ```
 
 ## Fuentes de verdad
 
-- **Agente:** `.agents/copilot-instructions.md`, `.agents/README.md`, `.agents/WORKFLOW.md`, `.agents/skills/`, `AGENTS.md`.
-- **Diseño:** `DESIGN.md`, `src/routes/layout.css`, `docs/07-DESIGN/README.md`, `src/lib/components/ui/README.md`, `.agents/skills/vanchi-design-system/SKILL.md`.
-- **Convex:** `src/convex/_generated/ai/guidelines.md`, `src/convex/README.md`, `src/convex/schema.ts`, `.agents/skills/convex*`.
-- **Svelte:** `.agents/skills/svelte-code-writer`, `.agents/skills/svelte-core-bestpractices`, `.agents/skills/svelte5-best-practices`, `.agents/skills/sveltekit-convex-integration`, Svelte MCP.
+- **Negocio:** `docs/01-PROJECT/POSICIONAMIENTO.md`.
+- **Agente de código:** `AGENTS.md`, `docs/00-GUIDE/`, `.agents/skills/`.
+- **Diseño:** `DESIGN.md`, `src/routes/layout.css`, `docs/07-DESIGN/README.md`, `src/lib/components/ui/README.md`.
+- **Convex:** `src/convex/_generated/ai/guidelines.md`, `src/convex/schema.ts`, `.agents/skills/convex*`.
+- **Svelte:** `.agents/skills/svelte*`, Svelte MCP.
 - **No `.github`.**
+
+> Versiones anteriores citaban `.agents/copilot-instructions.md`, `.agents/README.md` y `.agents/WORKFLOW.md`. No están en el repositorio ni en su historial. El flujo vigente es [`WORKFLOW.md`](./WORKFLOW.md).
 
 ## Identidad visual resumen
 
-**Paper Ledger / Japanese Editorial Light**. Tokens reales en `src/routes/layout.css`. No sombras, no gradientes, no glass, no raw colors. Radius: 8px controles, 16px cards/panels, full pills y agent dot.
+**Paper Ledger, dirección Clean Corporate** (tema claro). Tokens reales en `src/routes/layout.css`. Sin sombras, gradientes, glass ni colores raw. Radius: 8px controles, 16px cards/paneles, full pills y agent dot.
 
-| Token          | Hex referencia | Uso                                                     |
-| -------------- | -------------- | ------------------------------------------------------- |
-| `base-100`     | `#14191E`      | Fondo                                                   |
-| `base-200`     | `#1A2127`      | Cards                                                   |
-| `base-300`     | `#242B33`      | Bordes 1px                                              |
-| `base-content` | `#EBEDF0`      | Texto                                                   |
-| `primary`      | `#EBEDF0`      | Monocromo                                               |
-| `secondary`    | `#8892A0`      | Metadata                                                |
-| `accent`       | `#00C288`      | Agent dot + active ledger bullets + permitido en DESIGN |
+| Token          | Hex referencia | Uso                   |
+| -------------- | -------------- | --------------------- |
+| `base-100`     | `#F7F3EA`      | Fondo papel cálido    |
+| `base-200`     | `#EFE9DE`      | Cards                 |
+| `base-300`     | `#D8D0C2`      | Bordes 1px            |
+| `base-content` | `#17130F`      | Texto, tinta          |
+| `secondary`    | `#6F675C`      | Metadata              |
+| `accent`       | `#5E7A65`      | Matcha: acento mínimo |
 
-Tipografía real: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente completa: `DESIGN.md`.
+Tipografía: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente completa: `DESIGN.md`.
 
 ## UI Component Library
 
-`.agents/skills` + `src/lib/components/ui/` dual-layer: componentes importables + `.agent.md`. Componentes: `Hero`, `SystemStatus`, `CommandAction`, `DataBlock`, `SectionLayout`, `Dropdown`. No reescribir reglas visuales; usar snippets. No crear componentes UI sin pedido.
+`src/lib/components/ui/`, dual-layer: componente + `.agent.md`. Componentes: `Hero`, `SystemStatus`, `CommandAction`, `DataBlock`, `SectionLayout`, `Dropdown`. No crear componentes UI sin pedido.
 
 ## Convex real
 
@@ -139,21 +106,17 @@ Tipografía real: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente co
 - `AI_GATEWAY_API_KEY` en Convex Dashboard; nunca frontend.
 - `src/convex/_generated/*` no editar.
 
-## Estado actual
+## Estado actual (2026-12-05)
 
-- Producción activa Vercel + Convex Cloud.
-- Home incluye `CtaBanner` y assets AVIF en `src/lib/assets/images/home/ctaBanner/`.
-- UI heroes migrados a `ui/Hero`.
-- `find-skills` instalada en `.agents/skills/find-skills`.
-- **Rediseño documental completo + `.agents`, sin `.github`.**
-- `bun run check` baseline anterior: 0 errores/0 warnings antes de este rediseño docs.
+- Rama de trabajo: `redesign/clean-corporate`, con cambios **sin commit**. Los cambios no están publicados en `vanchi.pro`.
+- Rediseño de la web pública en curso. Portada: `HomeHero` (con visor de clientes), `HowItWorks`, `EncapCase`, `Sectors`, `AboutMe`, `FinalCta`.
+- Compatibilidad con agentes implementada en local: [`COMPATIBILIDAD-AGENTES.md`](../05-SETUP/COMPATIBILIDAD-AGENTES.md).
+- El prompt y la base de conocimiento del chat todavía presentan Vanchi como portafolio.
 
 ## Enlaces
 
-- `docs/README.md`
-- `docs/00-GUIDE/NAVIGATION.md`
-- `docs/00-GUIDE/STACK-PATTERNS.md`
-- `docs/ALIADAS.md`
-- `.agents/copilot-instructions.md`
-- `.agents/WORKFLOW.md`
-- `docs/CHANGELOG.md`
+- [Hub](../README.md)
+- [Posicionamiento](../01-PROJECT/POSICIONAMIENTO.md)
+- [Navegación](./NAVIGATION.md)
+- [Reglas del stack](./STACK-PATTERNS.md)
+- [Historial](../CHANGELOG.md)

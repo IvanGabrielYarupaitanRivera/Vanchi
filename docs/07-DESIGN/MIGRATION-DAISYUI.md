@@ -1,7 +1,7 @@
 # Migración — salida de DaisyUI
 
 > **Decisión:** Vanchi deja DaisyUI como sistema de diseño.
-> **Realidad:** hay 52 archivos `.svelte` con clases DaisyUI; no se puede borrar de golpe.
+> **Realidad (2026-12-05):** tras el rediseño, una búsqueda de clases típicas solo las encuentra en el chat y el panel admin. La búsqueda no es exhaustiva y el plugin sigue activo en `layout.css`.
 > **Estrategia:** compatibilidad temporal + migración incremental + eliminar dependencia al final.
 
 ## Fase 0 — Congelar

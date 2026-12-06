@@ -1,19 +1,17 @@
 # Vanchi — Documentation Hub
 
-> **Portal central de documentación.** Reemplaza cualquier flujo antiguo basado en `.github`.
-> Workflow, instrucciones y skills para agentes viven en **`.agents/`**.
-> Fuentes de verdad: `AGENTS.md`, `.agents/copilot-instructions.md`, `.agents/README.md`, `.agents/WORKFLOW.md`, `.agents/skills/`, `DESIGN.md`, `src/routes/layout.css`, `src/convex/_generated/ai/guidelines.md`.
+> **Portal central de documentación.**
+> Fuentes de verdad: [`POSICIONAMIENTO.md`](./01-PROJECT/POSICIONAMIENTO.md) (negocio), `AGENTS.md` (agentes), `DESIGN.md` + `src/routes/layout.css` (diseño), `src/convex/_generated/ai/guidelines.md` (Convex).
 
 ## Empezar aquí
 
-1. **`AGENTS.md`** — instrucciones raíz.
-2. **`.agents/copilot-instructions.md`** — antes de codificar.
-3. **`.agents/README.md`** — hub `.agents`, skills, no `.github`.
-4. **`.agents/WORKFLOW.md`** — Spec → Code → Verify.
-5. **`docs/00-GUIDE/CONTEXT.md`** — stack, estado actual, estructura.
-6. **`docs/00-GUIDE/NAVIGATION.md`** — qué leer según tarea.
-7. **`docs/00-GUIDE/STACK-PATTERNS.md`** — reglas obligatorias.
-8. **`docs/ALIADAS.md`** — skills disponibles.
+1. [`01-PROJECT/POSICIONAMIENTO.md`](./01-PROJECT/POSICIONAMIENTO.md) — qué es Vanchi.
+2. `AGENTS.md` — instrucciones raíz.
+3. [`00-GUIDE/CONTEXT.md`](./00-GUIDE/CONTEXT.md) — stack, estado actual, estructura.
+4. [`00-GUIDE/NAVIGATION.md`](./00-GUIDE/NAVIGATION.md) — qué leer según la tarea.
+5. [`00-GUIDE/STACK-PATTERNS.md`](./00-GUIDE/STACK-PATTERNS.md) — reglas obligatorias.
+6. [`00-GUIDE/WORKFLOW.md`](./00-GUIDE/WORKFLOW.md) — Spec → Code → Verify.
+7. [`ALIADAS.md`](./ALIADAS.md) — skills instaladas.
 
 ## Estructura
 
@@ -21,7 +19,7 @@
 docs/
 ├── README.md                           # portal central
 ├── AGENT-QUICKSTART.md                 # reglas de oro para agentes
-├── ALIADAS.md                          # skills y aliados IA; apunta a .agents/skills
+├── ALIADAS.md                          # skills instaladas
 ├── CHEATSHEET.md                       # comandos, helpers, convenciones
 ├── CHANGELOG.md                        # historial de cambios significativos
 ├── 00-GUIDE/                           # guía principal
@@ -32,10 +30,10 @@ docs/
 │   ├── STACK-PATTERNS.md               # reglas obligatorias
 │   ├── REGLAS-DEL-AGENTE.md            # conducta del agente
 │   └── LECCIONES-APRENDIDAS/           # 1 archivo = 1 lección
-├── 01-PROJECT/                         # visión, roadmap
+├── 01-PROJECT/                         # posicionamiento, visión, roadmap
 ├── 02-FRONTEND/                        # rutas, componentes, patrones UI
 ├── 04-ARCHITECTURE/                    # overview, data-flow, ADR
-├── 05-SETUP/                           # local-dev, env, integrations
+├── 05-SETUP/                           # local-dev, env, integrations, agentes
 ├── 06-BUSINESS-RULES/                  # principios y reglas
 ├── 07-DESIGN/                          # referencia rápida de design system
 └── 08-FILOSOFIA-AGENTE/                # filosofía del agente
@@ -43,30 +41,17 @@ docs/
 
 > **Nota:** no existe `03-BACKEND` porque el backend vive en Convex dentro del mismo repo; la arquitectura Convex está en `src/convex/README.md`, `docs/04-ARCHITECTURE/`, `src/convex/_generated/ai/guidelines.md`, y skills `.agents/skills/convex*`. El salto `02` → `04` es intencional y no implica carpeta faltante.
 
-## No `.github`
-
-- No se usa `.github/copilot-instructions.md`.
-- No se usa `.github/workflows`.
-- No se guardan skills en `.github`.
-- Instrucciones/workflow/skills → **`.agents/`**.
-- `.github/copilot-instructions.md` fue reemplazado por **`.agents/copilot-instructions.md`**.
-
-## Otros docs reales
+## Otros documentos
 
 | Archivo | Ubicación |
 |---------|-----------|
-| `AGENTS.md` | raíz |
-| `.agents/copilot-instructions.md` | raíz `.agents` |
-| `.agents/WORKFLOW.md` | raíz `.agents` |
-| `.agents/skills/` | raíz `.agents` |
-| `skills-lock.json` | raíz |
-| `DESIGN.md` | raíz |
-| `README.md` | raíz |
+| `AGENTS.md`, `README.md`, `DESIGN.md` | raíz |
+| `.agents/skills/` | skills instaladas |
 | `src/lib/components/ui/README.md` | UI Component Library |
-| `src/convex/README.md` | backend Convex |
-| `src/convex/_generated/ai/guidelines.md` | Convex generated, no editar |
-| `tasks/` | specs activas |
-| `tasks/archived/` | specs archivadas |
+| `src/convex/_generated/ai/guidelines.md` | Convex, generado, no editar |
+| `tasks/`, `tasks/archived/` | specs |
+
+No se usa `.github`.
 
 ## Reglas documentales
 

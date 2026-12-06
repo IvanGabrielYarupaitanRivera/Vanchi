@@ -7,6 +7,7 @@
 | Archivo | Propósito | Cuándo leerlo |
 |---------|-----------|---------------|
 | [`LOCAL-DEV.md`](./LOCAL-DEV.md) | Desarrollo local paso a paso: clonar, instalar, correr, construir | La primera vez que configures el proyecto |
+| [`COMPATIBILIDAD-AGENTES.md`](./COMPATIBILIDAD-AGENTES.md) | Pruebas para agentes de IA y cómo verificarlas | Al publicar o cambiar contenido |
 | [`ENV.md`](./ENV.md) | Variables de entorno y su propósito | Al configurar el entorno por primera vez |
 | [`INTEGRATIONS.md`](./INTEGRATIONS.md) | Servicios externos integrados (Vercel, etc.) | Cuando necesites entender el pipeline de deploy |
 

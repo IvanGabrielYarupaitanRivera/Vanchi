@@ -76,11 +76,12 @@ Routes (route groups)
     └── +page.svelte          → Chat con typing animation
 
 Components
-├── lib/components/Header.svelte      → Nav pill premium
+├── hooks.server.ts                   → Markdown para agentes, 404, rutas alternativas
+├── lib/components/Header.svelte      → Nav pill flotante
 ├── lib/components/Footer.svelte      → Footer con links + redes
 ├── lib/components/SEO.svelte         → Meta tags por página
 ├── lib/components/chat/              → ChatHeader, ChatInput, ChatSuggestions
-├── lib/components/home/              → Hero, Services, FeaturedProjects, AboutMe, etc.
+├── lib/components/home/              → HomeHero, ClientShowcase, HowItWorks, EncapCase, etc.
 ├── lib/components/proyectos/         → Body, Footer, project/ (Context, Role, etc.)
 └── lib/components/soluciones-legales/ → ComparisonSection, FaqSection, PhaseBentoGrid, etc.
 ```
@@ -131,7 +132,7 @@ lib/constants/         → projects.ts, services.ts
 ```svelte
 <script lang="ts">
 	import { useQuery } from 'convex-svelte';
-	import { api } from '$lib/convex/_generated/api';
+	import { api } from '$convex/_generated/api';
 
 	let documentos = useQuery(api.entidades.documentosV2.queries.listar);
 </script>

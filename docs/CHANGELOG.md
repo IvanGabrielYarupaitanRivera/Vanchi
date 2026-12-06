@@ -27,6 +27,20 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 | **Por qué** | Contexto: problema que resolvía o decisión que se tomó |
 | **Archivos afectados** | Lista de archivos con ruta relativa desde la raíz del proyecto. Incluir `tasks/*` si la spec se archivó |
 
+## 2026-12-05
+
+**Qué cambió:** Vanchi se define como agencia de empleados digitales; deja de presentarse como portafolio personal. Se añade compatibilidad con agentes (Markdown, `llms.txt`, `verify:agentic`).
+
+**Por qué:** Nuevo posicionamiento del negocio.
+
+**Archivos afectados:**
+- `docs/01-PROJECT/POSICIONAMIENTO.md` — Fuente de verdad del negocio
+- `src/hooks.server.ts`, `static/llms.txt`, `scripts/verify-agentic.mjs` — Compatibilidad con agentes
+- `src/lib/components/**`, `src/routes/**` — Rediseño Clean Corporate de la web pública (en curso)
+- `docs/**`, `AGENTS.md` — Revisión completa de la documentación
+
+---
+
 ## 2026-06-23
 
 **Que cambio:** UI Component Library: Hero profile level con imagen + migracion de todas las rutas del portafolio.

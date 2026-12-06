@@ -292,7 +292,7 @@
 
 - Papel cálido base-100, tinta sumi base-content, matcha accent.
 - Manrope + Inter. Sin monospace.
-- Borders 1px, radius 4px, sin sombras/glass/gradientes.
+- Borders 1px, radius 4px (reemplazado por ADR-014), sin sombras/glass/gradientes.
 - DaisyUI queda en retirada; compatibilidad temporal.
 
 **Alternativas consideradas:**
@@ -314,3 +314,39 @@
 - DESIGN.md y layout.css actualizados.
 - data-theme paper-ledger en app.html.
 - Migración DaisyUI documentada en docs/07-DESIGN/MIGRATION-DAISYUI.md.
+
+---
+
+## ADR-014: Dirección Clean Corporate
+
+**Fecha:** 2026-12
+
+**Decisión:** Mantener la paleta papel, tinta y matcha con la dirección **Clean Corporate** (referencia principal: Botpress). Texto siempre sobre papel liso; textura de puntillismo solo en márgenes. Radius 8px controles, 16px cards, pills completas.
+
+**Consecuencias:** `DESIGN.md` es la fuente de verdad. Reemplaza el radius de 4px de ADR-013.
+
+---
+
+## ADR-015: Vanchi como agencia de empleados digitales
+
+**Fecha:** 2026-12-05
+
+**Contexto:** La web presentaba un portafolio personal con proyectos de varios tipos.
+
+**Decisión:** Presentar Vanchi como agencia que pone a trabajar empleados digitales: el cliente elige un puesto y se prepara con la información de su empresa.
+
+**Alternativas consideradas:** especializarse solo en educación; vender software a medida como oferta principal.
+
+**Pendiente:** cómo hacer flexibles los puestos (arnés / SDK). Sin decisión.
+
+---
+
+## ADR-016: Compatibilidad con agentes en `hooks.server.ts`
+
+**Fecha:** 2026-12-05
+
+**Decisión:** Negociar Markdown por la cabecera `Accept` en la portada y en los 404, y redirigir rutas en inglés habituales.
+
+**Alternativas consideradas:** convertir cada página HTML a Markdown (añade dependencia); redirecciones en `vercel.json` (no se prueban en local).
+
+**Consecuencias:** el resumen en Markdown y `llms.txt` se mantienen a mano.

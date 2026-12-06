@@ -61,16 +61,23 @@
 ### Home (`/`)
 
 ```
-+page.svelte
-├── Hero.svelte         → Datos: estáticos en el componente
-├── Me.svelte           → Datos: estáticos en el componente
-├── AboutMe.svelte      → Datos: estáticos en el componente
-├── Services.svelte     → Datos: lib/constants/services.ts
-├── FeaturedProjects.svelte → Datos: lib/constants/projects.ts
-├── CardProject.svelte  → Datos: de FeaturedProjects (map loop)
-├── Marquee.svelte      → Datos: logos estáticos
-├── SocialProof.svelte  → Datos: estáticos en el componente
-└── WhatsappContact.svelte → Datos: estáticos en el componente
++page.svelte            → SEO + JSON-LD
+├── HomeHero.svelte     → estático; incluye ClientShowcase (clientes definidos en el componente)
+├── HowItWorks.svelte   → tres pasos; StepScene
+├── EncapCase.svelte    → estático; EncapSalesScene
+├── Sectors.svelte      → estático
+├── AboutMe.svelte      → estático
+└── FinalCta.svelte     → estático
+```
+
+### Petición de un agente
+
+```
+GET → hooks.server.ts
+├── ruta alternativa (/about, /pricing…)  → 308
+├── "/" pidiendo text/markdown            → lib/server/agents/markdown.ts
+├── 404 pidiendo text/markdown            → Markdown con enlaces
+└── resto                                 → HTML con Vary: Accept
 ```
 
 ### Proyectos - Detalle (`/proyectos/[projectId]`)
@@ -101,7 +108,7 @@
 1. Ruta prerendered (prerender = true)
 2. +server.ts (GET)
    ├── Combina rutas estáticas + slugs de projectsData
-   ├── Genera XML con <url>, <loc>, <lastmod>, <changefreq>, <priority>
+   ├── Genera XML con <url>, <loc>, <changefreq>, <priority>
    └── Retorna Response con Content-Type: application/xml
 ```
 
@@ -113,7 +120,7 @@ Todas las siguientes rutas tienen datos estáticos definidos directamente en sus
 | ---------------------------------- | ---------------------------------------------- | ----------------------------------------------- |
 | `/soluciones-legales`              | `soluciones-legales/+page.svelte`              | Contenido estático + componentes específicos    |
 | `/ivan-yarupaitan-rivera`          | `ivan-yarupaitan-rivera/+page.svelte`          | Contenido estático en el componente             |
-| `/precios`                         | `precios/+page.svelte`                         | Contenido estático + CollaborationModels.svelte |
+| `/precios`                         | `precios/+page.svelte`                         | Contenido estático + componentes de precios |
 | `/politica-de-privacidad`          | `politica-de-privacidad/+page.svelte`          | Contenido estático                              |
 | `/condiciones-del-servicio`        | `condiciones-del-servicio/+page.svelte`        | Contenido estático                              |
 | `/eliminacion-de-datos-de-usuario` | `eliminacion-de-datos-de-usuario/+page.svelte` | Contenido estático                              |
@@ -141,7 +148,8 @@ lib/
 ├── types/
 │   └── project.ts                  → Interfaz Project
 └── constants/
-    ├── projects.ts                 → Constantes de proyectos (para home)
+    ├── contact.ts                  → WhatsApp, correo y redes
+    ├── projects.ts                 → Constantes de proyectos (listado /proyectos)
     └── services.ts                 → Constantes de servicios
 ```
 

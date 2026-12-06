@@ -4,79 +4,60 @@
 
 ## Siempre
 
-1. `.agents/copilot-instructions.md`
+1. `AGENTS.md`
 2. `docs/00-GUIDE/CONTEXT.md`
 3. `docs/00-GUIDE/STACK-PATTERNS.md`
-4. `.agents/WORKFLOW.md`
+4. `docs/00-GUIDE/WORKFLOW.md`
+
+## Tarea: contenido o negocio
+
+1. `docs/01-PROJECT/POSICIONAMIENTO.md`
+2. `docs/01-PROJECT/VISION.md`, `ROADMAP.md`
 
 ## Tarea: crear página / ruta
 
-1. `CONTEXT.md`
-2. `STACK-PATTERNS.md`
-3. `docs/07-DESIGN/README.md` + `DESIGN.md`
-4. `docs/02-FRONTEND/README.md`
-5. `.agents/skills/svelte-code-writer`, `.agents/skills/svelte5-best-practices`, `.agents/skills/vanchi-design-system`, `.agents/skills/tailwind-best-practices`
-6. Svelte MCP obligatorio.
+1. `STACK-PATTERNS.md`
+2. `DESIGN.md` + `docs/07-DESIGN/README.md`
+3. `docs/02-FRONTEND/README.md`
+4. Skills `svelte-code-writer`, `svelte-core-bestpractices`, `tailwind-4-docs`; Svelte MCP.
+5. Añadir la ruta a `sitemap.xml/+server.ts`.
 
 ## Tarea: modificar diseño visual
 
 1. `DESIGN.md`
 2. `src/routes/layout.css`
 3. `docs/07-DESIGN/README.md`
-4. `STACK-PATTERNS.md`
-5. `src/lib/components/ui/README.md`
-6. Skills `tailwind-css-patterns`; diseño en `docs/07-DESIGN/README.md`.
+4. `src/lib/components/ui/README.md`
+5. Skill `tailwind-css-patterns`.
 
 ## Tarea: feature / spec nueva
 
-1. `.agents/WORKFLOW.md` / `docs/00-GUIDE/WORKFLOW.md`
-2. `CONTEXT.md`
-3. `NAVIGATION.md`
-4. `tasks/todo-TEMPLATE.md`
-5. docs relevantes
-6. skills relevantes; `full-output-enforcement` si output largo.
+1. `docs/00-GUIDE/WORKFLOW.md`
+2. `tasks/todo-TEMPLATE.md`
+3. Docs y skills relevantes.
 
 ## Tarea: debuggear / entender código
 
-1. `CONTEXT.md`
-2. `docs/04-ARCHITECTURE/README.md`, `OVERVIEW.md`, `DATA-FLOW.md`
-3. `docs/00-GUIDE/LECCIONES-APRENDIDAS/`
-4. skills `svelte-core-bestpractices`, `typescript-advanced-types`, `convex*` según aplique.
+1. `docs/04-ARCHITECTURE/OVERVIEW.md`, `DATA-FLOW.md`
+2. `docs/00-GUIDE/LECCIONES-APRENDIDAS/`
 
 ## Tarea: Convex
 
 1. `src/convex/_generated/ai/guidelines.md`
-2. `src/convex/README.md`
-3. `src/convex/schema.ts`
-4. `docs/04-ARCHITECTURE/DATA-FLOW.md`
-5. `.agents/skills/convex*`, `.agents/skills/sveltekit-convex-integration`
-6. No editar generated.
-
-## Tarea: SEO / GEO
-
-1. `STACK-PATTERNS.md`
-2. `docs/02-FRONTEND/README.md`
+2. `src/convex/schema.ts`
 3. `docs/04-ARCHITECTURE/DATA-FLOW.md`
-4. `docs/05-SETUP/INTEGRATIONS.md`
-5. `docs/CHEATSHEET.md`
-6. `static/llms.txt`, `static/llms-full.txt`, `src/routes/(main)/sitemap.xml/+server.ts`, `vercel.json`
-7. Skills `seo`, `geo-best-practices`, `vanchi-design-system`.
+4. Skills `.agents/skills/convex*`
+5. No editar generated.
+
+## Tarea: SEO / agentes
+
+1. `docs/05-SETUP/COMPATIBILIDAD-AGENTES.md`
+2. `static/llms.txt`, `static/llms-full.txt`, `static/robots.txt`
+3. `src/hooks.server.ts`, `src/lib/server/agents/markdown.ts`
+4. `src/lib/components/SEO.svelte`, `sitemap.xml/+server.ts`, `vercel.json`
 
 ## Tarea: documentación
 
 1. `docs/README.md`
 2. Archivo específico
-3. `docs/00-GUIDE/WORKFLOW.md`
-4. `.agents/copilot-instructions.md`
-5. Sin `.github`.
-6. Español; Markdown; enlaces relativos; MAYÚSCULA.
-7. Actualizar árbol `docs/README.md`, `CHANGELOG.md`, índices.
-
-## Tarea: skills
-
-1. `.agents/README.md`
-2. `.agents/skills/`
-3. `docs/ALIADAS.md`
-4. `npx skills find [query]`
-5. https://www.skills.sh/
-6. No crear skills en `.github`.
+3. Español; Markdown; enlaces relativos; actualizar índices y `CHANGELOG.md`.

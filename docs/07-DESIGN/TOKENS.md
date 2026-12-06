@@ -63,7 +63,9 @@
 
 - `transition-all duration-200 ease-out`.
 - Hover: `hover:-translate-y-0.5`.
-- Sin scroll animations, parallax, partículas, fade/fly de entrada.
+- Flotación y parallax sutil solo en la textura de márgenes del hero (ver `DESIGN.md`).
+- Sin partículas ni efectos de entrada.
+- **Por resolver:** `DESIGN.md` prohíbe animaciones al hacer scroll, pero `HowItWorks` cambia de paso al desplazarse y `EncapCase` reacciona al entrar en pantalla.
 - `prefers-reduced-motion`: matar transiciones/animaciones.
 
 ## Iconos

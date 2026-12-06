@@ -1,6 +1,6 @@
 # REGLAS DEL AGENTE — Conducta antes de codificar
 
-> **LECTURA OBLIGATORIA.** No usar `.github`. Reglas de agente en `.agents/copilot-instructions.md`. Skills en `.agents/skills/`.
+> **LECTURA OBLIGATORIA.** No usar `.github`. Reglas de agente en `AGENTS.md`. Skills en `.agents/skills/`.
 
 ## Humildad técnica
 
@@ -12,16 +12,15 @@
 
 ## Orden de consulta
 
-1. `.agents/copilot-instructions.md`
-2. `.agents/README.md`
-3. `.agents/WORKFLOW.md`
+1. `AGENTS.md`
+2. `docs/01-PROJECT/POSICIONAMIENTO.md` si se toca contenido
+3. `docs/00-GUIDE/CONTEXT.md`, `STACK-PATTERNS.md`, `NAVIGATION.md`, `WORKFLOW.md`
 4. `.agents/skills/<relevante>/SKILL.md`
-5. `docs/00-GUIDE/CONTEXT.md`, `STACK-PATTERNS.md`, `NAVIGATION.md`
-6. `DESIGN.md` + `layout.css` si UI
-7. `src/convex/_generated/ai/guidelines.md` si Convex
-8. `docs/ALIADAS.md`
-9. Svelte MCP si Svelte
-10. Si no hay skill/doc, usar capacidad general; no inventar skill.
+5. `DESIGN.md` + `layout.css` si UI
+6. `src/convex/_generated/ai/guidelines.md` si Convex
+7. `docs/ALIADAS.md`
+8. Svelte MCP si Svelte
+9. Si no hay skill/doc, usar capacidad general; no inventar skill.
 
 ## Patrones de riesgo
 

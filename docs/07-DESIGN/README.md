@@ -23,6 +23,7 @@ detrás de un titular.
 | `COMPONENTS.md`        | Header, hero, CTA, cards, prueba, formularios  |
 | `MIGRATION-DAISYUI.md` | Plan de retirada de DaisyUI                    |
 | `REFERENCES.md`        | Referencias aprobadas y qué tomar de cada una  |
+| `PROMPTS-IMAGENES.md`  | Prompts de imágenes (revisar su estado)        |
 
 ## Golden rules
 
