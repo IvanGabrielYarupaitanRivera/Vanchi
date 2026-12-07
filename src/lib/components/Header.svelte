@@ -3,7 +3,7 @@
 	 * @component Header.svelte
 	 * @description Header que cambia de forma al desplazar.
 	 * - Arriba: barra ancha y transparente, integrada con el hero.
-	 * - Al bajar: se compacta en una píldora flotante con fondo y blur.
+	 * - Al bajar: se compacta en una píldora flotante con fondo sólido.
 	 * - Sobre secciones oscuras (`data-header="dark"`) la píldora se invierte a clara para
 	 *   no perderse; sobre fondo claro es oscura.
 	 * - Móvil: menú a pantalla completa con enlaces grandes que entran escalonados.
@@ -91,10 +91,10 @@
 <header class="sticky top-0 z-50 h-19 w-full px-3 pt-3 font-sans lg:h-22 lg:px-6 lg:pt-4">
 	<div
 		class="relative z-50 mx-auto flex h-14 items-center justify-between gap-4 rounded-full transition-[max-width,background-color,color,padding,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:h-16 {filled
-			? 'max-w-2xl pr-2 pl-5 backdrop-blur-xl lg:pr-2 lg:pl-6'
+			? 'max-w-2xl pr-2 pl-5 lg:pr-2 lg:pl-6'
 			: 'max-w-6xl pr-0 pl-2 lg:pr-0 lg:pl-2'} {filled && inverse
-			? 'bg-base-content/90 ring-1 ring-base-100/10'
-			: ''} {filled && !inverse ? 'bg-base-100/90 ring-1 ring-base-content/10' : ''} {inverse
+			? 'bg-base-content ring-1 ring-base-100/10'
+			: ''} {filled && !inverse ? 'bg-base-100 ring-1 ring-base-content/10' : ''} {inverse
 			? 'text-base-100'
 			: 'text-base-content'}"
 	>

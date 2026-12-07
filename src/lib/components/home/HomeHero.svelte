@@ -172,15 +172,8 @@
 		<div
 			class="relative mx-auto max-w-5xl pt-31 pb-10 text-center lg:pt-46 lg:pb-[calc(21.7vw+3rem)]"
 		>
-			<p
-				class="mx-auto inline-flex items-center gap-2 rounded-full border border-base-300 bg-base-100 px-3.5 py-1.5 text-xs font-medium text-secondary lg:text-sm"
-			>
-				<span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-				Asistentes de IA para equipos de trabajo
-			</p>
-
 			<h1
-				class="mt-6 font-display text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance lg:mt-8 lg:text-[clamp(4.5rem,7.2vw,6.5rem)]"
+				class="font-display text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance lg:text-[clamp(4.5rem,7.2vw,6.5rem)]"
 			>
 				<span class="text-base-content">Empleados digitales</span>
 				<br />
