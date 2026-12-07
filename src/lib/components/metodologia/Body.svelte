@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { ArrowUpRight } from '@lucide/svelte';
+	import encapShot from '$lib/assets/images/projects/encap/tutor-curso-encap.avif';
+	import molaricShot from '$lib/assets/images/projects/molaric/conversacionWhatsapp.webp';
 
 	const steps = [
 		{
@@ -90,7 +92,7 @@
 <!-- Pasos -->
 <section class="w-full bg-base-200 px-5 py-20 lg:px-8 lg:py-28">
 	<div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-12 lg:gap-16">
-		<div class="lg:col-span-5">
+		<div class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
 			<p class="vanchi-eyebrow">Paso a paso</p>
 			<h2
 				class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance lg:text-5xl"
@@ -133,9 +135,15 @@
 			</h2>
 		</div>
 		<ul class="mt-10 grid gap-x-12 border-t border-base-300 lg:mt-12 lg:grid-cols-2">
-			{#each principles as principle (principle.title)}
+			{#each principles as principle, i (principle.title)}
 				<li class="border-b border-base-300 py-6">
-					<h3 class="text-lg font-semibold text-base-content">{principle.title}</h3>
+					<p
+						class="text-xs font-medium tracking-wide text-secondary tabular-nums"
+						aria-hidden="true"
+					>
+						{String(i + 1).padStart(2, '0')}
+					</p>
+					<h3 class="mt-2 text-lg font-semibold text-base-content">{principle.title}</h3>
 					<p class="mt-1.5 text-sm leading-relaxed text-base-content/70 lg:text-base">
 						{principle.text}
 					</p>
@@ -163,37 +171,53 @@
 		<div class="grid gap-3 lg:col-span-7">
 			<a
 				href={resolve('/(main)/proyectos/[projectId]', { projectId: 'encap' })}
-				class="group block rounded-2xl border border-base-300 bg-base-200 p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none lg:p-8"
+				class="group block overflow-hidden rounded-2xl border border-base-300 bg-base-200 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none"
 			>
-				<p class="text-sm text-secondary">En uso · ENCAP</p>
-				<h3 class="mt-2 text-lg font-semibold text-base-content lg:text-xl">
-					Un tutor de IA dentro de la plataforma educativa
-				</h3>
-				<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
-					Resuelve las dudas de los estudiantes con el contenido de cada curso, a cualquier hora. Un
-					cliente real que lo usa en su día a día.
-				</p>
-				<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
-					Ver caso
-					<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-				</span>
+				<img
+					src={encapShot}
+					alt=""
+					loading="lazy"
+					class="aspect-[16/9] w-full border-b border-base-300 object-cover"
+				/>
+				<div class="p-6 lg:p-8">
+					<p class="text-sm text-secondary">En uso · ENCAP</p>
+					<h3 class="mt-2 text-lg font-semibold text-base-content lg:text-xl">
+						Un tutor de IA dentro de la plataforma educativa
+					</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
+						Resuelve las dudas de los estudiantes con el contenido de cada curso, a cualquier hora.
+						Un cliente real que lo usa en su día a día.
+					</p>
+					<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
+						Ver caso
+						<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+					</span>
+				</div>
 			</a>
 			<a
 				href={resolve('/(main)/proyectos/[projectId]', { projectId: 'molaric' })}
-				class="group block rounded-2xl border border-base-300 p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none lg:p-8"
+				class="group block overflow-hidden rounded-2xl border border-base-300 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none"
 			>
-				<p class="text-sm text-secondary">Prototipo propio · Molaric</p>
-				<h3 class="mt-2 text-lg font-semibold text-base-content lg:text-xl">
-					Una recepcionista por WhatsApp que no consiguió clientes
-				</h3>
-				<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
-					Técnicamente funcionaba, pero nos enseñó lo más importante: la tecnología sola no basta.
-					Un empleado digital tiene que encajar en cómo ya trabaja el equipo, no al revés.
-				</p>
-				<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
-					Ver caso
-					<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-				</span>
+				<img
+					src={molaricShot}
+					alt=""
+					loading="lazy"
+					class="aspect-[16/9] w-full border-b border-base-300 object-cover"
+				/>
+				<div class="p-6 lg:p-8">
+					<p class="text-sm text-secondary">Prototipo propio · Molaric</p>
+					<h3 class="mt-2 text-lg font-semibold text-base-content lg:text-xl">
+						Una recepcionista por WhatsApp que no consiguió clientes
+					</h3>
+					<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
+						Técnicamente funcionaba, pero nos enseñó lo más importante: la tecnología sola no basta.
+						Un empleado digital tiene que encajar en cómo ya trabaja el equipo, no al revés.
+					</p>
+					<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
+						Ver caso
+						<ArrowUpRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+					</span>
+				</div>
 			</a>
 		</div>
 	</div>
