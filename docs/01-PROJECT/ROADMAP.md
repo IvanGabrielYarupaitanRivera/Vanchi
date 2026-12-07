@@ -2,6 +2,14 @@
 
 > Dinámico; se actualiza con prioridades reales. No inventar fechas.
 
+## Prioridad
+
+El tiempo es limitado, así que no se empuja todo a la vez:
+
+1. Atender el software a medida y la formación que ya llegan.
+2. Validar con conversaciones antes de construir un producto.
+3. Web y publicidad: lo mínimo; sin anuncios hasta saber qué mensaje convence.
+
 ## En curso
 
 - [ ] Rediseño Clean Corporate (`redesign/clean-corporate`), sin publicar.
