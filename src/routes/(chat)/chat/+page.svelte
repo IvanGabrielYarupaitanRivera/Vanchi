@@ -200,7 +200,7 @@
 					name: '¿Cuánto cuesta implementar un agente de IA?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'Los agentes de IA de Vanchi tienen precios transparentes con pago por hitos de resultado, no por horas. El rango va desde S/ 2,000 para un agente simple hasta S/ 15,000+ para orquestaciones multi-agente enterprise. Cada proyecto se divide en fases con resultados medibles. Solo pagás cuando cada fase está funcionando.'
+						text: 'Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado.'
 					}
 				}
 			]

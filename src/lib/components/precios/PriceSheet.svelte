@@ -16,7 +16,7 @@
 
 <section class="w-full py-40">
 	<div class="mx-auto max-w-6xl">
-		<p class="mb-10 vanchi-eyebrow lg:mb-12">Rangos</p>
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Precios</p>
 
 		{#each tiers as tier, i (tier.num)}
 			<article

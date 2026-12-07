@@ -19,11 +19,7 @@ export const homeMarkdown = `# Vanchi: empleados digitales con IA para tu empres
 
 ## Precios
 
-- Esencial: S/ 2,000 a 4,000.
-- Profesional: S/ 4,000 a 8,000.
-- Enterprise: S/ 8,000 a 15,000 o más.
-
-Se paga por hitos de resultado. Detalle en [Precios](${SITE_URL}/precios).
+Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado. Detalle en [Precios](${SITE_URL}/precios).
 
 ## Contacto
 

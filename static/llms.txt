@@ -31,12 +31,7 @@ Para preparar la consulta, indica el rubro de la empresa, la tarea que quieres d
 
 ## Precios
 
-Se paga por hitos de resultado, no por horas. El precio final depende del alcance. Detalle en https://www.vanchi.pro/precios
-
-- Esencial, S/ 2,000 a 4,000: un asistente, una herramienta, un canal. Soporte de 30 días.
-- Profesional, S/ 4,000 a 8,000: hasta 3 herramientas, WhatsApp y web. Soporte de 60 días.
-- Enterprise, S/ 8,000 a 15,000 o más: varios asistentes coordinados. Soporte de 90 días.
-- Plan de entrada: landing page desde S/ 30 al mes, con compromiso mínimo de 12 meses.
+Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado, no por horas. Detalle en https://www.vanchi.pro/precios
 
 Plazos orientativos: 2 a 4 semanas para un asistente simple, 4 a 8 con varias herramientas y 8 a 12 para varios asistentes.
 

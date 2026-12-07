@@ -6,49 +6,29 @@
 	import PriceSheet from '$lib/components/precios/PriceSheet.svelte';
 	import PaymentModel from '$lib/components/precios/PaymentModel.svelte';
 	import Faq from '$lib/components/precios/Faq.svelte';
-	import EntryPlan from '$lib/components/precios/EntryPlan.svelte';
 	import PageFooter from '$lib/components/precios/Footer.svelte';
 
 	const tiers = [
 		{
 			num: '01',
-			name: 'Esencial',
-			price: 'S/ 2,000 – 4,000',
-			desc: 'Un agente, una herramienta, un canal. Ideal para automatizar un proceso puntual.',
+			name: 'Algo simple',
+			price: 'Desde S/ 1,000',
+			desc: 'Un problema concreto de tu negocio, resuelto con software.',
 			features: [
-				'Un empleado digital con 1 herramienta (WhatsApp, Google Calendar, etc.)',
-				'1 canal de entrada/salida',
-				'Dashboard de supervisión básico',
-				'Soporte 30 días post-entrega',
-				'Pago en 4 hitos de resultado'
+				'Por ejemplo: un registro, un reporte o una automatización',
+				'Precio exacto antes de empezar',
+				'La primera conversación no tiene costo'
 			]
 		},
 		{
 			num: '02',
-			name: 'Profesional',
-			price: 'S/ 4,000 – 8,000',
-			desc: 'Multi-herramienta, multi-canal. Para empresas que necesitan automatizar varios procesos conectados.',
+			name: 'Proyecto a medida',
+			price: 'Se cotiza',
+			desc: 'Sistemas con varios procesos, integraciones o asistentes de IA.',
 			features: [
-				'Agente con hasta 3 herramientas integradas',
-				'WhatsApp + Web como canales',
-				'Dashboard de auditoría completo',
-				'Memoria persistente (contexto entre sesiones)',
-				'Soporte 60 días post-entrega',
-				'Pago en 5 hitos de resultado'
-			]
-		},
-		{
-			num: '03',
-			name: 'Enterprise',
-			price: 'S/ 8,000 – 15,000+',
-			desc: 'Varios empleados digitales coordinados. Para operaciones complejas con muchos flujos.',
-			features: [
-				'Orquestación de múltiples agentes especializados',
-				'Workflows duraderos y event-driven',
-				'Integración con sistemas externos (APIs, bases de datos)',
-				'Human-in-the-Loop para decisiones críticas',
-				'Soporte 90 días post-entrega',
-				'Pago en 6 hitos de resultado'
+				'Cotización según el alcance',
+				'Pago por hitos de resultado',
+				'Tu equipo supervisa lo que hace la IA'
 			]
 		}
 	];
@@ -57,7 +37,7 @@
 		{
 			question: '¿Por qué no hay un precio fijo?',
 			answer:
-				'Cada agente se construye para un problema específico. Un agente que solo agenda citas no es lo mismo que uno que gestiona expedientes legales completos. Prefiero darte un rango realista y ajustarlo cuando entienda tu caso. La transparencia genera más confianza que un número inventado.'
+				'Cada proyecto resuelve un problema distinto. Un registro simple no cuesta lo mismo que un sistema que gestiona expedientes completos. Por eso verás desde dónde parte y recibirás el precio exacto cuando entienda tu caso.'
 		},
 		{
 			question: '¿Cómo funciona el pago por hitos?',
@@ -72,12 +52,12 @@
 		{
 			question: '¿Y si mi empresa es chica? ¿Hay algo más accesible?',
 			answer:
-				'Sí. Tengo un plan de entrada para negocios que necesitan presencia digital primero: una landing page profesional desde S/ 30 al mes con hosting, SSL y mantenimiento. Es el punto de partida. Cuando necesites automatizar, escalas a un agente.'
+				'Sí. Un proyecto simple comienza en S/ 1,000. Conviene empezar por el problema que más tiempo te quita y crecer después.'
 		},
 		{
 			question: '¿Qué pasa si el agente se equivoca?',
 			answer:
-				'Todos incluyen un panel de supervisión donde tu equipo revisa cada conversación y cada acción, y puede corregirla. En los planes Profesional y Enterprise, además, el asistente se detiene y consulta a una persona antes de cualquier decisión crítica. Nunca pierdes el control.'
+				'Todos incluyen un panel de supervisión donde tu equipo revisa cada conversación y cada acción, y puede corregirla. En las decisiones sensibles, además, el asistente se detiene y consulta a una persona. Nunca pierdes el control.'
 		}
 	] as const;
 
@@ -96,34 +76,18 @@
 
 	const softwareAppStructuredData = {
 		'@context': 'https://schema.org',
-		'@type': 'SoftwareApplication',
-		name: 'Vanchi — Agentes de IA (GaaS)',
-		applicationCategory: 'AIApplication',
+		'@type': 'Service',
+		name: 'Vanchi: software a medida',
 		description:
-			'Agentes de inteligencia artificial autónomos para empresas. Implementación de GaaS (Generative Agent as a Service) con precios outcome-based. Agentes desde S/ 2,000 hasta S/ 15,000+.',
-		offers: [
-			{
-				'@type': 'Offer',
-				name: 'Agente Esencial',
-				price: '2000',
-				priceCurrency: 'PEN',
-				availability: 'https://schema.org/InStock'
-			},
-			{
-				'@type': 'Offer',
-				name: 'Agente Profesional',
-				price: '4000',
-				priceCurrency: 'PEN',
-				availability: 'https://schema.org/InStock'
-			},
-			{
-				'@type': 'Offer',
-				name: 'Agente Enterprise',
-				price: '8000',
-				priceCurrency: 'PEN',
-				availability: 'https://schema.org/InStock'
+			'Sistemas, automatizaciones y asistentes de IA a medida, desde S/ 1,000 por un proyecto simple.',
+		offers: {
+			'@type': 'Offer',
+			priceSpecification: {
+				'@type': 'PriceSpecification',
+				minPrice: '1000',
+				priceCurrency: 'PEN'
 			}
-		],
+		},
 		provider: {
 			'@type': 'Person',
 			'@id': 'https://www.vanchi.pro/#person',
@@ -138,12 +102,12 @@
 		'\\u003c'
 	);
 	const whatsappUrl =
-		'https://api.whatsapp.com/send/?phone=51985942670&text=Hola,%20quiero%20informacion%20sobre%20los%20agentes%20de%20IA.';
+		'https://api.whatsapp.com/send/?phone=51985942670&text=Hola,%20quiero%20cotizar%20un%20proyecto%20de%20software.';
 </script>
 
 <SEO
-	title="Cuanto cuesta implementar IA en tu empresa | Vanchi"
-	description="Empleados digitales con IA desde S/ 2,000 hasta S/ 15,000+. Precios transparentes con pago por hitos de resultado, no por horas. Sin costos ocultos."
+	title="Cuánto cuesta tu software a medida | Vanchi"
+	description="Software a medida, automatizaciones y asistentes de IA desde S/ 1,000. Precio exacto antes de empezar y primera conversación sin costo."
 	keywords="cuanto cuesta implementar inteligencia artificial, precio de agente virtual para empresa, costo de automatizar procesos con ia, implementar ia peru precio, agente ia para pymes costo"
 	url="https://www.vanchi.pro/precios"
 	breadcrumbs={[{ name: 'Precios', item: '/precios' }]}
@@ -161,9 +125,9 @@
 <Hero
 	level="secondary"
 	eyebrow="Precios"
-	title="Cuánto cuesta un empleado digital"
-	italic_word="empleado digital"
-	subtitle="Tres rangos claros y pagos por hitos de resultado. Sin costos ocultos. Cada asistente se construye para resolver una tarea concreta de tu negocio."
+	title="Cuánto cuesta tu software a medida"
+	italic_word="software a medida"
+	subtitle="Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según lo que tu negocio necesite."
 	action_label="Conversemos"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />
@@ -173,8 +137,6 @@
 <PaymentModel />
 
 <Faq items={faqItems} />
-
-<EntryPlan />
 
 <PageFooter>
 	<a

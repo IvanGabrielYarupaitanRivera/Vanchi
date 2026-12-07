@@ -11,7 +11,6 @@
 			description:
 				'Una página web profesional que refleja el nivel real de tu firma. Primera impresión que genera confianza y hace que los clientes quieran contactarte antes incluso de leer tu bio.',
 			core: 'Página web rápida y elegante, optimizada para aparecer en Google, que se ve perfecta desde el celular.',
-			entryPrice: 'Comienza hoy por solo S/ 30/mes.',
 			addons: [
 				'Sección de artículos donde puedes publicar contenido de tu área',
 				'Sección de testimonios para mostrar casos de éxito y generar más confianza',
@@ -139,13 +138,6 @@
 							<p class="text-sm leading-relaxed text-base-content/80">
 								{phaseDetails[activeTab].core}
 							</p>
-							{#if phaseDetails[activeTab].entryPrice}
-								<p
-									class="mt-4 inline-flex w-fit items-center gap-2 rounded-xl border border-base-300 bg-base-100 px-3 py-1.5 text-sm font-bold text-secondary"
-								>
-									🔥 {phaseDetails[activeTab].entryPrice}
-								</p>
-							{/if}
 						</div>
 					</div>
 

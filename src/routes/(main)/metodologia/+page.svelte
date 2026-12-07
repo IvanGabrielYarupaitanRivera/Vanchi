@@ -68,7 +68,7 @@
 						name: '¿Cuánto cuesta?',
 						acceptedAnswer: {
 							'@type': 'Answer',
-							text: 'Los proyectos se pagan por hitos de resultado, no por horas. Los rangos van desde S/ 2,000 para un asistente con una sola tarea hasta S/ 15,000 o más para varios asistentes coordinados.'
+							text: 'Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado.'
 						}
 					}
 				]

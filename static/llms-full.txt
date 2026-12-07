@@ -165,7 +165,7 @@ URL: https://www.vanchi.pro/servicios
 
 Cuando Ivan entrega un proyecto, el trabajo no termina ahí. El soporte post-entrega incluye: corrección de bugs, actualizaciones de seguridad, asistencia técnica, pequeños ajustes.
 
-El costo varía según la complejidad del proyecto. Rango desde S/30/mes para proyectos simples hasta montos mayores para sistemas complejos.
+El costo varía según la complejidad del proyecto. Un proyecto simple comienza en S/ 1,000; lo demás se cotiza según el alcance.
 
 URL: https://www.vanchi.pro/servicios
 
@@ -173,9 +173,9 @@ URL: https://www.vanchi.pro/servicios
 
 ## Precios
 
-### Rangos de empleados digitales
+### Precio del software a medida
 
-Esencial: S/ 2,000 a 4,000. Profesional: S/ 4,000 a 8,000. Enterprise: S/ 8,000 a 15,000 o más. Se paga por hitos de resultado.
+Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado.
 
 ### Modelo de Precios y Colaboración
 
@@ -308,7 +308,7 @@ URL: https://www.vanchi.pro/proyectos/peralta-asociados
 
 ### Vanchi Legal — Soluciones Legales Tech
 
-Framework de modernización tecnológica para estudios jurídicos en Perú, diseñado en 5 fases flexibles. Empieza desde S/30/mes.
+Framework de modernización tecnológica para estudios jurídicos en Perú, diseñado en 5 fases flexibles.
 
 Fase 1 — El Despertar: Página web profesional, rápida y optimizada para Google. Incluye artículos, testimonios, botón WhatsApp.
 
