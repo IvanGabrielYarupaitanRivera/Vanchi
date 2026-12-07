@@ -82,14 +82,14 @@
 			>
 			<h2 class="mb-6 text-4xl leading-tight font-bold lg:text-5xl">
 				Construye tu ecosistema, <br />
-				<span class="font-display text-base-content/50 ">a tu propio ritmo.</span>
+				<span class="font-display text-base-content/50">a tu propio ritmo.</span>
 			</h2>
 			<p class="text-base leading-loose text-base-content/70">
 				Este framework <strong>no es un camino estricto ni un paquete rígido</strong>. Es un entorno
 				totalmente flexible. Visualízalo como niveles de evolución donde cada fase desbloquea un
 				nuevo "superpoder" para tu estudio. Puedes empezar en la fase que necesites y sumar
 				<span
-					class="inline-flex items-center rounded-full border border-base-300 bg-base-100 px-2.5 py-0.5 text-xs text-secondary gap-1 font-bold"
+					class="inline-flex items-center gap-1 rounded-full border border-base-300 bg-base-100 px-2.5 py-0.5 text-xs font-bold text-secondary"
 					>Add-ons</span
 				> a la carta.
 			</p>
@@ -100,7 +100,9 @@
 			{#each phaseDetails as phase, i (phase.id)}
 				<button
 					role="tab"
-					class="tab font-bold transition-all {activeTab === i ? 'tab-active  text-secondary' : ' '}"
+					class="tab font-bold transition-all {activeTab === i
+						? 'tab-active  text-secondary'
+						: ' '}"
 					onclick={() => (activeTab = i)}
 				>
 					{phase.shortTitle}
@@ -118,9 +120,7 @@
 			></div>
 
 			{#key activeTab}
-				<div
-					class="relative z-10 grid w-full grid-cols-1 gap-12 lg:grid-cols-2"
-				>
+				<div class="relative z-10 grid w-full grid-cols-1 gap-12 lg:grid-cols-2">
 					<!-- Info Principal -->
 					<div class="flex flex-col justify-center">
 						<span class="mb-2 block text-6xl leading-none font-semibold text-base-content/15"
@@ -135,9 +135,7 @@
 
 						<!-- Core module abstract -->
 						<div class="rounded-2xl border border-base-300 bg-base-200 p-6">
-							<h4 class="mb-2 text-sm font-bold tracking-normal text-secondary">
-								Módulo Base
-							</h4>
+							<h4 class="mb-2 text-sm font-bold tracking-normal text-secondary">Módulo Base</h4>
 							<p class="text-sm leading-relaxed text-base-content/80">
 								{phaseDetails[activeTab].core}
 							</p>
@@ -167,9 +165,7 @@
 								<li
 									class="group flex items-center gap-4 rounded-xl border border-base-300 bg-base-200 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-300 hover:bg-base-200"
 								>
-									<div
-										class="h-2 w-2 rounded-full bg-accent transition-all  "
-									></div>
+									<div class="h-2 w-2 rounded-full bg-accent transition-all"></div>
 									<span class="text-sm font-medium text-base-content/90">{addon}</span>
 								</li>
 							{/each}

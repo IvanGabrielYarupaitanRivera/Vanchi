@@ -35,7 +35,6 @@
 	});
 
 	const structuredDataJson = $derived(JSON.stringify(structuredData).replace(/</g, '\\u003c'));
-
 </script>
 
 <SEO

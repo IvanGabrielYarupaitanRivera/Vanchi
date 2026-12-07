@@ -13,12 +13,12 @@
 	<div class="mx-auto max-w-6xl">
 		<p class="mb-10 vanchi-eyebrow lg:mb-12">FAQ</p>
 
-		<h2 class="mb-16 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+		<h2
+			class="mb-16 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+		>
 			Preguntas<br /><span class="text-accent">frecuentes</span>
 		</h2>
 
-		<Dropdown
-			items={items.map((item) => ({ title: item.question, content: item.answer }))}
-		/>
+		<Dropdown items={items.map((item) => ({ title: item.question, content: item.answer }))} />
 	</div>
 </section>

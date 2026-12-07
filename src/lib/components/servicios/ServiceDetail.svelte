@@ -20,7 +20,13 @@
 	}
 
 	interface Props {
-		intro: { label: string; title: string; accent: string; text: string; points: readonly DetailPoint[] };
+		intro: {
+			label: string;
+			title: string;
+			accent: string;
+			text: string;
+			points: readonly DetailPoint[];
+		};
 		steps: { title: string; accent: string; items: readonly DetailPoint[] };
 		fit?: { yes: readonly string[]; no: readonly string[] };
 		projects: readonly DetailProject[];
@@ -96,19 +102,33 @@
 					<h3 class="text-lg font-semibold text-base-content lg:text-xl">Te conviene si…</h3>
 					<ul class="mt-5 flex flex-col gap-3">
 						{#each fit.yes as item (item)}
-							<li class="flex items-start gap-3 text-sm leading-relaxed text-base-content/80 lg:text-base">
-								<Check class="mt-0.5 h-5 w-5 shrink-0 text-secondary" strokeWidth={1.5} aria-hidden="true" />
+							<li
+								class="flex items-start gap-3 text-sm leading-relaxed text-base-content/80 lg:text-base"
+							>
+								<Check
+									class="mt-0.5 h-5 w-5 shrink-0 text-secondary"
+									strokeWidth={1.5}
+									aria-hidden="true"
+								/>
 								{item}
 							</li>
 						{/each}
 					</ul>
 				</div>
 				<div class="rounded-2xl border border-base-300 p-6 lg:col-span-5 lg:p-8">
-					<h3 class="text-lg font-semibold text-base-content lg:text-xl">Mejor ve directo a implementar si…</h3>
+					<h3 class="text-lg font-semibold text-base-content lg:text-xl">
+						Mejor ve directo a implementar si…
+					</h3>
 					<ul class="mt-5 flex flex-col gap-3">
 						{#each fit.no as item (item)}
-							<li class="flex items-start gap-3 text-sm leading-relaxed text-base-content/70 lg:text-base">
-								<Minus class="mt-0.5 h-5 w-5 shrink-0 text-secondary" strokeWidth={1.5} aria-hidden="true" />
+							<li
+								class="flex items-start gap-3 text-sm leading-relaxed text-base-content/70 lg:text-base"
+							>
+								<Minus
+									class="mt-0.5 h-5 w-5 shrink-0 text-secondary"
+									strokeWidth={1.5}
+									aria-hidden="true"
+								/>
 								{item}
 							</li>
 						{/each}

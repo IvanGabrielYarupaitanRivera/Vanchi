@@ -6,7 +6,6 @@
 	import Body from '$lib/components/metodologia/Body.svelte';
 	import PageFooter from '$lib/components/metodologia/Footer.svelte';
 
-
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@graph': [

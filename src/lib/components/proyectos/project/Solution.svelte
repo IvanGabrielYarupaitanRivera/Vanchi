@@ -36,7 +36,9 @@
 					<li
 						class="flex gap-3 border-t border-base-300 py-3 text-sm leading-relaxed text-base-content/75"
 					>
-						<span class="w-5 shrink-0 text-secondary tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+						<span class="w-5 shrink-0 text-secondary tabular-nums"
+							>{String(i + 1).padStart(2, '0')}</span
+						>
 						{item}
 					</li>
 				{/each}

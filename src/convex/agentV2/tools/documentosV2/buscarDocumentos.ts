@@ -1,11 +1,7 @@
 import { createTool } from '@convex-dev/agent';
 import { api } from '../../../_generated/api';
 import { z } from 'zod';
-import {
-	CATEGORIAS,
-	SUBCATEGORIAS,
-	ETIQUETAS,
-} from '../../../entidades/documentosV2/literals';
+import { CATEGORIAS, SUBCATEGORIAS, ETIQUETAS } from '../../../entidades/documentosV2/literals';
 
 /**
  * Tool: buscarDocumentos
@@ -36,15 +32,17 @@ export const buscarDocumentos = createTool({
 		etiquetas: z
 			.array(z.string())
 			.optional()
-			.describe('Filtro opcional por etiquetas del documento'),
+			.describe('Filtro opcional por etiquetas del documento')
 	}),
 	execute: async (ctx, { categoria, subcategoria, etiquetas }): Promise<string> => {
-		console.log(`[buscarDocumentos] Consultando: cat=${categoria ?? '-'}, sub=${subcategoria ?? '-'}, etq=${etiquetas?.length ?? 0}`);
+		console.log(
+			`[buscarDocumentos] Consultando: cat=${categoria ?? '-'}, sub=${subcategoria ?? '-'}, etq=${etiquetas?.length ?? 0}`
+		);
 
 		const results = await ctx.runQuery(api.entidades.documentosV2.queries.buscar, {
 			categoria,
 			subcategoria,
-			etiquetas,
+			etiquetas
 		});
 
 		console.log(`[buscarDocumentos] ${results.length} documento(s) encontrados`);
@@ -56,9 +54,9 @@ export const buscarDocumentos = createTool({
 			subcategoria: doc.subcategoria,
 			contenido: doc.contenido,
 			url: doc.url,
-			etiquetas: doc.etiquetas,
+			etiquetas: doc.etiquetas
 		}));
 
 		return JSON.stringify(simplificado);
-	},
+	}
 });

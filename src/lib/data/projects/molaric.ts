@@ -38,7 +38,14 @@ export const molaric: CaseStudy = {
 			'Caso de aprendizaje',
 			'Fracaso comercial'
 		],
-		stack: ['SvelteKit', 'Convex', 'Vercel AI Gateway', 'Google Calendar', 'TailwindCSS', 'Better Auth'],
+		stack: [
+			'SvelteKit',
+			'Convex',
+			'Vercel AI Gateway',
+			'Google Calendar',
+			'TailwindCSS',
+			'Better Auth'
+		],
 		bgHero: {
 			src: bgMolaric,
 			alt: 'Fondo hero de Molaric'

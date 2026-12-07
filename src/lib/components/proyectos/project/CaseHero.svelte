@@ -60,7 +60,9 @@
 		</div>
 
 		<!-- Ficha -->
-		<dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-base-300 pt-6 lg:mt-14 lg:grid-cols-4">
+		<dl
+			class="mt-10 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-base-300 pt-6 lg:mt-14 lg:grid-cols-4"
+		>
 			{#each facts as fact (fact.label)}
 				<div class={[fact.label === 'Rol' && 'lg:col-span-2']}>
 					<dt class="text-xs text-secondary lg:text-sm">{fact.label}</dt>
@@ -71,9 +73,7 @@
 	</div>
 
 	<!-- Portada: primera pantalla enmarcada sobre el fondo del proyecto -->
-	<figure
-		class="relative mx-auto mt-10 max-w-7xl overflow-hidden rounded-4xl bg-base-200 lg:mt-14"
-	>
+	<figure class="relative mx-auto mt-10 max-w-7xl overflow-hidden rounded-4xl bg-base-200 lg:mt-14">
 		<img
 			src={project.meta.bgHero.src}
 			alt=""

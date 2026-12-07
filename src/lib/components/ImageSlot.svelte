@@ -30,10 +30,10 @@
 		eager = false
 	}: Props = $props();
 
-	const files = import.meta.glob<string>(
-		'/src/lib/assets/images/site/*.{avif,webp,png,jpg,jpeg}',
-		{ eager: true, import: 'default' }
-	);
+	const files = import.meta.glob<string>('/src/lib/assets/images/site/*.{avif,webp,png,jpg,jpeg}', {
+		eager: true,
+		import: 'default'
+	});
 
 	const src = $derived(
 		Object.entries(files).find(([path]) => {

@@ -25,7 +25,7 @@
 	] as const;
 </script>
 
-<div class="vanchi-container rounded p-6 lg:p-8">
+<div class="rounded vanchi-container p-6 lg:p-8">
 	<div class="mb-8">
 		<span class="vanchi-eyebrow">Resolvemos tus dudas</span>
 		<h3 class="mt-2 vanchi-display text-2xl font-normal lg:text-4xl">
@@ -34,9 +34,7 @@
 		</h3>
 	</div>
 
-	<Dropdown
-		items={faqs.map((faq) => ({ title: faq.question, content: faq.answer }))}
-	/>
+	<Dropdown items={faqs.map((faq) => ({ title: faq.question, content: faq.answer }))} />
 
 	<div class="mt-6 flex items-center justify-center gap-2 py-2 text-center">
 		<ScrollText

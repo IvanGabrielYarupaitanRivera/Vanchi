@@ -6,7 +6,14 @@
 	 * 1 · Ficha del puesto que se completa · 2 · Documentos que se cargan ·
 	 * 3 · Chat con aprobación humana. Corre en bucle mientras `active` es true.
 	 */
-	import { Check, Clock, FileSpreadsheet, FileText, MessageCircle, ShieldCheck } from '@lucide/svelte';
+	import {
+		Check,
+		Clock,
+		FileSpreadsheet,
+		FileText,
+		MessageCircle,
+		ShieldCheck
+	} from '@lucide/svelte';
 
 	interface Props {
 		step: 1 | 2 | 3;
@@ -186,7 +193,9 @@
 	{:else}
 		<!-- Paso 3 · Atiende, y tu equipo decide -->
 		<div class="flex items-center gap-3 border-b border-base-300 px-5 py-3.5">
-			<span class="flex h-8 w-8 items-center justify-center rounded-full bg-base-content text-base-100">
+			<span
+				class="flex h-8 w-8 items-center justify-center rounded-full bg-base-content text-base-100"
+			>
 				<MessageCircle class="h-4 w-4" strokeWidth={1.75} />
 			</span>
 			<div class="leading-tight">

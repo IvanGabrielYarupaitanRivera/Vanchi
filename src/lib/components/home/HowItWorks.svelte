@@ -105,9 +105,7 @@
 			<!-- Escritorio: escena fija que cambia con el paso activo -->
 			<div class="hidden lg:col-span-7 lg:block">
 				<div class="sticky top-[calc(50vh-17rem)]">
-					<div
-						class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-10"
-					>
+					<div class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-10">
 						<!-- Textura de puntos solo en los bordes del escenario -->
 						<div
 							class="pointer-events-none absolute inset-0 vanchi-dot-grid mask-[radial-gradient(closest-side,transparent_60%,black)]"

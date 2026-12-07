@@ -34,7 +34,7 @@
 
 		<div class="flex flex-wrap gap-2">
 			{#each skills as skill (skill.name)}
-				<div class="border border-base-300 bg-base-200 flex items-center gap-2 p-3 rounded-2xl">
+				<div class="flex items-center gap-2 rounded-2xl border border-base-300 bg-base-200 p-3">
 					<div class="h-4 w-4 text-base-content/60">
 						<skill.icon size={16} />
 					</div>

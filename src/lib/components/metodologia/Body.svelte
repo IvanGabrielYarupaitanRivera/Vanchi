@@ -170,8 +170,8 @@
 					Un tutor de IA dentro de la plataforma educativa
 				</h3>
 				<p class="mt-2 text-sm leading-relaxed text-base-content/70 lg:text-base">
-					Resuelve las dudas de los estudiantes con el contenido de cada curso, a cualquier hora.
-					Un cliente real que lo usa en su día a día.
+					Resuelve las dudas de los estudiantes con el contenido de cada curso, a cualquier hora. Un
+					cliente real que lo usa en su día a día.
 				</p>
 				<span class="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-base-content">
 					Ver caso

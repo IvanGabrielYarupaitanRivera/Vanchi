@@ -18,7 +18,9 @@
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					Docentes saturados,<br />
 					<span class="text-accent">alumnos</span> esperando
 				</h2>
@@ -30,21 +32,21 @@
 			</div>
 			<div class="lg:col-span-7">
 				<div class="flex flex-col gap-6">
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Consultas repetitivas sin respuesta.</span> Alumnos con
 							dudas fuera de horario, docentes repitiendo la misma explicación decenas de veces. Un agente
 							disponible 24/7 absorbe esa carga.
 						</p>
 					</div>
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Carga administrativa que entierra la pedagogía.</span>
 							Llenar planillas, actualizar registros, enviar comunicados. Tareas que un agente puede
 							ejecutar mientras el equipo se concentra en los alumnos.
 						</p>
 					</div>
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Falta de feedback inmediato.</span> Sin datos en tiempo
 							real sobre la comprensión de los alumnos, el docente ajusta a ciegas. Un agente genera
@@ -63,7 +65,9 @@
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					Asistentes que<br />
 					<span class="text-accent">acompañan</span> a cada estudiante
 				</h2>
@@ -80,7 +84,7 @@
 					{#each projects as project (project.slug)}
 						<a
 							href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-							class="block group border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8 rounded-2xl"
+							class="group block rounded-2xl border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
 						>
 							<div class="flex items-start justify-between gap-6">
 								<div>

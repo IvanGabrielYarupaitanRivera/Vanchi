@@ -1,18 +1,14 @@
-import { mutation } from "../../_generated/server";
-import { v } from "convex/values";
-import { validarPassword } from "../../admin";
-import {
-	categoriaValidator,
-	subcategoriaValidator,
-	etiquetaValidator,
-} from "./literals";
+import { mutation } from '../../_generated/server';
+import { v } from 'convex/values';
+import { validarPassword } from '../../admin';
+import { categoriaValidator, subcategoriaValidator, etiquetaValidator } from './literals';
 
 /**
  * Sentinel usado en mutations opcionales para indicar que el cliente
  * quiere borrar el campo (establecerlo a `undefined`).
  * Centralizado aqui para que queries, mutations y tipos compartan el mismo valor.
  */
-export const ELIMINAR = "eliminar" as const;
+export const ELIMINAR = 'eliminar' as const;
 
 /**
  * Helper: toma un patch parcial y elimina cualquier valor que sea `ELIMINAR`,
@@ -38,19 +34,19 @@ export const crear = mutation({
 		subcategoria: v.optional(subcategoriaValidator),
 		contenido: v.string(),
 		url: v.optional(v.string()),
-		etiquetas: v.array(etiquetaValidator),
+		etiquetas: v.array(etiquetaValidator)
 	},
 	handler: async (ctx, args) => {
 		validarPassword(args.password);
-		return await ctx.db.insert("documentosV2", {
+		return await ctx.db.insert('documentosV2', {
 			titulo: args.titulo,
 			categoria: args.categoria,
 			subcategoria: args.subcategoria ?? undefined,
 			contenido: args.contenido,
 			url: args.url ?? undefined,
-			etiquetas: args.etiquetas,
+			etiquetas: args.etiquetas
 		});
-	},
+	}
 });
 
 /**
@@ -60,13 +56,13 @@ export const crear = mutation({
 export const actualizar = mutation({
 	args: {
 		password: v.string(),
-		id: v.id("documentosV2"),
+		id: v.id('documentosV2'),
 		titulo: v.optional(v.string()),
 		categoria: v.optional(categoriaValidator),
 		subcategoria: v.optional(v.union(subcategoriaValidator, v.literal(ELIMINAR))),
 		contenido: v.optional(v.string()),
 		url: v.optional(v.union(v.string(), v.literal(ELIMINAR))),
-		etiquetas: v.optional(v.array(etiquetaValidator)),
+		etiquetas: v.optional(v.array(etiquetaValidator))
 	},
 	handler: async (ctx, args) => {
 		validarPassword(args.password);
@@ -83,7 +79,7 @@ export const actualizar = mutation({
 		aplicarSentinels(patch);
 
 		await ctx.db.patch(args.id, patch);
-	},
+	}
 });
 
 /**
@@ -92,10 +88,10 @@ export const actualizar = mutation({
 export const eliminar = mutation({
 	args: {
 		password: v.string(),
-		id: v.id("documentosV2"),
+		id: v.id('documentosV2')
 	},
 	handler: async (ctx, { password, id }) => {
 		validarPassword(password);
 		await ctx.db.delete(id);
-	},
+	}
 });

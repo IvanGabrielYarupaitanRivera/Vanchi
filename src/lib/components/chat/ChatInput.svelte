@@ -60,7 +60,9 @@
 	</div>
 	<div class="mt-2 flex items-center justify-end gap-2">
 		<p class="text-sm text-base-content/25 max-sm:hidden">
-			{isMobile ? 'Toque el boton para enviar' : 'Enter para enviar · Shift+Enter para salto de linea'}
+			{isMobile
+				? 'Toque el boton para enviar'
+				: 'Enter para enviar · Shift+Enter para salto de linea'}
 		</p>
 	</div>
 </div>

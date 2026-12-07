@@ -14,7 +14,11 @@
 </script>
 
 {#if shots.length > 0}
-	<section id="interfaz" class="w-full scroll-mt-28 px-3 py-14 lg:px-4 lg:py-20" aria-labelledby="interfaz-title">
+	<section
+		id="interfaz"
+		class="w-full scroll-mt-28 px-3 py-14 lg:px-4 lg:py-20"
+		aria-labelledby="interfaz-title"
+	>
 		<div class="mx-auto max-w-6xl px-2 lg:px-4">
 			<div class="grid gap-6 border-t border-base-300 pt-8 lg:grid-cols-12 lg:gap-8 lg:pt-10">
 				<header class="lg:col-span-4">
@@ -46,7 +50,7 @@
 							/>
 						</div>
 						<figcaption
-							class="mt-3 max-w-2xl px-1 text-sm leading-relaxed text-base-content/60 line-clamp-2"
+							class="mt-3 line-clamp-2 max-w-2xl px-1 text-sm leading-relaxed text-base-content/60"
 						>
 							{shot.caption}
 						</figcaption>

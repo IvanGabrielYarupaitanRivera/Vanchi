@@ -20,7 +20,9 @@
 		<h3 class="mt-10 text-sm font-medium text-secondary">Lo que debía cumplir</h3>
 		<ul class="mt-4 grid gap-x-8 sm:grid-cols-2">
 			{#each context.constraints as item (item)}
-				<li class="flex gap-3 border-t border-base-300 py-3 text-sm text-base-content/80 lg:text-base">
+				<li
+					class="flex gap-3 border-t border-base-300 py-3 text-sm text-base-content/80 lg:text-base"
+				>
 					<Check class="mt-0.5 h-4 w-4 shrink-0 text-accent" strokeWidth={2} aria-hidden="true" />
 					{item}
 				</li>

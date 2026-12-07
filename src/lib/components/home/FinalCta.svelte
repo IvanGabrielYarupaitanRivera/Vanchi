@@ -58,14 +58,14 @@
 					href={WHATSAPP_URL}
 					target="_blank"
 					rel="external noopener noreferrer"
-					class="inline-flex h-12 items-center whitespace-nowrap justify-center gap-2 rounded-full border border-base-content bg-base-content px-7 text-sm font-medium text-base-100 transition-all duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content motion-reduce:transition-none lg:h-14 lg:text-base"
+					class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-base-content bg-base-content px-7 text-sm font-medium whitespace-nowrap text-base-100 transition-all duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content motion-reduce:transition-none lg:h-14 lg:text-base"
 				>
 					Escríbenos por WhatsApp
 					<ArrowRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
 				</a>
 				<a
 					href={resolve('/(main)/contacto')}
-					class="inline-flex h-12 items-center whitespace-nowrap justify-center rounded-full border border-base-400 px-7 text-sm font-medium text-base-content transition-colors duration-200 hover:border-base-content lg:h-14 lg:text-base"
+					class="inline-flex h-12 items-center justify-center rounded-full border border-base-400 px-7 text-sm font-medium whitespace-nowrap text-base-content transition-colors duration-200 hover:border-base-content lg:h-14 lg:text-base"
 				>
 					Otras formas de contacto
 				</a>

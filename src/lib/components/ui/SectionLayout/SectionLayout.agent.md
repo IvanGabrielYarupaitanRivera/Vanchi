@@ -9,22 +9,22 @@ Debe **importarse**, nunca recrearse manualmente.
 type SectionVariant = 'primary' | 'secondary';
 
 interface SectionLayoutProps {
-  variant?: SectionVariant;   // default: 'primary'
-  label: string;               // "EVIDENCIA", "PROYECTOS", etc.
-  title?: string;              // Solo primary. Texto antes del italic_word
-  italic_word?: string;        // Palabra en cursiva (segunda linea con <br>)
-  description?: string;        // Solo primary. Parrafo explicativo
-  children: Snippet;           // Contenido (der en primary, unica columna en secondary)
-  children_left?: Snippet;     // Contenido extra bajo descripcion en columna izq (solo primary)
+	variant?: SectionVariant; // default: 'primary'
+	label: string; // "EVIDENCIA", "PROYECTOS", etc.
+	title?: string; // Solo primary. Texto antes del italic_word
+	italic_word?: string; // Palabra en cursiva (segunda linea con <br>)
+	description?: string; // Solo primary. Parrafo explicativo
+	children: Snippet; // Contenido (der en primary, unica columna en secondary)
+	children_left?: Snippet; // Contenido extra bajo descripcion en columna izq (solo primary)
 }
 ```
 
 ## 📊 Comportamiento por Variant
 
-| Variant | Layout | Titulo | Descripcion | Uso |
-|---|---|---|---|---|
-| `primary` | Grid 5/7 (izq/der) | `vanchi-display` H2 + `italic_word` | `text-base-content/60` + `children_left` | Home, landing |
-| `secondary` | Una columna | No | No | Sub-paginas, secciones menores |
+| Variant     | Layout             | Titulo                              | Descripcion                              | Uso                            |
+| ----------- | ------------------ | ----------------------------------- | ---------------------------------------- | ------------------------------ |
+| `primary`   | Grid 5/7 (izq/der) | `vanchi-display` H2 + `italic_word` | `text-base-content/60` + `children_left` | Home, landing                  |
+| `secondary` | Una columna        | No                                  | No                                       | Sub-paginas, secciones menores |
 
 ## 📋 Reglas de uso
 
@@ -36,57 +36,58 @@ interface SectionLayoutProps {
 
 ## ❌ ANTI-PATRONES
 
-* NO copiar `section > div.max-w-5xl > div.flex.items-center.gap-2.5` manualmente. Importar SectionLayout.
-* NO modificar `py-40`, `gap-16`, `lg:gap-24`. Son fijos del componente.
-* NO agregar otro `border-t` extra. El componente ya lo incluye.
-* NO pasar colores fijos o clases de Tailwind manuales en el contenedor.
+- NO copiar `section > div.max-w-5xl > div.flex.items-center.gap-2.5` manualmente. Importar SectionLayout.
+- NO modificar `py-40`, `gap-16`, `lg:gap-24`. Son fijos del componente.
+- NO agregar otro `border-t` extra. El componente ya lo incluye.
+- NO pasar colores fijos o clases de Tailwind manuales en el contenedor.
 
 ## 💻 Ejemplos
 
 ### Primary — Home
+
 ```svelte
 <script lang="ts">
-  import SectionLayout from '$lib/components/ui/SectionLayout/SectionLayout.svelte';
+	import SectionLayout from '$lib/components/ui/SectionLayout/SectionLayout.svelte';
 </script>
 
 <SectionLayout
-  variant="primary"
-  label="EVIDENCIA"
-  title="Seis proyectos pagados por clientes reales"
-  italic_word="pagados"
-  description="Gobierno Regional de Junin, Universidad Roosevelt..."
+	variant="primary"
+	label="EVIDENCIA"
+	title="Seis proyectos pagados por clientes reales"
+	italic_word="pagados"
+	description="Gobierno Regional de Junin, Universidad Roosevelt..."
 >
-  <DataBlock level="compact" hover={true}>
-    <span class="...">Contenido</span>
-  </DataBlock>
+	<DataBlock level="compact" hover={true}>
+		<span class="...">Contenido</span>
+	</DataBlock>
 </SectionLayout>
 ```
 
 ### Primary con children_left
+
 ```svelte
 <SectionLayout
-  variant="primary"
-  label="AUTOR"
-  title="Ivan Yarupaitan Rivera"
-  italic_word="Rivera"
-  description="Especialista en inteligencia artificial..."
+	variant="primary"
+	label="AUTOR"
+	title="Ivan Yarupaitan Rivera"
+	italic_word="Rivera"
+	description="Especialista en inteligencia artificial..."
 >
-  {#snippet children_left()}
-    <a href={resolve('/(main)/ivan-yarupaitan-rivera')} class="mt-6 ...">
-      Conocer mi trayectoria →
-    </a>
-  {/snippet}
-  <DataBlock level="compact">
-    ...
-  </DataBlock>
+	{#snippet children_left()}
+		<a href={resolve('/(main)/ivan-yarupaitan-rivera')} class="mt-6 ...">
+			Conocer mi trayectoria →
+		</a>
+	{/snippet}
+	<DataBlock level="compact">...</DataBlock>
 </SectionLayout>
 ```
 
 ### Secondary — Sub-pagina
+
 ```svelte
 <SectionLayout variant="secondary" label="FAQ">
-  <div class="space-y-px">
-    <!-- contenido de una columna -->
-  </div>
+	<div class="space-y-px">
+		<!-- contenido de una columna -->
+	</div>
 </SectionLayout>
 ```

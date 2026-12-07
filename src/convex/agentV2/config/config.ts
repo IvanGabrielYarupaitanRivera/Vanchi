@@ -16,5 +16,5 @@ export const vanchiAgentV2 = new Agent(components.agent, {
 	languageModel,
 	tools: agentV2Tools,
 	stopWhen: stepCountIs(5),
-	instructions: systemPrompt,
+	instructions: systemPrompt
 });

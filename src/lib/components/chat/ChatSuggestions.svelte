@@ -17,9 +17,9 @@
 		Hablá con el agente. Sin demo armada, sin truco.
 	</h1>
 	<p class="mt-3 max-w-md text-sm leading-relaxed text-base-content/50">
-		Este agente conoce mis proyectos reales, la metodología GaaS, los precios y los sectores
-		en los que trabajo. Sabe de ENCAP, Molaric, Junín360 y cada caso real. Preguntale lo que
-		quieras: no es una demo armada con respuestas prefabricadas.
+		Este agente conoce mis proyectos reales, la metodología GaaS, los precios y los sectores en los
+		que trabajo. Sabe de ENCAP, Molaric, Junín360 y cada caso real. Preguntale lo que quieras: no es
+		una demo armada con respuestas prefabricadas.
 	</p>
 	<div class="mt-8 space-y-2">
 		<p class="text-sm tracking-normal text-base-content/30">Preguntale al agente</p>

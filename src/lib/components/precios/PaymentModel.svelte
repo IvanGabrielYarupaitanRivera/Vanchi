@@ -4,7 +4,9 @@
 
 		<div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
 			<div>
-				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					Pagas por<br />
 					<span class="text-accent">resultados</span>,<br />
 					no por horas
@@ -16,7 +18,7 @@
 			</div>
 
 			<div
-				class="border border-base-300 bg-base-200 p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-10 rounded-2xl"
+				class="rounded-2xl border border-base-300 bg-base-200 p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-10"
 			>
 				<p class="mb-8 font-sans text-sm font-medium tracking-normal text-secondary">
 					Ejemplo · agente de citas

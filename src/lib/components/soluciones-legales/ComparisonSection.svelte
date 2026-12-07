@@ -44,16 +44,14 @@
 	] as const;
 </script>
 
-<div
-	class="rounded-2xl border border-base-300 bg-base-200 p-8 lg:p-12"
->
+<div class="rounded-2xl border border-base-300 bg-base-200 p-8 lg:p-12">
 	<div class="mb-8 lg:w-2/3">
 		<span class="mb-2 block text-sm font-bold tracking-normal text-secondary"
 			>Transformación Real</span
 		>
 		<h3 class="mb-4 text-3xl leading-tight font-bold lg:text-4xl">
 			El antes y el después, <br />
-			<span class="font-display text-base-content/50 ">en tu práctica diaria.</span>
+			<span class="font-display text-base-content/50">en tu práctica diaria.</span>
 		</h3>
 	</div>
 
@@ -69,9 +67,7 @@
 			<div class="overflow-hidden rounded-2xl border border-base-300">
 				<!-- Row label -->
 				<div class="border-b border-base-300 bg-base-200 px-5 py-2.5">
-					<span class="text-sm font-bold tracking-normal text-base-content/35"
-						>{row.label}</span
-					>
+					<span class="text-sm font-bold tracking-normal text-base-content/35">{row.label}</span>
 				</div>
 				<!-- Two-column content -->
 				<div class="grid grid-cols-1 lg:grid-cols-2">

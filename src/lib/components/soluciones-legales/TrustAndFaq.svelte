@@ -12,7 +12,7 @@
 			>
 			<h2 class="mb-6 text-4xl leading-tight font-bold lg:text-5xl">
 				Tecnología clara, segura <br />
-				<span class="font-display text-base-content/50 ">y pensada para abogados.</span>
+				<span class="font-display text-base-content/50">y pensada para abogados.</span>
 			</h2>
 			<p class="text-base leading-loose text-base-content/70">
 				Cada herramienta que construimos tiene un propósito concreto: que tu estudio funcione mejor,

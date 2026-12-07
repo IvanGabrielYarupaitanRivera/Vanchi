@@ -28,7 +28,11 @@
 					<p class="mb-3 font-sans text-sm font-medium tracking-normal text-secondary">
 						{tier.num}
 					</p>
-					<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">{tier.name}</h2>
+					<h2
+						class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+					>
+						{tier.name}
+					</h2>
 					<p
 						class="mt-6 vanchi-display text-2xl font-normal text-base-content/80 tabular-nums lg:text-3xl"
 					>

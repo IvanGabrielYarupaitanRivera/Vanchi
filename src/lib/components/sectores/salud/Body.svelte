@@ -19,7 +19,9 @@
 		<!-- Asimétrico: texto 5 cols + vacío 7 cols -->
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					El problema no es<br />
 					<span class="text-accent">la tecnología</span>
 				</h2>
@@ -32,21 +34,20 @@
 			</div>
 			<div class="lg:col-span-7">
 				<div class="flex flex-col gap-6">
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
-							<span class="text-base-content">Ausentismo de pacientes.</span> Muchas citas programadas terminan en
-							inasistencia. Cada cita perdida es una hora facturable
-							que no se recupera.
+							<span class="text-base-content">Ausentismo de pacientes.</span> Muchas citas programadas
+							terminan en inasistencia. Cada cita perdida es una hora facturable que no se recupera.
 						</p>
 					</div>
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Sobrecarga administrativa.</span> El personal dedica horas
 							a confirmar citas, actualizar calendarios y responder consultas repetitivas por teléfono.
 							Tiempo que debería estar en atención al paciente.
 						</p>
 					</div>
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Pacientes sin respuesta fuera de horario.</span> Tu clínica
 							cierra a las 6pm. Tus pacientes buscan agendar a las 9pm. Sin un canal 24/7, pierdes cada
@@ -65,7 +66,9 @@
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					Una recepción que<br />
 					<span class="text-accent">nunca cierra</span>
 				</h2>
@@ -82,7 +85,7 @@
 					{#each projects as project (project.slug)}
 						<a
 							href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-							class="block group border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8 rounded-2xl"
+							class="group block rounded-2xl border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
 						>
 							<div class="flex items-start justify-between gap-6">
 								<div>

@@ -16,12 +16,20 @@ export function renderMd(text: string): string {
 
 export function setMarkdown(node: HTMLElement, text: string) {
 	node.innerHTML = renderMd(text);
-	return { update(newText: string) { node.innerHTML = renderMd(newText); } };
+	return {
+		update(newText: string) {
+			node.innerHTML = renderMd(newText);
+		}
+	};
 }
 
 export function setHtml(node: HTMLElement, html: string) {
 	node.innerHTML = addTargetBlank(sanitize(html));
-	return { update(newHtml: string) { node.innerHTML = addTargetBlank(sanitize(newHtml)); } };
+	return {
+		update(newHtml: string) {
+			node.innerHTML = addTargetBlank(sanitize(newHtml));
+		}
+	};
 }
 
 export function autoResize(node: HTMLTextAreaElement) {
@@ -31,17 +39,33 @@ export function autoResize(node: HTMLTextAreaElement) {
 	};
 	node.addEventListener('input', adjust);
 	adjust();
-	return { destroy() { node.removeEventListener('input', adjust); } };
+	return {
+		destroy() {
+			node.removeEventListener('input', adjust);
+		}
+	};
 }
 
 export function getLS(key: string): string | null {
-	try { return localStorage.getItem(key); } catch { return null; }
+	try {
+		return localStorage.getItem(key);
+	} catch {
+		return null;
+	}
 }
 
 export function setLS(key: string, value: string) {
-	try { localStorage.setItem(key, value); } catch { /* incógnito */ }
+	try {
+		localStorage.setItem(key, value);
+	} catch {
+		/* incógnito */
+	}
 }
 
 export function removeLS(key: string) {
-	try { localStorage.removeItem(key); } catch { /* incógnito */ }
+	try {
+		localStorage.removeItem(key);
+	} catch {
+		/* incógnito */
+	}
 }

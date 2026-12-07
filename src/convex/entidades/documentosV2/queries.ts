@@ -1,9 +1,6 @@
-import { query } from "../../_generated/server";
-import { v } from "convex/values";
-import {
-	categoriaValidator,
-	subcategoriaValidator,
-} from "./literals";
+import { query } from '../../_generated/server';
+import { v } from 'convex/values';
+import { categoriaValidator, subcategoriaValidator } from './literals';
 
 /**
  * Lista todos los documentos de documentosV2.
@@ -11,18 +8,18 @@ import {
 export const listar = query({
 	args: {},
 	handler: async (ctx) => {
-		return await ctx.db.query("documentosV2").collect();
-	},
+		return await ctx.db.query('documentosV2').collect();
+	}
 });
 
 /**
  * Obtiene un documento por su ID.
  */
 export const obtener = query({
-	args: { id: v.id("documentosV2") },
+	args: { id: v.id('documentosV2') },
 	handler: async (ctx, { id }) => {
 		return await ctx.db.get(id);
-	},
+	}
 });
 
 /**
@@ -33,10 +30,10 @@ export const buscar = query({
 	args: {
 		categoria: v.optional(categoriaValidator),
 		subcategoria: v.optional(subcategoriaValidator),
-		etiquetas: v.optional(v.array(v.string())),
+		etiquetas: v.optional(v.array(v.string()))
 	},
 	handler: async (ctx, { categoria, subcategoria, etiquetas }) => {
-		let docs = await ctx.db.query("documentosV2").collect();
+		let docs = await ctx.db.query('documentosV2').collect();
 
 		if (categoria) {
 			docs = docs.filter((d) => d.categoria === categoria);
@@ -51,5 +48,5 @@ export const buscar = query({
 		}
 
 		return docs;
-	},
+	}
 });

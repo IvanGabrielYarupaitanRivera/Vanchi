@@ -16,8 +16,12 @@
 		<h3 class="mt-10 text-sm font-medium text-secondary">Entregables</h3>
 		<ol class="mt-4 grid gap-x-8 sm:grid-cols-2">
 			{#each myRole.deliverables as item, i (item)}
-				<li class="flex gap-3 border-t border-base-300 py-3 text-sm text-base-content/80 lg:text-base">
-					<span class="w-5 shrink-0 text-secondary tabular-nums">{String(i + 1).padStart(2, '0')}</span>
+				<li
+					class="flex gap-3 border-t border-base-300 py-3 text-sm text-base-content/80 lg:text-base"
+				>
+					<span class="w-5 shrink-0 text-secondary tabular-nums"
+						>{String(i + 1).padStart(2, '0')}</span
+					>
 					{item}
 				</li>
 			{/each}

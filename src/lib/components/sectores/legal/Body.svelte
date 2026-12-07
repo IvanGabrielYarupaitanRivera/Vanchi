@@ -18,7 +18,9 @@
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					Miles de folios,<br />
 					<span class="text-accent">cero</span> indexación
 				</h2>
@@ -31,20 +33,20 @@
 			</div>
 			<div class="lg:col-span-7">
 				<div class="flex flex-col gap-6">
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Búsqueda manual de información.</span> Encontrar un dato
 							específico entre miles de folios digitales y físicos consume horas que tus abogados no
 							tienen.
 						</p>
 					</div>
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Plazos que vencen sin alerta.</span> Sin un sistema que
 							monitoree automáticamente cada fecha límite, un plazo procesal vencido es un caso perdido.
 						</p>
 					</div>
-					<div class="border border-base-300 bg-base-200 p-6 lg:p-8 rounded-2xl">
+					<div class="rounded-2xl border border-base-300 bg-base-200 p-6 lg:p-8">
 						<p class="font-sans text-sm leading-relaxed text-base-content/80">
 							<span class="text-base-content">Notificaciones desconectadas.</span> Los responsables de
 							cada informe no reciben alertas a tiempo. El seguimiento depende de que alguien recuerde
@@ -63,7 +65,9 @@
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">
-				<h2 class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl">
+				<h2
+					class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+				>
 					Un asistente que<br />
 					<span class="text-accent">no olvida</span> un plazo
 				</h2>
@@ -79,7 +83,7 @@
 					{#each projects as project (project.slug)}
 						<a
 							href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
-							class="block group border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8 rounded-2xl"
+							class="group block rounded-2xl border border-base-300 bg-base-200 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-8"
 						>
 							<div class="flex items-start justify-between gap-6">
 								<div>

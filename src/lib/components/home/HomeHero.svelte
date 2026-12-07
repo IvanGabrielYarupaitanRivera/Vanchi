@@ -116,97 +116,102 @@
 		  siempre debajo de los botones, nunca detrás del texto.
 	-->
 	<div class="relative -mx-5 px-5 lg:-mx-8 lg:px-8">
-	<div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-		<img
-			src={heroClouds}
-			alt=""
-			class="absolute top-0 left-0 h-auto w-full mask-t-from-75% mask-b-from-40% mix-blend-multiply"
-			fetchpriority="high"
-		/>
-		<img
-			src={heroMountains}
-			alt=""
-			class="absolute bottom-0 left-0 h-auto w-full mask-t-from-70% mask-b-from-85% mix-blend-multiply"
-			fetchpriority="high"
-		/>
-	</div>
+		<div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
+			<img
+				src={heroClouds}
+				alt=""
+				class="absolute top-0 left-0 h-auto w-full mask-t-from-75% mask-b-from-40% mix-blend-multiply"
+				fetchpriority="high"
+			/>
+			<img
+				src={heroMountains}
+				alt=""
+				class="absolute bottom-0 left-0 h-auto w-full mask-t-from-70% mask-b-from-85% mix-blend-multiply"
+				fetchpriority="high"
+			/>
+		</div>
 
-	<!--
+		<!--
 		Los íconos van en su propia capa, por encima del bloque de texto para poder recibir el
 		cursor. El paisaje queda aparte, detrás: si compartiera esta capa (z-10 crea un contexto
 		aislado), su mix-blend-multiply dejaría de mezclarse y su papel taparía el titular.
 	-->
-	<div class="pointer-events-none absolute inset-0 z-10 hidden lg:block" aria-hidden="true">
-		<!--
+		<div class="pointer-events-none absolute inset-0 z-10 hidden lg:block" aria-hidden="true">
+			<!--
 			Elementos flotantes (AVIF con alfa real). Tres capas por ícono:
 			parallax (data-depth) → imán + reacción al clic (button) → flotación lenta (img).
 			Cada una usa su propia propiedad, así los movimientos se suman sin pisarse.
 		-->
-		{#each floats as float (float.id)}
-			<div data-depth={float.depth} class="absolute {float.pos}">
-				<button
-					type="button"
-					tabindex="-1"
-					data-magnet
-					class="pointer-events-auto block cursor-pointer transition-[translate,rotate] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] {reacting[
-						float.id
-					]
-						? `vanchi-react vanchi-react-${float.id}`
-						: ''}"
-					onclick={() => react(float.id)}
-					onanimationend={(e) => {
-						if (e.target === e.currentTarget) reacting[float.id] = false;
-					}}
-				>
-					<img src={float.src} alt="" class="{float.size} {float.tilt} {float.drift}" draggable="false" />
-				</button>
-			</div>
-		{/each}
-	</div>
-
-	<div
-		class="relative mx-auto max-w-5xl pt-31 pb-10 text-center lg:pt-46 lg:pb-[calc(21.7vw+3rem)]"
-	>
-		<p
-			class="mx-auto inline-flex items-center gap-2 rounded-full border border-base-300 bg-base-100 px-3.5 py-1.5 text-xs font-medium text-secondary lg:text-sm"
-		>
-			<span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-			Asistentes de IA para equipos de trabajo
-		</p>
-
-		<h1
-			class="mt-6 font-display text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance lg:mt-8 lg:text-[clamp(4.5rem,7.2vw,6.5rem)]"
-		>
-			<span class="text-base-content">Empleados digitales</span>
-			<br />
-			<span class="text-accent">para tu empresa.</span>
-		</h1>
-
-		<p
-			class="mx-auto mt-6 max-w-md text-base leading-relaxed text-pretty text-base-content/70 lg:mt-8 lg:max-w-xl lg:text-xl"
-		>
-			Asistentes de IA que conocen tus documentos y hacen tareas concretas. Tu equipo supervisa y
-			decide.
-		</p>
+			{#each floats as float (float.id)}
+				<div data-depth={float.depth} class="absolute {float.pos}">
+					<button
+						type="button"
+						tabindex="-1"
+						data-magnet
+						class="pointer-events-auto block cursor-pointer transition-[translate,rotate] duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] {reacting[
+							float.id
+						]
+							? `vanchi-react vanchi-react-${float.id}`
+							: ''}"
+						onclick={() => react(float.id)}
+						onanimationend={(e) => {
+							if (e.target === e.currentTarget) reacting[float.id] = false;
+						}}
+					>
+						<img
+							src={float.src}
+							alt=""
+							class="{float.size} {float.tilt} {float.drift}"
+							draggable="false"
+						/>
+					</button>
+				</div>
+			{/each}
+		</div>
 
 		<div
-			class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:mt-10"
+			class="relative mx-auto max-w-5xl pt-31 pb-10 text-center lg:pt-46 lg:pb-[calc(21.7vw+3rem)]"
 		>
-			<a
-				href={resolve('/(main)/contacto')}
-				class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-base-content bg-base-content px-7 text-sm font-medium text-base-100 transition-all duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content motion-reduce:transition-none lg:h-14 lg:text-base"
+			<p
+				class="mx-auto inline-flex items-center gap-2 rounded-full border border-base-300 bg-base-100 px-3.5 py-1.5 text-xs font-medium text-secondary lg:text-sm"
 			>
-				Agenda una conversación
-				<ArrowRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
-			</a>
-			<a
-				href={resolve('/(main)/proyectos')}
-				class="inline-flex h-12 items-center justify-center rounded-full border border-base-300 bg-base-100 px-7 text-sm font-medium text-base-content transition-colors duration-200 hover:border-base-content lg:h-14 lg:text-base"
+				<span class="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true"></span>
+				Asistentes de IA para equipos de trabajo
+			</p>
+
+			<h1
+				class="mt-6 font-display text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance lg:mt-8 lg:text-[clamp(4.5rem,7.2vw,6.5rem)]"
 			>
-				Ver casos reales
-			</a>
+				<span class="text-base-content">Empleados digitales</span>
+				<br />
+				<span class="text-accent">para tu empresa.</span>
+			</h1>
+
+			<p
+				class="mx-auto mt-6 max-w-md text-base leading-relaxed text-pretty text-base-content/70 lg:mt-8 lg:max-w-xl lg:text-xl"
+			>
+				Asistentes de IA que conocen tus documentos y hacen tareas concretas. Tu equipo supervisa y
+				decide.
+			</p>
+
+			<div
+				class="mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center lg:mt-10"
+			>
+				<a
+					href={resolve('/(main)/contacto')}
+					class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-base-content bg-base-content px-7 text-sm font-medium text-base-100 transition-all duration-200 ease-out hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content motion-reduce:transition-none lg:h-14 lg:text-base"
+				>
+					Agenda una conversación
+					<ArrowRight class="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+				</a>
+				<a
+					href={resolve('/(main)/proyectos')}
+					class="inline-flex h-12 items-center justify-center rounded-full border border-base-300 bg-base-100 px-7 text-sm font-medium text-base-content transition-colors duration-200 hover:border-base-content lg:h-14 lg:text-base"
+				>
+					Ver casos reales
+				</a>
+			</div>
 		</div>
-	</div>
 	</div>
 
 	<!-- Móvil: la cordillera como banda bajo los botones, nunca detrás del titular. -->
@@ -243,36 +248,77 @@
 
 	/* Burbuja: "pop" de mensaje recién llegado. */
 	@keyframes -global-vanchi-react-pop {
-		0% { transform: scale(1); }
-		30% { transform: scale(1.22); }
-		55% { transform: scale(0.92); }
-		75% { transform: scale(1.06); }
-		100% { transform: scale(1); }
+		0% {
+			transform: scale(1);
+		}
+		30% {
+			transform: scale(1.22);
+		}
+		55% {
+			transform: scale(0.92);
+		}
+		75% {
+			transform: scale(1.06);
+		}
+		100% {
+			transform: scale(1);
+		}
 	}
 
 	/* Avión: sale volando en su dirección y vuelve a entrar despacio ("tarea enviada"). */
 	@keyframes -global-vanchi-react-fly {
-		0% { transform: translate(0, 0) rotate(0); opacity: 1; }
-		8% { transform: translate(-12px, 8px) rotate(4deg); opacity: 1; }
-		40% { transform: translate(70vw, -45vh) rotate(-8deg) scale(0.7); opacity: 0; }
-		41% { transform: translate(-18vw, 14vh) rotate(0) scale(0.8); opacity: 0; }
-		100% { transform: translate(0, 0) rotate(0) scale(1); opacity: 1; }
+		0% {
+			transform: translate(0, 0) rotate(0);
+			opacity: 1;
+		}
+		8% {
+			transform: translate(-12px, 8px) rotate(4deg);
+			opacity: 1;
+		}
+		40% {
+			transform: translate(70vw, -45vh) rotate(-8deg) scale(0.7);
+			opacity: 0;
+		}
+		41% {
+			transform: translate(-18vw, 14vh) rotate(0) scale(0.8);
+			opacity: 0;
+		}
+		100% {
+			transform: translate(0, 0) rotate(0) scale(1);
+			opacity: 1;
+		}
 	}
 
 	/* Hoja: se voltea como una página. */
 	@keyframes -global-vanchi-react-flip {
-		0% { transform: perspective(600px) rotateY(0); }
-		100% { transform: perspective(600px) rotateY(360deg); }
+		0% {
+			transform: perspective(600px) rotateY(0);
+		}
+		100% {
+			transform: perspective(600px) rotateY(360deg);
+		}
 	}
 
 	/* Ficha: cae como un dominó, rebota y se vuelve a parar. */
 	@keyframes -global-vanchi-react-fall {
-		0% { transform: rotate(0); }
-		30% { transform: rotate(84deg); }
-		40% { transform: rotate(72deg); }
-		48% { transform: rotate(84deg); }
-		70% { transform: rotate(84deg); }
-		100% { transform: rotate(0); }
+		0% {
+			transform: rotate(0);
+		}
+		30% {
+			transform: rotate(84deg);
+		}
+		40% {
+			transform: rotate(72deg);
+		}
+		48% {
+			transform: rotate(84deg);
+		}
+		70% {
+			transform: rotate(84deg);
+		}
+		100% {
+			transform: rotate(0);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {

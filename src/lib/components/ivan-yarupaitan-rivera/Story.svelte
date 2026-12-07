@@ -15,22 +15,22 @@
 				<strong class="text-base-content">Huancayo</strong>. Mi viaje hacia la computación comenzó
 				con un programa llamado <strong class="text-base-content">Cheat Engine</strong>. Lo usaba
 				para modificar valores en
-				<em class="text-base-content/90 not-">Plantas vs. Zombies</em>: soles infinitos,
-				plantas que cargaban al instante. Sin saberlo, estaba aprendiendo cómo funciona la memoria
-				de un programa, qué direcciones leer, qué valores modificar. Esa sensación de poder
-				modificar el comportamiento de un sistema con instrucciones precisas me marcó para siempre.
+				<em class="not- text-base-content/90">Plantas vs. Zombies</em>: soles infinitos, plantas que
+				cargaban al instante. Sin saberlo, estaba aprendiendo cómo funciona la memoria de un
+				programa, qué direcciones leer, qué valores modificar. Esa sensación de poder modificar el
+				comportamiento de un sistema con instrucciones precisas me marcó para siempre.
 			</p>
 
 			<p>
 				Paralelamente, los juegos clásicos de
 				<strong class="text-base-content">PopCap Games</strong> —
-				<em class="text-base-content/90 not-">Bookworm</em>,
-				<em class="text-base-content/90 not-">Peggle</em>,
-				<em class="text-base-content/90 not-">Chuzzle</em>,
-				<em class="text-base-content/90 not-">Feeding Frenzy</em> — despertaron mi curiosidad por
-				cómo están hechos los videojuegos. Pasaba horas preguntándome qué reglas gobernaban cada nivel,
-				cómo se disparaban las reacciones en cadena, cómo se diseñaba la progresión. Sin saberlo, estaba
-				pensando como ingeniero de sistemas.
+				<em class="not- text-base-content/90">Bookworm</em>,
+				<em class="not- text-base-content/90">Peggle</em>,
+				<em class="not- text-base-content/90">Chuzzle</em>,
+				<em class="not- text-base-content/90">Feeding Frenzy</em> — despertaron mi curiosidad por cómo
+				están hechos los videojuegos. Pasaba horas preguntándome qué reglas gobernaban cada nivel, cómo
+				se disparaban las reacciones en cadena, cómo se diseñaba la progresión. Sin saberlo, estaba pensando
+				como ingeniero de sistemas.
 			</p>
 
 			<p>
@@ -49,9 +49,9 @@
 
 			<p>
 				Para mí, un sistema que "dura" es aquel que respeta la responsabilidad única. Hoy mi enfoque
-				está en la intersección de la ingeniería de software y la IA avanzada. Construyo empleados digitales
-				con IA que hacen tareas completas dentro de las empresas, siempre con la supervisión de
-				sus equipos.
+				está en la intersección de la ingeniería de software y la IA avanzada. Construyo empleados
+				digitales con IA que hacen tareas completas dentro de las empresas, siempre con la
+				supervisión de sus equipos.
 			</p>
 
 			<p>

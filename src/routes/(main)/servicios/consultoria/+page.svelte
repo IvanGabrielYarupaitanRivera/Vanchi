@@ -24,7 +24,6 @@
 		}
 	] as const;
 
-
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',

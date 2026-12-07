@@ -3,8 +3,8 @@ import {
 	SUBCATEGORIAS,
 	ETIQUETAS_TECNOLOGIAS,
 	ETIQUETAS_PROYECTOS,
-	ETIQUETAS_CONCEPTOS,
-} from "../../entidades/documentosV2/literals";
+	ETIQUETAS_CONCEPTOS
+} from '../../entidades/documentosV2/literals';
 
 /**
  * System prompt del agente Vanchi v2.

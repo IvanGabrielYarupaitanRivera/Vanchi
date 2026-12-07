@@ -23,9 +23,7 @@
 	] as const;
 </script>
 
-<div
-	class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-8 lg:p-12"
->
+<div class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-8 lg:p-12">
 	<!-- Background glow -->
 	<div
 		class="pointer-events-none absolute -top-16 -right-16 h-72 w-72 rounded-full bg-base-100"
@@ -35,12 +33,10 @@
 		<!-- Content -->
 		<div class="flex-1">
 			<div class="mb-8">
-				<span class="mb-2 block text-sm font-bold tracking-normal text-secondary"
-					>Seguridad</span
-				>
+				<span class="mb-2 block text-sm font-bold tracking-normal text-secondary">Seguridad</span>
 				<h3 class="mb-4 text-3xl leading-tight font-bold lg:text-4xl">
 					Tus datos, blindados. <br />
-					<span class="font-display text-base-content/50 ">desde el primer día.</span>
+					<span class="font-display text-base-content/50">desde el primer día.</span>
 				</h3>
 				<p class="max-w-xl leading-loose text-base-content/70">
 					Arquitectura diseñada para cumplir con los estándares más exigentes del sector legal
@@ -66,9 +62,7 @@
 
 		<!-- Decorative shield -->
 		<div class="hidden shrink-0 lg:flex lg:items-center lg:justify-center">
-			<div
-				class="relative flex h-44 w-44 items-center justify-center rounded-full bg-base-100"
-			>
+			<div class="relative flex h-44 w-44 items-center justify-center rounded-full bg-base-100">
 				<div class="absolute inset-0 animate-pulse rounded-full bg-base-100"></div>
 				<ShieldCheck class="relative text-secondary/25" size={88} strokeWidth={0.8} />
 			</div>
