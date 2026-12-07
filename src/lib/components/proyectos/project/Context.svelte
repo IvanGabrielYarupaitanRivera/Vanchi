@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * @component Context.svelte
-	 * @description 01 · El reto: el problema como párrafo principal y las condiciones que debía
+	 * @description El reto: el problema como párrafo principal y las condiciones que debía
 	 * cumplir la solución como lista limpia en dos columnas.
 	 */
 	import { Check } from '@lucide/svelte';
@@ -11,7 +11,7 @@
 	let { context }: { context: CaseStudy['context'] } = $props();
 </script>
 
-<Chapter id="reto" number="01" title="El reto">
+<Chapter id="reto" title="El reto">
 	<p class="text-lg leading-relaxed text-base-content lg:text-2xl lg:leading-relaxed">
 		{context.problem}
 	</p>

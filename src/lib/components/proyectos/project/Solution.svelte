@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * @component Solution.svelte
-	 * @description 04 · La solución: el concepto como párrafo principal. Las decisiones
+	 * @description La solución: el concepto como párrafo principal. Las decisiones
 	 * técnicas quedan plegadas para quien quiera el detalle.
 	 */
 	import { Plus } from '@lucide/svelte';
@@ -11,7 +11,7 @@
 	let { solution }: { solution: CaseStudy['solution'] } = $props();
 </script>
 
-<Chapter id="solucion" number="04" title="La solución">
+<Chapter id="solucion" title="La solución">
 	<p class="text-lg leading-relaxed text-base-content lg:text-2xl lg:leading-relaxed">
 		{solution.concept}
 	</p>

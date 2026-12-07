@@ -36,11 +36,13 @@
 		<div class="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:items-end lg:gap-8">
 			<div class="lg:col-span-8">
 				<p class="flex items-center gap-3 text-sm text-secondary">
+					<!-- Logo monocromo: se pinta con el color del texto (máscara), así se ve en cualquier fondo -->
 					<span
-						class="flex h-8 w-8 items-center justify-center rounded-lg border border-base-300 bg-base-100 p-1.5"
-					>
-						<img src={project.context.logo} alt="" class="h-full w-full object-contain" />
-					</span>
+						class="h-7 w-7 shrink-0 bg-base-content"
+						style:mask={`url("${project.context.logo}") center / contain no-repeat`}
+						style:-webkit-mask={`url("${project.context.logo}") center / contain no-repeat`}
+						aria-hidden="true"
+					></span>
 					{project.context.client}
 				</p>
 				<h1
@@ -72,7 +74,8 @@
 		</dl>
 	</div>
 
-	<!-- Portada: primera pantalla enmarcada sobre el fondo del proyecto -->
+	<!-- Portada: primera pantalla sobre el fondo del proyecto (sin marco propio: las capturas
+	     suelen traer su propia barra de navegador) -->
 	<figure class="relative mx-auto mt-10 max-w-7xl overflow-hidden rounded-4xl bg-base-200 lg:mt-14">
 		<img
 			src={project.meta.bgHero.src}
@@ -81,22 +84,13 @@
 			fetchpriority="high"
 		/>
 		{#if cover}
-			<div class="relative px-5 pt-10 lg:px-24 lg:pt-20">
-				<div
-					class="overflow-hidden rounded-t-xl bg-base-100 ring-1 ring-base-content/10 lg:rounded-t-2xl"
-				>
-					<div class="flex h-7 items-center gap-1.5 border-b border-base-300 px-3 lg:h-9 lg:px-4">
-						<span class="h-2 w-2 rounded-full bg-base-300"></span>
-						<span class="h-2 w-2 rounded-full bg-base-300"></span>
-						<span class="h-2 w-2 rounded-full bg-base-300"></span>
-					</div>
-					<img
-						src={cover.src}
-						alt={cover.alt}
-						class="block max-h-136 w-full object-cover object-top"
-						fetchpriority="high"
-					/>
-				</div>
+			<div class="relative px-4 pt-8 lg:px-16 lg:pt-16">
+				<img
+					src={cover.src}
+					alt={cover.alt}
+					class="block max-h-160 w-full rounded-t-xl object-cover object-top lg:rounded-t-2xl"
+					fetchpriority="high"
+				/>
 			</div>
 		{:else}
 			<div class="aspect-21/9"></div>

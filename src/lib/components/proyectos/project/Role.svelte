@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * @component Role.svelte
-	 * @description 02 · Qué hicimos: el rol en un párrafo y los entregables numerados.
+	 * @description Qué hicimos: el rol en un párrafo y los entregables numerados.
 	 */
 	import type { CaseStudy } from '$lib/types/project';
 	import Chapter from './Chapter.svelte';
@@ -9,7 +9,7 @@
 	let { myRole }: { myRole: CaseStudy['myRole'] } = $props();
 </script>
 
-<Chapter id="rol" number="02" title="Qué hicimos">
+<Chapter id="rol" title="Qué hicimos">
 	<p class="text-base leading-relaxed text-base-content/80 lg:text-lg">{myRole.description}</p>
 
 	{#if myRole.deliverables.length > 0}

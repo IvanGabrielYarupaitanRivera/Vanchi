@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * @component Results.svelte
-	 * @description 05 · Resultados: cifras grandes en una franja y el balance como cita.
+	 * @description Resultados: cifras grandes en una franja y el balance como cita.
 	 */
 	import type { CaseStudy } from '$lib/types/project';
 	import Chapter from './Chapter.svelte';
@@ -13,7 +13,7 @@
 	const cols = $derived(COLS[Math.min(results.metrics.length, 4) - 1]);
 </script>
 
-<Chapter id="resultados" number="05" title="Resultados">
+<Chapter id="resultados" title="Resultados">
 	{#if results.metrics.length > 0}
 		<dl class={['grid grid-cols-2 gap-x-6 gap-y-8', cols]}>
 			{#each results.metrics as metric (metric.label)}

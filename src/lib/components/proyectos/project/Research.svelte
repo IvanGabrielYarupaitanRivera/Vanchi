@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * @component Research.svelte
-	 * @description 03 · Lo que descubrimos: hallazgos como entradas (título + texto) y la
+	 * @description Lo que descubrimos: hallazgos como entradas (título + texto) y la
 	 * conclusión como cita destacada. Los métodos quedan plegados: son detalle, no historia.
 	 */
 	import { Plus } from '@lucide/svelte';
@@ -11,7 +11,7 @@
 	let { research }: { research: CaseStudy['research'] } = $props();
 </script>
 
-<Chapter id="hallazgos" number="03" title="Lo que descubrimos">
+<Chapter id="hallazgos" title="Lo que descubrimos">
 	<div class="grid gap-x-8 gap-y-8 sm:grid-cols-2">
 		{#each research.findings as finding (finding.title)}
 			<article>
