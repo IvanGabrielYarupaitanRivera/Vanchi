@@ -5,7 +5,7 @@
 
 ---
 
-> **Actualización 2026-12-05:** documento histórico. El mensaje vigente está en [`POSICIONAMIENTO.md`](../../01-PROJECT/POSICIONAMIENTO.md). GaaS queda como nombre del método; las características listadas son aspiracionales y no deben anunciarse como hechas.
+> **Actualización 2026-12-07:** documento histórico. El nombre «GaaS» se retira de la web y del chat. El mensaje vigente está en [`POSICIONAMIENTO.md`](../../01-PROJECT/POSICIONAMIENTO.md). Las características listadas son aspiracionales y no deben anunciarse como hechas.
 
 ## El cambio de paradigma
 

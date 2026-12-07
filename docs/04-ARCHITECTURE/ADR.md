@@ -331,6 +331,8 @@
 
 **Fecha:** 2026-12-05
 
+**Estado:** reemplazada por ADR-017.
+
 **Contexto:** La web presentaba un portafolio personal con proyectos de varios tipos.
 
 **Decisión:** Presentar Vanchi como agencia que pone a trabajar empleados digitales: el cliente elige un puesto y se prepara con la información de su empresa.
@@ -350,3 +352,15 @@
 **Alternativas consideradas:** convertir cada página HTML a Markdown (añade dependencia); redirecciones en `vercel.json` (no se prueban en local).
 
 **Consecuencias:** el resumen en Markdown y `llms.txt` se mantienen a mano.
+
+---
+
+## ADR-017: Vanchi con tres líneas y rumbo a productos
+
+**Fecha:** 2026-12-07
+
+**Contexto:** Presentar Vanchi solo como agencia de empleados digitales dejaba fuera el software a medida y las clases, por donde también llegan clientes.
+
+**Decisión:** Vanchi Corporation es una empresa de tecnología e IA con software a medida, formación y productos propios. Los empleados digitales quedan dentro del software a medida. Con el tiempo el peso pasa a los productos.
+
+**Consecuencias:** reemplaza ADR-015. La web, el chat y `llms.txt` quedan por actualizar. Ver [POSICIONAMIENTO](../01-PROJECT/POSICIONAMIENTO.md).

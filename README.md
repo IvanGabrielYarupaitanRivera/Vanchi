@@ -1,6 +1,6 @@
 # Vanchi
 
-> Agencia que pone a trabajar **empleados digitales** (asistentes de IA) en las empresas. La dirige **Ivan Gabriel Yarupaitan Rivera**.
+> Empresa peruana de tecnología e IA: **software a medida, formación y productos propios**. La dirige **Ivan Gabriel Yarupaitan Rivera**.
 > Ver [`docs/01-PROJECT/POSICIONAMIENTO.md`](./docs/01-PROJECT/POSICIONAMIENTO.md).
 
 ## Stack

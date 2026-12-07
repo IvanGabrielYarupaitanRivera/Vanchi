@@ -32,9 +32,10 @@ tasks/
 
 ## Estado actual
 
-| Archivo                                       | Estado                                                       |
-| --------------------------------------------- | ------------------------------------------------------------ |
-| `todo-vanchi-assistant.md` (TASK-003)         | Completada — V1 RAG funcional, convive con V2                |
-| `archived/todo-docs-hub.md` (TASK-001)        | Archivada — Hub creado con 34 archivos                       |
-| `archived/todo-molaric-project.md` (TASK-002) | Archivada — Molaric agregado al portafolio                   |
-| `archived/todo-v2-agent.md` (TASK-004)        | Archivada — Agent V2 implementado con 26 documentos poblados |
+| Archivo                                    | Estado                                               |
+| ------------------------------------------ | ---------------------------------------------------- |
+| `todo-optimizar-buscar-documentos.md`      | Pendiente                                            |
+| `todo-preguntas-slug.md`                   | Pendiente; escrita antes del posicionamiento vigente |
+| `archived/todo-vanchi-assistant_v1-rag.md` | Archivada; V1 con RAG, reemplazada por el agente V2  |
+| `archived/todo-seo-keywords.md`            | Archivada; anterior al posicionamiento vigente       |
+| `archived/todo-ui-components.md`           | Archivada                                            |

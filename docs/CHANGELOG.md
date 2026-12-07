@@ -28,6 +28,24 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 | **Por qué**            | Contexto: problema que resolvía o decisión que se tomó                                                  |
 | **Archivos afectados** | Lista de archivos con ruta relativa desde la raíz del proyecto. Incluir `tasks/*` si la spec se archivó |
 
+## 2026-12-07
+
+**Qué cambió:** Vanchi Corporation se define como empresa de tecnología e IA con tres líneas (software a medida, formación y productos propios), con misión y visión. El rumbo es dar cada vez más peso a los productos.
+
+**Por qué:** Los clientes también llegan por software a medida y por clases, así que ambos deben verse; la meta a futuro son sistemas propios.
+
+**Archivos afectados:**
+
+- `docs/01-PROJECT/POSICIONAMIENTO.md`, `VISION.md`, `ROADMAP.md`, `README.md` — Definición, misión, visión y pendientes
+- `README.md`, `docs/00-GUIDE/CONTEXT.md` — Descripción de Vanchi
+- `docs/04-ARCHITECTURE/MOTOR-DE-PUESTOS.md` — Estado del stack
+- `docs/04-ARCHITECTURE/ADR.md` — ADR-017 reemplaza a ADR-015
+- `src/routes/(main)/precios/`, `soluciones-legales/`, `metodologia/`, `(chat)/chat/`, `src/lib/components/precios/`, `soluciones-legales/PhaseDetails.svelte`, `src/lib/server/agents/markdown.ts`, `static/llms*.txt` — Precio desde S/ 1,000; se retira la landing page mensual
+- `docs/01-PROJECT/` — Voz, condiciones del software, formación, sectores, puestos y prioridad; misión y visión aprobadas
+- `docs/08-FILOSOFIA-AGENTE/README.md`, `docs/06-BUSINESS-RULES/CORE-PRINCIPLES.md`, `docs/00-GUIDE/LECCIONES-APRENDIDAS/README.md`, `tasks/README.md` — Coherencia con lo anterior
+
+---
+
 ## 2026-12-05
 
 **Qué cambió:** Vanchi se define como agencia de empleados digitales; deja de presentarse como portafolio personal. Se añade compatibilidad con agentes (Markdown, `llms.txt`, `verify:agentic`).

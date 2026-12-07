@@ -115,7 +115,7 @@
 - Tabla única `documentosV2` para conocimiento del agente (sin RAG, sin vectores)
 - `@convex-dev/agent` para el asistente IA, no API routes de SvelteKit
 - Admin CRUD con autenticación por contraseña maestra (sin OAuth, sin sessions complejas)
-- Datos estáticos en TypeScript para portfolios y proyectos (sin DB)
+- Datos estáticos en TypeScript para proyectos (sin DB)
 
 **Razón:**
 

@@ -3,6 +3,10 @@
 > Fecha: 2026-12-05. Estado: **propuesta sin prototipo; nada de esta combinación se ha probado.**
 > Complementa [ESTUDIO-ARNESES](./ESTUDIO-ARNESES.md). Los precios y estados cambian: volver a comprobarlos.
 
+## Estado (2026-12-07)
+
+El dueño confirma que **este es el stack que planea usar**, a falta de investigarlo y probarlo. Referencia: [anuncio de Cloudflare Computer](https://blog.cloudflare.com/cloudflare-computer/) (2026-08-03), que lo presenta como un experimento en vista previa.
+
 ## Idea
 
 Cada empleado digital tiene su propia computadora. Cloudflare ejecuta al empleado; Convex administra el negocio.

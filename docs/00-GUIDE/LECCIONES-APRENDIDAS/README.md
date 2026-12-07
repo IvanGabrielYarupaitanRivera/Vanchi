@@ -49,7 +49,7 @@ YYYY-MM-DD-TITULO-BREVE.md
 ### 2026-06-17
 
 - [`2026-06-17-CONVEX-SYNC-DEV-TO-PROD.md`](./2026-06-17-CONVEX-SYNC-DEV-TO-PROD.md) — Sincronizar datos de dev a prod con `npx convex export` / `npx convex import`.
-- [`2026-06-17-GAAS-METODOLOGIA.md`](./2026-06-17-GAAS-METODOLOGIA.md) — Redefinicion de WaaS a GaaS (Generative Agent-as-a-Service), nuevo posicionamiento.
+- [`2026-06-17-GAAS-METODOLOGIA.md`](./2026-06-17-GAAS-METODOLOGIA.md) — Redefinicion de WaaS a GaaS (Generative Agent-as-a-Service). Histórico: el posicionamiento vigente está en `POSICIONAMIENTO.md`.
 - [`2026-06-17-RESOLVE-RUTAS-DINAMICAS.md`](./2026-06-17-RESOLVE-RUTAS-DINAMICAS.md) — `resolve()` con rutas dinamicas en SvelteKit 5, compatibilidad con `svelte-check` y `svelte-mcp`.
 - [`2026-06-17-SITEMAP-LASTMOD-FRESH.md`](./2026-06-17-SITEMAP-LASTMOD-FRESH.md) — `lastmod` fresco en sitemap para que Google indexe paginas que comparten template.
 - [`2026-06-17-VERCEL-REDIRECTS-301.md`](./2026-06-17-VERCEL-REDIRECTS-301.md) — Redirecciones 301 en `vercel.json` para limpiar 404 heredados de versiones anteriores.

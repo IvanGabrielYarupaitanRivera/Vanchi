@@ -4,20 +4,26 @@
 
 ## En curso
 
-- [ ] Rediseño Clean Corporate (`redesign/clean-corporate`), sin commit.
+- [ ] Rediseño Clean Corporate (`redesign/clean-corporate`), sin publicar.
+- [ ] Portada con dos entradas: software a medida (primero) y formación.
 - [ ] Decidir cómo hacer flexibles los empleados digitales (arnés / SDK).
 
 ## Siguiente
 
-- [ ] Cerrar catálogo, alcance, precio y mensualidad de los puestos.
+- [ ] Página `/formacion`.
+- [ ] Primer producto propio: prototipo y primer piloto.
+- [ ] Voz de empresa en toda la web y retirar «GaaS».
+- [ ] Mostrar todos los puestos con su etiqueta de estado.
+- [ ] Unir `/soluciones-legales` con `/sectores/legal`, con redirección.
+- [ ] Condiciones del servicio: el código se entrega al terminar de pagar (hoy dicen cuota de liberación); revisar el contrato antes de publicar.
+- [ ] Cerrar catálogo y alcance de los puestos, y precio del mantenimiento.
 - [ ] Publicar y volver a escanear en Is Agentic.
-- [ ] Actualizar prompt y base de conocimiento del chat al nuevo posicionamiento.
-- [ ] Alinear `llms.txt` con los casos del rediseño (Sofía en ENCAP, ArcoCasas).
+- [ ] Actualizar prompt y base de conocimiento del chat a las líneas de Vanchi.
+- [ ] Alinear la web, `llms.txt` y el resumen en Markdown con las tres líneas y los casos del rediseño.
 - [ ] Definir las primeras ventas: lista concreta de clientes.
 
 ## Más adelante
 
-- [ ] Líneas por sector (Vanchi Educación, Vanchi Legal).
 - [ ] Métricas verificadas en los casos.
 - [ ] Terminar la salida de DaisyUI.
 - [ ] Quitar componentes sin uso.

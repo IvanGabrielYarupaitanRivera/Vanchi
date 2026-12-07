@@ -4,7 +4,7 @@
 
 ## Identidad
 
-**Vanchi** es una agencia que pone a trabajar empleados digitales (asistentes de IA) en las empresas, dirigida por **Ivan Gabriel Yarupaitan Rivera**. Fuente de verdad del negocio: [`../01-PROJECT/POSICIONAMIENTO.md`](../01-PROJECT/POSICIONAMIENTO.md). La web es vitrina de proyectos, canal de contacto, páginas de servicios/sectores/precios/metodología/soluciones legales, panel admin de conocimiento, y **asistente IA** con base de conocimiento propia.
+**Vanchi** es una empresa peruana de tecnología e IA (software a medida, formación y productos propios), dirigida por **Ivan Gabriel Yarupaitan Rivera**. Fuente de verdad del negocio: [`../01-PROJECT/POSICIONAMIENTO.md`](../01-PROJECT/POSICIONAMIENTO.md). La web es vitrina de proyectos, canal de contacto, páginas de servicios/sectores/precios/metodología/soluciones legales, panel admin de conocimiento, y **asistente IA** con base de conocimiento propia.
 
 ## Stack tecnológico real
 
@@ -106,12 +106,12 @@ Tipografía: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente complet
 - `AI_GATEWAY_API_KEY` en Convex Dashboard; nunca frontend.
 - `src/convex/_generated/*` no editar.
 
-## Estado actual (2026-12-05)
+## Estado actual (2026-12-07)
 
-- Rama de trabajo: `redesign/clean-corporate`, con cambios **sin commit**. Los cambios no están publicados en `vanchi.pro`.
+- Rama de trabajo: `redesign/clean-corporate`, sin fusionar a `main`; el rediseño no está publicado en `vanchi.pro`.
 - Rediseño de la web pública en curso. Portada: `HomeHero` (con visor de clientes), `HowItWorks`, `EncapCase`, `Sectors`, `AboutMe`, `FinalCta`.
 - Compatibilidad con agentes implementada en local: [`COMPATIBILIDAD-AGENTES.md`](../05-SETUP/COMPATIBILIDAD-AGENTES.md).
-- El prompt y la base de conocimiento del chat todavía presentan Vanchi como portafolio.
+- La web y `llms.txt` aún presentan a Vanchi como agencia de empleados digitales, y el chat como portafolio. Pendiente: las tres líneas de [POSICIONAMIENTO](../01-PROJECT/POSICIONAMIENTO.md).
 
 ## Enlaces
 
