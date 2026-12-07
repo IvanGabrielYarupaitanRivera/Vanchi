@@ -110,13 +110,13 @@
 				<img
 					src={domino}
 					alt=""
-					class="absolute top-14 left-[max(1rem,calc(50%-36rem))] w-24 -rotate-6 vanchi-float-a opacity-80 mix-blend-multiply"
+					class="absolute top-14 left-[max(2rem,calc(50%-34rem))] w-20 -rotate-6 vanchi-float-a opacity-80 mix-blend-multiply"
 					loading="lazy"
 				/>
 				<img
 					src={hand}
 					alt=""
-					class="absolute right-[max(1rem,calc(50%-36rem))] bottom-10 w-24 vanchi-float-b opacity-80 mix-blend-multiply"
+					class="absolute right-[max(2rem,calc(50%-34rem))] bottom-10 w-20 vanchi-float-b opacity-80 mix-blend-multiply"
 					loading="lazy"
 				/>
 			</div>

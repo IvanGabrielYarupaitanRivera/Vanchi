@@ -28,7 +28,7 @@
 			id: 'chat',
 			src: floatChat,
 			depth: 0.8,
-			pos: 'top-28 left-[max(1.5rem,calc(50%-42rem))]',
+			pos: 'top-28 left-[max(2.5rem,calc(50%-40rem))]',
 			size: 'w-[clamp(4.5rem,6.5vw,6.25rem)]',
 			tilt: '-rotate-6',
 			drift: 'vanchi-float-b'
@@ -37,7 +37,7 @@
 			id: 'plane',
 			src: floatPlane,
 			depth: 1.4,
-			pos: 'top-120 left-[max(2.5rem,calc(50%-34rem))]',
+			pos: 'top-120 left-[max(3rem,calc(50%-32rem))]',
 			size: 'w-[clamp(5rem,7vw,7rem)]',
 			tilt: '',
 			drift: 'vanchi-float-a'
@@ -46,7 +46,7 @@
 			id: 'sheet',
 			src: floatSheet,
 			depth: 1,
-			pos: 'top-32 right-[max(1.5rem,calc(50%-42rem))]',
+			pos: 'top-32 right-[max(2.5rem,calc(50%-40rem))]',
 			size: 'w-[clamp(3.5rem,5vw,5rem)]',
 			tilt: 'rotate-6',
 			drift: 'vanchi-float-a'
@@ -55,7 +55,7 @@
 			id: 'tile',
 			src: floatTile,
 			depth: 1.6,
-			pos: 'top-116 right-[max(3rem,calc(50%-33rem))]',
+			pos: 'top-116 right-[max(3.5rem,calc(50%-31rem))]',
 			size: 'w-[clamp(3.5rem,4.5vw,4.5rem)]',
 			tilt: '',
 			drift: 'vanchi-float-b'
@@ -173,7 +173,7 @@
 			class="relative mx-auto max-w-5xl pt-31 pb-10 text-center lg:pt-46 lg:pb-[calc(21.7vw+3rem)]"
 		>
 			<h1
-				class="font-display text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance lg:text-[clamp(4.5rem,7.2vw,6.5rem)]"
+				class="font-display text-5xl leading-[1.02] font-semibold tracking-[-0.04em] text-balance lg:text-[clamp(3.5rem,6.5vw,6rem)]"
 			>
 				<span class="text-base-content">Empleados digitales</span>
 				<br />

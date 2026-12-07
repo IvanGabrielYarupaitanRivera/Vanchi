@@ -96,11 +96,14 @@
 <Hero
 	level="secondary"
 	eyebrow="Método"
-	title="Tecnología que trabaja, personas que deciden"
-	italic_word="personas que deciden"
+	title="Una herramienta espera, un empleado trabaja"
+	italic_word="un empleado trabaja"
 	subtitle="Así construimos cada empleado digital: un objetivo claro, tus documentos como base y tu equipo supervisando cada paso importante."
 	action_label="Agenda una conversación"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
+	action_secondary_label="Verlo en ENCAP"
+	action_secondary_onclick={() =>
+		goto(resolve('/(main)/proyectos/[projectId]', { projectId: 'encap' }))}
 />
 
 <Body />

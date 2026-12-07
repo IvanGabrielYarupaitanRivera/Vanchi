@@ -61,7 +61,7 @@
 			<h2
 				class="mt-4 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance lg:text-5xl"
 			>
-				Una herramienta espera. <span class="text-accent">Un empleado trabaja.</span>
+				Menos sistema que operar. <span class="text-accent">Más trabajo hecho.</span>
 			</h2>
 			<p class="mt-5 max-w-md text-sm leading-relaxed text-base-content/70 lg:text-base">
 				Por dentro, a este método lo llamamos GaaS: Generative Agent as a Service. Por fuera, la
