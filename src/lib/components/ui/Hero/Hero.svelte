@@ -17,6 +17,42 @@
 	import type { Snippet } from 'svelte';
 	import domino from '$lib/assets/images/home/hero/shape-domino.avif';
 	import hand from '$lib/assets/images/home/hero/shape-hand.avif';
+	import heroClouds from '$lib/assets/images/site/hero-nubes.avif';
+
+	const floats = [
+		{ id: 'domino', src: domino, depth: 1.2, drift: 'vanchi-float-a' },
+		{ id: 'hand', src: hand, depth: 0.8, drift: 'vanchi-float-b' }
+	] as const;
+
+	type FloatId = (typeof floats)[number]['id'];
+
+	let heroEl: HTMLElement | undefined = $state();
+	let reacting = $state<Partial<Record<FloatId, boolean>>>({});
+
+	const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function onPointerMove(event: MouseEvent) {
+		if (!heroEl || reducedMotion()) return;
+		const rect = heroEl.getBoundingClientRect();
+		const dx = (event.clientX - rect.left) / rect.width - 0.5;
+		const dy = (event.clientY - rect.top) / rect.height - 0.5;
+		for (const layer of heroEl.querySelectorAll<HTMLElement>('[data-depth]')) {
+			const depth = Number(layer.dataset.depth ?? 1);
+			layer.style.translate = `${(-dx * 14 * depth).toFixed(1)}px ${(-dy * 14 * depth).toFixed(1)}px`;
+		}
+		for (const el of heroEl.querySelectorAll<HTMLElement>('[data-magnet]')) {
+			const box = (el.parentElement ?? el).getBoundingClientRect();
+			const mx = event.clientX - (box.left + box.width / 2);
+			const my = event.clientY - (box.top + box.height / 2);
+			const pull = Math.max(0, 1 - Math.hypot(mx, my) / 170);
+			el.style.translate = `${(mx * 0.35 * pull).toFixed(1)}px ${(my * 0.35 * pull).toFixed(1)}px`;
+		}
+	}
+
+	function react(id: FloatId) {
+		if (reducedMotion() || reacting[id]) return;
+		reacting[id] = true;
+	}
 
 	export type HeroLevel = 'primary' | 'secondary' | 'profile' | 'tertiary';
 
@@ -67,6 +103,8 @@
 	});
 </script>
 
+<svelte:window onmousemove={onPointerMove} />
+
 {#snippet heading(sizeClass: string)}
 	<h1
 		class="font-display leading-[1.06] font-semibold tracking-[-0.03em] text-balance text-base-content {sizeClass}"
@@ -103,22 +141,48 @@
 {/snippet}
 
 {#if level === 'primary' || level === 'secondary'}
-	<header class="relative overflow-hidden bg-base-100 px-5 lg:px-8">
+	<header bind:this={heroEl} class="relative overflow-hidden bg-base-100 px-5 lg:px-8">
 		{#if texture && level === 'secondary'}
-			<!-- Textura solo en márgenes y solo en escritorio: nunca detrás del texto -->
+			<!-- Nubes arriba + flotantes interactivos en márgenes (solo escritorio) -->
 			<div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
 				<img
-					src={domino}
+					src={heroClouds}
 					alt=""
-					class="absolute top-14 left-[max(2rem,calc(50%-34rem))] w-20 -rotate-6 vanchi-float-a opacity-80 mix-blend-multiply"
+					class="absolute top-0 left-0 h-auto w-full mask-t-from-75% mask-b-from-40% mix-blend-multiply"
 					loading="lazy"
 				/>
-				<img
-					src={hand}
-					alt=""
-					class="absolute right-[max(2rem,calc(50%-34rem))] bottom-10 w-20 vanchi-float-b opacity-80 mix-blend-multiply"
-					loading="lazy"
-				/>
+			</div>
+			<div class="pointer-events-none absolute inset-0 z-10 hidden lg:block" aria-hidden="true">
+				{#each floats as float (float.id)}
+					<div
+						data-depth={float.depth}
+						class="absolute {float.id === 'domino'
+							? 'top-14 left-[max(2rem,calc(50%-34rem))]'
+							: 'right-[max(2rem,calc(50%-34rem))] bottom-10'}"
+					>
+						<button
+							type="button"
+							tabindex="-1"
+							data-magnet
+							class="pointer-events-auto block cursor-pointer transition-[translate] duration-500 {reacting[
+								float.id
+							]
+								? 'vanchi-react'
+								: ''}"
+							onclick={() => react(float.id)}
+							onanimationend={(e) => {
+								if (e.target === e.currentTarget) reacting[float.id] = false;
+							}}
+						>
+							<img
+								src={float.src}
+								alt=""
+								class="w-20 {float.drift} opacity-80 mix-blend-multiply"
+								draggable="false"
+							/>
+						</button>
+					</div>
+				{/each}
 			</div>
 		{/if}
 
