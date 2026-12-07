@@ -117,14 +117,8 @@ export const encap: CaseStudy = {
 		logosNombres: ['SvelteKit', 'Lit', 'DaisyUI', 'Convex', 'OpenRouter']
 	},
 	results: {
-		metrics: [
-			{ value: '95%', label: 'Satisfacción de los estudiantes' },
-			{ value: '80%', label: 'Reducción en el tiempo de respuesta a preguntas' },
-			{
-				value: '70%',
-				label: 'Aumento en la participación de los estudiantes en la plataforma educativa'
-			}
-		],
+		// Sin cifras: no están medidas. Volver a añadirlas solo con datos verificados.
+		metrics: [],
 		feedback:
 			'Los estudiantes de ENCAP han expresado una alta satisfacción con el Tutor AI, destacando su capacidad para proporcionar respuestas rápidas y personalizadas. El equipo de ENCAP también ha reportado una mejora significativa en la experiencia de aprendizaje de los estudiantes desde la implementación del tutor.'
 	},

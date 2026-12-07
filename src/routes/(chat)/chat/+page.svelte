@@ -184,7 +184,7 @@
 					name: '¿Qué proyectos reales ha hecho Vanchi?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'Vanchi ha implementado 9 proyectos de IA y automatización. El más destacado es ENCAP, un tutor AI 24/7 que resuelve dudas académicas sin un docente conectado, con 95% de satisfacción y en uso activo por un cliente real. También están Molaric (agente IA para clínicas dentales vía WhatsApp), Junín360 (gestión de informes para el Gobierno Regional de Junín), y más.'
+						text: 'Vanchi ha implementado 9 proyectos de IA y automatización. El más destacado es ENCAP, un tutor AI 24/7 que resuelve dudas académicas sin un docente conectado y está en uso activo por un cliente real. También están Molaric (agente IA para clínicas dentales vía WhatsApp), Junín360 (gestión de informes para el Gobierno Regional de Junín), y más.'
 					}
 				},
 				{
