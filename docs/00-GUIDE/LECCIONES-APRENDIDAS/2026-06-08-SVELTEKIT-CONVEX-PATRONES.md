@@ -24,6 +24,7 @@
 ```
 
 **Problemas:**
+
 1. **Pérdida de reactividad WebSocket:** `convex.query()` es una petición HTTP única.
 2. **`$effect` incorrecto:** Los `$effect` son para sincronizar con DOM, no para fetching.
 3. **Race conditions:** Si el componente se desmonta, actualiza estado en un componente muerto.
@@ -58,48 +59,52 @@
 
 ### Propiedades de `useQuery`
 
-| Propiedad | Tipo | Descripción |
-|---|---|---|
-| `.isLoading` | `boolean` | `true` mientras carga |
-| `.error` | `Error \| undefined` | Error si la query falla |
-| `.data` | `T \| undefined` | Datos tipados |
+| Propiedad    | Tipo                 | Descripción             |
+| ------------ | -------------------- | ----------------------- |
+| `.isLoading` | `boolean`            | `true` mientras carga   |
+| `.error`     | `Error \| undefined` | Error si la query falla |
+| `.data`      | `T \| undefined`     | Datos tipados           |
 
 > `.isStale` no está verificado en los docs oficiales de Convex. No usarlo.
 
 ### SSR + Tiempo Real (sin flash de carga)
 
 **Opción A — `createConvexHttpClient`:**
+
 ```ts
 // +page.server.ts
-import { createConvexHttpClient } from "@mmailaender/convex-better-auth-svelte/sveltekit";
-import { api } from "$convex/_generated/api";
+import { createConvexHttpClient } from '@mmailaender/convex-better-auth-svelte/sveltekit';
+import { api } from '$convex/_generated/api';
 
 export const load: PageServerLoad = async () => {
-  const client = createConvexHttpClient();
-  const docs = await client.query(api.modulo.ruta.query, {});
-  return { docs };
+	const client = createConvexHttpClient();
+	const docs = await client.query(api.modulo.ruta.query, {});
+	return { docs };
 };
 ```
 
 **Opción B — `convexLoad` (en `+page.ts`, no `.server.ts`):**
+
 ```ts
 // +page.ts
-import { convexLoad } from "@mmailaender/convex-svelte/sveltekit";
+import { convexLoad } from '@mmailaender/convex-svelte/sveltekit';
 
 export const load = async () => ({
-  docs: await convexLoad(api.modulo.ruta.query, {})
+	docs: await convexLoad(api.modulo.ruta.query, {})
 });
 ```
 
 **En el cliente con `initialData`:**
+
 ```svelte
 <script lang="ts">
 	import { useQuery } from 'convex-svelte';
 	let { data }: PageProps = $props();
 
-	const query = useQuery(api.modulo.ruta.query, {},
-		() => ({ initialData: data.docs ?? null, keepPreviousData: true })
-	);
+	const query = useQuery(api.modulo.ruta.query, {}, () => ({
+		initialData: data.docs ?? null,
+		keepPreviousData: true
+	}));
 </script>
 ```
 
@@ -107,11 +112,11 @@ export const load = async () => ({
 
 ## Regla de oro
 
-| Escenario | Patrón |
-|---|---|
-| Datos que cambian frecuentemente (chat, notificaciones) | `useQuery` reactivo |
-| Datos estáticos o carga inicial SEO | SSR con `+page.server.ts` |
-| Formularios (crear/editar) | Mutation directa desde el cliente |
+| Escenario                                               | Patrón                            |
+| ------------------------------------------------------- | --------------------------------- |
+| Datos que cambian frecuentemente (chat, notificaciones) | `useQuery` reactivo               |
+| Datos estáticos o carga inicial SEO                     | SSR con `+page.server.ts`         |
+| Formularios (crear/editar)                              | Mutation directa desde el cliente |
 
 ## Prohibido
 

@@ -43,13 +43,13 @@ docs/
 
 ## Otros documentos
 
-| Archivo | Ubicación |
-|---------|-----------|
-| `AGENTS.md`, `README.md`, `DESIGN.md` | raíz |
-| `.agents/skills/` | skills instaladas |
-| `src/lib/components/ui/README.md` | UI Component Library |
+| Archivo                                  | Ubicación                   |
+| ---------------------------------------- | --------------------------- |
+| `AGENTS.md`, `README.md`, `DESIGN.md`    | raíz                        |
+| `.agents/skills/`                        | skills instaladas           |
+| `src/lib/components/ui/README.md`        | UI Component Library        |
 | `src/convex/_generated/ai/guidelines.md` | Convex, generado, no editar |
-| `tasks/`, `tasks/archived/` | specs |
+| `tasks/`, `tasks/archived/`              | specs                       |
 
 No se usa `.github`.
 

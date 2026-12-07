@@ -8,25 +8,25 @@
 
 ## Stack tecnológico real
 
-| Capa             | Tecnología                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------------- |
-| Framework        | SvelteKit 2                                                                                        |
-| UI runtime       | Svelte 5 (runes, snippets)                                                                         |
-| Lenguaje         | TypeScript 5.x                                                                                     |
-| Estilos          | Tailwind CSS v4                                                                                    |
-| Componentes UI   | `src/lib/components/ui/` Dual-Layer + Tailwind v4; DaisyUI en retirada                             |
-| Iconos           | `@lucide/svelte` 0.577.x                                                                           |
-| Runtime / PM     | Bun 1.3.x                                                                                          |
-| Backend          | Convex Cloud                                                                                       |
-| Agente IA        | `@convex-dev/agent` v0.6+                                                                          |
-| LLM Gateway      | Vercel AI Gateway                                                                                  |
-| Modelo LLM       | `inception/mercury-2`                                                                              |
-| Hosting frontend | Vercel adapter                                                                                     |
-| Hosting backend  | Convex Cloud                                                                                       |
-| SEO/GEO          | `static/llms.txt`, `static/llms-full.txt`, `sitemap.xml` dinámico                                  |
-| Imágenes         | `@sveltejs/enhanced-img`; AVIF/WebP cuando aplique                                                 |
-| Skills / agentes | `.agents/skills/`, `AGENTS.md`, skills.sh |
-| No usado         | `.github` para instrucciones/workflow/skills                                                       |
+| Capa             | Tecnología                                                             |
+| ---------------- | ---------------------------------------------------------------------- |
+| Framework        | SvelteKit 2                                                            |
+| UI runtime       | Svelte 5 (runes, snippets)                                             |
+| Lenguaje         | TypeScript 5.x                                                         |
+| Estilos          | Tailwind CSS v4                                                        |
+| Componentes UI   | `src/lib/components/ui/` Dual-Layer + Tailwind v4; DaisyUI en retirada |
+| Iconos           | `@lucide/svelte` 0.577.x                                               |
+| Runtime / PM     | Bun 1.3.x                                                              |
+| Backend          | Convex Cloud                                                           |
+| Agente IA        | `@convex-dev/agent` v0.6+                                              |
+| LLM Gateway      | Vercel AI Gateway                                                      |
+| Modelo LLM       | `inception/mercury-2`                                                  |
+| Hosting frontend | Vercel adapter                                                         |
+| Hosting backend  | Convex Cloud                                                           |
+| SEO/GEO          | `static/llms.txt`, `static/llms-full.txt`, `sitemap.xml` dinámico      |
+| Imágenes         | `@sveltejs/enhanced-img`; AVIF/WebP cuando aplique                     |
+| Skills / agentes | `.agents/skills/`, `AGENTS.md`, skills.sh                              |
+| No usado         | `.github` para instrucciones/workflow/skills                           |
 
 ## Estructura real
 

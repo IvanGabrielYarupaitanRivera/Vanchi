@@ -7,10 +7,10 @@
 
 ## Requisitos
 
-| Herramienta | Versión mínima | Cómo verificar |
-|-------------|---------------|----------------|
-| [Bun](https://bun.sh/) | 1.3.x | `bun --version` |
-| Git | Cualquier reciente | `git --version` |
+| Herramienta            | Versión mínima     | Cómo verificar  |
+| ---------------------- | ------------------ | --------------- |
+| [Bun](https://bun.sh/) | 1.3.x              | `bun --version` |
+| Git                    | Cualquier reciente | `git --version` |
 
 ---
 
@@ -36,6 +36,7 @@ npx convex dev
 ```
 
 Esto:
+
 - Te pide login en Convex (primera vez)
 - Crea un proyecto en Convex Cloud
 - Genera el folder `src/convex/_generated/` con tipos

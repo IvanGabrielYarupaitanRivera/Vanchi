@@ -4,22 +4,22 @@
 
 ## Estado (2026-12-05)
 
-| Entorno | Resultado |
-|---------|-----------|
-| Producción `vanchi.pro` | 78/100 en Is Agentic, sin estos cambios |
-| Local (`redesign/clean-corporate`) | 10/10 en `verify:agentic` |
+| Entorno                            | Resultado                               |
+| ---------------------------------- | --------------------------------------- |
+| Producción `vanchi.pro`            | 78/100 en Is Agentic, sin estos cambios |
+| Local (`redesign/clean-corporate`) | 10/10 en `verify:agentic`               |
 
 Falta publicar y volver a escanear.
 
 ## Qué se implementó
 
-| Prueba | Solución | Archivo |
-|--------|----------|---------|
-| Markdown en la portada | Negociación por `Accept`, con `Vary: Accept` | `src/hooks.server.ts`, `src/lib/server/agents/markdown.ts` |
-| 404 útil | Estado 404 con enlaces en Markdown | los mismos |
-| Cuándo usar el servicio | Sección en `llms.txt` | `static/llms.txt` |
-| Datos de la organización | `contactPoint` y `address` en JSON-LD | `src/lib/components/SEO.svelte` |
-| Páginas de confianza | Redirecciones `/about`, `/privacy`, `/contact` | `src/hooks.server.ts` |
+| Prueba                   | Solución                                       | Archivo                                                    |
+| ------------------------ | ---------------------------------------------- | ---------------------------------------------------------- |
+| Markdown en la portada   | Negociación por `Accept`, con `Vary: Accept`   | `src/hooks.server.ts`, `src/lib/server/agents/markdown.ts` |
+| 404 útil                 | Estado 404 con enlaces en Markdown             | los mismos                                                 |
+| Cuándo usar el servicio  | Sección en `llms.txt`                          | `static/llms.txt`                                          |
+| Datos de la organización | `contactPoint` y `address` en JSON-LD          | `src/lib/components/SEO.svelte`                            |
+| Páginas de confianza     | Redirecciones `/about`, `/privacy`, `/contact` | `src/hooks.server.ts`                                      |
 
 No está comprobado que el escáner acepte redirecciones como páginas de confianza.
 

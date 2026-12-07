@@ -99,13 +99,13 @@ Value: "gaas"
 
 ## Comandos relacionados
 
-| Comando | Para qué |
-|---|---|
-| `npx convex data <tabla> --format jsonLines` | Exportar una tabla como JSONL |
-| `npx convex export --path ./dir/` | Exportar snapshot completo como ZIP |
-| `npx convex import --table <t> --prod --replace --yes` | Importar reemplazando tabla en prod |
-| `npx convex import --table <t> --prod --append --yes` | Importar agregando sin borrar (requiere IDs únicos) |
-| `npx convex deploy --yes` | Deploy de código (schema + functions) a prod |
+| Comando                                                | Para qué                                            |
+| ------------------------------------------------------ | --------------------------------------------------- |
+| `npx convex data <tabla> --format jsonLines`           | Exportar una tabla como JSONL                       |
+| `npx convex export --path ./dir/`                      | Exportar snapshot completo como ZIP                 |
+| `npx convex import --table <t> --prod --replace --yes` | Importar reemplazando tabla en prod                 |
+| `npx convex import --table <t> --prod --append --yes`  | Importar agregando sin borrar (requiere IDs únicos) |
+| `npx convex deploy --yes`                              | Deploy de código (schema + functions) a prod        |
 
 ---
 

@@ -14,6 +14,7 @@ npx convex run entidades/documentosV2/mutations:crear '{"password":"12345","titu
 ```
 
 Esto funciona porque:
+
 - El proyecto ya tiene `npx convex dev` ejecutado (credenciales cacheadas en `.env.local`)
 - Las credenciales persisten entre sesiones de terminal
 - No requiere login interactivo
@@ -62,6 +63,7 @@ npx convex import --table documentosV2 --prod --append ./export_dev/documentosV2
 ```
 
 **Detalles importantes:**
+
 - `npx convex export` no soporta `--table` ni `--format`. Exporta siempre a ZIP o directorio completo.
 - Los `_id` y `_creationTime` se preservan al importar desde un archivo exportado.
 - `--append` agrega datos sin borrar los existentes. Usar `--replace` para reemplazar.

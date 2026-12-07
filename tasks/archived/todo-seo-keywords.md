@@ -11,19 +11,19 @@
 
 ## ✅ Estado de implementación
 
-| Prioridad | Acción | Estado |
-|-----------|--------|--------|
-| 1 | Refinar títulos/metas/H1 con lenguaje pain-point | ✅ Completado |
-| 2 | Home: H1 "Tu empresa debería funcionar sola" | ✅ Completado |
-| 3 | JSON-LD E-E-A-T en todas las páginas | ✅ Completado |
-| 4 | Páginas individuales de proyecto con narrativa problema→solución | ✅ Completado |
-| 5 | `/servicios` + sub-rutas con pain-point | ✅ Completado |
-| 6 | `/sectores/salud`, `/legal`, `/educacion` | ✅ Completado |
-| 7 | Sistema `/preguntas/[slug]` | ⏸ En planificación (spec aparte) |
-| 8 | Backlinks externos a `/metodologia` para validación GEO | ⏸ No es código (outreach) |
-| 9 | Molaric como caso de aprendizaje honesto | ✅ Completado |
-| 10 | `/chat` con JSON-LD WebApplication + FAQPage | ✅ Completado |
-| 11 | Link a `/metodologia` en ENCAP y Molaric | ✅ Completado |
+| Prioridad | Acción                                                           | Estado                            |
+| --------- | ---------------------------------------------------------------- | --------------------------------- |
+| 1         | Refinar títulos/metas/H1 con lenguaje pain-point                 | ✅ Completado                     |
+| 2         | Home: H1 "Tu empresa debería funcionar sola"                     | ✅ Completado                     |
+| 3         | JSON-LD E-E-A-T en todas las páginas                             | ✅ Completado                     |
+| 4         | Páginas individuales de proyecto con narrativa problema→solución | ✅ Completado                     |
+| 5         | `/servicios` + sub-rutas con pain-point                          | ✅ Completado                     |
+| 6         | `/sectores/salud`, `/legal`, `/educacion`                        | ✅ Completado                     |
+| 7         | Sistema `/preguntas/[slug]`                                      | ⏸ En planificación (spec aparte) |
+| 8         | Backlinks externos a `/metodologia` para validación GEO          | ⏸ No es código (outreach)        |
+| 9         | Molaric como caso de aprendizaje honesto                         | ✅ Completado                     |
+| 10        | `/chat` con JSON-LD WebApplication + FAQPage                     | ✅ Completado                     |
+| 11        | Link a `/metodologia` en ENCAP y Molaric                         | ✅ Completado                     |
 
 > ✅ **Nota:** Este árbol está completamente definido y la mayoría de acciones ya están implementadas en código. Solo queda pendiente el sistema `/preguntas/[slug]` (spec aparte) y los backlinks externos (trabajo de outreach).
 

@@ -14,12 +14,12 @@
 ```svelte
 <!-- ❌ MAL -->
 {#each messages as msg}
-  <p>{msg.text}</p>
+	<p>{msg.text}</p>
 {/each}
 
 <!-- ✅ BIEN -->
 {#each messages as msg (msg.id)}
-  <p>{msg.text}</p>
+	<p>{msg.text}</p>
 {/each}
 ```
 
@@ -35,10 +35,10 @@
 
 ```svelte
 <script lang="ts">
-  let {
-    isOpen = $state(false),    // ❌ MAL
-    onToggle = $state(() => {}) // ❌ MAL
-  } = $props();
+	let {
+		isOpen = $state(false), // ❌ MAL
+		onToggle = $state(() => {}) // ❌ MAL
+	} = $props();
 </script>
 ```
 
@@ -46,10 +46,10 @@
 
 ```svelte
 <script lang="ts">
-  let {
-    isOpen = false,       // ✅ BIEN — valor plano
-    onToggle = () => {}    // ✅ BIEN — función plana
-  } = $props();
+	let {
+		isOpen = false, // ✅ BIEN — valor plano
+		onToggle = () => {} // ✅ BIEN — función plana
+	} = $props();
 </script>
 ```
 
@@ -62,8 +62,8 @@
 **Contexto:** En Vanchi, los íconos Lucide se importan de `@lucide/svelte`, no de `lucide-svelte`.
 
 ```ts
-import { X } from 'lucide-svelte';     // ❌ MAL
-import { X } from '@lucide/svelte';    // ✅ BIEN
+import { X } from 'lucide-svelte'; // ❌ MAL
+import { X } from '@lucide/svelte'; // ✅ BIEN
 ```
 
 ---
@@ -75,17 +75,17 @@ import { X } from '@lucide/svelte';    // ✅ BIEN
 **Contexto:** Desde componentes anidados, la ruta relativa se vuelve ilegible y frágil.
 
 ```ts
-import { api } from '../../../../convex/_generated/api';  // ❌ MAL — frágil y feo
-import { api } from '$convex/_generated/api';              // ✅ BIEN — usa alias
+import { api } from '../../../../convex/_generated/api'; // ❌ MAL — frágil y feo
+import { api } from '$convex/_generated/api'; // ✅ BIEN — usa alias
 ```
 
 El alias `$convex` ya está configurado en `svelte.config.js`:
 
 ```ts
 kit: {
-  alias: {
-    $convex: './src/convex'
-  }
+	alias: {
+		$convex: './src/convex';
+	}
 }
 ```
 
@@ -187,6 +187,7 @@ messages = data.page.map((m: UIMessage) => ({
 ```
 
 **Regla:** `any` desactiva todo el sistema de tipos de TypeScript. Si no sabes el tipo:
+
 1. Detente y busca el tipo correcto en las definiciones de la librería
 2. Si es muy complejo, usa `unknown` + cast explícito
 3. Si literalmente no existe, pregúntale a las aliadas
@@ -214,6 +215,7 @@ export const listThreadMessages = query({ ... });
 ---
 
 **Archivos relacionados:**
+
 - `src/lib/components/home/CommandBar.svelte` — Donde se cometieron la mayoría de estos errores
 - `src/convex/messages/read.ts` — Query pública para listar mensajes
 - `svelte.config.js` — Alias `$convex`

@@ -14,6 +14,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por qué:** [Razón del cambio]
 
 **Archivos afectados:**
+
 - `ruta/al/archivo` — [Propósito]
 ```
 
@@ -21,10 +22,10 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 
 ## Formato de cada entrada
 
-| Campo | Qué escribir |
-|-------|-------------|
-| **Qué cambió** | Descripción en 1 línea, presente simple |
-| **Por qué** | Contexto: problema que resolvía o decisión que se tomó |
+| Campo                  | Qué escribir                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| **Qué cambió**         | Descripción en 1 línea, presente simple                                                                 |
+| **Por qué**            | Contexto: problema que resolvía o decisión que se tomó                                                  |
 | **Archivos afectados** | Lista de archivos con ruta relativa desde la raíz del proyecto. Incluir `tasks/*` si la spec se archivó |
 
 ## 2026-12-05
@@ -34,6 +35,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por qué:** Nuevo posicionamiento del negocio.
 
 **Archivos afectados:**
+
 - `docs/01-PROJECT/POSICIONAMIENTO.md` — Fuente de verdad del negocio
 - `src/hooks.server.ts`, `static/llms.txt`, `scripts/verify-agentic.mjs` — Compatibilidad con agentes
 - `src/lib/components/**`, `src/routes/**` — Rediseño Clean Corporate de la web pública (en curso)
@@ -48,6 +50,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Se completo la migracion de las 15 rutas a ui/Hero/, se agrego el nivel profile con estructura identica a primary + columna de imagen.
 
 **Archivos afectados:**
+
 - `src/lib/components/ui/Hero/Hero.svelte` — Nuevo nivel profile con imagen
 - `src/lib/components/ui/Hero/Hero.agent.md` — Documentacion actualizada
 - `src/routes/(main)/ivan-yarupaitan-rivera/+page.svelte` — Migrado a ui/Hero level=profile
@@ -62,6 +65,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Chat tenia 23 violaciones de diseno detectadas. Admin docs necesitaba identidad The Invisible Ledger.
 
 **Archivos afectados:**
+
 - `src/lib/components/chat/ChatInput.svelte` — Mobile coarse pointer detection
 - `src/lib/components/chat/ChatMessages.svelte` — Eliminado (no usado)
 - `src/routes/(main)/admin/(protegido)/documentos/+page.svelte` — Redisenado
@@ -73,6 +77,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Sistema de componentes importables con documentacion para agentes IA.
 
 **Archivos afectados:**
+
 - `src/lib/components/ui/README.md` — Arquitectura Dual-Layer
 - `src/lib/components/ui/Hero/` — Hero.svelte + Hero.agent.md
 - `src/lib/components/ui/SystemStatus/` — SystemStatus.svelte + .agent.md
@@ -87,6 +92,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Se aplico rewrite editorial de Gemini (indices numerados, E-E-A-T badge, // INDEX.SRC, // LEGAL.PRT).
 
 **Archivos afectados:**
+
 - `src/lib/components/Header.svelte` — Gemini rewrite
 - `src/lib/components/Footer.svelte` — Gemini rewrite, E-E-A-T badge
 
@@ -97,6 +103,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Correccion de voseo, keywords regionales, GaaS en body visible.
 
 **Archivos afectados:**
+
 - `src/lib/components/servicios/agentes-ia/Body.svelte` — Contenido real
 - `src/lib/components/servicios/automatizacion/Body.svelte` — Contenido real
 - `src/lib/components/servicios/consultoria/Body.svelte` — Contenido real
@@ -109,6 +116,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 **Por que:** Documentar decisiones tecnicas y patrones descubiertos durante el desarrollo.
 
 **Archivos afectados:**
+
 - `docs/00-GUIDE/LECCIONES-APRENDIDAS/` — 5 nuevas lecciones
 - `src/routes/(main)/sitemap.xml/+server.ts` — lastmod actualizado
 - `vercel.json` — 9 redirecciones 301

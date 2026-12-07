@@ -30,11 +30,13 @@ _¿Por qué es necesaria esta especificación? ¿Qué problema resuelve? ¿Qué 
 ## 4. Pasos de implementación
 
 ### Paso 1 — [Título del paso]
+
 _Descripción breve de qué hacer._
 
 **Archivos involucrados:** `ruta/al/archivo`
 
 **Detalle:**
+
 - Subpaso 1
 - Subpaso 2
 - Subpaso 3
@@ -42,11 +44,13 @@ _Descripción breve de qué hacer._
 ---
 
 ### Paso 2 — [Título del paso]
+
 _Descripción breve de qué hacer._
 
 **Archivos involucrados:** `ruta/al/archivo`
 
 **Detalle:**
+
 - Subpaso 1
 - Subpaso 2
 - Subpaso 3

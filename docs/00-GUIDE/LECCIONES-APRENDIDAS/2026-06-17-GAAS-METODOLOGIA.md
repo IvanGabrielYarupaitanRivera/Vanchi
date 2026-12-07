@@ -36,7 +36,7 @@ Ejecución request-response       →     Ejecución asíncrona event-driven
 
 ## Quién impulsa esto
 
-- **Jensen Huang (NVIDIA CEO)** en GTC 2026: *"Cada empresa de SaaS se convertirá en una empresa de GaaS."*
+- **Jensen Huang (NVIDIA CEO)** en GTC 2026: _"Cada empresa de SaaS se convertirá en una empresa de GaaS."_
 - Frameworks: **OpenClaw**, **NemoClaw** (NVIDIA) + persistencia en **Convex**.
 - Centros de datos como "fábricas de inteligencia y tokens" autónomos.
 

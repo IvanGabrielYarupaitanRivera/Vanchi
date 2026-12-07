@@ -11,24 +11,24 @@ Vanchi es una agencia de servicios que implementa asistentes de IA. Empieza por 
 
 ## Definiciones
 
-| Término | Significado |
-|---------|-------------|
-| Empleado digital | Asistente de IA preparado para un puesto, con la información de la empresa |
-| Puesto | Lo que el cliente compra: un conjunto de tareas concretas |
-| Supervisión | Una persona del cliente revisa el trabajo y toma las decisiones sensibles |
-| GaaS | Nombre del método de trabajo; ver [método](../00-GUIDE/LECCIONES-APRENDIDAS/2026-06-17-GAAS-METODOLOGIA.md) |
+| Término          | Significado                                                                                                 |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| Empleado digital | Asistente de IA preparado para un puesto, con la información de la empresa                                  |
+| Puesto           | Lo que el cliente compra: un conjunto de tareas concretas                                                   |
+| Supervisión      | Una persona del cliente revisa el trabajo y toma las decisiones sensibles                                   |
+| GaaS             | Nombre del método de trabajo; ver [método](../00-GUIDE/LECCIONES-APRENDIDAS/2026-06-17-GAAS-METODOLOGIA.md) |
 
 ## Catálogo inicial de puestos
 
 Es un punto de partida, no una lista cerrada.
 
-| Puesto | Qué hace | En qué se apoya | Estado real |
-|--------|----------|-----------------|-------------|
-| Recepcionista | Responde consultas y agenda citas | Molaric | Prototipo propio, sin clientes |
-| Asesora de ventas | Recomienda, toma datos de matrícula, hace seguimiento y deriva a una persona | Sofía, por WhatsApp, en ENCAP | Hecho para un cliente |
-| Tutor | Resuelve dudas de estudiantes según cada curso | Tutor de ENCAP | Hecho para un cliente |
-| Asistente de operaciones | Registra operaciones por chat, con aprobación del equipo | MarIA, en ArcoCasas | Hecho para un cliente, dentro de un ERP a medida |
-| Asistente de seguimiento | Controla informes y pendientes, y envía avisos | Junin360 | El sistema de informes existe; falta la parte de asistente |
+| Puesto                   | Qué hace                                                                     | En qué se apoya               | Estado real                                                |
+| ------------------------ | ---------------------------------------------------------------------------- | ----------------------------- | ---------------------------------------------------------- |
+| Recepcionista            | Responde consultas y agenda citas                                            | Molaric                       | Prototipo propio, sin clientes                             |
+| Asesora de ventas        | Recomienda, toma datos de matrícula, hace seguimiento y deriva a una persona | Sofía, por WhatsApp, en ENCAP | Hecho para un cliente                                      |
+| Tutor                    | Resuelve dudas de estudiantes según cada curso                               | Tutor de ENCAP                | Hecho para un cliente                                      |
+| Asistente de operaciones | Registra operaciones por chat, con aprobación del equipo                     | MarIA, en ArcoCasas           | Hecho para un cliente, dentro de un ERP a medida           |
+| Asistente de seguimiento | Controla informes y pendientes, y envía avisos                               | Junin360                      | El sistema de informes existe; falta la parte de asistente |
 
 Las descripciones de Sofía y MarIA salen de la web del rediseño (`src/lib/components/home/EncapCase.svelte` y `ClientShowcase.svelte`). No hay resultados medidos de ninguna.
 

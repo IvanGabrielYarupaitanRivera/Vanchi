@@ -2,8 +2,7 @@
 
 > **Fecha:** 2026-06-19
 > **Fuente:** Gemini UI/UX Review + svelte-mcp (`prefer-writable-derived`)
-> **Archivos involucrados:** `src/routes/(chat)/chat/+page.svelte`, `src/lib/components/chat/ChatInput.svelte`
-> **Contexto:** Detección de dispositivo táctil (`isMobile`) en el chat.
+> **Archivos involucrados:** `src/routes/(chat)/chat/+page.svelte`, `src/lib/components/chat/ChatInput.svelte` > **Contexto:** Detección de dispositivo táctil (`isMobile`) en el chat.
 
 ---
 
@@ -18,7 +17,7 @@ Quería detectar si el dispositivo es táctil para cambiar el comportamiento del
 let isMobile = $state(false);
 
 $effect(() => {
-    isMobile = 'ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches;
+	isMobile = 'ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches;
 });
 ```
 
@@ -28,7 +27,7 @@ svelte-mcp lanzó: `prefer-writable-derived` — sugería usar `$derived`.
 
 ```ts
 let isMobile = $derived(
-    browser && ('ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches)
+	browser && ('ontouchstart' in window || window.matchMedia('(pointer: coarse)').matches)
 );
 ```
 
@@ -40,9 +39,9 @@ así que `isMobile` se evalúa **una sola vez** y nunca se actualiza si el viewp
 
 ## La regla de oro
 
-| Patrón | ¿Cuándo usarlo? |
-|---|---|
-| `$derived` | El valor se calcula a partir de **otros runes Svelte** (`$state`, `$derived`, `$props`) |
+| Patrón                         | ¿Cuándo usarlo?                                                                                                                    |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `$derived`                     | El valor se calcula a partir de **otros runes Svelte** (`$state`, `$derived`, `$props`)                                            |
 | `$state` + `$effect` + cleanup | El valor depende de una **fuente externa al grafo de Svelte** (APIs del navegador, timers, observers, Convex queries no-reactivas) |
 
 ## El patrón correcto
@@ -51,22 +50,23 @@ así que `isMobile` se evalúa **una sola vez** y nunca se actualiza si el viewp
 let isMobile = $state(false);
 
 $effect(() => {
-    if (!browser) return;  // ← seguro para SSR
+	if (!browser) return; // ← seguro para SSR
 
-    const mediaQuery = window.matchMedia('(pointer: coarse)');
-    isMobile = mediaQuery.matches || 'ontouchstart' in window;
+	const mediaQuery = window.matchMedia('(pointer: coarse)');
+	isMobile = mediaQuery.matches || 'ontouchstart' in window;
 
-    const handleChange = (e: MediaQueryListEvent) => {
-        isMobile = e.matches || 'ontouchstart' in window;
-    };
-    mediaQuery.addEventListener('change', handleChange);
+	const handleChange = (e: MediaQueryListEvent) => {
+		isMobile = e.matches || 'ontouchstart' in window;
+	};
+	mediaQuery.addEventListener('change', handleChange);
 
-    // ← Svelte 5 ejecuta esta función al desmontar el componente
-    return () => mediaQuery.removeEventListener('change', handleChange);
+	// ← Svelte 5 ejecuta esta función al desmontar el componente
+	return () => mediaQuery.removeEventListener('change', handleChange);
 });
 ```
 
 **Por qué funciona:**
+
 1. `$effect` solo corre en el cliente (después de hidratación)
 2. El listener escucha cambios en tiempo real (orientación, viewport)
 3. La función de cleanup evita fugas de memoria

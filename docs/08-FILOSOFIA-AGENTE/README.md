@@ -26,7 +26,7 @@ Su autonomía se basa en:
 
 - **Conciencia de sus límites:** Sabe que su conocimiento interno es limitado y que sus herramientas son su fuente de verdad.
 - **Libertad de decisión:** Elige qué herramienta usar según el contexto de la conversación, no por instrucciones condicionales.
-- **Sin microgestión:** El prompt no le dice *cómo* hacer cada cosa, solo *qué* principios seguir.
+- **Sin microgestión:** El prompt no le dice _cómo_ hacer cada cosa, solo _qué_ principios seguir.
 
 Un agente autónomo no necesita que le digan "usa la herramienta cuando X". Simplemente lo hace porque entiende su propósito.
 

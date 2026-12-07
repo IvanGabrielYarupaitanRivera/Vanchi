@@ -87,13 +87,13 @@ Los layouts usan **route groups** de SvelteKit (carpetas entre parentesis, invis
 
 ## Componentes globales
 
-| Componente         | Ruta              | Proposito                                                          |
-| ------------------ | ----------------- | ------------------------------------------------------------------ |
-| `Header.svelte`    | `lib/components/` | Navegacion principal, pill flotante                                |
-| `Footer.svelte`    | `lib/components/` | Footer del sitio                                                   |
-| `PageEnd.svelte`   | `lib/components/` | Cierre comun de paginas internas (lo usan los `Footer` de seccion) |
-| `ImageSlot.svelte` | `lib/components/` | Hueco de imagen que detecta el archivo en `assets/images/site/` (hoy sin uso)    |
-| `SEO.svelte`       | `lib/components/` | Meta tags y JSON-LD                                                |
+| Componente         | Ruta              | Proposito                                                                     |
+| ------------------ | ----------------- | ----------------------------------------------------------------------------- |
+| `Header.svelte`    | `lib/components/` | Navegacion principal, pill flotante                                           |
+| `Footer.svelte`    | `lib/components/` | Footer del sitio                                                              |
+| `PageEnd.svelte`   | `lib/components/` | Cierre comun de paginas internas (lo usan los `Footer` de seccion)            |
+| `ImageSlot.svelte` | `lib/components/` | Hueco de imagen que detecta el archivo en `assets/images/site/` (hoy sin uso) |
+| `SEO.svelte`       | `lib/components/` | Meta tags y JSON-LD                                                           |
 
 ---
 
@@ -124,15 +124,15 @@ Componentes reutilizables del sistema de diseno, bajo el esquema **Dual-Layer Co
 
 En el orden de `(main)/+page.svelte`:
 
-| Componente              | Proposito                                                       |
-| ----------------------- | --------------------------------------------------------------- |
-| `HomeHero.svelte`       | Hero con paisaje en puntillismo; incluye `ClientShowcase`       |
-| `ClientShowcase.svelte` | Muro de logos con visor de cada sistema                         |
-| `HowItWorks.svelte`     | "Como trabajamos" en tres pasos; usa `StepScene`                |
+| Componente              | Proposito                                                             |
+| ----------------------- | --------------------------------------------------------------------- |
+| `HomeHero.svelte`       | Hero con paisaje en puntillismo; incluye `ClientShowcase`             |
+| `ClientShowcase.svelte` | Muro de logos con visor de cada sistema                               |
+| `HowItWorks.svelte`     | "Como trabajamos" en tres pasos; usa `StepScene`                      |
 | `EncapCase.svelte`      | "Un caso a fondo": ventas por WhatsApp y tutor; usa `EncapSalesScene` |
-| `Sectors.svelte`        | Sectores                                                        |
-| `AboutMe.svelte`        | Quien esta detras                                               |
-| `FinalCta.svelte`       | Cierre con llamada a la accion                                  |
+| `Sectors.svelte`        | Sectores                                                              |
+| `AboutMe.svelte`        | Quien esta detras                                                     |
+| `FinalCta.svelte`       | Cierre con llamada a la accion                                        |
 
 ---
 
@@ -164,11 +164,11 @@ En el orden de `(main)/+page.svelte`:
 
 ## Componentes de Servicios
 
-| Componente            | Ruta                        | Proposito           |
-| --------------------- | --------------------------- | ------------------- |
-| `ServiceCards.svelte` | `lib/components/servicios/` | Lista de servicios  |
+| Componente             | Ruta                        | Proposito                        |
+| ---------------------- | --------------------------- | -------------------------------- |
+| `ServiceCards.svelte`  | `lib/components/servicios/` | Lista de servicios               |
 | `ServiceDetail.svelte` | `lib/components/servicios/` | Plantilla de detalle de servicio |
-| `Footer.svelte`       | `lib/components/servicios/` | Footer de servicios |
+| `Footer.svelte`        | `lib/components/servicios/` | Footer de servicios              |
 
 ### Subrutas de servicios
 
@@ -250,11 +250,11 @@ Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 
 ## Componentes de Ivan Yarupaitan Rivera
 
-| Componente      | Ruta                                     | Proposito           |
-| --------------- | ---------------------------------------- | ------------------- |
-| `Stack.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Stack tecnologico   |
-| `Story.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Historia personal   |
-| `Footer.svelte` | `lib/components/ivan-yarupaitan-rivera/` | Footer personal     |
+| Componente      | Ruta                                     | Proposito         |
+| --------------- | ---------------------------------------- | ----------------- |
+| `Stack.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Stack tecnologico |
+| `Story.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Historia personal |
+| `Footer.svelte` | `lib/components/ivan-yarupaitan-rivera/` | Footer personal   |
 
 > **Nota:** El Hero fue migrado a `ui/Hero/` con `level="profile"`. Hero legacy eliminado.
 

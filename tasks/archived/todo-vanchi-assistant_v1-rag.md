@@ -214,7 +214,7 @@ Al hacer clic:
 Únicamente se guarda el `threadId`. Los mensajes se obtienen reactivamente desde Convex vía `useQuery`:
 
 ```ts
-localStorage.setItem('vanchi-thread-id', threadId);  // string: único dato persistente
+localStorage.setItem('vanchi-thread-id', threadId); // string: único dato persistente
 ```
 
 ### 🛡️ Manejo de localStorage bloqueado (incógnito)
@@ -223,13 +223,19 @@ Algunos navegadores (Safari privado, Brave) bloquean `localStorage`. Todo acceso
 
 ```ts
 function getLS(key: string, fallback: any = null) {
-  try { return JSON.parse(localStorage.getItem(key) ?? 'null'); }
-  catch { return fallback; }
+	try {
+		return JSON.parse(localStorage.getItem(key) ?? 'null');
+	} catch {
+		return fallback;
+	}
 }
 
 function setLS(key: string, value: any) {
-  try { localStorage.setItem(key, JSON.stringify(value)); }
-  catch { /* fallback: mantener solo en memoria */ }
+	try {
+		localStorage.setItem(key, JSON.stringify(value));
+	} catch {
+		/* fallback: mantener solo en memoria */
+	}
 }
 ```
 

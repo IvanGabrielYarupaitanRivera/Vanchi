@@ -8,6 +8,7 @@
 ## El problema
 
 Las páginas 404 NO estaban en el sitemap actual. Google las seguía pidiendo porque:
+
 - Las conoció en el pasado (historial de rastreo)
 - Posibles backlinks externos que apuntaban a esas URLs
 - Google no "olvida" URLs automáticamente
@@ -20,10 +21,10 @@ Tener 404 acumulados gasta presupuesto de rastreo y daña la señal de calidad d
 
 ```json
 {
-  "redirects": [
-    { "source": "/sitio-web-huancavelica", "destination": "/", "statusCode": 301 },
-    { "source": "/sitio-web-huancayo", "destination": "/", "statusCode": 301 }
-  ]
+	"redirects": [
+		{ "source": "/sitio-web-huancavelica", "destination": "/", "statusCode": 301 },
+		{ "source": "/sitio-web-huancayo", "destination": "/", "statusCode": 301 }
+	]
 }
 ```
 

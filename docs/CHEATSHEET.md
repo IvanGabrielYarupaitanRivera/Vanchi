@@ -154,10 +154,7 @@ Cada página debe tener:
 ```html
 <!-- SEO.svelte se encarga de esto -->
 <title>Vanchi | Empleados digitales con IA para tu empresa</title>
-<meta
-	name="description"
-	content="Implementamos asistentes de IA que hacen tareas concretas."
-/>
+<meta name="description" content="Implementamos asistentes de IA que hacen tareas concretas." />
 <meta property="og:title" content="..." />
 <meta property="og:description" content="..." />
 <meta property="og:image" content="..." />
@@ -183,10 +180,10 @@ Cada página debe tener:
 
 ## 🔗 Enlaces útiles
 
-| Recurso                    | Ruta                                                                        |
-| -------------------------- | --------------------------------------------------------------------------- |
-| Documentación del proyecto | [`/docs/README.md`](./README.md)                                            |
-| Design System completo     | [`/DESIGN.md`](../DESIGN.md)                                                |
+| Recurso                    | Ruta                                                                     |
+| -------------------------- | ------------------------------------------------------------------------ |
+| Documentación del proyecto | [`/docs/README.md`](./README.md)                                         |
+| Design System completo     | [`/DESIGN.md`](../DESIGN.md)                                             |
 | UI Component Library       | [`/src/lib/components/ui/README.md`](../src/lib/components/ui/README.md) |
-| Especificaciones activas   | [`/tasks/`](../tasks/)                                                      |
-| Aliados IA / Skills        | [`ALIADAS.md`](./ALIADAS.md)                                                |
+| Especificaciones activas   | [`/tasks/`](../tasks/)                                                   |
+| Aliados IA / Skills        | [`ALIADAS.md`](./ALIADAS.md)                                             |

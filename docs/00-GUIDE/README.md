@@ -16,14 +16,14 @@
 
 ## Archivos
 
-| Archivo | Propósito |
-|---------|-----------|
-| `CONTEXT.md` | Stack, estado actual, estructura del proyecto |
-| `NAVIGATION.md` | Qué documentos leer según la tarea |
-| `WORKFLOW.md` | Ciclo Spec → Code → Verify |
-| `STACK-PATTERNS.md` | Reglas obligatorias del stack |
-| `REGLAS-DEL-AGENTE.md` | Conducta ante incertidumbre técnica |
-| `LECCIONES-APRENDIDAS/` | Decisiones clave; 1 archivo = 1 lección |
+| Archivo                 | Propósito                                     |
+| ----------------------- | --------------------------------------------- |
+| `CONTEXT.md`            | Stack, estado actual, estructura del proyecto |
+| `NAVIGATION.md`         | Qué documentos leer según la tarea            |
+| `WORKFLOW.md`           | Ciclo Spec → Code → Verify                    |
+| `STACK-PATTERNS.md`     | Reglas obligatorias del stack                 |
+| `REGLAS-DEL-AGENTE.md`  | Conducta ante incertidumbre técnica           |
+| `LECCIONES-APRENDIDAS/` | Decisiones clave; 1 archivo = 1 lección       |
 
 ## No `.github`
 

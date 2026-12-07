@@ -9,10 +9,10 @@
 Estas variables se configuran en `dashboard.convex.dev` → Settings → Environment Variables.
 Se declaran en `src/convex/convex.config.ts` con `v.string()`.
 
-| Variable | Propósito | ¿Obligatoria? |
-|----------|-----------|---------------|
-| `AI_GATEWAY_API_KEY` | API key para Vercel AI Gateway (llamadas LLM) | Sí |
-| `ADMIN_PASSWORD` | Contraseña maestra para el panel `/admin` | Sí |
+| Variable             | Propósito                                     | ¿Obligatoria? |
+| -------------------- | --------------------------------------------- | ------------- |
+| `AI_GATEWAY_API_KEY` | API key para Vercel AI Gateway (llamadas LLM) | Sí            |
+| `ADMIN_PASSWORD`     | Contraseña maestra para el panel `/admin`     | Sí            |
 
 ### Configurar en Convex Dashboard
 
@@ -27,10 +27,10 @@ Se declaran en `src/convex/convex.config.ts` con `v.string()`.
 
 ## Frontend SvelteKit (en Vercel + `.env.local`)
 
-| Variable | Propósito | ¿Dónde va? | ¿Obligatoria? |
-|----------|-----------|------------|---------------|
-| `PUBLIC_CONVEX_URL` | URL del deployment de Convex | Vercel env vars + `.env.local` | Sí |
-| `CONVEX_DEPLOY_KEY` | Deploy key para CI/CD | Vercel env vars (solo Production) | Solo para CI |
+| Variable            | Propósito                    | ¿Dónde va?                        | ¿Obligatoria? |
+| ------------------- | ---------------------------- | --------------------------------- | ------------- |
+| `PUBLIC_CONVEX_URL` | URL del deployment de Convex | Vercel env vars + `.env.local`    | Sí            |
+| `CONVEX_DEPLOY_KEY` | Deploy key para CI/CD        | Vercel env vars (solo Production) | Solo para CI  |
 
 ### Desarrollo local
 
@@ -42,10 +42,12 @@ PUBLIC_CONVEX_URL=https://<tu-deployment>.convex.cloud
 ### Producción
 
 En Vercel, configurar:
+
 - `PUBLIC_CONVEX_URL` → la URL del deployment de producción de Convex
 - Opcional: `CONVEX_DEPLOY_KEY` para deploys automáticos desde Vercel
 
 El Build Command en Vercel debe ser:
+
 ```bash
 npx convex deploy --cmd-url-env-var-name PUBLIC_CONVEX_URL --cmd 'npm run build'
 ```

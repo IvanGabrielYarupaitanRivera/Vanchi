@@ -9,12 +9,12 @@ Un mismo puesto debe poder venderse a muchas empresas (ver [POSICIONAMIENTO](../
 
 ## Comparación
 
-| Opción | Versión npm | Qué aporta | Qué cuesta o falta |
-|--------|-------------|------------|--------------------|
-| [Convex Agent](https://github.com/convex/agent) | `@convex-dev/agent` 0.7.11 | Hilos y mensajes en la base de datos, [aprobación de herramientas](https://docs.convex.dev/agents/tool-approval), [respuestas de una persona](https://docs.convex.dev/agents/human-agents), registro de consumo | No encontré una guía de multiempresa: la separación la ponemos nosotros. 0.7 pide `ai` 7 y `convex` 1.46 o superior; este repo usa 0.6 |
-| [Eve (Vercel)](https://github.com/vercel/eve) | `eve` 1.9.0 | El agente es una carpeta (instrucciones, herramientas, skills, canales, horarios), patrones de multiempresa, canales como Twilio y WhatsApp por adaptador, evals | Fuera de Vercel hay que operar [servidor y almacenamiento](https://github.com/vercel/eve/tree/main/docs/guides/deployment); al subir de versión de Eve autoalojado, las sesiones anteriores no se reanudan |
-| [Pi Durable en Cloudflare](https://developers.cloudflare.com/agents/harnesses/pi/) | `@earendil-works/pi-durable` 1.8.0 | Mínimo y moldeable, se recupera de caídas, cada sesión en un Durable Object, pausas para aprobación con `beforeTool` | [Experimental](https://earendil.com/posts/pi-durable/): la API puede cambiar. `agents` fija Pi en `~1.6.1`. Panel, datos de negocio y canales los construimos nosotros |
-| [OpenCode en Cloudflare](https://developers.cloudflare.com/agents/harnesses/opencode/) | `@opencode/sdk` 2.4.5 | OpenCode 2.0 dentro de un Durable Object, MCP y plugins | Experimental y nacido como agente de programación |
+| Opción                                                                                 | Versión npm                        | Qué aporta                                                                                                                                                                                                      | Qué cuesta o falta                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Convex Agent](https://github.com/convex/agent)                                        | `@convex-dev/agent` 0.7.11         | Hilos y mensajes en la base de datos, [aprobación de herramientas](https://docs.convex.dev/agents/tool-approval), [respuestas de una persona](https://docs.convex.dev/agents/human-agents), registro de consumo | No encontré una guía de multiempresa: la separación la ponemos nosotros. 0.7 pide `ai` 7 y `convex` 1.46 o superior; este repo usa 0.6                                                                     |
+| [Eve (Vercel)](https://github.com/vercel/eve)                                          | `eve` 1.9.0                        | El agente es una carpeta (instrucciones, herramientas, skills, canales, horarios), patrones de multiempresa, canales como Twilio y WhatsApp por adaptador, evals                                                | Fuera de Vercel hay que operar [servidor y almacenamiento](https://github.com/vercel/eve/tree/main/docs/guides/deployment); al subir de versión de Eve autoalojado, las sesiones anteriores no se reanudan |
+| [Pi Durable en Cloudflare](https://developers.cloudflare.com/agents/harnesses/pi/)     | `@earendil-works/pi-durable` 1.8.0 | Mínimo y moldeable, se recupera de caídas, cada sesión en un Durable Object, pausas para aprobación con `beforeTool`                                                                                            | [Experimental](https://earendil.com/posts/pi-durable/): la API puede cambiar. `agents` fija Pi en `~1.6.1`. Panel, datos de negocio y canales los construimos nosotros                                     |
+| [OpenCode en Cloudflare](https://developers.cloudflare.com/agents/harnesses/opencode/) | `@opencode/sdk` 2.4.5              | OpenCode 2.0 dentro de un Durable Object, MCP y plugins                                                                                                                                                         | Experimental y nacido como agente de programación                                                                                                                                                          |
 
 ## Experiencia propia
 
@@ -36,18 +36,18 @@ Un mismo puesto debe poder venderse a muchas empresas (ver [POSICIONAMIENTO](../
 
 Fuentes: Reddit y X (desde el navegador del usuario con Browse), Hacker News, npm y GitHub. Las descargas incluyen instalaciones automáticas y dependencias: sirven como señal, no como número de usuarios.
 
-| Paquete | Descargas npm en la última semana |
-|---------|-----------------------------------|
-| `ai` (Vercel AI SDK) | 46,3 millones |
-| `@anthropic-ai/claude-agent-sdk` | 20,5 millones |
-| `@langchain/langgraph` | 5,1 millones |
-| `agents` (Cloudflare) | 3,6 millones |
-| `@mastra/core` | 3,5 millones |
-| `@openai/agents` | 2,3 millones |
-| `eve` | 1,9 millones |
-| `@earendil-works/pi-durable` | 1,7 millones |
-| `@flue/runtime` | 0,6 millones |
-| `@convex-dev/agent` | 0,6 millones |
+| Paquete                          | Descargas npm en la última semana |
+| -------------------------------- | --------------------------------- |
+| `ai` (Vercel AI SDK)             | 46,3 millones                     |
+| `@anthropic-ai/claude-agent-sdk` | 20,5 millones                     |
+| `@langchain/langgraph`           | 5,1 millones                      |
+| `agents` (Cloudflare)            | 3,6 millones                      |
+| `@mastra/core`                   | 3,5 millones                      |
+| `@openai/agents`                 | 2,3 millones                      |
+| `eve`                            | 1,9 millones                      |
+| `@earendil-works/pi-durable`     | 1,7 millones                      |
+| `@flue/runtime`                  | 0,6 millones                      |
+| `@convex-dev/agent`              | 0,6 millones                      |
 
 - Los agentes duraderos son tema activo: el [anuncio de Pi Durable en Hacker News](https://news.ycombinator.com/item?id=49925969) tuvo gran repercusión, con comentarios sobre su complejidad y la falta de aislamiento incluido.
 - Un [resumen publicado en X](https://x.com/JoshARosen/article/2092579404735988149) sostiene que los arneses están convergiendo en las mismas piezas (instrucciones, herramientas, skills, MCP, aprobaciones).

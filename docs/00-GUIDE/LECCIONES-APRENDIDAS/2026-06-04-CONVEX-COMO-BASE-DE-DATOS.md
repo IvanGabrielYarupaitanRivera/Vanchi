@@ -18,10 +18,10 @@ Sin esto, los imports desde `$lib/` o cualquier carpeta de SvelteKit no funciona
 
 **Decisión:** Usar tres tablas en vez de una sola para la knowledge base.
 
-| Tabla | Propósito | Índices |
-|-------|-----------|---------|
-| `documentos` | Metadatos del documento fuente (title, slug, category) | `bySlug` |
-| `chunks` | Fragmentos de texto para búsqueda semántica | `byDocumentId`, `byEmbeddingId` |
+| Tabla        | Propósito                                                  | Índices                             |
+| ------------ | ---------------------------------------------------------- | ----------------------------------- |
+| `documentos` | Metadatos del documento fuente (title, slug, category)     | `bySlug`                            |
+| `chunks`     | Fragmentos de texto para búsqueda semántica                | `byDocumentId`, `byEmbeddingId`     |
 | `embeddings` | Vectores numéricos (separados para no ralentizar lecturas) | `byChunkId`, `byEmbedding` (vector) |
 
 **Por qué:** Los embeddings son arrays grandes (~1536 floats). Si crecen a cientos de documentos, cargar vectores en lecturas normales es desperdicio. Separarlos permite devolver solo texto sin tocar vectores, y re-embeder sin tocar el texto original.
@@ -43,6 +43,7 @@ Para el portafolio actual (~15 documentos atómicos), un chunk por documento es 
 ## 5. Seed de embeddings dentro de una action
 
 El patrón oficial es generar embeddings en una `internalAction` de Convex que:
+
 1. Inserta documentos y chunks
 2. Llama al modelo de embeddings (text-embedding-3-small vía Vercel AI Gateway)
 3. Guarda los vectores en la tabla `embeddings`
@@ -53,6 +54,7 @@ El patrón oficial es generar embeddings en una `internalAction` de Convex que:
 ## 6. Migraciones: widen-migrate-narrow
 
 Si en el futuro hay que cambiar el schema, el patrón es:
+
 1. **Widen:** Agregar campos opcionales
 2. **Migrate:** Backfillear datos con `@convex-dev/migrations`
 3. **Narrow:** Endurecer el schema quitando lo opcional
@@ -64,7 +66,7 @@ No se puede desplegar un schema que no coincida con los datos existentes.
 El `@convex-dev/agent` se registra como componente en `convex.config.ts`:
 
 ```ts
-app.use(agent);  // from "@convex-dev/agent/convex.config"
+app.use(agent); // from "@convex-dev/agent/convex.config"
 ```
 
 Esto le da sus propias tablas internas (threads, messages) aisladas de las tablas de la app. No hay conflicto de nombres.
@@ -79,10 +81,10 @@ Cuando una `internalMutation` (o `mutation`) hace `return await ctx.db.insert("t
 
 ```ts
 // ✅ Así se tipa bien el seed:
-const chunkId: Id<"chunks"> = await ctx.runMutation(internal.db.insertChunk, {
-  documentId: docId,
-  text,
-  embeddingId: null,
+const chunkId: Id<'chunks'> = await ctx.runMutation(internal.db.insertChunk, {
+	documentId: docId,
+	text,
+	embeddingId: null
 });
 ```
 
@@ -99,6 +101,7 @@ Desde una `internalAction`, las funciones internas (como las mutations de `db.ts
 ---
 
 **Archivos relacionados:**
+
 - `src/convex/schema.ts` — Schema de tres tablas
 - `src/convex/convex.config.ts` — Registro de componentes
 - `src/convex/seed.ts` — Seed de knowledge base

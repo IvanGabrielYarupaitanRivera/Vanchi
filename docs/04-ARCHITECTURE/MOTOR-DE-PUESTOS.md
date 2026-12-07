@@ -24,14 +24,14 @@ panel                                    └─ Computer: archivos y skills
 
 ## Piezas
 
-| Pieza | Para qué | Estado según su documentación |
-|-------|----------|-------------------------------|
-| [Agents SDK](https://developers.cloudflare.com/agents/) | Identidad, estado, horarios, rutas | `agents` 0.35.0 |
-| [Pi](https://developers.cloudflare.com/agents/harnesses/pi/) | Arnés que Cloudflare recomienda para empezar | Pi Durable experimental |
-| [Think](https://developers.cloudflare.com/agents/harnesses/think/) | Arnés con archivos, skills, canales y [acciones](https://developers.cloudflare.com/agents/harnesses/think/actions/) con aprobación y registro contra repeticiones | Experimental |
-| [Computer](https://github.com/cloudflare/computer/blob/main/packages/computer/README.md#status) | Archivos y ejecución | Núcleo estable; contenedor experimental |
-| [Navegador](https://developers.cloudflare.com/agents/tools/browser/) | Usar sitios web | Browser Run |
-| [Chat SDK WhatsApp](https://www.npmjs.com/package/@chat-adapter/whatsapp) | Canal WhatsApp | Think documenta Telegram; WhatsApp con Think sin probar |
+| Pieza                                                                                           | Para qué                                                                                                                                                          | Estado según su documentación                           |
+| ----------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| [Agents SDK](https://developers.cloudflare.com/agents/)                                         | Identidad, estado, horarios, rutas                                                                                                                                | `agents` 0.35.0                                         |
+| [Pi](https://developers.cloudflare.com/agents/harnesses/pi/)                                    | Arnés que Cloudflare recomienda para empezar                                                                                                                      | Pi Durable experimental                                 |
+| [Think](https://developers.cloudflare.com/agents/harnesses/think/)                              | Arnés con archivos, skills, canales y [acciones](https://developers.cloudflare.com/agents/harnesses/think/actions/) con aprobación y registro contra repeticiones | Experimental                                            |
+| [Computer](https://github.com/cloudflare/computer/blob/main/packages/computer/README.md#status) | Archivos y ejecución                                                                                                                                              | Núcleo estable; contenedor experimental                 |
+| [Navegador](https://developers.cloudflare.com/agents/tools/browser/)                            | Usar sitios web                                                                                                                                                   | Browser Run                                             |
+| [Chat SDK WhatsApp](https://www.npmjs.com/package/@chat-adapter/whatsapp)                       | Canal WhatsApp                                                                                                                                                    | Think documenta Telegram; WhatsApp con Think sin probar |
 
 ## Reglas de diseño
 

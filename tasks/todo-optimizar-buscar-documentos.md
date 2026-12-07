@@ -15,21 +15,21 @@ Actualmente la query `buscar` en `src/convex/entidades/documentosV2/queries.ts` 
 
 ```typescript
 handler: async (ctx, { categoria, subcategoria, etiquetas }) => {
-    let docs = await ctx.db.query("documentosV2").collect(); // ← TRAE TODO
+	let docs = await ctx.db.query('documentosV2').collect(); // ← TRAE TODO
 
-    if (categoria) {
-        docs = docs.filter((d) => d.categoria === categoria); // ← FILTRA EN JS
-    }
-    if (subcategoria) {
-        docs = docs.filter((d) => d.subcategoria === subcategoria); // ← FILTRA EN JS
-    }
-    if (etiquetas && etiquetas.length > 0) {
-        docs = docs.filter((d) =>
-            etiquetas.some((etq) => (d.etiquetas as readonly string[]).includes(etq)) // ← FILTRA EN JS
-        );
-    }
+	if (categoria) {
+		docs = docs.filter((d) => d.categoria === categoria); // ← FILTRA EN JS
+	}
+	if (subcategoria) {
+		docs = docs.filter((d) => d.subcategoria === subcategoria); // ← FILTRA EN JS
+	}
+	if (etiquetas && etiquetas.length > 0) {
+		docs = docs.filter(
+			(d) => etiquetas.some((etq) => (d.etiquetas as readonly string[]).includes(etq)) // ← FILTRA EN JS
+		);
+	}
 
-    return docs;
+	return docs;
 };
 ```
 
@@ -37,23 +37,23 @@ handler: async (ctx, { categoria, subcategoria, etiquetas }) => {
 
 ### ¿Por qué funciona hoy?
 
-| Factor | Valor actual |
-|--------|-------------|
-| Documentos totales | ~50 |
-| Latencia del `.collect()` | < 10ms |
-| Latencia del filtrado JS | < 1ms |
-| **Experiencia de usuario** | Instantánea |
+| Factor                     | Valor actual |
+| -------------------------- | ------------ |
+| Documentos totales         | ~50          |
+| Latencia del `.collect()`  | < 10ms       |
+| Latencia del filtrado JS   | < 1ms        |
+| **Experiencia de usuario** | Instantánea  |
 
 ### ¿Cuándo dejará de funcionar?
 
-| Documentos | Latencia estimada `.collect()` | Latencia estimada filtrado JS | Experiencia |
-|------------|-------------------------------|-------------------------------|-------------|
-| 50 | ~10ms | ~1ms | ✅ Instantáneo |
-| 200 | ~40ms | ~4ms | ✅ Rápido |
-| 500 | ~100ms | ~10ms | ✅ Aceptable |
-| 2,000 | ~400ms | ~40ms | ⚠️ Notable |
-| 10,000 | ~2s | ~200ms | ❌ Lento |
-| 50,000 | ~10s | ~1s | ❌❌ Insostenible |
+| Documentos | Latencia estimada `.collect()` | Latencia estimada filtrado JS | Experiencia       |
+| ---------- | ------------------------------ | ----------------------------- | ----------------- |
+| 50         | ~10ms                          | ~1ms                          | ✅ Instantáneo    |
+| 200        | ~40ms                          | ~4ms                          | ✅ Rápido         |
+| 500        | ~100ms                         | ~10ms                         | ✅ Aceptable      |
+| 2,000      | ~400ms                         | ~40ms                         | ⚠️ Notable        |
+| 10,000     | ~2s                            | ~200ms                        | ❌ Lento          |
+| 50,000     | ~10s                           | ~1s                           | ❌❌ Insostenible |
 
 **El umbral de dolor** empieza entre 500 y 2,000 documentos. Hoy estamos en ~50, así que hay margen. Pero la especificación de `/preguntas/[slug]` planea añadir más documentos, y el agente puede generar más contenido con el tiempo.
 
@@ -76,11 +76,11 @@ Convex provee índices por campo que permiten filtrar **del lado de la base de d
 
 ## 3. Archivos involucrados
 
-| Archivo | Rol | Cambio necesario |
-|---------|-----|------------------|
-| `src/convex/schema.ts` | Define la tabla e índices | ✅ Ya tiene `byCategoria` y `bySubcategoria`. Sin cambios. |
-| `src/convex/entidades/documentosV2/queries.ts` | Query `buscar` que usa `.collect()` | ❌ **Archivo principal a modificar** |
-| `src/convex/agentV2/tools/documentosV2/buscarDocumentos.ts` | Tool que invoca la query | ✅ Sin cambios (solo consume la query) |
+| Archivo                                                     | Rol                                 | Cambio necesario                                           |
+| ----------------------------------------------------------- | ----------------------------------- | ---------------------------------------------------------- |
+| `src/convex/schema.ts`                                      | Define la tabla e índices           | ✅ Ya tiene `byCategoria` y `bySubcategoria`. Sin cambios. |
+| `src/convex/entidades/documentosV2/queries.ts`              | Query `buscar` que usa `.collect()` | ❌ **Archivo principal a modificar**                       |
+| `src/convex/agentV2/tools/documentosV2/buscarDocumentos.ts` | Tool que invoca la query            | ✅ Sin cambios (solo consume la query)                     |
 
 ---
 
@@ -92,10 +92,10 @@ Reemplazar `.collect()` + filtros JS por `.withIndex()` cuando sea posible, y de
 
 ```typescript
 if (categoria && !subcategoria && !etiquetas) {
-    return await ctx.db
-        .query("documentosV2")
-        .withIndex("byCategoria", (q) => q.eq("categoria", categoria))
-        .collect();
+	return await ctx.db
+		.query('documentosV2')
+		.withIndex('byCategoria', (q) => q.eq('categoria', categoria))
+		.collect();
 }
 ```
 
@@ -103,10 +103,10 @@ if (categoria && !subcategoria && !etiquetas) {
 
 ```typescript
 if (subcategoria && !categoria && !etiquetas) {
-    return await ctx.db
-        .query("documentosV2")
-        .withIndex("bySubcategoria", (q) => q.eq("subcategoria", subcategoria))
-        .collect();
+	return await ctx.db
+		.query('documentosV2')
+		.withIndex('bySubcategoria', (q) => q.eq('subcategoria', subcategoria))
+		.collect();
 }
 ```
 
@@ -120,9 +120,9 @@ Convex **no soporta índices compuestos** de dos campos independientes de forma 
 // Elegir el índice más selectivo (el que reduce más documentos)
 // Si ambos existen, cualquiera sirve. Elegimos byCategoria.
 let docs = await ctx.db
-    .query("documentosV2")
-    .withIndex("byCategoria", (q) => q.eq("categoria", categoria))
-    .collect();
+	.query('documentosV2')
+	.withIndex('byCategoria', (q) => q.eq('categoria', categoria))
+	.collect();
 
 // Filtrar subcategoria en JS
 docs = docs.filter((d) => d.subcategoria === subcategoria);
@@ -135,27 +135,25 @@ return docs;
 // Usar índice si hay categoria o subcategoria para reducir el set
 let docs;
 if (categoria) {
-    docs = await ctx.db
-        .query("documentosV2")
-        .withIndex("byCategoria", (q) => q.eq("categoria", categoria))
-        .collect();
+	docs = await ctx.db
+		.query('documentosV2')
+		.withIndex('byCategoria', (q) => q.eq('categoria', categoria))
+		.collect();
 } else if (subcategoria) {
-    docs = await ctx.db
-        .query("documentosV2")
-        .withIndex("bySubcategoria", (q) => q.eq("subcategoria", subcategoria))
-        .collect();
+	docs = await ctx.db
+		.query('documentosV2')
+		.withIndex('bySubcategoria', (q) => q.eq('subcategoria', subcategoria))
+		.collect();
 } else {
-    docs = await ctx.db.query("documentosV2").collect();
+	docs = await ctx.db.query('documentosV2').collect();
 }
 
 // Filtrar resto en JS
 if (subcategoria && categoria) {
-    docs = docs.filter((d) => d.subcategoria === subcategoria);
+	docs = docs.filter((d) => d.subcategoria === subcategoria);
 }
 if (etiquetas?.length) {
-    docs = docs.filter((d) =>
-        etiquetas.some((etq) => d.etiquetas.includes(etq))
-    );
+	docs = docs.filter((d) => etiquetas.some((etq) => d.etiquetas.includes(etq)));
 }
 
 return docs;
@@ -175,14 +173,14 @@ Reescribir `buscar` con la lógica de `withIndex` + fallback a `.collect()`. Man
 
 ### Fase 2 — Benchmark
 
-| Escenario | Antes (`.collect()` + JS) | Después (`.withIndex()` + JS mínimo) |
-|-----------|---------------------------|--------------------------------------|
-| 50 docs, sin filtros | ~10ms | ~10ms (igual, no hay índice) |
-| 50 docs, con categoría | ~10ms + filter | ~3ms (solo 5-10 docs del índice) |
-| 500 docs, con categoría | ~100ms + filter | ~5ms (solo 5-10 docs del índice) |
-| 500 docs, con categoría + etiquetas | ~100ms + doble filter | ~5ms + filter pequeño |
-| 5,000 docs, sin filtros | ~1s | ~1s (igual, no hay índice) |
-| 5,000 docs, con categoría | ~1s + filter | ~10ms |
+| Escenario                           | Antes (`.collect()` + JS) | Después (`.withIndex()` + JS mínimo) |
+| ----------------------------------- | ------------------------- | ------------------------------------ |
+| 50 docs, sin filtros                | ~10ms                     | ~10ms (igual, no hay índice)         |
+| 50 docs, con categoría              | ~10ms + filter            | ~3ms (solo 5-10 docs del índice)     |
+| 500 docs, con categoría             | ~100ms + filter           | ~5ms (solo 5-10 docs del índice)     |
+| 500 docs, con categoría + etiquetas | ~100ms + doble filter     | ~5ms + filter pequeño                |
+| 5,000 docs, sin filtros             | ~1s                       | ~1s (igual, no hay índice)           |
+| 5,000 docs, con categoría           | ~1s + filter              | ~10ms                                |
 
 **Herramienta:** Usar `console.time()` en la query para medir latencia real antes y después.
 
@@ -201,43 +199,43 @@ Si Convex en el futuro soporta índices compuestos con arrays, se podría indexa
  * filtra en JS solo lo que no tiene índice (etiquetas).
  */
 export const buscar = query({
-    args: {
-        categoria: v.optional(categoriaValidator),
-        subcategoria: v.optional(subcategoriaValidator),
-        etiquetas: v.optional(v.array(v.string())),
-    },
-    handler: async (ctx, { categoria, subcategoria, etiquetas }) => {
-        // Paso 1: Usar índice de Convex para reducir el set inicial
-        let docs;
-        if (categoria) {
-            docs = await ctx.db
-                .query("documentosV2")
-                .withIndex("byCategoria", (q) => q.eq("categoria", categoria))
-                .collect();
-        } else if (subcategoria) {
-            docs = await ctx.db
-                .query("documentosV2")
-                .withIndex("bySubcategoria", (q) => q.eq("subcategoria", subcategoria))
-                .collect();
-        } else {
-            docs = await ctx.db.query("documentosV2").collect();
-        }
+	args: {
+		categoria: v.optional(categoriaValidator),
+		subcategoria: v.optional(subcategoriaValidator),
+		etiquetas: v.optional(v.array(v.string()))
+	},
+	handler: async (ctx, { categoria, subcategoria, etiquetas }) => {
+		// Paso 1: Usar índice de Convex para reducir el set inicial
+		let docs;
+		if (categoria) {
+			docs = await ctx.db
+				.query('documentosV2')
+				.withIndex('byCategoria', (q) => q.eq('categoria', categoria))
+				.collect();
+		} else if (subcategoria) {
+			docs = await ctx.db
+				.query('documentosV2')
+				.withIndex('bySubcategoria', (q) => q.eq('subcategoria', subcategoria))
+				.collect();
+		} else {
+			docs = await ctx.db.query('documentosV2').collect();
+		}
 
-        // Paso 2: Filtrar en JS lo que no tiene índice
-        if (categoria && subcategoria) {
-            docs = docs.filter((d) => d.subcategoria === subcategoria);
-        } else if (subcategoria && !categoria) {
-            // Ya filtramos por subcategoria en el índice
-        }
+		// Paso 2: Filtrar en JS lo que no tiene índice
+		if (categoria && subcategoria) {
+			docs = docs.filter((d) => d.subcategoria === subcategoria);
+		} else if (subcategoria && !categoria) {
+			// Ya filtramos por subcategoria en el índice
+		}
 
-        if (etiquetas && etiquetas.length > 0) {
-            docs = docs.filter((d) =>
-                etiquetas.some((etq) => (d.etiquetas as readonly string[]).includes(etq))
-            );
-        }
+		if (etiquetas && etiquetas.length > 0) {
+			docs = docs.filter((d) =>
+				etiquetas.some((etq) => (d.etiquetas as readonly string[]).includes(etq))
+			);
+		}
 
-        return docs;
-    },
+		return docs;
+	}
 });
 ```
 
@@ -260,12 +258,12 @@ export const buscar = query({
 
 ## 8. Anti-patrones (lo que NO se hace)
 
-| ❌ No | ✅ Sí |
-|-------|-------|
+| ❌ No                                                     | ✅ Sí                                     |
+| --------------------------------------------------------- | ----------------------------------------- |
 | Crear un índice compuesto artificial solo para esta query | Usar los índices existentes + JS fallback |
-| Optimizar antes de tener métricas | Benchmark primero, optimizar después |
-| Cambiar la interfaz de la tool o la query | Solo cambiar la implementación interna |
-| Agregar dependencias externas (librerías de indexing) | Aprovechar lo que Convex ya provee |
+| Optimizar antes de tener métricas                         | Benchmark primero, optimizar después      |
+| Cambiar la interfaz de la tool o la query                 | Solo cambiar la implementación interna    |
+| Agregar dependencias externas (librerías de indexing)     | Aprovechar lo que Convex ya provee        |
 
 ---
 

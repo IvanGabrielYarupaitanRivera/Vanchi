@@ -11,13 +11,11 @@ Pasar el **patron de la ruta** (con `[param]`) y los **valores en un objeto sepa
 
 ```svelte
 <script lang="ts">
-  import { resolve } from '$app/paths';
+	import { resolve } from '$app/paths';
 </script>
 
 <!-- ✅ Correcto: patron + params -->
-<a href={resolve('/(main)/proyectos/[projectId]', { projectId: 'encap' })}>
-  Caso ENCAP
-</a>
+<a href={resolve('/(main)/proyectos/[projectId]', { projectId: 'encap' })}> Caso ENCAP </a>
 ```
 
 ### Por que esto funciona
