@@ -79,10 +79,19 @@
 		url: `${SITE_URL}/ivan-yarupaitan-rivera`,
 		jobTitle: 'Fundador de Vanchi, ingeniero de sistemas y computación',
 		worksFor: { '@id': `${SITE_URL}/#organization` },
-		alumniOf: [
-			{ '@type': 'CollegeOrUniversity', name: 'Universidad Peruana Los Andes' },
-			{ '@type': 'CollegeOrUniversity', name: 'Universidad Continental' }
-		],
+		image: `${SITE_URL}/images/ivan-yarupaitan-rivera.jpg`,
+		birthPlace: { '@type': 'Place', name: 'Huancavelica, Perú' },
+		homeLocation: { '@type': 'Place', name: 'Huancayo, Perú' },
+		alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universidad Peruana Los Andes' },
+		/** Maestría en curso: afiliación, no egresado. */
+		affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidad Continental' },
+		identifier: { '@type': 'PropertyValue', propertyID: 'CIP', value: '367539' },
+		hasCredential: {
+			'@type': 'EducationalOccupationalCredential',
+			credentialCategory: 'Colegiatura profesional',
+			name: 'Ingeniero de Sistemas y Computación, CIP 367539',
+			recognizedBy: { '@type': 'Organization', name: 'Colegio de Ingenieros del Perú' }
+		},
 		knowsAbout: [
 			'Inteligencia artificial',
 			'Asistentes de IA para empresas',
@@ -93,6 +102,17 @@
 			'https://www.linkedin.com/in/ivan-yarupaitan-rivera/',
 			'https://github.com/IvanGabrielYarupaitanRivera'
 		]
+	};
+
+	const THESIS = {
+		'@type': 'Thesis',
+		'@id': 'https://hdl.handle.net/20.500.12848/8452',
+		url: 'https://hdl.handle.net/20.500.12848/8452',
+		name: 'Implementación de una aplicación web para mejorar la gestión académica de la I.E.P. San Juan de Dios Huancayo – 2024',
+		author: { '@id': `${SITE_URL}/#person` },
+		datePublished: '2024',
+		inLanguage: 'es',
+		publisher: { '@type': 'CollegeOrUniversity', name: 'Universidad Peruana Los Andes' }
 	};
 
 	const WEBSITE = {
@@ -160,6 +180,7 @@
 				...(pageType === 'ProfilePage' && { mainEntity: { '@id': `${SITE_URL}/#person` } }),
 				...(breadcrumbData && { breadcrumb: { '@id': breadcrumbData['@id'] } })
 			},
+			...(pageType === 'ProfilePage' ? [THESIS] : []),
 			...(breadcrumbData ? [breadcrumbData] : [])
 		]
 	});

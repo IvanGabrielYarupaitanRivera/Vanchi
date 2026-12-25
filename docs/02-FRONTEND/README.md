@@ -250,25 +250,22 @@ Cada subruta (`educacion/`, `legal/`, `salud/`) contiene:
 
 ## Componentes de Ivan Yarupaitan Rivera
 
-| Componente      | Ruta                                     | Proposito         |
-| --------------- | ---------------------------------------- | ----------------- |
-| `Stack.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Stack tecnologico |
-| `Story.svelte`  | `lib/components/ivan-yarupaitan-rivera/` | Historia personal |
-| `Footer.svelte` | `lib/components/ivan-yarupaitan-rivera/` | Footer personal   |
-
-> **Nota:** El Hero fue migrado a `ui/Hero/` con `level="profile"`. Hero legacy eliminado.
+| Componente       | Ruta                                     | Proposito                   |
+| ---------------- | ---------------------------------------- | --------------------------- |
+| `Profile.svelte` | `lib/components/ivan-yarupaitan-rivera/` | Nombre, foto y credenciales |
+| `Work.svelte`    | `lib/components/ivan-yarupaitan-rivera/` | Tres trabajos para clientes |
+| `Path.svelte`    | `lib/components/ivan-yarupaitan-rivera/` | Historia en cuatro momentos |
+| `Closing.svelte` | `lib/components/ivan-yarupaitan-rivera/` | Cierre con WhatsApp         |
 
 ---
 
 ## Componentes de Chat
 
-| Componente               | Ruta                   | Proposito                                    |
-| ------------------------ | ---------------------- | -------------------------------------------- |
-| `ChatHeader.svelte`      | `lib/components/chat/` | Cabecera del chat                            |
-| `ChatInput.svelte`       | `lib/components/chat/` | Input de mensajes (coarse pointer detection) |
-| `ChatSuggestions.svelte` | `lib/components/chat/` | Sugerencias de mensajes                      |
-
-> **Nota:** `ChatMessages.svelte` fue eliminado (no usado). La logica de mensajes esta inline en `+page.svelte`.
+| Componente       | Ruta                   | Proposito                                             |
+| ---------------- | ---------------------- | ----------------------------------------------------- |
+| `Turno.svelte`   | `lib/components/chat/` | Pregunta, pasos, respuesta y grafico                  |
+| `Resumen.svelte` | `lib/components/chat/` | Resumen editable para WhatsApp                        |
+| `graficos/`      | `lib/components/chat/` | Precio, tiempo, proyectos, horas, plan y conversacion |
 
 ---
 

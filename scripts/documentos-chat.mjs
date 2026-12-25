@@ -42,7 +42,7 @@ Visión: ser una empresa peruana reconocida por sus propios sistemas de intelige
 		subcategoria: 'personal',
 		etiquetas: ['experiencia'],
 		url: `${WEB}/ivan-yarupaitan-rivera`,
-		contenido: `Ivan Yarupaitan Rivera es el fundador y director de Vanchi. Es ingeniero de sistemas y computación por la Universidad Peruana Los Andes (UPLA) y cursa una maestría en inteligencia artificial en la Universidad Continental. Vive en Huancayo.
+		contenido: `Ivan Yarupaitan Rivera es el fundador y director de Vanchi. Es ingeniero de sistemas y computación por la Universidad Peruana Los Andes (UPLA), colegiado con CIP 367539, y cursa una maestría en inteligencia artificial en la Universidad Continental. Vive en Huancayo.
 
 Dirige los proyectos y habla directamente con cada cliente, sin intermediarios.`
 	},
