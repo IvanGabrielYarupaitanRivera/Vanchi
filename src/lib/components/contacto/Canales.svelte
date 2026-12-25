@@ -5,8 +5,9 @@
 	 * con ilustración punteada (globo de chat para WhatsApp, avión de papel para el correo).
 	 * WhatsApp es el canal principal: tarjeta más ancha y botón oscuro.
 	 */
-	import { ArrowRight, ArrowUpRight } from '@lucide/svelte';
+	import { ArrowRight, ArrowUpRight, Mail } from '@lucide/svelte';
 	import chatArt from '$lib/assets/images/site/hero-flotante-chat.avif';
+	import SocialLogo from '$lib/assets/icons/network/SocialLogo.svelte';
 	import planeArt from '$lib/assets/images/site/hero-flotante-avion.avif';
 
 	let { whatsappUrl, email }: { whatsappUrl: string; email: string } = $props();
@@ -35,10 +36,7 @@
 				rel="external noopener noreferrer"
 				class="group relative flex min-h-72 flex-col overflow-hidden rounded-2xl border border-base-300 bg-neutral p-6 transition-colors duration-300 hover:border-base-content/30 lg:col-span-7 lg:min-h-96 lg:p-10"
 			>
-				<span class="flex items-center gap-2.5 text-sm font-medium text-secondary">
-					<span class="vanchi-agent-dot animate-pulse"></span>
-					Canal principal
-				</span>
+				<SocialLogo name="whatsapp" class="h-9 w-9 text-base-content lg:h-12 lg:w-12" />
 				<img
 					src={chatArt}
 					alt=""
@@ -52,9 +50,7 @@
 					>
 						WhatsApp
 					</h2>
-					<p class="mt-2 text-sm text-base-content/70 lg:text-base">
-						El canal más rápido. Cuéntanos qué quieres automatizar.
-					</p>
+					<p class="mt-2 text-sm text-base-content/70 lg:text-base">Lo más rápido.</p>
 					<span
 						class="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-base-content px-6 text-sm font-medium text-base-100 transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none lg:text-base"
 					>
@@ -73,7 +69,11 @@
 				href={`mailto:${email}`}
 				class="group relative flex min-h-64 flex-col overflow-hidden rounded-2xl border border-base-300 bg-base-200 p-6 transition-colors duration-300 hover:border-base-content/30 lg:col-span-5 lg:min-h-96 lg:p-10"
 			>
-				<span class="text-sm font-medium text-secondary">Para contexto largo</span>
+				<Mail
+					class="h-9 w-9 text-base-content lg:h-12 lg:w-12"
+					strokeWidth={1.5}
+					aria-hidden="true"
+				/>
 				<img
 					src={planeArt}
 					alt=""
@@ -87,9 +87,7 @@
 					>
 						Correo
 					</h2>
-					<p class="mt-2 text-sm text-base-content/70 lg:text-base">
-						Adjunta ejemplos o documentos.
-					</p>
+					<p class="mt-2 text-sm text-base-content/70 lg:text-base">Para enviar documentos.</p>
 					<span
 						class="mt-6 inline-flex h-12 max-w-full items-center gap-2 rounded-full border border-base-400 px-5 text-sm font-medium text-base-content transition-colors duration-200 group-hover:border-base-content lg:text-base"
 					>
