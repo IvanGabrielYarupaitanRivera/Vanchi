@@ -1,6 +1,7 @@
 import { action } from '../_generated/server';
 import { v } from 'convex/values';
 import { vanchiAgentV2 } from './config/config';
+import { cabecerasDeSesion } from './config/modelo';
 
 /**
  * Crea un nuevo thread de conversación con el agente v2 y genera la primera respuesta.
@@ -14,7 +15,10 @@ export const createThread = action({
 			const { threadId, thread } = await vanchiAgentV2.createThread(ctx);
 			console.log(`[vanchiAgentV2] Thread creado: ${threadId}`);
 
-			const result = await thread.generateText({ prompt });
+			const result = await thread.generateText({
+				prompt,
+				headers: cabecerasDeSesion(threadId)
+			});
 			const text = result.text ?? '(sin respuesta)';
 
 			console.log(
@@ -40,7 +44,10 @@ export const continueThread = action({
 
 		try {
 			const { thread } = await vanchiAgentV2.continueThread(ctx, { threadId });
-			const result = await thread.generateText({ prompt });
+			const result = await thread.generateText({
+				prompt,
+				headers: cabecerasDeSesion(threadId)
+			});
 			const text = result.text ?? '(sin respuesta)';
 
 			console.log(

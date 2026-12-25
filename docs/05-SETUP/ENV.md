@@ -9,10 +9,10 @@
 Estas variables se configuran en `dashboard.convex.dev` → Settings → Environment Variables.
 Se declaran en `src/convex/convex.config.ts` con `v.string()`.
 
-| Variable             | Propósito                                     | ¿Obligatoria? |
-| -------------------- | --------------------------------------------- | ------------- |
-| `AI_GATEWAY_API_KEY` | API key para Vercel AI Gateway (llamadas LLM) | Sí            |
-| `ADMIN_PASSWORD`     | Contraseña maestra para el panel `/admin`     | Sí            |
+| Variable           | Propósito                                 | ¿Obligatoria? |
+| ------------------ | ----------------------------------------- | ------------- |
+| `OPENCODE_API_KEY` | API key de OpenCode Go (llamadas LLM)     | Sí            |
+| `ADMIN_PASSWORD`   | Contraseña maestra para el panel `/admin` | Sí            |
 
 ### Configurar en Convex Dashboard
 

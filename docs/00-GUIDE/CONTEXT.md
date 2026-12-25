@@ -19,7 +19,7 @@
 | Runtime / PM     | Bun 1.3.x                                                              |
 | Backend          | Convex Cloud                                                           |
 | Agente IA        | `@convex-dev/agent` v0.6+                                              |
-| LLM Gateway      | Vercel AI Gateway                                                      |
+| LLM              | OpenCode Go                                                            |
 | Modelo LLM       | `inception/mercury-2`                                                  |
 | Hosting frontend | Vercel adapter                                                         |
 | Hosting backend  | Convex Cloud                                                           |
@@ -103,7 +103,7 @@ Tipografía: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente complet
 - Tabla única `documentosV2`; no RAG/vector search salvo ADR nueva.
 - `agentV2` minimalista; tool `buscarDocumentos`.
 - Admin CRUD `documentosV2`; password maestra `ADMIN_PASSWORD`; cookie `admin_session`.
-- `AI_GATEWAY_API_KEY` en Convex Dashboard; nunca frontend.
+- `OPENCODE_API_KEY` en Convex Dashboard; nunca frontend.
 - `src/convex/_generated/*` no editar.
 
 ## Estado actual (2026-12-07)

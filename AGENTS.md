@@ -60,4 +60,4 @@ Usar **`.agents/skills/`** para skills, y `AGENTS.md` + `docs/00-GUIDE/` para in
 - Tailwind v4 + Paper Ledger; tokens semánticos; mobile-first; solo `lg:`.
 - DaisyUI está en retirada: no usar en código nuevo. Ver `docs/07-DESIGN/MIGRATION-DAISYUI.md`.
 - Sin sombras, sin gradientes, sin glass, sin colores raw. Radius: 8px controles, 16px cards/panels, full para pills y agent dot.
-- Vercel AI Gateway para LLM; Convex Cloud para backend; Bun; Vercel.
+- OpenCode Go para LLM; Convex Cloud para backend; Bun; Vercel.

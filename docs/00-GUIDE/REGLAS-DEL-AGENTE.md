@@ -40,7 +40,7 @@ Detenerse/preguntar si:
 - `ctx.db` no existe en `ActionCtx`; usar `ctx.runQuery`/`ctx.runMutation`.
 - `@convex-dev/agent` actual usa API de v0.6; no copiar APIs v0.5 sin verificar.
 - `Cannot find module './_generated/api'` → generar con Convex CLI; no editar generated.
-- `AI_GATEWAY_API_KEY not found` → Convex Dashboard env vars; no frontend.
+- `OPENCODE_API_KEY not found` → Convex Dashboard env vars; no frontend.
 - No inventar `auth.config.ts`; admin actual password maestra.
 - No `.filter`; `withIndex`; bounded.
 

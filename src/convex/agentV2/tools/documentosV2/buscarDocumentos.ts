@@ -6,17 +6,16 @@ import { CATEGORIAS, SUBCATEGORIAS, ETIQUETAS } from '../../../entidades/documen
 /**
  * Tool: buscarDocumentos
  *
- * Busca documentos del portafolio por categoría, subcategoría y/o etiquetas.
+ * Busca documentos de Vanchi por categoría, subcategoría y/o etiquetas.
  * El agente usa esta tool cuando necesita información sobre proyectos, servicios,
- * stack, precios o cualquier tema del portafolio de Ivan.
+ * precios, condiciones o cualquier tema de la empresa.
  *
  * Todos los filtros son opcionales. Si no se pasa ninguno, devuelve todos.
  */
 export const buscarDocumentos = createTool({
 	description:
-		'Busca información estructurada del portafolio de Vanchi. ' +
-		'Úsala cuando el usuario pregunte sobre proyectos, servicios, stack tecnológico, precios, ' +
-		'experiencia o cualquier tema relacionado con Ivan Yarupaitan y su trabajo. ' +
+		'Busca información de Vanchi: empresa, precios, servicios, proyectos y condiciones. ' +
+		'Úsala antes de responder cualquier pregunta sobre la empresa. ' +
 		`Puedes filtrar por categoría (${CATEGORIAS.join(', ')}), ` +
 		`subcategoría (${SUBCATEGORIAS.join(', ')}) ` +
 		`o etiquetas específicas (${ETIQUETAS.slice(0, 5).join(', ')}, etc.).`,

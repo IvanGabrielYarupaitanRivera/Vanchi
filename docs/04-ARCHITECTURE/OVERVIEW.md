@@ -1,7 +1,7 @@
 # 🏗️ OVERVIEW — Diagrama general del sistema
 
 > Visión panorámica de la arquitectura de Vanchi.
-> Proyecto híbrido: frontend SvelteKit SSR + backend serverless Convex + LLM vía Vercel AI Gateway.
+> Proyecto híbrido: frontend SvelteKit SSR + backend serverless Convex + LLM vía OpenCode Go.
 
 ---
 
@@ -23,8 +23,8 @@
 │  Mutations via API      ──────────────►  CRUD admin               │
 │                         │  HTTP       │  BuscarDocumentos tool    │
 │  Routes:                │             │                           │
-│   (main)/ +layout       │             │  LLM: inception/mercury-2 │
-│   (chat)/chat +layout   │             │  vía Vercel AI Gateway    │
+│   (main)/ +layout       │             │  LLM: muse-ember-1.1      │
+│   (chat)/chat +layout   │             │  vía OpenCode Go          │
 │   admin/(protegido)     │             │                           │
 └─────────┬───────────────┘             └──────────────────────────┘
           │
@@ -94,7 +94,7 @@ Schema
 
 Agent (@convex-dev/agent)
 ├── agentV2/
-│   ├── config/modelo.ts      → createOpenAI (Vercel AI Gateway)
+│   ├── config/modelo.ts      → createOpenAI (OpenCode Go)
 │   ├── config/prompt.ts      → System prompt con mapa de conocimiento
 │   ├── config/config.ts      → Agent con stopWhen(stepCountIs(5))
 │   ├── conversations.ts      → chat() action (input → agent.run → response)
@@ -110,7 +110,7 @@ Admin
 │   └── mutations.ts           → crear, actualizar, eliminar
 
 Client
-├── convex.config.ts           → env vars: AI_GATEWAY_API_KEY, ADMIN_PASSWORD
+├── convex.config.ts           → env vars: OPENCODE_API_KEY, ADMIN_PASSWORD
 └── _generated/                → Tipos y API generados automáticamente
 ```
 

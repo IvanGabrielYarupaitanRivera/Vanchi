@@ -32,21 +32,21 @@ https://www.vanchi.pro
 
 ### Variables de entorno en Convex Dashboard
 
-| Variable             | Propósito                                  |
-| -------------------- | ------------------------------------------ |
-| `AI_GATEWAY_API_KEY` | API key para Vercel AI Gateway (LLM calls) |
-| `ADMIN_PASSWORD`     | Contraseña maestra para el panel admin     |
+| Variable           | Propósito                              |
+| ------------------ | -------------------------------------- |
+| `OPENCODE_API_KEY` | API key de OpenCode Go (LLM calls)     |
+| `ADMIN_PASSWORD`   | Contraseña maestra para el panel admin |
 
 ---
 
-## Vercel AI Gateway (LLM Gateway)
+## OpenCode Go (LLM)
 
-| Ítem                 | Detalle                                                            |
-| -------------------- | ------------------------------------------------------------------ |
-| **Propósito**        | Gateway unificado para modelos de IA (reemplaza API keys directas) |
-| **Modelo principal** | `inception/mercury-2`                                              |
-| **URL base**         | `https://ai-gateway.vercel.sh/v1`                                  |
-| **Configuración**    | `createOpenAI({ apiKey, baseURL })` en Convex action               |
+| Ítem                 | Detalle                                      |
+| -------------------- | -------------------------------------------- |
+| **Propósito**        | Modelos de IA del chat                       |
+| **Modelo principal** | `muse-ember-1.1`, razonamiento mínimo        |
+| **URL base**         | `https://opencode.ai/inference/go/openai/v1` |
+| **Configuración**    | `src/convex/agentV2/config/modelo.ts`        |
 
 ---
 

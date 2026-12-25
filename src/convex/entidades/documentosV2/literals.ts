@@ -33,7 +33,6 @@ export const SUBCATEGORIAS = [
 	'legal',
 	'web',
 	'agentes',
-	'gaas',
 	'personal'
 ] as const;
 
@@ -87,8 +86,7 @@ export const ETIQUETAS_CONCEPTOS = [
 	'redes-sociales',
 	'soluciones-legales',
 	'rutas',
-	'asistente',
-	'gaas'
+	'asistente'
 ] as const;
 
 export const ETIQUETAS = [

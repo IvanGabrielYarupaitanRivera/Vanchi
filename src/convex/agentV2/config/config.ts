@@ -1,7 +1,7 @@
 import { components } from '../../_generated/api';
 import { Agent } from '@convex-dev/agent';
 import { stepCountIs } from 'ai';
-import { languageModel } from './modelo';
+import { languageModel, opcionesDelModelo } from './modelo';
 import { systemPrompt } from './prompt';
 import { agentV2Tools } from '../tools';
 
@@ -14,6 +14,7 @@ import { agentV2Tools } from '../tools';
 export const vanchiAgentV2 = new Agent(components.agent, {
 	name: 'Vanchi Assistant v2',
 	languageModel,
+	providerOptions: opcionesDelModelo,
 	tools: agentV2Tools,
 	stopWhen: stepCountIs(5),
 	instructions: systemPrompt

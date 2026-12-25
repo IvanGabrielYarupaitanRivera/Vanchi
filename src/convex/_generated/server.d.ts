@@ -26,7 +26,7 @@ import type { DataModel } from "./dataModel.js";
  */
 type Env = {
   readonly ADMIN_PASSWORD: string;
-  readonly AI_GATEWAY_API_KEY: string;
+  readonly OPENCODE_API_KEY: string;
 };
 
 /**
