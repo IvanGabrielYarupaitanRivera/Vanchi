@@ -7,12 +7,15 @@
 	 * - Sobre secciones oscuras (`data-header="dark"`) la píldora se invierte a clara para
 	 *   no perderse; sobre fondo claro es oscura.
 	 * - Móvil: menú a pantalla completa con enlaces grandes que entran escalonados.
+	 * La transición no anima el ancho: el fondo se recorta (clip-path) y la marca y el botón se
+	 * deslizan (translate). Así nada se recalcula en cada cuadro y el menú queda siempre al centro.
 	 * La altura exterior no cambia nunca (el hero usa -mt-19 / lg:-mt-22 para subir debajo).
 	 */
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { afterNavigate } from '$app/navigation';
 	import { ArrowRight, ArrowUpRight } from '@lucide/svelte';
+	import { untrack } from 'svelte';
 	import { fade, fly } from 'svelte/transition';
 	import icon from '$lib/assets/icons/icon.svg';
 
@@ -33,6 +36,9 @@
 	/** Texto claro: menú abierto, píldora oscura sobre fondo claro, o barra sobre fondo oscuro. */
 	const inverse = $derived(mobileOpen || (filled ? !overDark : overDark));
 
+	/** Curva compartida por el fondo, la marca y el botón: deben moverse como una sola pieza. */
+	const glide = 'duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none';
+
 	function isActive(path: string) {
 		return page.url.pathname === path || page.url.pathname.startsWith(`${path}/`);
 	}
@@ -44,7 +50,8 @@
 
 	/** Lee el scroll y qué hay debajo del header (una vez por frame). */
 	function measure() {
-		scrolled = window.scrollY > 16;
+		// Umbral distinto al bajar y al subir, para que no parpadee cerca del tope.
+		scrolled = window.scrollY > (scrolled ? 8 : 24);
 		const probe = 44; // centro vertical aproximado de la píldora
 		overDark = [...document.querySelectorAll<HTMLElement>('[data-header="dark"]')].some((el) => {
 			const rect = el.getBoundingClientRect();
@@ -55,10 +62,13 @@
 	$effect(() => {
 		let frame = 0;
 		const onScroll = () => {
-			cancelAnimationFrame(frame);
-			frame = requestAnimationFrame(measure);
+			if (frame) return;
+			frame = requestAnimationFrame(() => {
+				frame = 0;
+				measure();
+			});
 		};
-		measure();
+		untrack(measure);
 		window.addEventListener('scroll', onScroll, { passive: true });
 		window.addEventListener('resize', onScroll);
 		return () => {
@@ -89,96 +99,113 @@
 <svelte:window onkeydown={(e) => e.key === 'Escape' && mobileOpen && closeMenu()} />
 
 <header class="sticky top-0 z-50 h-19 w-full px-3 pt-3 font-sans lg:h-22 lg:px-6 lg:pt-4">
+	<!-- --inset: lo que se recoge cada lado para pasar de la barra ancha a la píldora de 42rem. -->
 	<div
-		class="relative z-50 mx-auto flex h-14 items-center justify-between gap-4 rounded-full transition-[max-width,background-color,color,padding,box-shadow] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none lg:h-16 {filled
-			? 'max-w-2xl pr-2 pl-5 lg:pr-2 lg:pl-6'
-			: 'max-w-6xl pr-0 pl-2 lg:pr-0 lg:pl-2'} {filled && inverse
-			? 'bg-base-content ring-1 ring-base-100/10'
-			: ''} {filled && !inverse ? 'bg-base-100 ring-1 ring-base-content/10' : ''} {inverse
+		class="@container relative z-50 mx-auto h-14 max-w-6xl transition-colors duration-200 [--inset:max(0px,(100cqw-42rem)/2)] motion-reduce:transition-none lg:h-16 {inverse
 			? 'text-base-100'
 			: 'text-base-content'}"
 	>
-		<!-- Marca: el logo se pinta con el color del texto (máscara) -->
-		<a
-			href={resolve('/')}
-			onclick={() => (mobileOpen = false)}
-			class="flex shrink-0 items-center gap-2.5 rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
-			aria-label="Vanchi — Inicio"
-		>
-			<span
-				class="h-5 w-7 bg-current lg:h-6 lg:w-8"
-				style:mask={`url("${icon}") center / contain no-repeat`}
-				style:-webkit-mask={`url("${icon}") center / contain no-repeat`}
-				aria-hidden="true"
-			></span>
-			<span class="font-display text-base font-bold tracking-[-0.01em]">Vanchi</span>
-		</a>
+		<!-- Fondo de la píldora -->
+		<div
+			class="absolute inset-0 transition-[clip-path,opacity,background-color] [transition-duration:500ms,200ms,200ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none {overDark
+				? 'bg-base-100'
+				: 'bg-base-content'} {filled
+				? 'opacity-100 [clip-path:inset(0_var(--inset)_round_4rem)]'
+				: 'opacity-0 [clip-path:inset(0_0px_round_4rem)]'}"
+			aria-hidden="true"
+		></div>
 
-		<!-- Navegación desktop -->
-		<nav
-			class="hidden flex-1 items-center justify-center gap-0.5 lg:flex"
-			aria-label="Navegación principal"
-		>
-			{#each links as link (link.path)}
-				{@const active = isActive(link.path)}
-				<a
-					href={resolve(link.route)}
-					aria-current={active ? 'page' : undefined}
-					class="group relative rounded-full px-3.5 py-2 text-sm font-medium transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-current {active
-						? 'opacity-100'
-						: 'opacity-65 hover:opacity-100'}"
-				>
-					{link.label}
-					<span
-						class="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current transition-all duration-200 {active
-							? 'scale-100 opacity-100'
-							: 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-40'}"
-						aria-hidden="true"
-					></span>
-				</a>
-			{/each}
-		</nav>
-
-		<!-- Acciones desktop -->
-		<div class="hidden items-center gap-1 lg:flex">
+		<div class="relative flex h-full items-center justify-between">
+			<!-- Marca: el logo se pinta con el color del texto (máscara) -->
 			<a
-				href={resolve('/(main)/contacto')}
-				class="group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none {inverse
+				href={resolve('/')}
+				onclick={() => (mobileOpen = false)}
+				class="flex shrink-0 items-center gap-2.5 rounded-full transition-[translate] will-change-[translate] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current {glide} {filled
+					? 'translate-x-[calc(var(--inset)+1.25rem)] lg:translate-x-[calc(var(--inset)+1.5rem)]'
+					: 'translate-x-2'}"
+				aria-label="Vanchi — Inicio"
+			>
+				<span
+					class="h-7 w-7 bg-current lg:h-8 lg:w-8"
+					style:mask={`url("${icon}") center / contain no-repeat`}
+					style:-webkit-mask={`url("${icon}") center / contain no-repeat`}
+					aria-hidden="true"
+				></span>
+				<span class="font-display text-base font-bold tracking-[-0.01em]">Vanchi</span>
+			</a>
+
+			<!-- Navegación desktop -->
+			<nav
+				class="absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 lg:flex"
+				aria-label="Navegación principal"
+			>
+				{#each links as link (link.path)}
+					{@const active = isActive(link.path)}
+					<a
+						href={resolve(link.route)}
+						aria-current={active ? 'page' : undefined}
+						class="group relative rounded-full px-3.5 py-2 text-sm font-medium transition-opacity duration-200 focus-visible:outline-2 focus-visible:outline-current {active
+							? 'opacity-100'
+							: 'opacity-65 hover:opacity-100'}"
+					>
+						{link.label}
+						<span
+							class="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-current transition-all duration-200 {active
+								? 'scale-100 opacity-100'
+								: 'scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-40'}"
+							aria-hidden="true"
+						></span>
+					</a>
+				{/each}
+			</nav>
+
+			<!-- Acciones desktop -->
+			<div
+				class="hidden items-center transition-[translate] will-change-[translate] lg:flex {glide} {filled
+					? 'translate-x-[calc(-1*var(--inset)-0.5rem)]'
+					: 'translate-x-0'}"
+			>
+				<a
+					href={resolve('/(main)/contacto')}
+					class="group inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none {inverse
+						? 'bg-base-100 text-base-content'
+						: 'bg-base-content text-base-100'}"
+				>
+					Hablemos
+					<ArrowRight
+						class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+						strokeWidth={1.75}
+						aria-hidden="true"
+					/>
+				</a>
+			</div>
+
+			<!-- Botón de menú móvil: dos líneas que se cruzan -->
+			<button
+				bind:this={menuButton}
+				type="button"
+				class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-[translate,color,background-color] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current motion-reduce:transition-none lg:hidden {filled
+					? 'translate-x-[calc(-1*var(--inset)-0.375rem)]'
+					: 'translate-x-0'} {inverse
 					? 'bg-base-100 text-base-content'
 					: 'bg-base-content text-base-100'}"
+				aria-expanded={mobileOpen}
+				aria-controls="mobile-menu"
+				aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
+				onclick={() => (mobileOpen = !mobileOpen)}
 			>
-				Hablemos
-				<ArrowRight
-					class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-					strokeWidth={1.75}
-					aria-hidden="true"
-				/>
-			</a>
+				<span
+					class="absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 {mobileOpen
+						? 'rotate-45'
+						: '-translate-y-[3.5px]'}"
+				></span>
+				<span
+					class="absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 {mobileOpen
+						? '-rotate-45'
+						: 'translate-y-[3.5px]'}"
+				></span>
+			</button>
 		</div>
-
-		<!-- Botón de menú móvil: dos líneas que se cruzan -->
-		<button
-			bind:this={menuButton}
-			type="button"
-			class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:hidden {inverse
-				? 'bg-base-100 text-base-content'
-				: 'bg-base-content text-base-100'}"
-			aria-expanded={mobileOpen}
-			aria-controls="mobile-menu"
-			aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-			onclick={() => (mobileOpen = !mobileOpen)}
-		>
-			<span
-				class="absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 {mobileOpen
-					? 'rotate-45'
-					: '-translate-y-[3.5px]'}"
-			></span>
-			<span
-				class="absolute h-[1.5px] w-4 rounded-full bg-current transition-transform duration-300 {mobileOpen
-					? '-rotate-45'
-					: 'translate-y-[3.5px]'}"
-			></span>
-		</button>
 	</div>
 
 	<!-- Menú móvil a pantalla completa -->

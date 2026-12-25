@@ -104,17 +104,23 @@
 						href={resolve('/(main)/proyectos/[projectId]', { projectId: project.slug })}
 						class="group flex h-full flex-col focus-visible:outline-none"
 					>
-						<!-- Imagen -->
+						<!-- Imagen vertical con el logo al 37 % de la altura: el encuadre lo deja al centro -->
 						<div
 							class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-200 transition-colors duration-300 group-hover:border-base-content/30 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-base-content {featured
 								? 'aspect-4/3 lg:aspect-auto lg:flex-1'
 								: 'aspect-4/3'}"
 						>
 							<img
-								src={project.image}
+								srcset={project.image}
+								sizes="(min-width: 1024px) {featured ? '48rem' : '24rem'}, calc(100vw - 2.5rem)"
+								width="1013"
+								height="1350"
 								alt="Vista del proyecto {project.title}"
-								loading={i < 3 ? 'eager' : 'lazy'}
-								class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+								loading={i === 0 ? 'eager' : 'lazy'}
+								fetchpriority={i === 0 ? 'high' : undefined}
+								class="absolute inset-0 h-full w-full object-cover object-[50%_21%] transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none {featured
+									? 'lg:object-[50%_7%]'
+									: ''}"
 							/>
 							<span
 								class="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-base-100 text-base-content opacity-0 transition-all duration-300 group-hover:opacity-100 lg:top-4 lg:right-4"

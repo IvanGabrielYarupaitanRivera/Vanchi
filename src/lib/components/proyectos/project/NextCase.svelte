@@ -45,11 +45,15 @@
 				</div>
 			</div>
 			<div class="relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-80">
+				<!-- El logo está al 37 % de la altura: el encuadre lo deja al centro -->
 				<img
-					src={next.image}
+					srcset={next.image}
+					sizes="(min-width: 1024px) 36rem, calc(100vw - 2.5rem)"
+					width="1013"
+					height="1350"
 					alt=""
 					loading="lazy"
-					class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+					class="absolute inset-0 h-full w-full object-cover object-[50%_28%] transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none lg:object-[50%_30%]"
 				/>
 			</div>
 		</a>

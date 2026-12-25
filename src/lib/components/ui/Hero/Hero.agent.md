@@ -7,11 +7,9 @@ Debes **importarlo y parametrizarlo**. Prohibido reescribir el marcado.
 
 ## 🎨 Diseño visual
 
-Todos los niveles excepto tertiary incluyen:
-
-- Fondo: reticula 40x40 + puntos 2px/40px (SVG inline, background-image)
-- Esquinas L en border-secondary en las 4 puntas del header
-- Sin bordes laterales continuos
+- Canvas liso, texto siempre sobre papel.
+- `secondary` lleva solo nubes en los márgenes, en escritorio, que se quedan atrás al bajar.
+- Sin dibujos ni stickers flotantes: distraen del titular.
 
 ## 📐 Interfaz de Tipos
 

@@ -5,7 +5,7 @@
 	 *
 	 * Niveles:
 	 * - primary:   centrado y grande (portada alternativa)
-	 * - secondary: centrado, para páginas de sección (con textura opcional en márgenes, solo lg)
+	 * - secondary: centrado, para páginas de sección (nubes con parallax en márgenes, solo lg)
 	 * - profile:   texto a la izquierda, foto a la derecha
 	 * - tertiary:  encabezado compacto para páginas legales
 	 *
@@ -15,44 +15,61 @@
 	import CommandAction from '../CommandAction/CommandAction.svelte';
 	import { ArrowRight } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
-	import domino from '$lib/assets/images/home/hero/shape-domino.avif';
-	import hand from '$lib/assets/images/home/hero/shape-hand.avif';
-	import heroClouds from '$lib/assets/images/site/hero-nubes.avif';
+	import { BLANK_IMAGE } from '$lib/constants/images';
+	import heroClouds from '$lib/assets/images/site/hero-nubes-internas.avif';
 
-	const floats = [
-		{ id: 'domino', src: domino, depth: 1.2, drift: 'vanchi-float-a' },
-		{ id: 'hand', src: hand, depth: 0.8, drift: 'vanchi-float-b' }
-	] as const;
-
-	type FloatId = (typeof floats)[number]['id'];
+	/** Las nubes bajan más lento que la página: se quedan atrás, como un fondo lejano. */
+	const SCROLL_RATE = 0.3;
+	/** Desplazamiento máximo con el cursor, en px. */
+	const POINTER_RANGE = 14;
 
 	let heroEl: HTMLElement | undefined = $state();
-	let reacting = $state<Partial<Record<FloatId, boolean>>>({});
+	let cloudsEl: HTMLElement | undefined = $state();
 
-	const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const target = { x: 0, scroll: 0 };
+	const current = { x: 0, scroll: 0 };
+	let frame = 0;
+
+	const canMove = () =>
+		window.matchMedia('(min-width: 1024px) and (prefers-reduced-motion: no-preference)').matches;
+
+	/** Acerca la posición actual al objetivo en cada cuadro y se detiene al llegar. */
+	function tick() {
+		frame = 0;
+		if (!cloudsEl) return;
+		let moving = false;
+		for (const key of ['x', 'scroll'] as const) {
+			const gap = target[key] - current[key];
+			const settled = Math.abs(gap) < (key === 'scroll' ? 0.3 : 0.002);
+			current[key] = settled ? target[key] : current[key] + gap * 0.14;
+			if (!settled) moving = true;
+		}
+		const x = current.x * POINTER_RANGE;
+		const y = current.scroll * SCROLL_RATE;
+		cloudsEl.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
+		if (moving) frame = requestAnimationFrame(tick);
+	}
+
+	function requestTick() {
+		if (!frame) frame = requestAnimationFrame(tick);
+	}
 
 	function onPointerMove(event: MouseEvent) {
-		if (!heroEl || reducedMotion()) return;
-		const rect = heroEl.getBoundingClientRect();
-		const dx = (event.clientX - rect.left) / rect.width - 0.5;
-		const dy = (event.clientY - rect.top) / rect.height - 0.5;
-		for (const layer of heroEl.querySelectorAll<HTMLElement>('[data-depth]')) {
-			const depth = Number(layer.dataset.depth ?? 1);
-			layer.style.translate = `${(-dx * 14 * depth).toFixed(1)}px ${(-dy * 14 * depth).toFixed(1)}px`;
-		}
-		for (const el of heroEl.querySelectorAll<HTMLElement>('[data-magnet]')) {
-			const box = (el.parentElement ?? el).getBoundingClientRect();
-			const mx = event.clientX - (box.left + box.width / 2);
-			const my = event.clientY - (box.top + box.height / 2);
-			const pull = Math.max(0, 1 - Math.hypot(mx, my) / 170);
-			el.style.translate = `${(mx * 0.35 * pull).toFixed(1)}px ${(my * 0.35 * pull).toFixed(1)}px`;
-		}
+		if (!cloudsEl || !canMove()) return;
+		target.x = event.clientX / window.innerWidth - 0.5;
+		requestTick();
 	}
 
-	function react(id: FloatId) {
-		if (reducedMotion() || reacting[id]) return;
-		reacting[id] = true;
+	function onScroll() {
+		if (!heroEl || !cloudsEl || !canMove()) return;
+		target.scroll = Math.min(window.scrollY, heroEl.offsetTop + heroEl.offsetHeight);
+		requestTick();
 	}
+
+	$effect(() => {
+		onScroll();
+		return () => cancelAnimationFrame(frame);
+	});
 
 	export type HeroLevel = 'primary' | 'secondary' | 'profile' | 'tertiary';
 
@@ -103,7 +120,7 @@
 	});
 </script>
 
-<svelte:window onmousemove={onPointerMove} />
+<svelte:window onmousemove={onPointerMove} onscroll={onScroll} />
 
 {#snippet heading(sizeClass: string)}
 	<h1
@@ -143,46 +160,16 @@
 {#if level === 'primary' || level === 'secondary'}
 	<header bind:this={heroEl} class="relative overflow-hidden bg-base-100 px-5 lg:px-8">
 		{#if texture && level === 'secondary'}
-			<!-- Nubes arriba + flotantes interactivos en márgenes (solo escritorio) -->
-			<div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-				<img
-					src={heroClouds}
-					alt=""
-					class="absolute top-0 left-0 h-auto w-full mask-t-from-75% mask-b-from-40% mix-blend-multiply"
-					loading="lazy"
-				/>
-			</div>
-			<div class="pointer-events-none absolute inset-0 z-10 hidden lg:block" aria-hidden="true">
-				{#each floats as float (float.id)}
-					<div
-						data-depth={float.depth}
-						class="absolute {float.id === 'domino'
-							? 'top-14 left-[max(2rem,calc(50%-34rem))]'
-							: 'right-[max(2rem,calc(50%-34rem))] bottom-10'}"
-					>
-						<button
-							type="button"
-							tabindex="-1"
-							data-magnet
-							class="pointer-events-auto block cursor-pointer transition-[translate] duration-500 {reacting[
-								float.id
-							]
-								? 'vanchi-react'
-								: ''}"
-							onclick={() => react(float.id)}
-							onanimationend={(e) => {
-								if (e.target === e.currentTarget) reacting[float.id] = false;
-							}}
-						>
-							<img
-								src={float.src}
-								alt=""
-								class="w-20 {float.drift} opacity-80 mix-blend-multiply"
-								draggable="false"
-							/>
-						</button>
-					</div>
-				{/each}
+			<!-- Fondo lejano: nubes en los márgenes. Solo escritorio. -->
+			<div
+				bind:this={cloudsEl}
+				class="pointer-events-none absolute inset-0 hidden lg:block"
+				aria-hidden="true"
+			>
+				<picture>
+					<source media="(min-width: 1024px)" srcset={heroClouds} />
+					<img src={BLANK_IMAGE} alt="" class="h-auto w-full mask-t-from-75% mask-b-from-40%" />
+				</picture>
 			</div>
 		{/if}
 
