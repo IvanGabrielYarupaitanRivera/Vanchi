@@ -130,6 +130,9 @@
 					>
 						{simple ? 'Desde S/ 1,000' : 'Se cotiza'}
 					</p>
+					<p class="mt-2 text-sm text-secondary lg:text-base">
+						{simple ? 'IGV incluido' : 'Según tu caso'}
+					</p>
 				</div>
 				<a
 					href={whatsappUrlWith(message)}

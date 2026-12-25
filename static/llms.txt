@@ -31,7 +31,7 @@ Para preparar la consulta, indica el rubro de la empresa, la tarea que quieres d
 
 ## Precios
 
-Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado, no por horas. Detalle en https://www.vanchi.pro/precios
+Un proyecto simple comienza en S/ 1,000, con IGV incluido. Lo demás se cotiza según el alcance, con pago por hitos de resultado, no por horas. Detalle en https://www.vanchi.pro/precios
 
 Plazos orientativos: 2 a 4 semanas para un asistente simple, 4 a 8 con varias herramientas y 8 a 12 para varios asistentes.
 

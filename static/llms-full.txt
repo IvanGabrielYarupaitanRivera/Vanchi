@@ -35,7 +35,7 @@ Página: https://www.vanchi.pro/metodologia
 
 ## Precios
 
-- Un proyecto simple comienza en S/ 1,000.
+- Un proyecto simple comienza en S/ 1,000, con IGV incluido.
 - Lo demás se cotiza según el alcance. El cliente conoce el precio exacto antes de empezar.
 - El pago es por hitos: cada fase se paga cuando ya está funcionando.
 - La primera conversación no tiene costo.
@@ -51,7 +51,7 @@ Un asistente con una sola tarea, de 2 a 4 semanas. Con varias herramientas, de 4
 
 ### ¿Sirve para una empresa pequeña?
 
-Sí. Puede empezar por una sola tarea, desde S/ 1,000.
+Sí. Puede empezar por una sola tarea, desde S/ 1,000 con IGV incluido.
 
 ### ¿Y si la IA se equivoca?
 

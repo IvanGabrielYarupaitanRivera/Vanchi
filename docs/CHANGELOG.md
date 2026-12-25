@@ -28,6 +28,19 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 | **Por qué**            | Contexto: problema que resolvía o decisión que se tomó                                                  |
 | **Archivos afectados** | Lista de archivos con ruta relativa desde la raíz del proyecto. Incluir `tasks/*` si la spec se archivó |
 
+## 2026-12-25 — Precio con IGV incluido
+
+**Qué cambió:** El precio desde S/ 1,000 indica que incluye IGV en la página de precios, las condiciones del servicio, los datos para buscadores y los textos para agentes.
+
+**Por qué:** El cliente debe saber cuánto pagará en total.
+
+**Archivos afectados:**
+
+- `src/lib/components/precios/PriceSheet.svelte`, `CaseFinder.svelte`, `src/routes/(main)/precios/+page.svelte` — Precio visible y datos estructurados
+- `src/routes/(main)/condiciones-del-servicio/+page.svelte` — Precio y pagos
+- `static/llms.txt`, `static/llms-full.txt`, `src/lib/server/agents/markdown.ts` — Textos para agentes
+- `docs/01-PROJECT/POSICIONAMIENTO.md` — Decisión de precio
+
 ## 2026-12-25 — Logo nuevo
 
 **Qué cambió:** El logo Sol y luna reemplaza a la V cursiva en el menú, el pie, la pestaña del navegador, los íconos de celular y las imágenes al compartir, incluidas las nueve de proyectos. En el inicio, su animación reemplaza al retrato en «Quién está detrás».

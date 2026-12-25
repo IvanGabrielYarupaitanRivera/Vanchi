@@ -21,13 +21,13 @@ Empieza por Perú, sin limitarse a él. La sociedad es **VANCHI CORPORATION E.I.
 
 ## Software a medida: condiciones
 
-| Tema                  | Regla                                                                                  |
-| --------------------- | -------------------------------------------------------------------------------------- |
-| Precio                | Desde **S/ 1,000** por algo simple; lo demás se cotiza según el proyecto               |
-| Qué incluye lo simple | Un problema, una integración y 15 días de correcciones. Hosting y consumo de IA aparte |
-| Páginas web           | Se hacen, desde S/ 1,000. No hay landing page por mensualidad                          |
-| Código                | Se entrega al cliente al terminar de pagar el proyecto, sin cuota de liberación        |
-| Después de la entrega | Mantenimiento mensual **opcional**                                                     |
+| Tema                  | Regla                                                                                   |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| Precio                | Desde **S/ 1,000, IGV incluido**, por algo simple; lo demás se cotiza según el proyecto |
+| Qué incluye lo simple | Un problema, una integración y 15 días de correcciones. Hosting y consumo de IA aparte  |
+| Páginas web           | Se hacen, desde S/ 1,000. No hay landing page por mensualidad                           |
+| Código                | Se entrega al cliente al terminar de pagar el proyecto, sin cuota de liberación         |
+| Después de la entrega | Mantenimiento mensual **opcional**                                                      |
 
 ## Formación
 

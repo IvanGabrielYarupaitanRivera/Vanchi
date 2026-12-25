@@ -18,7 +18,7 @@
 		},
 		{
 			question: '¿Sirve para una empresa pequeña?',
-			answer: 'Sí. Empieza por una sola tarea, desde S/ 1,000.'
+			answer: 'Sí. Empieza por una sola tarea, desde S/ 1,000 con IGV incluido.'
 		},
 		{
 			question: '¿Y si después necesito algo más?',
@@ -49,13 +49,14 @@
 		'@type': 'Service',
 		name: 'Vanchi: software a medida',
 		description:
-			'Sistemas, automatizaciones y asistentes de IA a medida, desde S/ 1,000 por un proyecto simple.',
+			'Sistemas, automatizaciones y asistentes de IA a medida, desde S/ 1,000 con IGV incluido por un proyecto simple.',
 		offers: {
 			'@type': 'Offer',
 			priceSpecification: {
 				'@type': 'PriceSpecification',
 				minPrice: '1000',
-				priceCurrency: 'PEN'
+				priceCurrency: 'PEN',
+				valueAddedTaxIncluded: true
 			}
 		},
 		provider: { '@id': 'https://www.vanchi.pro/#organization' },
@@ -71,7 +72,7 @@
 
 <SEO
 	title="Cuánto cuesta tu software a medida | Vanchi"
-	description="Software a medida, automatizaciones y asistentes de IA desde S/ 1,000. Precio exacto antes de empezar y primera conversación sin costo."
+	description="Software a medida, automatizaciones y asistentes de IA desde S/ 1,000, IGV incluido. Precio exacto antes de empezar y primera conversación sin costo."
 	url="https://www.vanchi.pro/precios"
 	breadcrumbs={[{ name: 'Precios', item: '/precios' }]}
 />
@@ -90,7 +91,7 @@
 	eyebrow="Precios"
 	title="Sabes cuánto cuesta antes de empezar"
 	italic_word="antes de empezar"
-	subtitle="Desde S/ 1,000. La primera conversación es gratis."
+	subtitle="Desde S/ 1,000, IGV incluido. La primera conversación es gratis."
 	action_label="Conversemos"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />

@@ -19,7 +19,7 @@ export const homeMarkdown = `# Vanchi: empleados digitales con IA para tu empres
 
 ## Precios
 
-Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado. Detalle en [Precios](${SITE_URL}/precios).
+Un proyecto simple comienza en S/ 1,000, con IGV incluido. Lo demás se cotiza según el alcance, con pago por hitos de resultado. Detalle en [Precios](${SITE_URL}/precios).
 
 ## Contacto
 

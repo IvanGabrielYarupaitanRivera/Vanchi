@@ -73,6 +73,7 @@
 			title: '02. Precio y pagos',
 			content: [
 				'El precio se cotiza según el proyecto y se paga por hitos: cada fase se paga cuando ya está funcionando, según lo acordado en la propuesta.',
+				'Los precios publicados en esta web incluyen IGV.',
 				'El hosting, el dominio, el consumo de IA y otros servicios de terceros se pagan aparte, salvo que la propuesta los incluya.'
 			]
 		},

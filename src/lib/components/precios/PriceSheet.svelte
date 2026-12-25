@@ -36,6 +36,7 @@
 					class="mt-1 block text-6xl leading-none tracking-[-0.045em] whitespace-nowrap tabular-nums lg:text-8xl"
 					>S/ 1,000</span
 				>
+				<span class="mt-3 block text-base font-medium text-secondary lg:text-lg">IGV incluido</span>
 			</p>
 
 			<div class="mt-8 grid gap-8 border-t border-base-300 pt-8 sm:grid-cols-2 lg:mt-10">
