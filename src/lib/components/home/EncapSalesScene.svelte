@@ -64,7 +64,7 @@
 		'relative max-w-[82%] self-end rounded-lg rounded-tr-none bg-[#d9fdd3] px-2.5 pt-1.5 pb-4 text-[#111b21]';
 	const inc =
 		'relative max-w-[86%] self-start rounded-lg rounded-tl-none bg-white px-2.5 pt-1.5 pb-4 text-[#111b21]';
-	const time = 'absolute right-2 bottom-1 flex items-center gap-0.5 text-[10px] text-[#667781]';
+	const time = 'absolute right-2 bottom-1 flex items-center gap-0.5 text-[10px] text-[#54656f]';
 </script>
 
 {#snippet meta(hour: string, read = false)}
@@ -186,7 +186,7 @@
 	<!-- Barra de escritura -->
 	<div class="flex shrink-0 items-center gap-2 bg-[#f0f2f5] px-2.5 py-2">
 		<Plus class="h-5 w-5 text-[#54656f]" strokeWidth={1.75} />
-		<span class="flex-1 rounded-full bg-white px-3 py-1.5 text-[12px] text-[#8696a0]">Mensaje</span>
+		<span class="flex-1 rounded-full bg-white px-3 py-1.5 text-[12px] text-[#667781]">Mensaje</span>
 		<span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#00a884] text-white">
 			<Mic class="h-4 w-4" strokeWidth={2} />
 		</span>

@@ -22,7 +22,7 @@
 	--color-primary-content: oklch(96.5% 0.012 85);
 
 	/* SECUNDARIO: gris cálido */
-	--color-secondary: oklch(52% 0.015 75);
+	--color-secondary: oklch(48% 0.015 75);
 	--color-secondary-content: oklch(96.5% 0.012 85);
 
 	/* ACCENT: matcha apagado */
@@ -66,6 +66,21 @@
 	:root {
 		--header-offset: 5.5rem;
 	}
+}
+
+/* Tipografías servidas desde vanchi.pro (OFL). El +layout las precarga. */
+@font-face {
+	font-family: 'Inter';
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('../lib/assets/fonts/inter-latin.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Manrope';
+	font-weight: 200 800;
+	font-display: swap;
+	src: url('../lib/assets/fonts/manrope-latin.woff2') format('woff2');
 }
 
 html {

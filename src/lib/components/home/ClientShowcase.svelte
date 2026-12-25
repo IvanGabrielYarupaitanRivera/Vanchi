@@ -15,13 +15,13 @@
 	import peralta from '$lib/assets/icons/logos/peralta-asociados.svg';
 	import arcocasas from '$lib/assets/icons/logos/arcocasas.svg';
 
-	import shotEncap from '$lib/assets/images/projects/encap/pantalla-principal-chat-encap.webp';
-	import shotArcocasas from '$lib/assets/images/projects/arcocasas/pagina-principal-arcocasas.webp';
-	import shotJunin360 from '$lib/assets/images/projects/junin360/junin360-dashboard-principal.webp';
-	import shotFarmape from '$lib/assets/images/projects/farmape/pantalla-principal-farmape.webp';
-	import shotEducere from '$lib/assets/images/projects/colegioEducere/pagina-principal-colegio-educere.webp';
+	import shotEncap from '$lib/assets/images/projects/encap/pantalla-principal-chat-encap.webp?w=1000&format=avif&quality=55&imagetools';
+	import shotArcocasas from '$lib/assets/images/projects/arcocasas/pagina-principal-arcocasas.webp?w=1000&format=avif&quality=55&imagetools';
+	import shotJunin360 from '$lib/assets/images/projects/junin360/junin360-dashboard-principal.webp?w=1000&format=avif&quality=55&imagetools';
+	import shotFarmape from '$lib/assets/images/projects/farmape/pantalla-principal-farmape.webp?w=1000&format=avif&quality=55&imagetools';
+	import shotEducere from '$lib/assets/images/projects/colegioEducere/pagina-principal-colegio-educere.webp?w=1000&format=avif&quality=55&imagetools';
 	import texture from '$lib/assets/images/site/clientes-textura.avif';
-	import shotPeralta from '$lib/assets/images/projects/peraltaAsociados/pagina-principal-peralta-asociados.webp';
+	import shotPeralta from '$lib/assets/images/projects/peraltaAsociados/pagina-principal-peralta-asociados.webp?w=1000&format=avif&quality=55&imagetools';
 
 	type ProjectSlug = 'encap' | 'junin360' | 'farmape' | 'colegio-educere' | 'peralta-asociados';
 
@@ -250,6 +250,8 @@
 				<img
 					src={client.logo}
 					alt=""
+					width="88"
+					height="32"
 					class="h-8 w-auto max-w-22 object-contain transition-[filter,opacity] duration-300 lg:h-9 {selected
 						? client.active
 						: client.idle}"
@@ -339,11 +341,11 @@
 				{#key current.id}
 					<div in:fade={{ duration: 250 }}>
 						<p class="text-sm text-secondary">{current.sector}</p>
-						<h3
+						<h2
 							class="mt-2 font-display text-2xl leading-tight font-semibold tracking-[-0.02em] text-balance text-base-content lg:text-3xl"
 						>
 							{current.name}
-						</h3>
+						</h2>
 						<p
 							class="mt-3 inline-flex rounded-full border border-base-300 bg-base-100 px-3 py-1 text-xs font-medium text-base-content"
 						>

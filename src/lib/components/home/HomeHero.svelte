@@ -7,6 +7,8 @@
 	import floatPlane from '$lib/assets/images/site/hero-flotante-avion.avif';
 	import heroClouds from '$lib/assets/images/site/hero-nubes.avif';
 	import heroMountains from '$lib/assets/images/site/hero-cordillera.avif';
+	import heroMountainsMobile from '$lib/assets/images/site/hero-cordillera.avif?w=960&format=avif&quality=50&imagetools';
+	import { BLANK_IMAGE } from '$lib/constants/images';
 	import ClientShowcase from './ClientShowcase.svelte';
 
 	type FloatId = 'chat' | 'plane' | 'sheet' | 'tile';
@@ -117,18 +119,24 @@
 	-->
 	<div class="relative -mx-5 px-5 lg:-mx-8 lg:px-8">
 		<div class="pointer-events-none absolute inset-0 hidden lg:block" aria-hidden="true">
-			<img
-				src={heroClouds}
-				alt=""
-				class="absolute top-0 left-0 h-auto w-full mask-t-from-75% mask-b-from-40% mix-blend-multiply"
-				fetchpriority="high"
-			/>
-			<img
-				src={heroMountains}
-				alt=""
-				class="absolute bottom-0 left-0 h-auto w-full mask-t-from-70% mask-b-from-85% mix-blend-multiply"
-				fetchpriority="high"
-			/>
+			<picture>
+				<source media="(min-width: 1024px)" srcset={heroClouds} />
+				<img
+					src={BLANK_IMAGE}
+					alt=""
+					class="absolute top-0 left-0 h-auto w-full mask-t-from-75% mask-b-from-40% mix-blend-multiply"
+					fetchpriority="high"
+				/>
+			</picture>
+			<picture>
+				<source media="(min-width: 1024px)" srcset={heroMountains} />
+				<img
+					src={BLANK_IMAGE}
+					alt=""
+					class="absolute bottom-0 left-0 h-auto w-full mask-t-from-70% mask-b-from-85% mix-blend-multiply"
+					fetchpriority="high"
+				/>
+			</picture>
 		</div>
 
 		<!--
@@ -158,12 +166,15 @@
 							if (e.target === e.currentTarget) reacting[float.id] = false;
 						}}
 					>
-						<img
-							src={float.src}
-							alt=""
-							class="{float.size} {float.tilt} {float.drift}"
-							draggable="false"
-						/>
+						<picture>
+							<source media="(min-width: 1024px)" srcset={float.src} />
+							<img
+								src={BLANK_IMAGE}
+								alt=""
+								class="{float.size} {float.tilt} {float.drift}"
+								draggable="false"
+							/>
+						</picture>
 					</button>
 				</div>
 			{/each}
@@ -209,11 +220,17 @@
 
 	<!-- Móvil: la cordillera como banda bajo los botones, nunca detrás del titular. -->
 	<div class="relative -mx-5 aspect-11/5 overflow-hidden lg:hidden" aria-hidden="true">
-		<img
-			src={heroMountains}
-			alt=""
-			class="absolute bottom-0 left-1/2 w-[170%] max-w-none -translate-x-1/2 mask-t-from-60% mask-b-from-85% mix-blend-multiply"
-		/>
+		<picture>
+			<source media="(min-width: 1024px)" srcset={BLANK_IMAGE} />
+			<img
+				src={heroMountainsMobile}
+				width="1376"
+				height="368"
+				alt=""
+				fetchpriority="high"
+				class="absolute bottom-0 left-1/2 w-[170%] max-w-none -translate-x-1/2 mask-t-from-60% mask-b-from-85% mix-blend-multiply"
+			/>
+		</picture>
 	</div>
 
 	<!-- Prueba: muro de logos con visor de cada sistema -->
