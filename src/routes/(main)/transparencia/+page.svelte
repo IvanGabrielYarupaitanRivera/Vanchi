@@ -80,7 +80,7 @@
 		url: 'https://vanchi.pro/ivan-yarupaitan-rivera',
 		sameAs: [
 			'https://www.linkedin.com/in/ivan-yarupaitan-rivera-470037276/',
-			'https://github.com/IvanYR'
+			'https://github.com/IvanGabrielYarupaitanRivera'
 		],
 		alumniOf: {
 			'@type': 'CollegeOrUniversity',
@@ -191,7 +191,7 @@
 							<CommandAction
 								level="ghost"
 								label="GitHub"
-								href="https://github.com/IvanYR"
+								href="https://github.com/IvanGabrielYarupaitanRivera"
 								icon={ArrowUpRight}
 							/>
 							<CommandAction
