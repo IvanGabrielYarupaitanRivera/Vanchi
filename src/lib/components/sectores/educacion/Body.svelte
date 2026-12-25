@@ -61,7 +61,7 @@
 
 <section class="w-full px-5 py-20 lg:px-8 lg:py-28">
 	<div class="mx-auto max-w-6xl">
-		<p class="mb-10 vanchi-eyebrow lg:mb-12">Cómo gaas lo resuelve</p>
+		<p class="mb-10 vanchi-eyebrow lg:mb-12">Cómo lo resolvemos</p>
 
 		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
 			<div class="lg:col-span-5">

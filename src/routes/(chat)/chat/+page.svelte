@@ -150,7 +150,7 @@
 	<title>Chat con el agente IA — Vanchi</title>
 	<meta
 		name="description"
-		content="Hablá con el agente de IA. Sin demo armada, sin truco. Preguntale sobre proyectos reales, metodologia GaaS, precios o cualquier cosa. Probalo gratis."
+		content="Habla con el agente de IA de Vanchi. Pregúntale por nuestros proyectos, cómo trabajamos o cuánto cuesta. Pruébalo gratis."
 	/>
 	<svelte:element this={'script'} type="application/ld+json">
 		{JSON.stringify({
@@ -158,7 +158,7 @@
 			'@type': 'WebApplication',
 			name: 'Chat con el agente IA de Vanchi',
 			description:
-				'Agente conversacional de IA que responde preguntas sobre proyectos reales, metodología GaaS, precios y automatización de procesos. Sin demo armada, sin respuestas prefabricadas.',
+				'Agente conversacional de IA que responde preguntas sobre proyectos reales, forma de trabajo, precios y automatización de procesos. Sin demo armada, sin respuestas prefabricadas.',
 			url: 'https://www.vanchi.pro/chat',
 			applicationCategory: 'AIApplication',
 			operatingSystem: 'Web',
@@ -189,10 +189,10 @@
 				},
 				{
 					'@type': 'Question',
-					name: '¿Cómo funciona la metodología GaaS?',
+					name: '¿Cómo trabaja Vanchi en cada proyecto?',
 					acceptedAnswer: {
 						'@type': 'Answer',
-						text: 'GaaS (Generative Agent as a Service) es una metodología donde agentes de IA ejecutan procesos completos sin intervención humana. A diferencia del SaaS tradicional, no entregás una herramienta que alguien debe operar: definís un objetivo y el agente lo completa solo. Tiene 10 características no negociables: Outcome-Based, Goal-Driven, Reasoning Loop, Tool Use, Persistent Memory, Self-Improvement, Multi-Agent, Proactive, Guardrails y Human-in-the-Loop.'
+						text: 'Primero entendemos el problema y acordamos el alcance y el precio exacto. Luego dividimos el proyecto en fases y cada una se paga cuando ya está funcionando. Tu equipo supervisa lo que hace la IA y las decisiones sensibles las toma una persona.'
 					}
 				},
 				{
@@ -227,7 +227,7 @@
 		</div>
 		<div class="px-4 pb-3 sm:px-6 sm:pb-4">
 			<p class="text-center text-sm text-base-content/20">
-				Este agente puede cometer errores. Si necesitas informacion critica, verifica con Ivan
+				Este agente puede cometer errores. Si necesitas información crítica, verifica con Ivan
 				directamente.
 			</p>
 		</div>

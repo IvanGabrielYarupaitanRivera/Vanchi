@@ -34,7 +34,7 @@
 			route: '/(main)/sectores/legal',
 			name: 'Legal',
 			example: 'Expedientes en orden y consultas resueltas.',
-			clients: ['Peralta & Asociados'],
+			clients: ['Peralta Asociados'],
 			image: imgLegal,
 			tilt: 'group-hover:-rotate-6'
 		},
