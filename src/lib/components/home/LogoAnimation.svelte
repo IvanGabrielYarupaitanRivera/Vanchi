@@ -61,7 +61,7 @@
 	type="button"
 	onclick={() => (paused ? play() : video?.pause())}
 	aria-label={paused ? 'Reproducir la animación del logo de Vanchi' : 'Pausar la animación'}
-	class="block aspect-square w-full cursor-pointer overflow-hidden rounded-2xl border border-base-300 bg-base-100"
+	class="block aspect-square w-full cursor-pointer overflow-hidden rounded-2xl"
 >
 	<video
 		bind:this={video}
