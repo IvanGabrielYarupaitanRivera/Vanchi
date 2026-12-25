@@ -122,7 +122,7 @@
 							<CommandAction
 								level="ghost"
 								label="LinkedIn"
-								href="https://www.linkedin.com/in/ivan-yarupaitan-rivera-470037276/"
+								href="https://www.linkedin.com/in/ivan-yarupaitan-rivera/"
 								icon={ArrowUpRight}
 							/>
 							<CommandAction
