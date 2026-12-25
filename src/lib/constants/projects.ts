@@ -11,10 +11,6 @@ import type { ExternalUrl } from '$lib/types/project';
 
 type ProjectLinkUrl =
 	| 'https://www.encap.edu.pe/'
-	| 'https://junin360.com/'
-	| 'https://mediroosevelt.com/'
-	| 'https://www.farmape.net/'
-	| 'https://www.obstetraconecta.com/'
 	| 'https://diapis.vercel.app/'
 	| 'https://peraltaasociados.com/'
 	| 'https://colegioeducere.edu.pe/';
@@ -33,7 +29,8 @@ export interface Project {
 	image: string;
 	tags: string[];
 	href: `/proyectos/${string}`;
-	link: ProjectLinkUrl | ExternalUrl;
+	/** Sin enlace cuando el sitio ya no está publicado. */
+	link?: ProjectLinkUrl | ExternalUrl;
 	video?: ProjectVideoUrl | ExternalUrl;
 	date: string;
 }
@@ -73,7 +70,6 @@ export const PROJECTS: Project[] = [
 		image: mediroosevelt,
 		tags: ['Svelte', 'Convex', 'TypeScript', 'Gemini API'],
 		href: '/proyectos/mediroosevelt',
-		link: 'https://mediroosevelt.com/',
 		video: 'https://www.youtube.com/watch?v=2RlIn3JFajc',
 		date: 'Noviembre 2025'
 	},
@@ -86,7 +82,6 @@ export const PROJECTS: Project[] = [
 		image: farmape,
 		tags: ['Svelte', 'Convex', 'TypeScript', 'Gemini API'],
 		href: '/proyectos/farmape',
-		link: 'https://www.farmape.net/',
 		video: 'https://www.youtube.com/watch?v=6-3bhIxR4-k',
 		date: 'Noviembre 2025'
 	},
@@ -99,7 +94,6 @@ export const PROJECTS: Project[] = [
 		image: obstetraconecta,
 		tags: ['Svelte', 'Convex', 'TypeScript', 'Gemini API'],
 		href: '/proyectos/obstetraconecta',
-		link: 'https://www.obstetraconecta.com/',
 		video: 'https://www.youtube.com/watch?v=tVvpd5Wp98k',
 		date: 'Noviembre 2025'
 	},
@@ -137,7 +131,6 @@ export const PROJECTS: Project[] = [
 		image: junin360,
 		tags: ['SvelteKit', 'Supabase', 'OpenRouter', 'n8n'],
 		href: '/proyectos/junin360',
-		link: 'https://junin360.com/',
 		date: 'Setiembre 2025'
 	},
 	{

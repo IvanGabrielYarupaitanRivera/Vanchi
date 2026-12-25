@@ -131,16 +131,12 @@ export const farmape: CaseStudy = {
 		logosNombres: ['SvelteKit', 'Tailwind', 'Convex', 'Better Auth', 'Gemini IA', 'PWA']
 	},
 	results: {
-		metrics: [
-			{ value: '1° Puesto', label: 'En la Expociencia-II' },
-			{ value: '100%', label: 'Acceso a la información en cualquier momento' },
-			{ value: '100%', label: 'Uso responsable de la IA' }
-		],
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
+		metrics: [{ value: '1° Puesto', label: 'En la Expociencia-II' }],
 		feedback:
-			'La aplicación Farmape ha transformado la forma en que accedemos a la información farmacéutica. La integración de IA nos permite resolver nuestras dudas de manera rápida y confiable'
+			'Los estudiantes de Farmacia presentaron Farmape en la Expociencia 2025-II y ganaron el primer puesto. La aplicación permite consultar medicamentos, calcular dosis y resolver dudas con ayuda de la IA.'
 	},
 	assets: {
-		liveUrl: 'https://www.farmape.net/',
 		videoYoutube: 'https://www.youtube.com/watch?v=6-3bhIxR4-k'
 	}
 };

@@ -145,13 +145,10 @@ export const diapis: CaseStudy = {
 		logosNombres: ['SvelteKit', 'Tailwind', 'Convex', 'LiveKit', 'Gemini IA']
 	},
 	results: {
-		metrics: [
-			{ value: 'x5', label: 'Aceleración en generación de preguntas' },
-			{ value: '-90%', label: 'Reducción de tiempos muertos' },
-			{ value: '100%', label: 'Identificación de áreas de mejora' }
-		],
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
+		metrics: [],
 		feedback:
-			'Diapis ha transformado la dinámica de las clases: la IA permite generar preguntas en segundos y ofrece al docente información práctica y en tiempo real sobre el desempeño estudiantil.'
+			'El docente genera preguntas a partir del material de su clase y los estudiantes las responden desde sus dispositivos. Al terminar, un reporte muestra en qué temas hubo más dificultades.'
 	},
 	assets: {
 		liveUrl: 'https://diapis.vercel.app/',

@@ -129,13 +129,10 @@ export const colegioEducere: CaseStudy = {
 		logosNombres: ['SvelteKit', 'Tailwind CSS', 'DaisyUI', 'Vercel']
 	},
 	results: {
-		metrics: [
-			{ value: '50%', label: 'Incremento en consultas de admisión' },
-			{ value: '70%', label: 'Reducción en la tasa de rebote' },
-			{ value: '100%', label: 'Disponibilidad del sitio web' }
-		],
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
+		metrics: [],
 		feedback:
-			'El sitio mejoró notablemente la presencia digital del Colegio Educere, facilitando la comunicación con las familias y aumentando las consultas de admisión.'
+			'El colegio cuenta con un sitio web propio que presenta sus niveles educativos, su proceso de admisión y sus actividades. Las familias pueden escribir por WhatsApp o desde el formulario de contacto.'
 	},
 	assets: {
 		liveUrl: 'https://www.colegioeducere.edu.pe/'

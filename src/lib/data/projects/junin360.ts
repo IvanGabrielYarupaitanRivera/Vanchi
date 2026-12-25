@@ -134,15 +134,10 @@ export const junin360: CaseStudy = {
 		]
 	},
 	results: {
-		metrics: [
-			{ value: '50%', label: 'Reducción tiempo gestión' },
-			{ value: '80%', label: 'Satisfacción usuario' },
-			{ value: '-70%', label: 'Tasa de errores' }
-		],
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
+		metrics: [],
 		feedback:
-			'La aplicación realmente es una mejora y moderniza la gestión de informes en el GORE Junín.'
+			'El sistema reúne los informes de control en un solo lugar y avisa a cada responsable por WhatsApp o correo electrónico. También genera los documentos en PDF.'
 	},
-	assets: {
-		liveUrl: 'https://junin360.com'
-	}
+	assets: {}
 };

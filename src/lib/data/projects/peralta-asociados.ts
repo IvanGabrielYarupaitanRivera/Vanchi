@@ -129,13 +129,10 @@ export const peraltaAsociados: CaseStudy = {
 		logosNombres: ['Astro', 'Tailwind', 'Netlify', 'SEO']
 	},
 	results: {
-		metrics: [
-			{ value: '100%', label: 'Presencia digital' },
-			{ value: '80%', label: 'Incremento en captación' },
-			{ value: '24H', label: 'Disponibilidad del servicio' }
-		],
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
+		metrics: [],
 		feedback:
-			'El sitio superó las expectativas del cliente: es estético, funcional y ha mejorado su visibilidad en línea y la captación de nuevos clientes.'
+			'El estudio cuenta con un sitio web propio que presenta sus áreas legales y a su equipo, y recibe consultas desde un formulario. También se configuró su perfil en Google.'
 	},
 	assets: {
 		liveUrl: 'https://peraltaasociados.com/',

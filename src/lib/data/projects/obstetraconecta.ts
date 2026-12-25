@@ -137,16 +137,12 @@ export const obstetraconecta: CaseStudy = {
 		logosNombres: ['SvelteKit', 'Tailwind', 'Convex', 'Better Auth', 'Gemini IA', 'PWA']
 	},
 	results: {
-		metrics: [
-			{ value: '2° Puesto', label: 'En la Expociencia-II' },
-			{ value: '100%', label: 'Acceso a la información en cualquier momento' },
-			{ value: '100%', label: 'Uso responsable de la IA' }
-		],
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
+		metrics: [{ value: '2° Puesto', label: 'En la Expociencia-II' }],
 		feedback:
-			'ObstetraConecta ha sido una herramienta invaluable para las madres gestantes de la comunidad. La integración de inteligencia artificial ha permitido a nuestras madres primerizas acceder a información precisa y confiable sobre obstetricia, mejorando significativamente la experiencia de aprendizaje.'
+			'Las estudiantes de Obstetricia presentaron ObstetraConecta en la Expociencia 2025-II y ganaron el segundo puesto. La aplicación permite calcular la edad gestacional, consultar medicamentos y resolver dudas con ayuda de la IA.'
 	},
 	assets: {
-		liveUrl: 'https://www.obstetraconecta.com/',
 		videoYoutube: 'https://www.youtube.com/watch?v=tVvpd5Wp98k'
 	}
 };

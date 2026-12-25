@@ -196,7 +196,6 @@ export const molaric: CaseStudy = {
 	results: {
 		metrics: [
 			{ value: '0', label: 'Clientes conseguidos' },
-			{ value: '100%', label: 'Del producto técnicamente completado' },
 			{ value: '4', label: 'Sistemas externos integrados (WhatsApp, Google Calendar, DB, STT)' },
 			{ value: '1', label: 'Arquitectura de agentes que heredó ENCAP y todo lo que vino después' }
 		],

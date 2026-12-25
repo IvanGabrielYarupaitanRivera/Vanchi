@@ -117,10 +117,10 @@ export const encap: CaseStudy = {
 		logosNombres: ['SvelteKit', 'Lit', 'DaisyUI', 'Convex', 'OpenRouter']
 	},
 	results: {
-		// Sin cifras: no están medidas. Volver a añadirlas solo con datos verificados.
+		// Solo hechos comprobables. Añadir cifras únicamente con datos verificados.
 		metrics: [],
 		feedback:
-			'Los estudiantes de ENCAP han expresado una alta satisfacción con el Tutor AI, destacando su capacidad para proporcionar respuestas rápidas y personalizadas. El equipo de ENCAP también ha reportado una mejora significativa en la experiencia de aprendizaje de los estudiantes desde la implementación del tutor.'
+			'El tutor quedó integrado en la plataforma de ENCAP, donde los estudiantes le hacen preguntas sobre sus cursos. El equipo revisa las conversaciones y ajusta el tutor desde un panel de administración.'
 	},
 	assets: {
 		liveUrl: 'https://www.encap.edu.pe/'
