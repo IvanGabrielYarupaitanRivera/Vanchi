@@ -46,7 +46,7 @@
 					{project.context.client}
 				</p>
 				<h1
-					class="mt-5 font-display text-5xl leading-none font-semibold tracking-[-0.035em] text-base-content lg:text-8xl"
+					class="mt-5 font-display text-[clamp(2rem,11vw,3rem)] leading-none font-semibold tracking-[-0.035em] text-base-content lg:text-8xl"
 				>
 					{project.meta.title}
 				</h1>
