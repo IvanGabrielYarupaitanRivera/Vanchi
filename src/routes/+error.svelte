@@ -12,7 +12,7 @@
 
 <SEO
 	title={`${errorCode} — Error | Vanchi`}
-	description="Página de error del portafolio Vanchi. La página que buscas no está disponible."
+	description="La página que buscas no está disponible. Vuelve al inicio de Vanchi."
 	noindex={true}
 	nofollow={true}
 />
@@ -40,7 +40,7 @@
 			<p class="mx-auto mb-12 vanchi-reading px-4 text-sm lg:text-base">
 				{#if isNotFound}
 					La página que buscas no existe o ha sido movida. Verifica la URL o regresa al inicio para
-					explorar el portafolio.
+					continuar.
 				{:else}
 					{errorMessage}. Intenta recargar la página o vuelve al inicio.
 				{/if}

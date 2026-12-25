@@ -20,7 +20,7 @@
 	const sunatStatus = 'Activo';
 	const sunatCondition = 'Habido';
 	const ceoRole =
-		'Director de tecnología, arquitecto de la metodología GaaS (Generative Agent as a Service) y responsable de la visión técnica y comercial de Vanchi. Ingeniero de Sistemas por la Universidad Peruana Los Andes (UPLA). Maestría en Inteligencia Artificial en la Universidad Continental. Especialista en inteligencia artificial y automatización de procesos para empresas en Huancayo, Junín y Perú.';
+		'Director de tecnología y responsable de la visión técnica y comercial de Vanchi. Ingeniero de Sistemas por la Universidad Peruana Los Andes (UPLA). Maestría en Inteligencia Artificial en la Universidad Continental. Especialista en inteligencia artificial y automatización de procesos para empresas en Huancayo, Junín y Perú.';
 	const activities = [
 		{ code: '6201', name: 'Programación Informática', type: 'Principal' },
 		{
@@ -34,77 +34,14 @@
 			type: 'Secundaria 2'
 		}
 	] as const;
-
-	const schemaOrganization = {
-		'@context': 'https://schema.org',
-		'@type': 'Organization',
-		name: legalCompany,
-		alternateName: legalCommercialName,
-		taxID: legalRuc,
-		url: 'https://vanchi.pro',
-		foundingDate: '2026-05-11',
-		address: {
-			'@type': 'PostalAddress',
-			streetAddress: 'Cal. Las Estrellas Nro. 153, Urb. Los Eucaliptos',
-			addressLocality: 'Huancayo',
-			addressRegion: 'Junín',
-			postalCode: '12000',
-			addressCountry: 'PE'
-		},
-		ceo: {
-			'@type': 'Person',
-			name: legalOwner,
-			jobTitle: 'CEO & Fundador',
-			url: 'https://vanchi.pro/ivan-yarupaitan-rivera'
-		},
-		contactPoint: {
-			'@type': 'ContactPoint',
-			telephone: '+51985942670',
-			contactType: 'customer service',
-			email: legalEmail
-		}
-	};
-
-	const schemaPerson = {
-		'@context': 'https://schema.org',
-		'@type': 'Person',
-		name: legalOwner,
-		givenName: 'Ivan Gabriel',
-		familyName: 'Yarupaitan Rivera',
-		jobTitle: 'CEO & Fundador',
-		worksFor: {
-			'@type': 'Organization',
-			name: legalCompany,
-			taxID: legalRuc
-		},
-		url: 'https://vanchi.pro/ivan-yarupaitan-rivera',
-		sameAs: [
-			'https://www.linkedin.com/in/ivan-yarupaitan-rivera-470037276/',
-			'https://github.com/IvanGabrielYarupaitanRivera'
-		],
-		alumniOf: {
-			'@type': 'CollegeOrUniversity',
-			name: 'Universidad Peruana Los Andes'
-		}
-	};
-
-	const structuredData = JSON.stringify({
-		'@graph': [schemaOrganization, schemaPerson]
-	}).replace(/</g, '\\u003c');
 </script>
 
 <SEO
-	title="Transparencia — Información Corporativa y Fiscal | Vanchi"
-	description="Información corporativa y fiscal de VANCHI CORPORATION E.I.R.L. (RUC 20615874591). Domicilio fiscal en Huancayo, Junín, Perú. CEO: Ivan Yarupaitan Rivera. Estado SUNAT: Activo/Habido. Tres actividades económicas registradas."
+	title="Transparencia: datos de la empresa | Vanchi"
+	description="VANCHI CORPORATION E.I.R.L., RUC 20615874591, Huancayo, Junín. Estado en SUNAT, actividades registradas y representante legal."
 	url="https://www.vanchi.pro/transparencia"
-	keywords="vanchi corporation eirl, ruc 20615874591, ivan yarupaitan, vanchi huancayo, empresa de ia junin, programacion informatica huancayo"
+	pageType="AboutPage"
 />
-
-<svelte:head>
-	<svelte:element this={'script'} type="application/ld+json">
-		{structuredData}
-	</svelte:element>
-</svelte:head>
 
 <Hero level="tertiary" title="Transparencia" subtitle="Información Corporativa y Fiscal — SUNAT" />
 
@@ -339,7 +276,7 @@
 				/>
 				<CommandAction
 					level="ghost"
-					label="Metodología GaaS"
+					label="Ver el método"
 					href={resolve('/(main)/metodologia')}
 					icon={ArrowUpRight}
 				/>

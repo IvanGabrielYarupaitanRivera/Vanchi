@@ -37,16 +37,11 @@
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
-		name: 'Servicios de implementación de agentes de IA para empresas | Vanchi',
+		name: 'Implementación de asistentes de IA para empresas',
 		description:
-			'Empleados digitales con IA, automatización de procesos y consultoría de inteligencia artificial para empresas en Huancayo, Junín y Perú. Implementación GaaS orientada a resultados.',
+			'Empleados digitales con IA, automatización de procesos y consultoría de inteligencia artificial para empresas en el Perú.',
 		url: 'https://www.vanchi.pro/servicios',
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan',
-			url: 'https://www.vanchi.pro'
-		},
+		provider: { '@id': 'https://www.vanchi.pro/#organization' },
 		offers: services.map((s) => ({
 			'@type': 'Offer',
 			name: s.title,
@@ -59,9 +54,8 @@
 </script>
 
 <SEO
-	title="Agentes de IA, Automatizacion y Consultoria | Vanchi"
-	description="¿Tu personal pierde horas en tareas repetitivas? Empleados digitales con IA, automatización de procesos y consultoría de inteligencia artificial. Implementación GaaS en Huancayo, Junín y Perú."
-	keywords="servicios de automatizacion inteligente para empresas, como automatizar procesos repetitivos de mi negocio, soluciones de ia para pymes huancayo, que procesos de mi empresa puedo automatizar"
+	title="Agentes de IA, automatización y consultoría | Vanchi"
+	description="Empleados digitales con IA, automatización de procesos y consultoría para empresas. Desde Huancayo para todo el Perú. Primera conversación sin costo."
 	url="https://www.vanchi.pro/servicios"
 	breadcrumbs={[{ name: 'Servicios', item: '/servicios' }]}
 />

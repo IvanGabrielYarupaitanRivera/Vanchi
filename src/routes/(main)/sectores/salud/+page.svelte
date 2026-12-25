@@ -44,31 +44,21 @@
 
 	const structuredData = {
 		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: 'Automatización con IA para el sector Salud en Perú | Vanchi',
+		'@type': 'Service',
+		name: 'Asistentes de IA para el sector salud',
 		description:
-			'Implementación de agentes de IA para clínicas, farmacias y telemedicina en Huancayo, Junín y Perú. Reducción de ausentismo, confirmación de citas 24/7 y automatización de procesos médicos con GaaS.',
+			'Asistentes de IA supervisados que confirman citas, responden consultas frecuentes y ayudan a ordenar la agenda de clínicas y consultorios.',
 		url: 'https://www.vanchi.pro/sectores/salud',
-		about: {
-			'@type': 'MedicalBusiness',
-			name: 'Automatización de procesos médicos con IA',
-			description:
-				'Asistentes de IA supervisados para el sector salud: confirmación de citas, gestión de inventario farmacéutico, chatbots de consulta médica y telemedicina asistida.'
-		},
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		}
+		areaServed: { '@type': 'Country', name: 'Perú' },
+		provider: { '@id': 'https://www.vanchi.pro/#organization' }
 	};
 
 	const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 </script>
 
 <SEO
-	title="Automatizacion de citas medicas con IA | Vanchi"
-	description="¿Tu clínica pierde plata por pacientes que faltan a sus citas? Agentes de IA que confirman, reagendan y responden consultas 24/7. Implementación GaaS para el sector salud en Junín y Perú."
-	keywords="automatizar citas medicas con ia, reducir ausentismo pacientes clinica, agente virtual para consultorios huancayo, confirmar citas por whatsapp automatico, gestion de citas multi sede, ia sector salud peru"
+	title="Automatización de citas médicas con IA | Vanchi"
+	description="Asistentes de IA que confirman y reagendan citas, responden consultas frecuentes y ordenan la agenda de tu clínica. Tu equipo supervisa."
 	url="https://www.vanchi.pro/sectores/salud"
 	breadcrumbs={[
 		{ name: 'Sectores', item: '/sectores' },

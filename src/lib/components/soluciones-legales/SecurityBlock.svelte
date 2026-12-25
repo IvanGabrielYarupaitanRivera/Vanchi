@@ -54,7 +54,7 @@
 					>
 						<Icon class="mb-3 text-secondary" size={20} />
 						<p class="text-sm font-semibold text-base-content">{feature.label}</p>
-						<p class="mt-1 text-sm leading-relaxed text-base-content/55">{feature.desc}</p>
+						<p class="mt-1 text-sm leading-relaxed text-base-content/70">{feature.desc}</p>
 					</div>
 				{/each}
 			</div>

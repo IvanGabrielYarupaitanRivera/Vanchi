@@ -12,6 +12,9 @@ export interface CaseStudy {
 	id: string;
 	meta: {
 		title: string;
+		/** Título para Google: nombre y qué es. */
+		seoTitle: string;
+		/** Descripción para Google, hasta 155 caracteres. No se muestra en la página. */
 		description: string;
 		tagline: string;
 		date: string;

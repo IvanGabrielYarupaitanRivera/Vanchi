@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SEO from '$lib/components/SEO.svelte';
 	import { useConvexClient } from 'convex-svelte';
 	import { api } from '$convex/_generated/api';
 	import { tick } from 'svelte';
@@ -146,67 +147,11 @@
 	}
 </script>
 
-<svelte:head>
-	<title>Chat con el agente IA — Vanchi</title>
-	<meta
-		name="description"
-		content="Habla con el agente de IA de Vanchi. Pregúntale por nuestros proyectos, cómo trabajamos o cuánto cuesta. Pruébalo gratis."
-	/>
-	<svelte:element this={'script'} type="application/ld+json">
-		{JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'WebApplication',
-			name: 'Chat con el agente IA de Vanchi',
-			description:
-				'Agente conversacional de IA que responde preguntas sobre proyectos reales, forma de trabajo, precios y automatización de procesos. Sin demo armada, sin respuestas prefabricadas.',
-			url: 'https://www.vanchi.pro/chat',
-			applicationCategory: 'AIApplication',
-			operatingSystem: 'Web',
-			author: {
-				'@type': 'Person',
-				'@id': 'https://www.vanchi.pro/#person',
-				name: 'Ivan Yarupaitan Rivera'
-			},
-			offers: {
-				'@type': 'Offer',
-				price: '0',
-				priceCurrency: 'PEN'
-			}
-		}).replace(/</g, '\\u003c')}
-	</svelte:element>
-	<svelte:element this={'script'} type="application/ld+json">
-		{JSON.stringify({
-			'@context': 'https://schema.org',
-			'@type': 'FAQPage',
-			mainEntity: [
-				{
-					'@type': 'Question',
-					name: '¿Qué proyectos reales ha hecho Vanchi?',
-					acceptedAnswer: {
-						'@type': 'Answer',
-						text: 'Vanchi ha implementado 9 proyectos de IA y automatización. El más destacado es ENCAP, un tutor AI 24/7 que resuelve dudas académicas sin un docente conectado y está en uso activo por un cliente real. También están Molaric (agente IA para clínicas dentales vía WhatsApp), Junín360 (gestión de informes para el Gobierno Regional de Junín), y más.'
-					}
-				},
-				{
-					'@type': 'Question',
-					name: '¿Cómo trabaja Vanchi en cada proyecto?',
-					acceptedAnswer: {
-						'@type': 'Answer',
-						text: 'Primero entendemos el problema y acordamos el alcance y el precio exacto. Luego dividimos el proyecto en fases y cada una se paga cuando ya está funcionando. Tu equipo supervisa lo que hace la IA y las decisiones sensibles las toma una persona.'
-					}
-				},
-				{
-					'@type': 'Question',
-					name: '¿Cuánto cuesta implementar un agente de IA?',
-					acceptedAnswer: {
-						'@type': 'Answer',
-						text: 'Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según el alcance, con pago por hitos de resultado.'
-					}
-				}
-			]
-		}).replace(/</g, '\\u003c')}
-	</svelte:element>
-</svelte:head>
+<SEO
+	title="Chat con el agente de IA | Vanchi"
+	description="Habla con el agente de IA de Vanchi. Pregúntale por nuestros proyectos, cómo trabajamos o cuánto cuesta. Es gratis."
+	url="https://www.vanchi.pro/chat"
+/>
 
 <div class="mx-auto flex h-full w-full max-w-5xl flex-col">
 	<ChatHeader onNewConversation={newConversation} />
@@ -226,7 +171,7 @@
 			</div>
 		</div>
 		<div class="px-4 pb-3 sm:px-6 sm:pb-4">
-			<p class="text-center text-sm text-base-content/20">
+			<p class="text-center text-sm text-base-content/70">
 				Este agente puede cometer errores. Si necesitas información crítica, verifica con Ivan
 				directamente.
 			</p>

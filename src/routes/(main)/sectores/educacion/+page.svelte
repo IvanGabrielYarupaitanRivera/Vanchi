@@ -36,35 +36,25 @@
 
 	const structuredData = {
 		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: 'Automatización con IA para el sector Educación en Perú | Vanchi',
+		'@type': 'Service',
+		name: 'Asistentes de IA para el sector educación',
 		description:
-			'Implementación de agentes de IA para colegios y plataformas educativas en Huancayo, Junín y Perú. Tutores IA 24/7, generación automática de preguntas y automatización de matrículas con GaaS.',
+			'Tutores de IA supervisados que responden dudas de los estudiantes y generan preguntas a partir de la clase.',
 		url: 'https://www.vanchi.pro/sectores/educacion',
-		about: {
-			'@type': 'EducationalOrganization',
-			name: 'Automatización de procesos educativos con IA',
-			description:
-				'Asistentes de IA supervisados para el sector educación: tutores inteligentes 24/7, plataformas de preguntas interactivas y gestión automatizada de admisiones.'
-		},
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		}
+		areaServed: { '@type': 'Country', name: 'Perú' },
+		provider: { '@id': 'https://www.vanchi.pro/#organization' }
 	};
 
 	const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 </script>
 
 <SEO
-	title="Automatizacion educativa con IA en Huancayo | Vanchi"
-	description="¿Tus docentes saturados de consultas repetitivas? Agentes de IA que responden dudas 24/7, generan preguntas automáticas y gestionan matrículas. Implementación GaaS para colegios en Perú."
-	keywords="atencion a padres de familia automatizada, reducir carga administrativa en colegios, automatizar matricula y calificaciones, gestion escolar con ia huancayo, tutor ia para plataformas educativas"
+	title="IA para colegios e institutos en Perú | Vanchi"
+	description="Tutores de IA que responden dudas a cualquier hora y preguntas de clase generadas al instante, para colegios e institutos del Perú."
 	url="https://www.vanchi.pro/sectores/educacion"
 	breadcrumbs={[
 		{ name: 'Sectores', item: '/sectores' },
-		{ name: 'Educacion', item: '/sectores/educacion' }
+		{ name: 'Educación', item: '/sectores/educacion' }
 	]}
 />
 

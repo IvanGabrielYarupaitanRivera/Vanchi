@@ -16,8 +16,9 @@ export const encap: CaseStudy = {
 	id: 'encap',
 	meta: {
 		title: 'ENCAP',
+		seoTitle: 'ENCAP: tutor de IA para estudiantes',
 		description:
-			'El Tutor AI de ENCAP es un widget para la plataforma educativa de ENCAP que tiene como objetivo mejorar la experiencia de aprendizaje de los estudiantes mediante el uso de inteligencia artificial. El tutor tiene conocimiento general y específico de cada curso, brindando apoyo personalizado y eficiente.',
+			'Tutor de IA dentro de la plataforma de cursos de ENCAP. Conoce el contenido de cada curso y responde las dudas de los estudiantes a cualquier hora.',
 		tagline: 'Tutor AI para mejorar la experiencia de aprendizaje en ENCAP',
 		date: 'Ene 2026',
 		role: 'Desarrollador Full Stack',
@@ -112,7 +113,7 @@ export const encap: CaseStudy = {
 	},
 	tech: {
 		stackDetails:
-			'Construidon con Lit para el widget del chat, SvelteKit para el panel de administración, Convex como backend para manejar la lógica del tutor y OpenRouter para gestionar las solicitudes de los estudiantes.',
+			'Construido con Lit para el widget del chat, SvelteKit para el panel de administración, Convex como backend para manejar la lógica del tutor y OpenRouter para gestionar las solicitudes de los estudiantes.',
 		logos: [SvelteKitLogo, LitLogo, DaisyLogo, ConvexLogo, OpenRouterLogo],
 		logosNombres: ['SvelteKit', 'Lit', 'DaisyUI', 'Convex', 'OpenRouter']
 	},

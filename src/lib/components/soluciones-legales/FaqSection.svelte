@@ -42,7 +42,7 @@
 			size={14}
 			aria-hidden="true"
 		/>
-		<p class="text-sm text-base-content/40">
+		<p class="text-sm text-base-content/70">
 			Al contratar, aceptas nuestras
 			<a
 				href={resolve('/(main)/condiciones-del-servicio')}

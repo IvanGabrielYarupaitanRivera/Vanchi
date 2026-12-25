@@ -34,15 +34,11 @@
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
-		name: 'Automatización de procesos empresariales con IA | Vanchi',
+		name: 'Automatización de procesos',
 		description:
-			'Automatización de flujos de trabajo, notificaciones multicanal, sincronización de calendarios e integración de herramientas. Implementación GaaS para empresas en Huancayo, Junín y Perú.',
+			'Automatización de flujos de trabajo, notificaciones multicanal, sincronización de calendarios e integración de herramientas. Para empresas en Huancayo, Junín y todo el Perú.',
 		url: 'https://www.vanchi.pro/servicios/automatizacion',
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		}
+		provider: { '@id': 'https://www.vanchi.pro/#organization' }
 	};
 
 	const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
@@ -50,12 +46,11 @@
 
 <SEO
 	title="Automatización de procesos con IA para empresas | Vanchi"
-	description="¿Tus sistemas no se comunican entre sí? Conectamos WhatsApp, Google Calendar, correo y tu base de datos para que la información fluya sola, con tu equipo al mando. Junín y todo el Perú."
-	keywords="automatizar procesos de mi empresa con ia, integracion whatsapp google calendar automatizada, automatizacion de procesos en junin, workflow automation peru, orquestacion de herramientas ia"
+	description="Conectamos WhatsApp, Google Calendar, correo y tu base de datos para que la información fluya sin copiar y pegar. Junín y todo el Perú."
 	url="https://www.vanchi.pro/servicios/automatizacion"
 	breadcrumbs={[
 		{ name: 'Servicios', item: '/servicios' },
-		{ name: 'Automatizacion', item: '/servicios/automatizacion' }
+		{ name: 'Automatización', item: '/servicios/automatizacion' }
 	]}
 />
 

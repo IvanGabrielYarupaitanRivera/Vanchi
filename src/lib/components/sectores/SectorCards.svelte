@@ -9,7 +9,7 @@
 	}
 
 	export interface Sector {
-		slug: string;
+		slug: 'salud' | 'legal' | 'educacion';
 		id: string;
 		label: string;
 		title: string;
@@ -38,7 +38,7 @@
 						{sector.pain}
 					</p>
 					<a
-						href={resolve('/(main)/sectores/[sector]', { sector: sector.slug })}
+						href={resolve(`/sectores/${sector.slug}`)}
 						class="mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-medium text-base-content underline-offset-4 hover:underline lg:mt-auto lg:pt-8"
 					>
 						Ver {sector.title.toLowerCase()}

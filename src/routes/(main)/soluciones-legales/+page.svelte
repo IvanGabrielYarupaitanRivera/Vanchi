@@ -13,28 +13,12 @@
 		'@context': 'https://schema.org',
 		'@graph': [
 			{
-				'@type': 'WebPage',
-				'@id': `${legalPageUrl}#webpage`,
-				url: legalPageUrl,
-				name: 'Legal Tech para estudios jurídicos | Vanchi Legal',
-				description:
-					'Soluciones Legal Tech por fases: web profesional, automatización, sistema interno, IA y agentes inteligentes para estudios jurídicos.',
-				inLanguage: 'es-PE',
-				isPartOf: {
-					'@id': 'https://www.vanchi.pro/#website'
-				}
-			},
-			{
 				'@type': 'Service',
 				'@id': `${legalPageUrl}#service`,
 				name: 'Vanchi Legal: Modernización tecnológica para estudios jurídicos',
 				description:
 					'Implementación por fases para despachos legales: presencia digital, automatizaciones, sistema interno, IA y agentes.',
-				provider: {
-					'@type': 'Organization',
-					name: 'Vanchi',
-					url: 'https://www.vanchi.pro'
-				},
+				provider: { '@id': 'https://www.vanchi.pro/#organization' },
 				areaServed: {
 					'@type': 'Country',
 					name: 'Perú'
@@ -77,16 +61,13 @@
 </script>
 
 <SEO
-	title="Legal Tech para Estudios Juridicos | Vanchi"
+	title="Legal Tech para estudios jurídicos | Vanchi"
 	description="Moderniza tu estudio jurídico por fases: web profesional, automatización, sistema interno, IA y agentes."
-	keywords="legal tech peru, software para abogados, automatizacion para estudios juridicos, ia para abogados, sistema para despacho legal, vanchi legal"
 	url={legalPageUrl}
-	breadcrumbs={[{ name: 'Soluciones Legales', item: '/soluciones-legales' }]}
+	breadcrumbs={[{ name: 'Soluciones legales', item: '/soluciones-legales' }]}
 />
 
 <svelte:head>
-	<meta name="geo.region" content="PE" />
-	<meta name="geo.placename" content="Perú" />
 	<svelte:element this={'script'} type="application/ld+json">
 		{legalStructuredDataJson}
 	</svelte:element>

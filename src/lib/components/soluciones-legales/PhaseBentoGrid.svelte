@@ -42,7 +42,7 @@
 			{#each phases as phase (phase.id)}
 				<li class="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-base-300 py-6">
 					<span
-						class="font-display text-2xl leading-none font-semibold text-base-content/30 tabular-nums"
+						class="font-display text-2xl leading-none font-semibold text-base-content/60 tabular-nums"
 						aria-hidden="true">{phase.id}</span
 					>
 					<div>

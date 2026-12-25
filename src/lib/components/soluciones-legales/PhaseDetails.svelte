@@ -99,8 +99,8 @@
 			{#each phaseDetails as phase, i (phase.id)}
 				<button
 					role="tab"
-					class="tab font-bold transition-all {activeTab === i
-						? 'tab-active  text-secondary'
+					class="tab font-bold text-base-content/70 transition-all {activeTab === i
+						? 'tab-active text-base-content'
 						: ' '}"
 					onclick={() => (activeTab = i)}
 				>
@@ -122,7 +122,7 @@
 				<div class="relative z-10 grid w-full grid-cols-1 gap-12 lg:grid-cols-2">
 					<!-- Info Principal -->
 					<div class="flex flex-col justify-center">
-						<span class="mb-2 block text-6xl leading-none font-semibold text-base-content/15"
+						<span class="mb-2 block text-6xl leading-none font-semibold text-base-content/55"
 							>{phaseDetails[activeTab].id}</span
 						>
 						<h3 class="mb-4 text-3xl font-bold text-base-content">
@@ -147,7 +147,7 @@
 							<Plus size={24} class="text-secondary" />
 							Add-ons Disponibles
 						</h4>
-						<p class="mb-6 text-sm text-base-content/50">
+						<p class="mb-6 text-sm text-base-content/70">
 							Estos add-ons son ejemplos. Cada fase se puede personalizar según las necesidades
 							reales de tu firma legal.
 						</p>

@@ -20,8 +20,9 @@ export const diapis: CaseStudy = {
 	id: 'diapis',
 	meta: {
 		title: 'Diapis',
+		seoTitle: 'Diapis: preguntas de clase con IA',
 		description:
-			'Diapis es una iniciativa personal que ayuda a docentes a aprovechar los tiempos muertos en clase generando automáticamente preguntas a partir del contenido impartido. Los estudiantes responden en tiempo real desde sus dispositivos, lo que fomenta la participación y mejora la retención.',
+			'Iniciativa propia que genera preguntas a partir de la clase. Los estudiantes responden en tiempo real desde sus dispositivos.',
 		tagline: 'Plataforma de preguntas interactivas para clases dinámicas',
 		date: 'Oct 2025',
 		role: 'Desarrollador Full Stack',

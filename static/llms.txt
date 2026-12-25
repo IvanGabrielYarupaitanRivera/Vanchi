@@ -37,7 +37,7 @@ Plazos orientativos: 2 a 4 semanas para un asistente simple, 4 a 8 con varias he
 
 ## Método
 
-GaaS (Generative Agent as a Service) es el nombre del método de Vanchi: en lugar de entregar un software que alguien debe operar, entrega asistentes que hacen el trabajo y que el equipo supervisa. Los pasos son elegir el puesto, enseñarle la empresa, probarlo con el equipo, ponerlo a trabajar con supervisión y mejorarlo con el uso. [Ver método](https://www.vanchi.pro/metodologia)
+En lugar de entregar un software que alguien debe operar, Vanchi entrega asistentes que hacen el trabajo y que el equipo supervisa. Los pasos son elegir el puesto, enseñarle la empresa, probarlo con el equipo, ponerlo a trabajar con supervisión y mejorarlo con el uso. [Ver método](https://www.vanchi.pro/metodologia)
 
 ## Sectores
 

@@ -28,31 +28,21 @@
 
 	const structuredData = {
 		'@context': 'https://schema.org',
-		'@type': 'WebPage',
-		name: 'Automatización con IA para el sector Legal en Perú | Vanchi',
+		'@type': 'Service',
+		name: 'Asistentes de IA para estudios jurídicos',
 		description:
-			'Implementación de agentes de IA para estudios jurídicos en Huancayo, Junín y Perú. Indexación de expedientes, notificaciones automáticas y gestión de plazos procesales con GaaS.',
+			'Asistentes de IA supervisados que ordenan expedientes, siguen plazos procesales y avisan al equipo legal.',
 		url: 'https://www.vanchi.pro/sectores/legal',
-		about: {
-			'@type': 'Thing',
-			name: 'Automatización de procesos legales con IA',
-			description:
-				'Asistentes de IA supervisados para el sector legal: indexación semántica de expedientes, seguimiento automatizado de plazos procesales y notificaciones multicanal.'
-		},
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		}
+		areaServed: { '@type': 'Country', name: 'Perú' },
+		provider: { '@id': 'https://www.vanchi.pro/#organization' }
 	};
 
 	const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 </script>
 
 <SEO
-	title="Automatizacion de expedientes legales con IA | Vanchi"
-	description="¿Plazos procesales vencidos? Agentes de IA que indexan, notifican y hacen seguimiento automático de cada expediente. Implementación GaaS para estudios jurídicos en Huancayo y Perú."
-	keywords="gestion de expedientes legales con ia, automatizar seguimiento de casos legales, reducir errores en documentos juridicos, software legal para estudios en junin, evitar que venzan plazos procesales"
+	title="Automatización de expedientes legales con IA | Vanchi"
+	description="Asistentes que leen, ordenan y avisan sobre cada expediente y cada vencimiento. Tus abogados revisan y deciden. Huancayo y todo el Perú."
 	url="https://www.vanchi.pro/sectores/legal"
 	breadcrumbs={[
 		{ name: 'Sectores', item: '/sectores' },
@@ -79,6 +69,11 @@
 <Body {projects} />
 
 <PageFooter>
+	<a
+		href={resolve('/(main)/soluciones-legales')}
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content"
+		>Plan por fases para estudios</a
+	>
 	<a
 		href={resolve('/(main)/sectores')}
 		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sectores</a

@@ -20,6 +20,7 @@
 
 <svelte:head>
 	<title>Acceso administrativo — Vanchi</title>
+	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
 <div class="flex min-h-screen items-center justify-center bg-base-300 px-4">

@@ -3,7 +3,7 @@
 	import { ArrowUpRight } from '@lucide/svelte';
 
 	export interface Service {
-		slug: string;
+		slug: 'agentes-ia' | 'automatizacion' | 'consultoria';
 		id: string;
 		title: string;
 		pain: string;
@@ -19,7 +19,7 @@
 		{#each services as service, i (service.slug)}
 			<li>
 				<a
-					href={resolve('/(main)/servicios/[servicio]', { servicio: service.slug })}
+					href={resolve(`/servicios/${service.slug}`)}
 					class="group grid gap-6 rounded-2xl border border-base-300 p-6 transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-base-content motion-reduce:transition-none lg:grid-cols-12 lg:gap-10 lg:p-10 {i ===
 					0
 						? 'bg-neutral'

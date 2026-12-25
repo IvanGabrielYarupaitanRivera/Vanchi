@@ -20,8 +20,9 @@ export const obstetraconecta: CaseStudy = {
 	id: 'obstetraconecta',
 	meta: {
 		title: 'ObstetraConecta',
+		seoTitle: 'ObstetraConecta: recursos de obstetricia con IA',
 		description:
-			'ObstetraConecta es una aplicación web construida para la Expociencia 2025 - II de la Universidad Roosevelt, que permite a los usuarios a acceder a recursos valiosos relacionados con la obstetricia e interactuar con la inteligencia artificial para resolver sus dudas.',
+			'Aplicación web con recursos de obstetricia y un asistente de IA para resolver dudas. Hecha para la Expociencia 2025-II de la Universidad Roosevelt.',
 		tagline: 'Creando soluciones digitales para la madre gestante.',
 		date: 'Oct 2025 - Nov 2025',
 		role: 'Desarrollador Full Stack',

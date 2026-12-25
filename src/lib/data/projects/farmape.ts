@@ -19,8 +19,9 @@ export const farmape: CaseStudy = {
 	id: 'farmape',
 	meta: {
 		title: 'Farmape',
+		seoTitle: 'Farmape: recursos de farmacia con IA',
 		description:
-			'Farmape es una aplicación web para los alumnos de la Escuela Profesional de Farmacia de la Universidad Roosevelt, ganó el primer puesto en la Expociencia 2025-II. Tiene como objetivo principal compartir recursos farmacéuticos y resolver dudas relacionadas con la farmacia mediante el uso responsable de la inteligencia artificial.',
+			'Aplicación web con recursos de farmacia y un asistente de IA. Primer puesto en la Expociencia 2025-II de la Universidad Roosevelt.',
 		tagline: 'Soluciones digitales para la farmacia.',
 		date: 'Oct 2025 - Nov 2025',
 		role: 'Desarrollador Full Stack',

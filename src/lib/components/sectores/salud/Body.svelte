@@ -17,7 +17,7 @@
 		<p class="mb-10 vanchi-eyebrow lg:mb-12">Dolor del sector</p>
 
 		<!-- Asimétrico: texto 5 cols + vacío 7 cols -->
-		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
+		<div class="grid gap-16 lg:grid-cols-12 lg:gap-16">
 			<div class="lg:col-span-5">
 				<h2
 					class="mb-8 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
@@ -64,7 +64,7 @@
 	<div class="mx-auto max-w-6xl">
 		<p class="mb-10 vanchi-eyebrow lg:mb-12">Cómo lo resolvemos</p>
 
-		<div class="grid gap-16 lg:grid-cols-12 lg:gap-24">
+		<div class="grid gap-16 lg:grid-cols-12 lg:gap-16">
 			<div class="lg:col-span-5">
 				<h2
 					class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"

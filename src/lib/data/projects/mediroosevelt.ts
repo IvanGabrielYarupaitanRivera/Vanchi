@@ -18,8 +18,9 @@ export const mediroosevelt: CaseStudy = {
 	id: 'mediroosevelt',
 	meta: {
 		title: 'MediRoosevelt',
+		seoTitle: 'MediRoosevelt: recursos de medicina con IA',
 		description:
-			'MediRoosevelt es una aplicación web construida para la Expociencia 2025 - II de la Universidad Roosevelt, que permite a los usuarios a acceder a recursos valiosos de medicina e interactuar con la inteligencia artificial para resolver sus dudas.',
+			'Aplicación web con recursos de medicina y un asistente de IA para resolver dudas. Hecha para la Expociencia 2025-II de la Universidad Roosevelt.',
 		tagline: 'Creando soluciones digitales para la salud.',
 		date: 'Oct 2025 - Nov 2025',
 		role: 'Desarrollador Full Stack',

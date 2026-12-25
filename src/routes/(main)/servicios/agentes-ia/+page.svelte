@@ -41,15 +41,11 @@
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
-		name: 'Desarrollo de Agentes de IA autónomos para empresas | Vanchi',
+		name: 'Empleados digitales con IA',
 		description:
 			'Empleados digitales con IA que conocen los documentos de tu empresa, hacen tareas concretas y trabajan con la supervisión de tu equipo. Para empresas en Huancayo, Junín y todo el Perú.',
 		url: 'https://www.vanchi.pro/servicios/agentes-ia',
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		}
+		provider: { '@id': 'https://www.vanchi.pro/#organization' }
 	};
 
 	const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
@@ -57,8 +53,7 @@
 
 <SEO
 	title="Empleados digitales con IA para tu empresa | Vanchi"
-	description="¿Tu equipo pierde horas en tareas repetitivas? Implementamos empleados digitales con IA que atienden clientes, agendan citas y ordenan información, con la supervisión de tu equipo. Huancayo, Junín y todo el Perú."
-	keywords="agente ia autonomo para empresas, automatizar procesos con agentes de inteligencia artificial, agente virtual para negocio huancayo, implementar agente ia peru, outsourcing de ia para pymes"
+	description="Asistentes de IA que atienden consultas, agendan citas y ordenan información, con la supervisión de tu equipo. Desde Junín para todo el Perú."
 	url="https://www.vanchi.pro/servicios/agentes-ia"
 	breadcrumbs={[
 		{ name: 'Servicios', item: '/servicios' },

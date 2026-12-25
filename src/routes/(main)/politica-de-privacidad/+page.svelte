@@ -20,7 +20,7 @@
 			content: [
 				`El responsable del tratamiento de datos personales es ${legalCompany}, identificado con RUC ${legalRuc}, representada por ${legalOwner}.`,
 				`Para consultas sobre privacidad y ejercicio de derechos, puedes escribir a ${legalEmail}.`,
-				'Esta política aplica al sitio web, formularios de contacto y canales comerciales asociados al servicio Socio Tecnológico (GaaS).'
+				'Esta política aplica al sitio web, formularios de contacto y canales comerciales asociados al servicio Socio Tecnológico.'
 			]
 		},
 		{
@@ -106,7 +106,7 @@
 
 <SEO
 	title="Política de Privacidad | Vanchi"
-	description="Conoce cómo VANCHI CORPORATION E.I.R.L. (RUC 20615874591) recopila, usa y protege los datos personales en su servicio de Socio Tecnológico (GaaS)."
+	description="Cómo VANCHI CORPORATION E.I.R.L. (RUC 20615874591) recopila, usa y protege tus datos personales, y cómo ejercer tus derechos."
 	url="https://www.vanchi.pro/politica-de-privacidad"
 />
 
@@ -127,7 +127,7 @@
 					Política de <span class="text-accent">Privacidad</span>
 				</h1>
 				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
-					En Vanchi operamos como agencia tecnológica bajo el modelo Socio Tecnológico (GaaS). Esta
+					En Vanchi operamos como agencia tecnológica bajo el modelo Socio Tecnológico. Esta
 					política explica cómo tratamos los datos personales con enfoque de transparencia y
 					responsabilidad.
 				</p>
@@ -203,7 +203,7 @@
 			/>
 			<CommandAction
 				level="ghost"
-				label="Metodología GaaS"
+				label="Ver el método"
 				href={resolve('/(main)/metodologia')}
 				icon={ArrowUpRight}
 			/>

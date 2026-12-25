@@ -21,7 +21,7 @@
 	<div class="flex min-w-0 items-center gap-2 sm:gap-3">
 		<a
 			href={resolve('/')}
-			class="btn gap-1 border border-base-300 px-2 font-sans text-sm text-base-content/50 btn-ghost duration-100 btn-sm hover:text-base-content sm:px-3"
+			class="btn gap-1 border border-base-300 px-2 font-sans text-sm text-base-content/70 btn-ghost duration-100 btn-sm hover:text-base-content sm:px-3"
 			aria-label="Volver al inicio"
 		>
 			<ArrowLeft size={16} />
@@ -31,8 +31,8 @@
 		<div class="h-5 w-px shrink-0 bg-base-300" role="separator"></div>
 
 		<div class="min-w-0">
-			<h1 class="truncate font-sans text-sm font-bold text-base-content">{title}</h1>
-			<p class="mt-0.5 truncate font-sans text-sm text-base-content/40">{subtitle}</p>
+			<p class="truncate font-sans text-sm font-bold text-base-content">{title}</p>
+			<p class="mt-0.5 truncate font-sans text-sm text-base-content/70">{subtitle}</p>
 		</div>
 	</div>
 
@@ -40,6 +40,7 @@
 		class="btn h-8 min-h-0 w-8 border border-base-300 p-0 btn-ghost duration-100 hover:bg-base-300"
 		onclick={onNewConversation}
 		title="Nueva conversación"
+		aria-label="Nueva conversación"
 	>
 		<RotateCcw size={14} />
 	</button>

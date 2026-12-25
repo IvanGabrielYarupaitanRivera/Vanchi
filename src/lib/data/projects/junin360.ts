@@ -17,8 +17,9 @@ export const junin360: CaseStudy = {
 	id: 'junin360',
 	meta: {
 		title: 'Junin360',
+		seoTitle: 'Junin360: informes de control del GORE Junín',
 		description:
-			'Junin360 es una plataforma web diseñada para el Gobierno Regional de Junín que optimiza la gestión de informes de control.',
+			'Plataforma del Gobierno Regional de Junín para gestionar informes de control: asigna responsables, avisa por WhatsApp y correo, y genera reportes.',
 		tagline: 'Modernizando la administración de informes en el Gobierno Regional de Junín',
 		date: 'Jun 2025 - Sep 2025',
 		role: 'Desarrollador Full Stack',

@@ -27,15 +27,11 @@
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'Service',
-		name: 'Consultoría de automatización con IA para empresas | Vanchi',
+		name: 'Consultoría de IA y automatización',
 		description:
 			'Consultoría de inteligencia artificial para empresas en Huancayo, Junín y Perú. Análisis de operación, detección de cuellos de botella y hoja de ruta concreta. Primera consulta sin costo.',
 		url: 'https://www.vanchi.pro/servicios/consultoria',
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		}
+		provider: { '@id': 'https://www.vanchi.pro/#organization' }
 	};
 
 	const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
@@ -43,12 +39,11 @@
 
 <SEO
 	title="Consultoría de IA y automatización | Vanchi"
-	description="Sabes que necesitas IA pero no sabes por dónde empezar. Analizamos tu operación, priorizamos qué automatizar primero y te entregamos una hoja de ruta concreta. Primera conversación sin costo."
-	keywords="consultoria de automatizacion para empresas, que procesos automatizar en mi negocio, consultoria ia huancayo, diagnostico de automatizacion peru, roadmap automatizacion procesos"
+	description="Revisamos tu operación, vemos qué conviene automatizar primero y te entregamos una hoja de ruta concreta. Primera conversación sin costo."
 	url="https://www.vanchi.pro/servicios/consultoria"
 	breadcrumbs={[
 		{ name: 'Servicios', item: '/servicios' },
-		{ name: 'Consultoria', item: '/servicios/consultoria' }
+		{ name: 'Consultoría', item: '/servicios/consultoria' }
 	]}
 />
 

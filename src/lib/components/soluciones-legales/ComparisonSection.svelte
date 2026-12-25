@@ -57,7 +57,7 @@
 
 	<!-- Column headers (desktop only) -->
 	<div class="mb-4 hidden grid-cols-2 gap-3 px-1 lg:grid">
-		<p class="px-5 text-sm font-bold tracking-normal text-base-content/30">Tradicional</p>
+		<p class="px-5 text-sm font-bold tracking-normal text-base-content/70">Tradicional</p>
 		<p class="px-5 text-sm font-bold tracking-normal text-secondary/60">Con Vanchi Legal</p>
 	</div>
 
@@ -67,13 +67,13 @@
 			<div class="overflow-hidden rounded-2xl border border-base-300">
 				<!-- Row label -->
 				<div class="border-b border-base-300 bg-base-200 px-5 py-2.5">
-					<span class="text-sm font-bold tracking-normal text-base-content/35">{row.label}</span>
+					<span class="text-sm font-bold tracking-normal text-base-content/70">{row.label}</span>
 				</div>
 				<!-- Two-column content -->
 				<div class="grid grid-cols-1 lg:grid-cols-2">
 					<div class="flex items-start gap-3 bg-base-200 p-5">
 						<X class="mt-0.5 shrink-0 text-error/50" size={15} />
-						<p class="text-sm leading-relaxed text-base-content/55">{row.tradicional}</p>
+						<p class="text-sm leading-relaxed text-base-content/70">{row.tradicional}</p>
 					</div>
 					<div
 						class="flex items-start gap-3 border-t border-base-300 bg-base-100 p-5 lg:border-t-0 lg:border-l"

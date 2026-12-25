@@ -16,26 +16,7 @@
 
 	let { data } = $props();
 	let { project } = $derived(data);
-
-	const ogImage = $derived(
-		project.meta.ogImage?.src ?? 'https://www.vanchi.pro/images/og-image.webp'
-	);
 	const projectUrl = $derived(`https://www.vanchi.pro/proyectos/${project.id}`);
-
-	const structuredData = $derived({
-		'@context': 'https://schema.org',
-		'@type': 'BreadcrumbList',
-		itemListElement: [
-			{ '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://www.vanchi.pro/' },
-			{
-				'@type': 'ListItem',
-				position: 2,
-				name: 'Proyectos',
-				item: 'https://www.vanchi.pro/proyectos'
-			},
-			{ '@type': 'ListItem', position: 3, name: project.meta.title, item: projectUrl }
-		]
-	});
 
 	/** Capítulos para el índice lateral; la interfaz solo si hay pantallas. */
 	const chapters: CaseChapter[] = $derived(
@@ -49,23 +30,22 @@
 			{ id: 'tecnologia', title: 'Tecnología' }
 		].filter((chapter): chapter is CaseChapter => Boolean(chapter))
 	);
-
-	const structuredDataJson = $derived(JSON.stringify(structuredData).replace(/</g, '\\u003c'));
 </script>
 
 <SEO
-	title={`${project.meta.title} | Vanchi`}
+	title={`${project.meta.seoTitle} | Vanchi`}
 	description={project.meta.description}
-	keywords={project.meta.keywords.join(', ')}
 	url={projectUrl}
-	image={ogImage}
+	type="article"
+	image={project.meta.ogImage?.src}
+	imageAlt={project.meta.ogImage?.alt}
+	imageWidth={project.meta.ogImage ? 1200 : undefined}
+	imageHeight={project.meta.ogImage ? 1200 : undefined}
+	breadcrumbs={[
+		{ name: 'Casos', item: '/proyectos' },
+		{ name: project.meta.title, item: `/proyectos/${project.id}` }
+	]}
 />
-
-<svelte:head>
-	<svelte:element this={'script'} type="application/ld+json">
-		{structuredDataJson}
-	</svelte:element>
-</svelte:head>
 
 <CaseHero {project} />
 <Summary {project} />

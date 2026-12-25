@@ -191,7 +191,7 @@
 
 <SEO
 	title="Condiciones del Servicio | Vanchi"
-	description="Condiciones del servicio de Vanchi: alcance, pagos por hitos, entrega del código, correcciones, mantenimiento opcional y responsabilidad. VANCHI CORPORATION E.I.R.L. RUC 20615874591."
+	description="Alcance, pagos por hitos, entrega del código, correcciones y mantenimiento opcional. Condiciones de VANCHI CORPORATION E.I.R.L., RUC 20615874591."
 	url="https://www.vanchi.pro/condiciones-del-servicio"
 />
 

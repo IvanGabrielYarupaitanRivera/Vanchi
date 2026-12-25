@@ -23,8 +23,9 @@ export const molaric: CaseStudy = {
 	id: 'molaric',
 	meta: {
 		title: 'Molaric',
+		seoTitle: 'Molaric: citas por WhatsApp para dentistas',
 		description:
-			'Molaric fue mi intento de crear un agente de IA para clínicas dentales que funcionara 24/7 vía WhatsApp: agendaba citas, las sincronizaba con Google Calendar, enviaba recordatorios automáticos y transcribía audios. No consiguió clientes. Pero fue el proyecto donde aprendí cómo un agente puede integrarse con sistemas externos, interactuar con bases de datos y reemplazar procesos humanos completos. El fracaso comercial que definió mi metodología GaaS.',
+			'Prototipo de asistente de IA que agendaba citas dentales por WhatsApp y las llevaba a Google Calendar. No consiguió clientes: qué aprendimos.',
 		tagline: 'El fracaso comercial que me enseñó a construir agentes',
 		date: 'Abril 2026',
 		role: 'Full-Stack Developer & AI Engineer',
@@ -105,7 +106,7 @@ export const molaric: CaseStudy = {
 			}
 		],
 		insight:
-			'Molaric me enseñó que el problema no es técnico, es de adopción. Podés construir el agente más sofisticado del mundo, pero si el mercado no está listo o no sabés comunicar el valor, no vas a vender. También me enseñó que un agente bien diseñado puede interactuar con cualquier sistema externo: WhatsApp, Google Calendar, bases de datos, APIs. Ese conocimiento es el que después apliqué en ENCAP y en todos mis proyectos posteriores.'
+			'Molaric me enseñó que el problema no es técnico, es de adopción. Puedes construir el agente más sofisticado del mundo, pero si el mercado no está listo o no sabes comunicar el valor, no vas a vender. También me enseñó que un agente bien diseñado puede interactuar con cualquier sistema externo: WhatsApp, Google Calendar, bases de datos, APIs. Ese conocimiento es el que después apliqué en ENCAP y en todos mis proyectos posteriores.'
 	},
 	solution: {
 		concept:

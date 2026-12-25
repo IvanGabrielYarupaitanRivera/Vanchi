@@ -51,16 +51,8 @@
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'CollectionPage',
-		name: 'Sectores donde implemento Inteligencia Artificial | Vanchi',
-		description:
-			'Agentes de IA para salud, legal y educación en Perú. Automatización de procesos específicos por industria con GaaS (Generative Agent as a Service).',
+		'@id': 'https://www.vanchi.pro/sectores#webpage',
 		url: 'https://www.vanchi.pro/sectores',
-		about: {
-			'@type': 'Thing',
-			name: 'GaaS — Generative Agent as a Service',
-			description:
-				'Metodología de implementación de agentes de IA autónomos orientados a resultados. Outcome-based, goal-driven, con reasoning loop, tool use y human-in-the-loop.'
-		},
 		hasPart: sectors.map((s) => ({
 			'@type': 'WebPage',
 			name: `Automatización con IA para el sector ${s.title} en Perú`,
@@ -72,10 +64,10 @@
 </script>
 
 <SEO
-	title="IA por sector: Salud, Legal y Educacion | Vanchi"
-	description="¿Tu sector pierde plata por procesos manuales? Agentes de IA para clínicas, estudios jurídicos y colegios en Huancayo, Junín y Perú. Implementación GaaS orientada a resultados."
-	keywords="automatizacion ia por sector, agentes ia salud huancayo, automatizacion legal ia junin, ia para colegios peru, sectores automatizacion inteligente"
+	title="IA para salud, legal y educación en Perú | Vanchi"
+	description="Asistentes de IA para clínicas, estudios jurídicos y colegios del Perú. Mira qué tareas resuelven en cada sector y los proyectos que hicimos."
 	url="https://www.vanchi.pro/sectores"
+	pageType="CollectionPage"
 	breadcrumbs={[{ name: 'Sectores', item: '/sectores' }]}
 />
 

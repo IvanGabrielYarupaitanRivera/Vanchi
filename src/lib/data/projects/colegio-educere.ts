@@ -17,8 +17,9 @@ export const colegioEducere: CaseStudy = {
 	id: 'colegio-educere',
 	meta: {
 		title: 'Colegio Educere',
+		seoTitle: 'Colegio Educere: sitio web institucional',
 		description:
-			'Caso de estudio del desarrollo del sitio web institucional del Colegio Educere (Huancayo). El objetivo fue modernizar su presencia digital y facilitar la comunicación y los procesos de admisión.',
+			'Sitio web del Colegio Educere, en Huancayo: información de admisión clara y comunicación más simple con las familias.',
 		tagline: 'Sitio web institucional',
 		date: 'Nov 2025 - Dic 2025',
 		role: 'Desarrollador Full Stack',

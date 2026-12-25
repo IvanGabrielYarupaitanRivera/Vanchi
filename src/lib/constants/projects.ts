@@ -1,12 +1,12 @@
-import encap from '$lib/assets/images/projects/encap.webp';
-import junin360 from '$lib/assets/images/projects/junin360.webp';
-import mediroosevelt from '$lib/assets/images/projects/mediroosevelt.webp';
-import molaric from '$lib/assets/images/projects/molaric.webp';
-import farmape from '$lib/assets/images/projects/farmape.webp';
-import obstetraconecta from '$lib/assets/images/projects/obstetraconecta.webp';
-import diapis from '$lib/assets/images/projects/diapis.webp';
-import peraltaasociados from '$lib/assets/images/projects/peraltaasociados.webp';
-import colegioeducere from '$lib/assets/images/projects/colegioeducere.webp';
+import encap from '$lib/assets/images/projects/encap.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import junin360 from '$lib/assets/images/projects/junin360.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import mediroosevelt from '$lib/assets/images/projects/mediroosevelt.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import molaric from '$lib/assets/images/projects/molaric.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import farmape from '$lib/assets/images/projects/farmape.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import obstetraconecta from '$lib/assets/images/projects/obstetraconecta.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import diapis from '$lib/assets/images/projects/diapis.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import peraltaasociados from '$lib/assets/images/projects/peraltaasociados.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
+import colegioeducere from '$lib/assets/images/projects/colegioeducere.webp?w=480;720;1013&format=avif&quality=55&as=srcset&imagetools';
 import type { ExternalUrl } from '$lib/types/project';
 
 type ProjectLinkUrl =
@@ -26,6 +26,7 @@ export interface Project {
 	title: string;
 	category: string;
 	description: string;
+	/** Versiones de la imagen por ancho, para `srcset`. */
 	image: string;
 	tags: string[];
 	href: `/proyectos/${string}`;

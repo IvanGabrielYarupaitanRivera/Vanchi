@@ -18,8 +18,9 @@ export const peraltaAsociados: CaseStudy = {
 	id: 'peralta-asociados',
 	meta: {
 		title: 'Peralta Asociados',
+		seoTitle: 'Peralta Asociados: web para un estudio jurídico',
 		description:
-			'Desarrollo del sitio web para el estudio de abogados Peralta Asociados. Proyecto orientado a fortalecer la presencia online del despacho en Huancavelica, destacar su experiencia legal y facilitar el contacto con clientes potenciales.',
+			'Sitio web para un estudio de abogados de Huancavelica: presenta su experiencia y facilita el contacto con nuevos clientes.',
 		tagline: 'Diseño y desarrollo de sitio web profesional',
 		date: 'Ene 2025 - Mar 2025',
 		role: 'Desarrollador Frontend',

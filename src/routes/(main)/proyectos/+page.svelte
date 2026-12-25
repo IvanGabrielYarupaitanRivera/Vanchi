@@ -18,9 +18,7 @@
 	const structuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'CollectionPage',
-		name: 'Casos de éxito en automatización con IA | Vanchi',
-		description:
-			'9 casos de exito reales de automatizacion con IA en Huancayo, Junin y Peru. Agentes inteligentes, automatización de procesos y desarrollo web implementados con GaaS.',
+		'@id': 'https://www.vanchi.pro/proyectos#webpage',
 		url: 'https://www.vanchi.pro/proyectos',
 		mainEntity: {
 			'@type': 'ItemList',
@@ -40,11 +38,11 @@
 </script>
 
 <SEO
-	title="Casos de exito en automatizacion con IA | Vanchi"
-	description="9 casos de exito reales de automatizacion con IA en Huancayo, Junin y Peru. Agentes inteligentes, automatización de procesos y desarrollo web. Proyectos implementados con metodologia GaaS."
-	keywords="casos de exito automatizacion con ia, empresas que usan inteligencia artificial en peru, proyectos de ia implementados, sistema de gestion clinica molaric, automatizacion de estudios juridicos junin360"
+	title="Casos reales de automatización con IA | Vanchi"
+	description="Nueve proyectos de IA, automatización y web en educación, salud, legal y sector público: qué problema había y qué cambió en cada uno."
 	url="https://www.vanchi.pro/proyectos"
-	breadcrumbs={[{ name: 'Proyectos', item: '/proyectos' }]}
+	pageType="CollectionPage"
+	breadcrumbs={[{ name: 'Casos', item: '/proyectos' }]}
 />
 
 <svelte:head>

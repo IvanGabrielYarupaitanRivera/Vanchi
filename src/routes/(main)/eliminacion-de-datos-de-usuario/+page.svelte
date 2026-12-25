@@ -87,7 +87,7 @@
 
 <SEO
 	title="Eliminación de Datos de Usuario | Vanchi"
-	description="Procedimiento para solicitar eliminación de datos personales en VANCHI CORPORATION E.I.R.L. (RUC 20615874591): canal oficial, validación de identidad, plazos, excepciones y constancia de cierre."
+	description="Cómo pedir que eliminemos tus datos personales: canal oficial, verificación de identidad, plazos y excepciones."
 	url="https://www.vanchi.pro/eliminacion-de-datos-de-usuario"
 />
 
@@ -184,7 +184,7 @@
 			/>
 			<CommandAction
 				level="ghost"
-				label="Metodología GaaS"
+				label="Ver el método"
 				href={resolve('/(main)/metodologia')}
 				icon={ArrowUpRight}
 			/>
