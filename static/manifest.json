@@ -1,23 +1,15 @@
-{ 
-    "id": "vanchi-app",
-    "name": "Vanchi — Desarrollo de Sistemas",
-    "short_name": "Vanchi",
+{
+	"id": "vanchi-app",
+	"name": "Vanchi: empleados digitales con IA",
+	"short_name": "Vanchi",
+	"description": "Asistentes de IA y software a medida para empresas del Perú.",
+	"lang": "es-PE",
 	"start_url": "/",
-    "display": "standalone",
-    "orientation": "portrait",
-    "background_color": "#0F0F0F",
-    "theme_color": "#D3A329",
-    "description": "Portafolio de ingeniería de sistemas y desarrollo web de alto impacto.",
-    "icons": [
-        {
-            "src": "/pwa-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "/pwa-512x512.png",
-            "sizes": "512x512",
-            "type": "image/png"
-        }
-    ]
+	"display": "standalone",
+	"background_color": "#F7F3EA",
+	"theme_color": "#F7F3EA",
+	"icons": [
+		{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+		{ "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+	]
 }

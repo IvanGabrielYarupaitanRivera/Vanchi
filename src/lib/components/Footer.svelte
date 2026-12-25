@@ -58,7 +58,7 @@
 					class="inline-flex items-center gap-2.5"
 					aria-label="Vanchi — Inicio"
 				>
-					<img src={icon} alt="" class="h-6 w-auto brightness-0" />
+					<img src={icon} alt="" width="32" height="32" class="h-8 w-8" />
 					<span class="font-display text-lg font-bold tracking-[-0.01em] text-base-content"
 						>Vanchi</span
 					>
