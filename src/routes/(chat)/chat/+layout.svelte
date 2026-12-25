@@ -1,24 +1,25 @@
 <script lang="ts">
+	import Header from '$lib/components/Header.svelte';
+	import '$lib/components/chat/chat.css';
+
 	let { children } = $props();
 
-	// Bloquea scroll del html/body para que el unico scroll
-	// sea el contenedor de mensajes
+	// La página no se desplaza: solo lo hace la conversación.
 	$effect(() => {
-		const html = document.documentElement;
-		const body = document.body;
-		const origHtmlOverflow = html.style.overflow;
-		const origBodyOverflow = body.style.overflow;
-
-		html.style.overflow = 'hidden';
-		body.style.overflow = 'hidden';
-
+		const { documentElement: html, body } = document;
+		const previo = [html.style.overflow, body.style.overflow];
+		html.style.overflow = body.style.overflow = 'hidden';
 		return () => {
-			html.style.overflow = origHtmlOverflow;
-			body.style.overflow = origBodyOverflow;
+			[html.style.overflow, body.style.overflow] = previo;
 		};
 	});
 </script>
 
-<div id="chat-root" class="fixed inset-x-0 top-0 h-dvh overflow-hidden bg-base-100">
-	{@render children()}
+<div class="fixed inset-x-0 top-0 flex h-dvh flex-col bg-base-100 text-base-content">
+	<div class="shrink-0">
+		<Header />
+	</div>
+	<main class="relative flex min-h-0 flex-1 flex-col overflow-hidden">
+		{@render children()}
+	</main>
 </div>

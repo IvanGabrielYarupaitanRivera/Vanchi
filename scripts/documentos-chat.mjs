@@ -109,7 +109,9 @@ Ejemplos: Colegio Educere y Peralta Asociados.`
 - Automatización: conectar las herramientas que la empresa ya usa.
 - Consultoría: revisar la operación y decidir qué conviene automatizar primero.
 - Software a medida y páginas web.
-- Formación en programación y en herramientas de IA.`
+- Clases y tutorías de programación y de herramientas de IA.
+
+La primera conversación es gratis, por ${WHATSAPP}.`
 	},
 	{
 		titulo: 'Empleados digitales con IA',
@@ -148,12 +150,12 @@ Ejemplos: avisos automáticos a responsables, recordatorios de citas y reportes 
 		contenido: `Construimos sistemas y páginas web a medida: plataformas de gestión, paneles, aplicaciones web y sitios institucionales. El código se entrega al cliente cuando termina de pagar el proyecto.`
 	},
 	{
-		titulo: 'Formación en programación e IA',
+		titulo: 'Clases y tutorías de programación e IA',
 		categoria: 'servicio',
 		subcategoria: 'educacion',
 		etiquetas: ['agentes-ia', 'desarrollo-web'],
 		url: `${WEB}/contacto`,
-		contenido: `Vanchi enseña programación y uso de herramientas de IA a personas, equipos y empresas. Se dicta en línea y también presencial en Huancayo. El precio, la duración y el temario se conversan según el caso, por ${WHATSAPP}.`
+		contenido: `Vanchi da clases y tutorías de programación y de uso de herramientas de IA, para personas, equipos y empresas. Son en línea y también presenciales en Huancayo. El precio, la duración y el temario se conversan según el caso, por ${WHATSAPP}.`
 	},
 	{
 		titulo: 'Cómo trabajamos: el método',
@@ -242,11 +244,11 @@ Tecnologías del tutor: SvelteKit, Lit, OpenRouter y Convex.`
 		titulo: 'Proyecto: Junin360',
 		categoria: 'proyecto',
 		subcategoria: 'legal',
-		etiquetas: ['junin360', 'sveltekit', 'supabase', 'openrouter', 'n8n'],
+		etiquetas: ['junin360', 'whatsapp', 'sveltekit', 'supabase', 'openrouter', 'n8n'],
 		url: `${WEB}/proyectos/junin360`,
 		contenido: `Hecho para el Gobierno Regional de Junín. De junio a septiembre de 2025.
 
-Es una plataforma para gestionar informes de control: asigna responsables, da seguimiento a cada observación y genera reportes.
+Es una plataforma para gestionar informes de control: asigna responsables, les avisa por WhatsApp y correo, da seguimiento a cada observación y genera reportes.
 
 Tecnologías: SvelteKit, Supabase, OpenRouter y n8n.`
 	},

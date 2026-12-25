@@ -22,7 +22,8 @@
 	const links = [
 		{ route: '/(main)/proyectos', path: '/proyectos', label: 'Casos' },
 		{ route: '/(main)/metodologia', path: '/metodologia', label: 'Método' },
-		{ route: '/(main)/precios', path: '/precios', label: 'Precios' }
+		{ route: '/(main)/precios', path: '/precios', label: 'Precios' },
+		{ route: '/(chat)/chat', path: '/chat', label: 'Chat' }
 	] as const;
 
 	let mobileOpen = $state(false);

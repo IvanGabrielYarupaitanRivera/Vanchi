@@ -178,6 +178,8 @@ Focus = `border-base-content`.
 - Agent dot: opacity pulse only.
 - Ambient float allowed ONLY for hero margin texture (`vanchi-float-a/b`, 9s/13s, ±12px) + subtle mousemove parallax (max ±14px per depth layer). Never on text, CTAs or cards.
 - Scroll parallax allowed ONLY in the margins of the inner-page hero (`Hero.svelte`, `secondary`): the clouds lag behind the text. No floating drawings there. Desktop only. No other scroll animations, no entrance effects.
+- Chat (`/chat`) es la excepción aprobada: el logo gira, frena y guiña; la pregunta viaja del cuadro al título; las ilustraciones se imprimen punto a punto. Todo ocurre dentro de la conversación, sin paneles ni ventanas.
+- La noche existe solo en `/chat` y se enciende al tocar el sol (`chat.css`).
 - Respect `prefers-reduced-motion`: kill all transitions/animations.
 
 ## DaisyUI

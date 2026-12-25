@@ -163,26 +163,26 @@ lib/
 3. throw error(404, { message })
 4. SvelteKit renderiza +error.svelte
 5. Usuario ve pagina de error personalizada
+```
 
 ---
 
 ## Flujo Convex: Chat (Agente V2)
 
 ```
-
-1. USUARIO escribe mensaje
-2. ChatInput → handleSubmit()
-3. Convex: api.agentV2.conversations.chat({ messages })
-   ├── Agent.run() con tool buscarDocumentos
-   │ └── Agent decide si necesita buscar
-   │ ├── Si: ejecuta buscarDocumentos({ categoria?, subcategoria?, etiquetas? })
-   │ │ └── Query Convex: api.entidades.documentosV2.queries.buscar
-   │ │ └── Retorna documentos matching
-   │ └── Agent lee los docs y genera respuesta
-   └── Retorna { response: string }
-4. Cliente recibe texto y lo muestra con typing animation (requestAnimationFrame)
-
+1. La persona pregunta → mutation conversations.enviar({ threadId?, clave, pregunta })
+   ├── Crea la conversación si no existe; guarda la pregunta
+   └── Programa responder (internalAction): el agente busca documentos, elige un gráfico y escribe
+2. La página está suscrita → useQuery conversations.ver({ threadId, clave })
+   └── Turno[]: pregunta, estado, pasos reales, texto y gráfico
+3. Turno.svelte muestra los pasos, el texto palabra por palabra y el gráfico
 ```
+
+- **Memoria:** `threadId` y `clave` quedan en `localStorage` (`vanchi-chat`). La `clave` es un secreto aleatorio; sin ella `ver` devuelve `null`.
+- **Gráficos:** el modelo llama a una tool y la web dibuja. Precios, plazos e imágenes viven en `lib/components/chat/graficos/`, nunca los escribe el modelo.
+- **Detener:** marca como fallido el mensaje pendiente; el agente deja de escribir.
+- **Fallo o 45 s sin respuesta:** se ofrece WhatsApp.
+- **Resumen:** action `conversations.resumir`. La persona lo edita y lo envía ella.
 
 ### Admin CRUD con Convex
 
@@ -207,6 +207,8 @@ form action → mutation: api.entidades.documentosV2.mutations.actualizar({ id, 
 
 ELIMINAR (mutacion)
 form action → mutation: api.entidades.documentosV2.mutations.eliminar({ id, password })
+
+```
 
 ```
 

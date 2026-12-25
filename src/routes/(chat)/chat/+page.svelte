@@ -1,262 +1,517 @@
 <script lang="ts">
-	import SEO from '$lib/components/SEO.svelte';
-	import { useConvexClient } from 'convex-svelte';
+	import { ArrowUp } from '@lucide/svelte';
+	import { useConvexClient, useQuery } from 'convex-svelte';
+	import { onMount, tick, untrack } from 'svelte';
+	import type { Attachment } from 'svelte/attachments';
 	import { api } from '$convex/_generated/api';
-	import { tick } from 'svelte';
-	import { browser } from '$app/environment';
+	import icon from '$lib/assets/icons/icon.svg';
+	import cerrosAncho from '$lib/assets/images/site/hero-cordillera.avif';
+	import cerrosAngosto from '$lib/assets/images/site/hero-cordillera.avif?w=960&format=avif&quality=50&imagetools';
+	import SEO from '$lib/components/SEO.svelte';
 	import {
-		renderMd,
-		setMarkdown,
-		setHtml,
-		getLS,
-		setLS,
-		removeLS
+		nuevaSesion,
+		olvidar,
+		PARA_EMPEZAR,
+		recordar,
+		recuperar,
+		sugerir,
+		type Sesion,
+		type Turno as TurnoChat
 	} from '$lib/components/chat/chat';
-	import ChatHeader from '$lib/components/chat/ChatHeader.svelte';
-	import ChatInput from '$lib/components/chat/ChatInput.svelte';
-	import ChatSuggestions from '$lib/components/chat/ChatSuggestions.svelte';
+	import { LogoVivo } from '$lib/components/chat/logo-vivo';
+	import {
+		acomodar,
+		anima,
+		desde,
+		espera,
+		fantasma,
+		QUIETO,
+		subir,
+		VIAJE
+	} from '$lib/components/chat/movimiento';
+	import Resumen from '$lib/components/chat/Resumen.svelte';
+	import Turno from '$lib/components/chat/Turno.svelte';
 
-	const LS_KEY = 'vanchi-thread-v2-id';
+	/** Pasado este tiempo sin respuesta, se ofrece WhatsApp. */
+	const PACIENCIA = 45_000;
+	const ESPERA_MEMORIA = 6_000;
+
 	const convex = useConvexClient();
 
-	let threadId = $state<string | null>(null);
-	let input = $state('');
-	let isLoading = $state(false);
-	let isTyping = $state(false);
-	let messages: { role: string; text: string }[] = $state([]);
-	let typingHtml = $state('');
-	let cursorPhase = $state<'blink' | 'fadeout' | 'hidden'>('hidden');
-	let rafId: number | null = $state(null);
-	let messagesContainer: HTMLDivElement | undefined = $state();
-	let isMobile = $state(false);
+	let sesion = $state.raw<Sesion | null>(null);
+	/** Hay una conversación guardada y todavía no llega. */
+	let recuperando = $state(false);
+	let retomada = $state<number | null>(null);
+	/** La pregunta recién enviada, hasta que el servidor la devuelva. */
+	let local = $state.raw<TurnoChat | null>(null);
+	/** Cuántas veces se envió cada pregunta desde esta página: distingue lo nuevo de lo guardado. */
+	let intentos = $state<Record<number, number>>({});
+	let vencido = $state<number | null>(null);
+	let ocupado = $state(false);
+	let campo = $state('');
+	let resumen = $state<{ texto: string | null } | null>(null);
+	let anuncio = $state('');
 
-	$effect(() => {
-		if (!browser) return;
-		const mediaQuery = window.matchMedia('(pointer: coarse)');
-		isMobile = mediaQuery.matches || 'ontouchstart' in window;
-		const handleChange = (e: MediaQueryListEvent) => {
-			isMobile = e.matches || 'ontouchstart' in window;
+	let logo = $state.raw<LogoVivo>();
+	let vacio = $state<HTMLElement>();
+	let ideas = $state<HTMLElement>();
+	let cerros = $state<HTMLElement>();
+	let registro = $state<HTMLElement>();
+	let formulario: HTMLFormElement;
+	let entrada: HTMLInputElement;
+	let partes = $state<Turno[]>([]);
+
+	const consulta = useQuery(api.agentV2.conversations.ver, () =>
+		sesion?.threadId ? { threadId: sesion.threadId, clave: sesion.clave } : 'skip'
+	);
+	const guardados = $derived(recuperando ? [] : (consulta.data ?? []));
+	const turnos = $derived.by(() => {
+		const lista = guardados.map((t) =>
+			t.estado === 'pensando' && t.orden === vencido ? { ...t, estado: 'fallo' as const } : t
+		);
+		if (local && !lista.some((t) => t.orden === local?.orden)) lista.push(local);
+		return lista;
+	});
+	const ultimo = $derived(turnos.at(-1));
+	const conversa = $derived(turnos.length > 0);
+	const pensando = $derived(ultimo?.estado === 'pensando' ? ultimo.orden : null);
+	const sugerencias = $derived(sugerir(turnos));
+	const hayRespuesta = $derived(turnos.some((t) => t.estado === 'lista'));
+
+	/** El mismo sol pasa de una pregunta a la siguiente. */
+	const aloja: Attachment<HTMLElement> = (nido) => {
+		if (logo) nido.append(logo.el);
+	};
+
+	onMount(() => {
+		logo = new LogoVivo(QUIETO, alternarNoche);
+		const guardada = recuperar();
+		sesion = guardada ?? nuevaSesion();
+		recuperando = !!guardada;
+		if (!guardada) saludar();
+		else logo.girar(330);
+
+		const limite = setTimeout(() => {
+			if (recuperando) empezarSinMemoria();
+		}, ESPERA_MEMORIA);
+		return () => {
+			clearTimeout(limite);
+			logo?.destruir();
+			document.documentElement.classList.remove('noche');
 		};
-		mediaQuery.addEventListener('change', handleChange);
-		return () => mediaQuery.removeEventListener('change', handleChange);
 	});
 
-	$effect(() => {
-		const saved = getLS(LS_KEY);
-		if (saved) threadId = saved;
-	});
+	async function saludar() {
+		logo?.girar(620);
+		await espera(520);
+		if (conversa) return;
+		logo?.parar();
+		void logo?.guinar();
+	}
 
-	function scrollToBottom() {
-		if (!messagesContainer) return;
-		messagesContainer.scrollTo({ top: messagesContainer.scrollHeight, behavior: 'smooth' });
+	// ─── Memoria ──────────────────────────────────────────────
+
+	function empezarSinMemoria() {
+		recuperando = false;
+		sesion = nuevaSesion();
+		void saludar();
 	}
 
 	$effect(() => {
-		if (isTyping && typingHtml && messagesContainer) {
-			scrollToBottom();
-		}
+		if (!recuperando || (consulta.data === undefined && !consulta.error)) return;
+		untrack(() => void retomar(consulta.data ?? []));
 	});
 
-	function startTyping(text: string) {
-		typingHtml = '';
-		isTyping = true;
-		cursorPhase = 'blink';
-		isLoading = false;
-
-		if (rafId !== null) cancelAnimationFrame(rafId);
-
-		const totalFrames = Math.min(30, Math.max(10, Math.floor(1800 / text.length)));
-		let frame = 0;
-
-		function step() {
-			frame++;
-			const pct = frame / totalFrames;
-			const reveal = Math.floor(text.length * Math.min(pct, 1));
-			typingHtml = renderMd(text.slice(0, reveal));
-
-			if (reveal < text.length) {
-				rafId = requestAnimationFrame(step);
-			} else {
-				typingHtml = renderMd(text);
-				cursorPhase = 'fadeout';
-				setTimeout(() => {
-					cursorPhase = 'hidden';
-					isTyping = false;
-					messages = [...messages, { role: 'assistant', text }];
-					typingHtml = '';
-				}, 300);
-			}
+	async function retomar(lista: TurnoChat[]) {
+		const final = lista.at(-1);
+		if (!final) {
+			olvidar();
+			return empezarSinMemoria();
 		}
-
-		rafId = requestAnimationFrame(step);
-	}
-
-	async function send() {
-		const msg = input.trim();
-		if (!msg || isLoading || isTyping) return;
-		input = '';
-		messages = [...messages, { role: 'user', text: msg }];
-		isLoading = true;
+		const viejoLogo = logo?.el.getBoundingClientRect();
+		for (const el of [vacio, ideas, cerros]) fantasma(el);
+		retomada = final.orden;
+		ocupado = final.estado === 'pensando';
+		recuperando = false;
 		await tick();
+		// Abre en la última pregunta, no al final de su respuesta.
+		registro?.querySelector('article:last-of-type')?.scrollIntoView({ block: 'start' });
+		if (logo && viejoLogo) desde(logo.el, viejoLogo);
+		if (ocupado) return;
+		logo?.parar();
+		void logo?.guinar();
+	}
 
-		scrollToBottom();
+	async function reiniciar() {
+		if (pensando !== null) void detener();
+		olvidar();
+		fantasma(registro);
+		sesion = nuevaSesion();
+		local = resumen = retomada = vencido = null;
+		intentos = {};
+		ocupado = false;
+		campo = '';
+		await tick();
+		subir([vacio?.querySelector('h1'), formulario, ...(ideas?.children ?? [])].filter((e) => !!e));
+		void saludar();
+	}
 
+	// ─── Preguntar ────────────────────────────────────────────
+
+	async function preguntar(texto: string) {
+		const pregunta = texto.trim();
+		if (!pregunta || ocupado || recuperando || !sesion) return;
+
+		// 1. Guarda dónde está todo.
+		const antes = {
+			logo: logo?.el.getBoundingClientRect(),
+			formulario: formulario.getBoundingClientRect(),
+			entrada: entrada.getBoundingClientRect()
+		};
+		const primera = !conversa;
+		const anterior = registro?.querySelector('article:last-of-type');
+		const anteriorFin = anterior?.getBoundingClientRect().bottom ?? 0;
+		if (primera) for (const el of [vacio, ideas, cerros]) fantasma(el);
+
+		// 2. Cambia la página de una vez.
+		const orden = (guardados.at(-1)?.orden ?? -1) + 1;
+		local = {
+			orden,
+			creado: Date.now(),
+			pregunta,
+			estado: 'pensando',
+			pasos: [],
+			texto: '',
+			grafico: null
+		};
+		intentos[orden] = (intentos[orden] ?? 0) + 1;
+		ocupado = true;
+		retomada = vencido = resumen = null;
+		campo = '';
+		void enviar(sesion, local);
+		await tick();
+		if (!registro) return;
+		registro.scrollTop = registro.scrollHeight;
+		if (matchMedia('(pointer: fine)').matches) entrada.focus({ preventScroll: true });
+
+		// 3. Anima desde lo guardado: la pregunta sale del cuadro y se vuelve título.
+		logo?.girar(330);
+		if (logo && antes.logo) desde(logo.el, antes.logo);
+		if (primera) desde(formulario, antes.formulario);
+		else if (anterior) {
+			acomodar(
+				anterior,
+				anterior.getBoundingClientRect().top + anteriorFin - anterior.getBoundingClientRect().bottom
+			);
+		}
+		const titulo = registro.querySelector<HTMLElement>('article:last-of-type [data-pregunta]');
+		if (titulo && !QUIETO) volar(titulo, antes.entrada);
+	}
+
+	function volar(titulo: HTMLElement, cuadro: DOMRect) {
+		const caja = titulo.getBoundingClientRect();
+		const rango = document.createRange();
+		rango.selectNodeContents(titulo);
+		const escala = 16 / parseFloat(getComputedStyle(titulo).fontSize);
+		const x = cuadro.left - caja.left - (rango.getBoundingClientRect().left - caja.left) * escala;
+		const copia = titulo.cloneNode(true) as HTMLElement;
+		copia.setAttribute('aria-hidden', 'true');
+		copia.classList.add('pointer-events-none', 'fixed', 'z-10', 'origin-top-left');
+		Object.assign(copia.style, {
+			left: `${caja.left}px`,
+			top: `${caja.top}px`,
+			width: `${caja.width}px`
+		});
+		document.body.append(copia);
+		titulo.style.opacity = '0';
+		anima(
+			copia,
+			[
+				{ transform: `translate(${x}px, ${cuadro.top - caja.top + 12}px) scale(${escala})` },
+				{ transform: 'none' }
+			],
+			620,
+			{ easing: VIAJE }
+		).finished.finally(() => {
+			titulo.style.opacity = '';
+			copia.remove();
+		});
+	}
+
+	async function enviar(actual: Sesion, turno: TurnoChat) {
 		try {
-			let text: string;
-			if (!threadId) {
-				const result = await convex.action(api.agentV2.conversations.createThread, { prompt: msg });
-				threadId = result.threadId!;
-				setLS(LS_KEY, result.threadId!);
-				text = result.text;
-			} else {
-				const result = await convex.action(api.agentV2.conversations.continueThread, {
-					prompt: msg,
-					threadId
-				});
-				text = result.text;
+			const { threadId, orden } = await convex.mutation(api.agentV2.conversations.enviar, {
+				...actual,
+				pregunta: turno.pregunta
+			});
+			if (sesion !== actual) return; // Empezó de nuevo mientras se enviaba.
+			intentos[orden] ||= 1;
+			if (threadId !== actual.threadId) {
+				sesion = { ...actual, threadId };
+				recordar(sesion);
 			}
-			startTyping(text);
-		} catch (err) {
-			console.error('Error:', err);
-			messages = [...messages, { role: 'assistant', text: 'Ocurrió un error. Intenta de nuevo.' }];
-			isLoading = false;
+			if (orden !== turno.orden) local = null;
+		} catch (error) {
+			console.error('No se pudo enviar la pregunta', error);
+			if (local === turno) local = { ...turno, estado: 'fallo' };
 		}
 	}
 
-	function handleKeydown(e: KeyboardEvent) {
-		if (e.key === 'Enter' && !e.shiftKey && !isMobile) {
-			e.preventDefault();
-			send();
+	async function detener() {
+		if (!sesion?.threadId) return;
+		const { threadId, clave } = sesion;
+		await convex.mutation(api.agentV2.conversations.detener, { threadId, clave }).catch(() => {});
+	}
+
+	function alEnviar(e: SubmitEvent) {
+		e.preventDefault();
+		if (!ocupado) void preguntar(campo);
+		else if (pensando !== null) void detener();
+		else partes[turnos.length - 1]?.saltar();
+	}
+
+	$effect(() => {
+		if (pensando === null) return;
+		const orden = pensando;
+		const reloj = setTimeout(() => (vencido = orden), PACIENCIA);
+		return () => clearTimeout(reloj);
+	});
+
+	function alCompletar(estado: TurnoChat['estado']) {
+		ocupado = false;
+		logo?.parar();
+		if (estado === 'lista') void logo?.guinar();
+		anuncio = ultimo?.texto || 'No hubo respuesta. Puedes escribir por WhatsApp.';
+		if (!registro) return;
+		const sobra = registro.scrollHeight - registro.clientHeight - registro.scrollTop;
+		if (sobra > 0) {
+			registro.scrollBy({
+				top: Math.min(sobra, registro.clientHeight * 0.4),
+				behavior: QUIETO ? 'auto' : 'smooth'
+			});
 		}
 	}
 
-	function newConversation() {
-		removeLS(LS_KEY);
-		threadId = null;
-		messages = [];
-		input = '';
-		isLoading = false;
-		isTyping = false;
-		typingHtml = '';
-		cursorPhase = 'hidden';
+	/** Trae a la vista algo de la conversación, sin pasarse de su inicio. */
+	function mostrar(el: Element) {
+		if (!registro) return;
+		const marco = registro.getBoundingClientRect();
+		const r = el.getBoundingClientRect();
+		const alInicio = r.top - marco.top - 12;
+		const falta = Math.max(0, r.bottom - marco.bottom + 20);
+		const top = r.top < marco.top ? alInicio : Math.min(falta, alInicio);
+		if (top) registro.scrollBy({ top, behavior: QUIETO ? 'auto' : 'smooth' });
 	}
 
-	function selectSuggestion(text: string) {
-		input = text;
-		send();
+	// ─── Llevar la conversación a WhatsApp ────────────────────
+
+	async function llevar() {
+		if (!sesion?.threadId || ocupado || resumen) return;
+		const { threadId, clave } = sesion;
+		const mio: { texto: string | null } = $state({ texto: null });
+		resumen = mio;
+		logo?.girar(330);
+		await tick();
+		registro?.scrollTo({ top: registro.scrollHeight, behavior: QUIETO ? 'auto' : 'smooth' });
+		const propio = await convex
+			.action(api.agentV2.conversations.resumir, { threadId, clave })
+			.catch(() => null);
+		const preguntas = turnos.map((t) => `"${t.pregunta}"`).slice(-3);
+		mio.texto =
+			propio ?? `Hola, Vanchi. Conversé con su asistente y pregunté: ${preguntas.join(', ')}.`;
+		if (resumen !== mio) return;
+		logo?.parar();
+		void logo?.guinar();
+		await tick();
+		registro?.scrollTo({ top: registro.scrollHeight, behavior: QUIETO ? 'auto' : 'smooth' });
+	}
+
+	// ─── Día y noche ──────────────────────────────────────────
+
+	/** La noche sale del ojo que guiña, como en la animación del logo. */
+	async function alternarNoche() {
+		if (!logo) return;
+		const html = document.documentElement;
+		const cambiar = () => html.classList.toggle('noche');
+		if (!logo.girando) {
+			void logo.guinar();
+			await espera(800);
+		}
+		if (QUIETO || !document.startViewTransition) return cambiar();
+		const r = logo.el.getBoundingClientRect();
+		const x = r.left + r.width * 0.534;
+		const y = r.top + r.height * 0.3625;
+		const radio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+		await document.startViewTransition(cambiar).ready;
+		html.animate(
+			{ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radio}px at ${x}px ${y}px)`] },
+			{
+				duration: 850,
+				easing: 'cubic-bezier(.5,0,.2,1)',
+				pseudoElement: '::view-transition-new(root)'
+			}
+		);
 	}
 </script>
 
 <SEO
-	title="Chat con el agente de IA | Vanchi"
-	description="Habla con el agente de IA de Vanchi. Pregúntale por nuestros proyectos, cómo trabajamos o cuánto cuesta. Es gratis."
+	title="Chat con el asistente de IA | Vanchi"
+	description="Conversa con el asistente de Vanchi: precios, tiempos, proyectos y cómo trabajaría un asistente en tu negocio. Gratis y sin formulario."
 	url="https://www.vanchi.pro/chat"
 />
 
-<div class="mx-auto flex h-full w-full max-w-5xl flex-col">
-	<ChatHeader onNewConversation={newConversation} />
-
-	{#if messages.length === 0 && !isTyping}
-		<!-- Zero state: contenido + input centrados verticalmente -->
-		<div class="flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6">
-			<div class="flex w-full max-w-lg flex-col items-center justify-center gap-6 py-8">
-				<ChatSuggestions onSelect={selectSuggestion} />
-				<ChatInput
-					bind:input
-					disabled={isLoading || isTyping}
-					onSend={send}
-					onKeydown={handleKeydown}
-					zeroState={true}
+<div class={['flex min-h-0 flex-1 flex-col', !conversa && 'justify-center overflow-y-auto']}>
+	{#if conversa}
+		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+		<div
+			bind:this={registro}
+			role="region"
+			aria-label="Conversación"
+			tabindex="0"
+			class="registro min-h-0 flex-1 overflow-y-auto px-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-base-content"
+		>
+			<h1 class="sr-only">Chat con el asistente de Vanchi</h1>
+			{#each turnos as turno, i (`${turno.orden}.${intentos[turno.orden] ?? 0}`)}
+				{@const esUltimo = i === turnos.length - 1}
+				<Turno
+					bind:this={partes[i]}
+					{turno}
+					vivo={!!intentos[turno.orden]}
+					ultimo={esUltimo}
+					retomada={retomada === turno.orden}
+					llena={!resumen}
+					sugerencias={esUltimo ? sugerencias : []}
+					{aloja}
+					onpreguntar={preguntar}
+					onescribe={() => logo?.ritmo(70)}
+					oncompleta={alCompletar}
+					onpulso={() => logo?.diente()}
+					onmostrar={mostrar}
 				/>
-			</div>
-		</div>
-		<div class="px-4 pb-3 sm:px-6 sm:pb-4">
-			<p class="text-center text-sm text-base-content/70">
-				Este agente puede cometer errores. Si necesitas información crítica, verifica con Ivan
-				directamente.
-			</p>
+			{/each}
+			{#if resumen}
+				<Resumen bind:texto={resumen.texto} />
+			{/if}
 		</div>
 	{:else}
-		<div
-			bind:this={messagesContainer}
-			class="min-h-0 flex-1 overflow-y-auto scroll-smooth px-6 py-4"
-		>
-			<div class="flex flex-col gap-5">
-				{#each messages as msg, i (i)}
-					{#if msg.role === 'user'}
-						<div class="flex flex-col items-end">
-							<div
-								class="max-w-[75%] border border-base-300 bg-base-200 px-4 py-2.5 sm:max-w-[65%]"
-							>
-								<p class="font-sans text-sm text-base-content">{msg.text}</p>
-							</div>
-						</div>
-					{:else}
-						<div class="flex flex-col items-start">
-							<div class="max-w-[90%] sm:max-w-[80%]">
-								<div class="prose prose-sm max-w-none border-l-2 border-base-300 pl-4 prose-invert">
-									<div use:setMarkdown={msg.text}></div>
-								</div>
-							</div>
-						</div>
-					{/if}
-				{/each}
-
-				{#if isTyping}
-					<div class="flex flex-col items-start">
-						<div class="max-w-[90%] sm:max-w-[80%]">
-							<div class="prose prose-sm max-w-none border-l-2 border-base-300 pl-4 prose-invert">
-								<div use:setHtml={typingHtml}></div>
-								{#if cursorPhase === 'blink'}
-									<span
-										class="inline-block h-[1.1em] w-0.5 animate-pulse bg-base-content align-text-bottom"
-									></span>
-								{:else if cursorPhase === 'fadeout'}
-									<span class="inline-block h-[1.1em] w-0.5 bg-base-content align-text-bottom"
-									></span>
-								{/if}
-							</div>
-						</div>
-					</div>
-				{/if}
-
-				{#if isLoading}
-					<div class="flex items-center justify-center gap-1.5 py-5">
-						<span class="loading-dot"></span>
-					</div>
+		<img
+			bind:this={cerros}
+			srcset="{cerrosAngosto} 960w, {cerrosAncho} 2752w"
+			sizes="100vw"
+			alt=""
+			class="estampa pointer-events-none absolute bottom-0 left-0 h-[20%] w-full mask-t-from-55% object-cover object-top lg:h-[30%]"
+		/>
+		<div bind:this={vacio} class="relative px-5 text-center">
+			<div data-nido class="mx-auto h-18 w-18 lg:h-22 lg:w-22" {@attach aloja}>
+				{#if !logo}
+					<span
+						class="block h-full w-full bg-base-content"
+						style:mask={`url("${icon}") center / contain no-repeat`}
+						style:-webkit-mask={`url("${icon}") center / contain no-repeat`}
+					></span>
 				{/if}
 			</div>
+			<h1
+				class="mt-6 font-display text-[2.5rem] leading-[1.05] font-semibold tracking-[-0.035em] text-balance lg:text-[4.75rem]"
+			>
+				¿Qué quieres <span class="text-accent">saber?</span>
+			</h1>
 		</div>
-
-		<ChatInput
-			bind:input
-			disabled={isLoading || isTyping}
-			onSend={send}
-			onKeydown={handleKeydown}
-		/>
 	{/if}
+
+	<div
+		class={[
+			'relative w-full shrink-0 px-5',
+			conversa ? 'border-t border-base-300 pt-4 pb-3' : 'mx-auto max-w-176 pt-7 pb-5'
+		]}
+	>
+		<form
+			bind:this={formulario}
+			onsubmit={alEnviar}
+			class="mx-auto flex max-w-166 items-center gap-2 rounded-full border border-base-300 bg-base-100 py-1.5 pr-1.5 pl-5 transition-colors duration-200 focus-within:border-base-content"
+		>
+			<input
+				bind:this={entrada}
+				bind:value={campo}
+				oninput={() => logo?.diente()}
+				type="text"
+				aria-label="Tu pregunta"
+				placeholder="Escribe tu pregunta"
+				autocomplete="off"
+				enterkeyhint="send"
+				maxlength="1000"
+				class="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-secondary"
+			/>
+			<button
+				aria-label={ocupado ? 'Detener' : 'Enviar'}
+				class="relative grid h-11 w-11 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full bg-base-content text-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content"
+			>
+				<ArrowUp
+					size={20}
+					strokeWidth={2}
+					aria-hidden="true"
+					class={[
+						'col-start-1 row-start-1 transition-all duration-200 ease-out motion-reduce:transition-none',
+						ocupado && '-translate-y-9 opacity-0'
+					]}
+				/>
+				<span
+					aria-hidden="true"
+					class={[
+						'col-start-1 row-start-1 h-3.5 w-3.5 rounded-[3px] bg-current transition-transform duration-200 ease-out motion-reduce:transition-none',
+						!ocupado && 'scale-0'
+					]}
+				></span>
+			</button>
+		</form>
+
+		{#if conversa}
+			<div class="mt-1 flex flex-wrap items-center justify-center gap-x-5 text-sm text-secondary">
+				{#if hayRespuesta}
+					<button
+						type="button"
+						onclick={llevar}
+						disabled={ocupado || !!resumen}
+						class="min-h-11 cursor-pointer underline underline-offset-4 transition-colors duration-200 hover:text-base-content disabled:cursor-default disabled:opacity-60"
+					>
+						Seguir por WhatsApp
+					</button>
+				{/if}
+				<button
+					type="button"
+					onclick={reiniciar}
+					class="min-h-11 cursor-pointer underline underline-offset-4 transition-colors duration-200 hover:text-base-content"
+				>
+					Empezar de nuevo
+				</button>
+				<p class="w-full text-center lg:w-auto">La IA puede equivocarse.</p>
+			</div>
+		{/if}
+	</div>
+
+	{#if !conversa}
+		<div
+			bind:this={ideas}
+			class="relative mx-auto mb-[12vh] grid w-full max-w-176 shrink-0 grid-cols-2 gap-2 px-5 lg:gap-3"
+		>
+			{#each PARA_EMPEZAR as pregunta (pregunta)}
+				<button
+					type="button"
+					onclick={() => preguntar(pregunta)}
+					class="min-h-12 cursor-pointer rounded-lg border border-base-300 bg-base-100 px-2 py-2.5 text-sm leading-snug transition-colors duration-200 hover:border-base-content hover:bg-base-200 lg:px-4 lg:text-base"
+				>
+					{pregunta}
+				</button>
+			{/each}
+		</div>
+	{/if}
+	<p class="sr-only" aria-live="polite">{anuncio}</p>
 </div>
 
 <style>
-	.loading-dot {
-		display: inline-block;
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background-color: oklch(70% 0 0);
-		animation: dot-pulse 1.4s ease-in-out infinite;
-	}
-
-	@keyframes dot-pulse {
-		0%,
-		80%,
-		100% {
-			opacity: 0.2;
-			transform: scale(0.6);
-		}
-		40% {
-			opacity: 1;
-			transform: scale(1);
-		}
+	.registro {
+		scrollbar-width: thin;
+		scrollbar-color: var(--color-base-300) transparent;
+		scrollbar-gutter: stable both-edges;
 	}
 </style>

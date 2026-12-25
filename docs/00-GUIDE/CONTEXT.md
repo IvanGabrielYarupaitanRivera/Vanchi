@@ -62,7 +62,7 @@ Vanchi/
 │   └── routes/
 │       ├── +layout.svelte, +error.svelte, layout.css
 │       ├── (main)/                   # web pública + admin
-│       └── (chat)/chat/              # asistente IA sin Header/Footer
+│       └── (chat)/chat/              # asistente IA; con Header, sin Footer
 ├── static/                           # llms.txt, llms-full.txt, robots.txt
 ├── package.json, bun.lock, skills-lock.json
 └── svelte.config.js, vite.config.ts, vercel.json
@@ -101,7 +101,7 @@ Tipografía: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente complet
 ## Convex real
 
 - Tabla única `documentosV2`; no RAG/vector search salvo ADR nueva.
-- `agentV2` minimalista; tool `buscarDocumentos`.
+- `agentV2` minimalista; tools `buscarDocumentos` y tres de gráficos (`agentV2/graficos.ts`).
 - Admin CRUD `documentosV2`; password maestra `ADMIN_PASSWORD`; cookie `admin_session`.
 - `OPENCODE_API_KEY` en Convex Dashboard; nunca frontend.
 - `src/convex/_generated/*` no editar.

@@ -43,19 +43,19 @@
 
 ## Modos de renderizado
 
-| Ruta                          | Modo            | Detalle                                                                               |
-| ----------------------------- | --------------- | ------------------------------------------------------------------------------------- |
-| `/` (Home)                    | SSR             | Datos estáticos + componentes de landing                                              |
-| `/proyectos`                  | SSR             | Listado desde data layer TypeScript                                                   |
-| `/proyectos/[projectId]`      | SSR             | Carga dinámica vía `+page.ts` + `load()`                                              |
-| `/precios`                    | SSR             | Contenido estático                                                                    |
-| `/soluciones-legales`         | SSR             | Contenido estático                                                                    |
-| `/chat`                       | SSR + WebSocket | Layout aislado `(chat)/chat`. Convex Agent vía `useQuery` reactivo + typing animation |
-| `/admin/login`                | SSR             | Formulario login + cookie `admin_session`                                             |
-| `/admin/documentos`           | SSR + WebSocket | CRUD con `useQuery` reactivo para listado, form actions para crear/editar             |
-| `/sitemap.xml`                | Prerendered     | XML generado en build                                                                 |
-| Páginas legales               | SSR             | Contenido estático                                                                    |
-| `/llms.txt`, `/llms-full.txt` | Static          | Archivos GEO/SEO para crawlers de IA                                                  |
+| Ruta                          | Modo            | Detalle                                                                                           |
+| ----------------------------- | --------------- | ------------------------------------------------------------------------------------------------- |
+| `/` (Home)                    | SSR             | Datos estáticos + componentes de landing                                                          |
+| `/proyectos`                  | SSR             | Listado desde data layer TypeScript                                                               |
+| `/proyectos/[projectId]`      | SSR             | Carga dinámica vía `+page.ts` + `load()`                                                          |
+| `/precios`                    | SSR             | Contenido estático                                                                                |
+| `/soluciones-legales`         | SSR             | Contenido estático                                                                                |
+| `/chat`                       | SSR + WebSocket | Header sin Footer. Conversación guardada en Convex Agent, leída con `useQuery`; gráficos en línea |
+| `/admin/login`                | SSR             | Formulario login + cookie `admin_session`                                                         |
+| `/admin/documentos`           | SSR + WebSocket | CRUD con `useQuery` reactivo para listado, form actions para crear/editar                         |
+| `/sitemap.xml`                | Prerendered     | XML generado en build                                                                             |
+| Páginas legales               | SSR             | Contenido estático                                                                                |
+| `/llms.txt`, `/llms-full.txt` | Static          | Archivos GEO/SEO para crawlers de IA                                                              |
 
 ---
 
@@ -72,15 +72,15 @@ Routes (route groups)
 ├── (main)/proyectos/         → Listado + detalle dinámico
 ├── (main)/admin/login/       → Login con cookie httpOnly
 ├── (main)/admin/(protegido)/ → CRUD documentos (requiere sesión)
-└── (chat)/chat/+layout.svelte → Chat layout aislado
-    └── +page.svelte          → Chat con typing animation
+└── (chat)/chat/+layout.svelte → Header + conversación a pantalla completa
+    └── +page.svelte          → Orquesta la conversación y su movimiento
 
 Components
 ├── hooks.server.ts                   → Markdown para agentes, 404, rutas alternativas
 ├── lib/components/Header.svelte      → Nav pill flotante
 ├── lib/components/Footer.svelte      → Footer con links + redes
 ├── lib/components/SEO.svelte         → Meta tags por página
-├── lib/components/chat/              → ChatHeader, ChatInput, ChatSuggestions
+├── lib/components/chat/              → Turno, Resumen, logo vivo y graficos/
 ├── lib/components/home/              → HomeHero, ClientShowcase, HowItWorks, EncapCase, etc.
 ├── lib/components/proyectos/         → Body, Footer, project/ (Context, Role, etc.)
 └── lib/components/soluciones-legales/ → ComparisonSection, FaqSection, PhaseBentoGrid, etc.
@@ -97,7 +97,7 @@ Agent (@convex-dev/agent)
 │   ├── config/modelo.ts      → createOpenAI (OpenCode Go)
 │   ├── config/prompt.ts      → System prompt con mapa de conocimiento
 │   ├── config/config.ts      → Agent con stopWhen(stepCountIs(5))
-│   ├── conversations.ts      → chat() action (input → agent.run → response)
+│   ├── conversations.ts      → enviar, ver, detener, resumir
 │   └── tools/
 │       └── documentosV2/buscarDocumentos.ts
 │           ├── zod schema: { categoria?, subcategoria?, etiquetas? }

@@ -1,0 +1,45 @@
+/* Chat: la noche solo existe en esta página y se pone al tocar el sol. */
+html.noche {
+	color-scheme: dark;
+	--color-base-100: oklch(18% 0.012 65);
+	--color-base-200: oklch(24% 0.013 65);
+	--color-base-300: oklch(36% 0.014 70);
+	--color-base-content: oklch(96.5% 0.012 85);
+	--color-secondary: oklch(76% 0.015 80);
+	--color-accent: oklch(72% 0.06 150);
+}
+
+/* Ilustraciones de tinta: se funden con el papel; de noche, tinta clara sobre fondo oscuro. */
+.estampa {
+	mix-blend-mode: multiply;
+}
+html.noche .estampa {
+	filter: invert(1) hue-rotate(180deg);
+	mix-blend-mode: screen;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+/* La imagen se imprime punto a punto, como los grabados del sitio. */
+@property --punto {
+	syntax: '<length>';
+	inherits: false;
+	initial-value: 6px;
+}
+.imprime {
+	mask-image: radial-gradient(circle, #000 var(--punto), transparent calc(var(--punto) + 0.5px));
+	mask-size: 8px 8px;
+	animation: imprimir 1.1s cubic-bezier(0.3, 0.1, 0.3, 1) both;
+}
+@keyframes imprimir {
+	from {
+		--punto: 0px;
+	}
+	to {
+		--punto: 6px;
+	}
+}

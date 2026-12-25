@@ -6,9 +6,9 @@
 	import DataBlock from '$lib/components/ui/DataBlock/DataBlock.svelte';
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
 
-	const updatedAt = '24 de junio de 2026';
+	const updatedAt = '25 de diciembre de 2026';
 	const effectiveFrom = '1 de julio de 2026';
-	const documentVersion = 'v2.0';
+	const documentVersion = 'v2.1';
 	const legalCompany = 'VANCHI CORPORATION E.I.R.L.';
 	const legalRuc = '20615874591';
 	const legalOwner = 'Ivan Yarupaitan Rivera';
@@ -27,7 +27,8 @@
 			title: '02. Datos que recopilamos',
 			content: [
 				'Podemos recopilar datos de identificación y contacto cuando completas formularios, solicitas una propuesta o escribes por canales comerciales (como correo y WhatsApp).',
-				'También recopilamos datos técnicos mínimos necesarios para seguridad y operación del sitio, como dirección IP, tipo de dispositivo, navegador y registros de acceso.'
+				'También recopilamos datos técnicos mínimos necesarios para seguridad y operación del sitio, como dirección IP, tipo de dispositivo, navegador y registros de acceso.',
+				'Si usas el chat, guardamos la conversación para responderte y para que puedas retomarla desde el mismo navegador. No escribas en él datos sensibles ni contraseñas.'
 			]
 		},
 		{
@@ -59,6 +60,7 @@
 			title: '06. Proveedores y plataformas de terceros',
 			content: [
 				'Para operar como agencia tecnológica usamos subencargados por categorías: infraestructura en la nube, mensajería, analítica, correo transaccional y herramientas de soporte.',
+				'Las respuestas del chat las genera un proveedor de inteligencia artificial, que recibe el texto de la conversación para poder responder.',
 				'No publicamos listado nominal en esta página por seguridad operativa, pero podemos informar categorías y finalidad de tratamiento cuando corresponda.',
 				'Cuando usamos canales de Meta/WhatsApp, el tratamiento también puede quedar sujeto a las políticas de esas plataformas.'
 			]
