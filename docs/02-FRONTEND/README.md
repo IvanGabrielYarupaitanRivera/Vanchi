@@ -333,7 +333,7 @@ Para consulta rapida de tokens:
 | `base-100`         | `#F7F3EA` | Papel cálido               |
 | `base-content`     | `#17130F` | Tinta sumi                 |
 | `primary`          | `#17130F` | Tinta (CTA principal)      |
-| `secondary`        | `#6F675C` | Metadatos, labels          |
+| `secondary`        | `#635D54` | Metadatos, labels          |
 | `accent`           | `#5E7A65` | Matcha (solo indicadores)  |
 | Tipografia UI      | Inter     | Body, nav, botones, labels |
 | Tipografia display | Manrope   | Titulos H1/H2              |

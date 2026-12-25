@@ -35,7 +35,7 @@ sin etiquetas SYSTEM.
 | `base-content`      | `#17130F` | Texto principal / tinta                     |
 | `primary`           | `#17130F` | CTA principal / ink                         |
 | `primary-content`   | `#F7F3EA` | Texto sobre primary                         |
-| `secondary`         | `#6F675C` | Metadata, labels, helper text               |
+| `secondary`         | `#635D54` | Metadata, labels, helper text               |
 | `secondary-content` | `#F7F3EA` | Texto sobre secondary                       |
 | `accent`            | `#5E7A65` | Matcha: segundo tono de H1, acentos mínimos |
 | `accent-content`    | `#F7F3EA` | Texto sobre accent                          |
@@ -103,6 +103,16 @@ al lado o debajo del contenido. Nunca detrás del texto.
 - Una pieza de evidencia por sección. Si no aporta prueba, se elimina.
 - **3-line rule:** más de 3 líneas sin interrupción visual → cortar texto.
 
+## Logo — Sol y luna
+
+Un sol de diez puntas inclinadas, como si girara, con una luna recortada que también se lee como sonrisa. Va junto al nombre "Vanchi".
+
+- Solo sol y luna: no agregar ojos, estrellas ni otros elementos. Los ojos existen únicamente en la animación.
+- La luna es un hueco transparente: el logo se pinta de un solo color, tinta sobre papel o papel sobre tinta.
+- La luna mantiene siempre su inclinación.
+- En tamaños muy pequeños (pestaña del navegador) se usa la versión de ocho puntas.
+- Fuente: `src/lib/assets/icons/icon.svg`. `node scripts/iconos.mjs` regenera el logo y los íconos.
+
 ## Icons
 
 - Library: `@lucide/svelte`.
@@ -167,7 +177,7 @@ Focus = `border-base-content`.
 - Hover lift: `hover:-translate-y-0.5 transition-all duration-200 ease-out`.
 - Agent dot: opacity pulse only.
 - Ambient float allowed ONLY for hero margin texture (`vanchi-float-a/b`, 9s/13s, ±12px) + subtle mousemove parallax (max ±14px per depth layer). Never on text, CTAs or cards.
-- No scroll animations, no entrance effects.
+- Scroll parallax allowed ONLY in the margins of the inner-page hero (`Hero.svelte`, `secondary`): the clouds lag behind the text. No floating drawings there. Desktop only. No other scroll animations, no entrance effects.
 - Respect `prefers-reduced-motion`: kill all transitions/animations.
 
 ## DaisyUI

@@ -89,7 +89,7 @@ Vanchi/
 | `base-200`     | `#EFE9DE`      | Cards                 |
 | `base-300`     | `#D8D0C2`      | Bordes 1px            |
 | `base-content` | `#17130F`      | Texto, tinta          |
-| `secondary`    | `#6F675C`      | Metadata              |
+| `secondary`    | `#635D54`      | Metadata              |
 | `accent`       | `#5E7A65`      | Matcha: acento mínimo |
 
 Tipografía: **Manrope** H1/H2, **Inter** UI/body. Sin monospace. Fuente completa: `DESIGN.md`.

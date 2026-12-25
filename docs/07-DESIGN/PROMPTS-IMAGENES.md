@@ -52,6 +52,34 @@ pequeño calendario de escritorio y un cepillo de dientes. En la pantalla del te
 burbujas de chat abstractas, sin texto. Algunos días del calendario marcados en verde
 matcha. Formato horizontal 16:9, motivo centrado.»
 
+## Objetos sueltos (Precios, Contacto y Metodología)
+
+Google Flow, Nano Banana, formato 1:1. Pegar esta base y añadir el objeto al final:
+
+> Single isolated object, hand-drawn stipple engraving illustration made entirely of fine black ink dots, vintage scientific print style, soft dotted shading to suggest volume, with a few small accents filled in muted sage green (#6b8a72). Centered on a plain pure white background, no shadow on the ground, no text, no letters, no logos, no frame, generous empty margin around the object. Slight three-quarter perspective, gently tilted. Square 1:1. Object:
+
+| Archivo               | Objeto                                                                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `precio-pieza`        | ONE single thick jigsaw puzzle piece, only one piece, with its side edge in sage green.                                                           |
+| `precio-rompecabezas` | FOUR thick jigsaw puzzle pieces already interlocked into one square block, one of the four pieces filled in sage green.                           |
+| `precio-llave`        | an antique ornate metal key with a small blank paper tag tied with string, the tag in sage green.                                                 |
+| `precio-ajuste`       | a sturdy adjustable wrench tool with its handle inlay in sage green.                                                                              |
+| `precio-aceitera`     | a small vintage oil can with a long thin spout and one single drop falling from the tip, the drop and a band on the can in sage green.            |
+| `contacto-telefono`   | a human hand holding a modern smartphone upright, the blank screen shows only one plain speech bubble in sage green, no text.                     |
+| `contacto-reloj`      | a classic open pocket watch with chain, simple tick marks without numbers, the clock hands in sage green.                                         |
+| `contacto-video`      | an open laptop whose blank screen shows only one plain video camera symbol in sage green, no text.                                                |
+| `metodo-maquina`      | an antique manual typewriter with a blank sheet of paper, nobody using it, its round keys blank without letters, the ribbon spools in sage green. |
+| `metodo-robot`        | a small friendly vintage tin robot standing and carrying a neat stack of blank papers in its arms, its chest panel and eyes in sage green.        |
+| `metodo-credencial`   | a blank employee ID badge hanging from a lanyard with a metal clip, a plain person silhouette on it, the lanyard in sage green, no text.          |
+| `metodo-libros`       | a stack of three thick closed books with one open book resting on top, blank pages, one book cover and a ribbon bookmark in sage green.           |
+| `metodo-prueba`       | a magnifying glass resting over a blank checklist sheet with three simple check marks in sage green, no text.                                     |
+| `metodo-auriculares`  | a professional call center headset with microphone, the ear cushions in sage green.                                                               |
+| `metodo-planta`       | a small healthy young plant with several leaves growing in a simple clay pot, the leaves in sage green.                                           |
+| `metodo-sello`        | a classic wooden handled rubber stamp standing next to one plain round check mark imprint in sage green, no text.                                 |
+| `metodo-pregunta`     | a human open hand raised upright as if asking a question, with a shirt cuff in sage green.                                                        |
+| `metodo-registro`     | a thick closed hardcover logbook with an elastic band and a pencil resting on it, the ribbon bookmark and the spine in sage green, no text.       |
+| `metodo-candado`      | a sturdy closed vintage padlock, with its keyhole plate in sage green.                                                                            |
+
 ## Opcionales (no conectadas todavía)
 
 - **Imagen para redes (OG), 1200 × 630:** estilo común + «Una mano que empuja suavemente la

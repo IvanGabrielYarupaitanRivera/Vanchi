@@ -5,6 +5,8 @@
 - Wrapper sticky transparente; **sin bloque de fondo full-width**.
 - Pill flotante `bg-base-content text-base-100`, `rounded-full`, borde 1px `base-content`.
 - Altura: 56px mobile / 64px desktop.
+- Arriba es una barra ancha transparente; al bajar se vuelve píldora. No animar el ancho: el fondo
+  se recorta (`clip-path`) y la marca y el botón se deslizan (`translate`).
 - Marca: icono + wordmark VANCHI en Manrope.
 - Desktop: índice centrado, links en Inter `text-sm`.
 - Activo: `text-base-100` + underline 1px; inactivo `text-base-100/55`.

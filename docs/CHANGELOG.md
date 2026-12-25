@@ -28,9 +28,24 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 | **Por qué**            | Contexto: problema que resolvía o decisión que se tomó                                                  |
 | **Archivos afectados** | Lista de archivos con ruta relativa desde la raíz del proyecto. Incluir `tasks/*` si la spec se archivó |
 
+## 2026-12-25 — Logo nuevo
+
+**Qué cambió:** El logo Sol y luna reemplaza a la V cursiva en el menú, el pie, la pestaña del navegador, los íconos de celular y las imágenes al compartir, incluidas las nueve de proyectos.
+
+**Por qué:** La V con fondo degradado ya no correspondía con el diseño actual de la web.
+
+**Archivos afectados:**
+
+- `scripts/iconos.mjs` — Genera el logo y todos los íconos
+- `src/lib/assets/icons/icon.svg`, `src/lib/assets/icons/logos/vanchi.svg`, `src/lib/assets/favicon.svg` — Logo
+- `static/favicon.*`, `static/icons/*`, `static/pwa-*.png` — Íconos
+- `static/images/og-vanchi.jpg`, `static/images/og-image.webp`, `static/images/proyectos/og-*.webp` — Imágenes al compartir
+- `src/lib/components/Header.svelte`, `src/lib/components/Footer.svelte` — Tamaño del logo
+- `DESIGN.md` — Reglas de uso del logo
+
 ## 2026-12-25
 
-**Qué cambió:** Condiciones del servicio v3.0 (pago por hitos, código entregado al terminar de pagar, mantenimiento opcional sin permanencia). Los casos ya no muestran cifras sin verificar ni enlaces a sitios caídos. Chat y sectores sin «GaaS», y margen corregido en las páginas legales.
+**Qué cambió:** Condiciones del servicio v3.0 (pago por hitos, código entregado al terminar de pagar, mantenimiento opcional sin permanencia). Los casos ya no muestran cifras sin verificar ni enlaces a sitios caídos. Chat y sectores sin «GaaS», y margen corregido en las páginas legales. Logos centrados en las tarjetas de casos. Página de precios rehecha: qué incluye y qué se paga aparte, tres preguntas que arman el mensaje de WhatsApp, pago por fases y qué pasa después de la entrega. Contacto con el logo de cada red y los pasos ilustrados. Ocho ilustraciones nuevas y textos más cortos en ambas páginas. Metodología rehecha con once ilustraciones, un tercio del texto y sin «GaaS». Hero de las páginas internas sin stickers, solo con nubes y parallax suave. Transición del header más fluida al bajar. SEO rehecho en todas las páginas: títulos, descripciones, datos estructurados, ícono e imagen al compartir. Tipografías propias e imágenes adaptadas al celular.
 
 **Por qué:** Las condiciones anteriores contradecían `POSICIONAMIENTO.md`, que además prohíbe publicar métricas sin verificar.
 
@@ -39,6 +54,18 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 - `src/routes/(main)/condiciones-del-servicio/+page.svelte` — Condiciones nuevas
 - `src/lib/data/projects/*.ts`, `src/lib/constants/projects.ts` — Resultados y enlaces
 - `src/routes/(chat)/chat/+page.svelte`, `src/lib/components/chat/*`, `src/lib/components/sectores/*/Body.svelte` — Textos
+- `src/lib/components/precios/*`, `src/routes/(main)/precios/+page.svelte`, `src/lib/constants/contact.ts` — Página de precios
+- `src/lib/components/contacto/*`, `src/routes/(main)/contacto/+page.svelte`, `src/lib/assets/icons/network/SocialLogo.svelte` — Contacto y logos de redes
+- `src/lib/assets/images/site/contacto-*.avif`, `precio-*.avif`, `docs/07-DESIGN/PROMPTS-IMAGENES.md` — Ilustraciones y sus prompts
+- `src/lib/components/metodologia/Body.svelte`, `src/routes/(main)/metodologia/+page.svelte`, `static/llms.txt`, `site/metodo-*.avif` — Metodología
+- `src/lib/components/Header.svelte` — Transición del header
+- `src/lib/components/SEO.svelte`, `src/routes/**/+page.svelte`, `src/lib/data/projects/*.ts` — SEO y datos estructurados
+- `src/app.html`, `src/routes/layout.css`, `src/lib/assets/fonts/*`, `src/lib/constants/images.ts`, `src/imagetools.d.ts` — Velocidad de carga
+- `static/icons/*`, `static/favicon.*`, `static/images/og-vanchi.jpg`, `static/manifest.json`, `static/llms-full.txt` — Íconos, imagen al compartir y texto para agentes
+- `src/routes/(main)/sectores/[sector]`, `servicios/[servicio]` — Eliminadas: respondían 200 a direcciones que no existen
+- `src/lib/components/ui/Hero/*`, `site/hero-nubes-internas.avif`, `DESIGN.md` — Hero interno
+- `src/lib/components/sectores/*/Body.svelte` — Desborde lateral a 1024 px
+- `src/lib/components/proyectos/Body.svelte`, `project/NextCase.svelte` — Encuadre de los logos
 - `src/routes/(main)/politica-de-privacidad/+page.svelte`, `eliminacion-de-datos-de-usuario/+page.svelte`, `transparencia/+page.svelte` — Margen y enlace de GitHub
 
 ## 2026-12-07

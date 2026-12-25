@@ -23,6 +23,15 @@ Falta publicar y volver a escanear.
 
 No está comprobado que el escáner acepte redirecciones como páginas de confianza.
 
+## SEO y Lighthouse
+
+- Google no usa `llms.txt` ni pide marcado especial para sus respuestas con IA: es SEO normal ([guía oficial](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)). `llms.txt` se mantiene para otros agentes.
+- La organización, el fundador y el sitio se describen solo en `SEO.svelte`; las páginas los citan por `@id`.
+- `FAQPage` solo si las preguntas se ven en la página.
+- Sin límite de texto en `robots` (`max-snippet:-1`): el límite también recorta las respuestas con IA.
+- Títulos hasta 60 caracteres y descripciones hasta 155.
+- Medir siempre la versión compilada (`vite preview`), no la de desarrollo.
+
 ## Verificar
 
 ```bash

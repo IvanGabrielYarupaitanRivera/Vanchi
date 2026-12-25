@@ -13,7 +13,7 @@
 | `base-content`      | `#17130F`      | Texto principal, tinta sumi                           |
 | `primary`           | `#17130F`      | CTA principal, mismo ink                              |
 | `primary-content`   | `#F7F3EA`      | Texto sobre primary                                   |
-| `secondary`         | `#6F675C`      | Metadata, labels, helper text                         |
+| `secondary`         | `#635D54`      | Metadata, labels, helper text                         |
 | `secondary-content` | `#F7F3EA`      | Texto sobre secondary                                 |
 | `accent`            | `#5E7A65`      | Matcha apagado; agente, bullets activos, micro-acento |
 | `accent-content`    | `#F7F3EA`      | Texto sobre accent                                    |
@@ -63,7 +63,7 @@
 
 - `transition-all duration-200 ease-out`.
 - Hover: `hover:-translate-y-0.5`.
-- Flotación y parallax sutil solo en la textura de márgenes del hero (ver `DESIGN.md`).
+- Flotación y parallax (cursor y scroll) solo en los márgenes del hero, en escritorio (ver `DESIGN.md`).
 - Sin partículas ni efectos de entrada.
 - **Por resolver:** `DESIGN.md` prohíbe animaciones al hacer scroll, pero `HowItWorks` cambia de paso al desplazarse y `EncapCase` reacciona al entrar en pantalla.
 - `prefers-reduced-motion`: matar transiciones/animaciones.
