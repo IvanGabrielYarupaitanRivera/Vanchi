@@ -15,6 +15,7 @@ import {
 import { vanchiAgentV2 } from './config/config';
 import { cabecerasDeSesion, languageModel, opcionesDelModelo } from './config/modelo';
 import { leerGrafico, type Grafico } from './graficos';
+import { pensarSugerencia } from './sugerencia';
 
 /**
  * Conversación del chat.
@@ -39,6 +40,8 @@ export interface Turno {
 	pasos: { categoria: string | null; documentos: number }[];
 	texto: string;
 	grafico: Grafico | null;
+	/** Lo que la persona podría decir ahora. Solo en el último turno, y llega después del texto. */
+	sugerencia: string | null;
 }
 
 async function abrir(ctx: QueryCtx | MutationCtx, threadId: string, clave: string) {
@@ -69,6 +72,7 @@ function armarTurnos(mensajes: MessageDoc[]): Turno[] {
 				pasos: [],
 				texto: '',
 				grafico: null,
+				sugerencia: null,
 				pendiente: false
 			});
 			continue;
@@ -138,7 +142,8 @@ export const enviar = mutation({
 
 		await ctx.scheduler.runAfter(0, internal.agentV2.conversations.responder, {
 			threadId: id,
-			promptMessageId: messageId
+			promptMessageId: messageId,
+			orden: message.order
 		});
 		return { threadId: id, orden: message.order };
 	}
@@ -147,8 +152,19 @@ export const enviar = mutation({
 /** La conversación completa, o null si no existe o la clave no corresponde. */
 export const ver = query({
 	args: acceso,
-	handler: async (ctx, { threadId, clave }): Promise<Turno[] | null> =>
-		(await abrir(ctx, threadId, clave)) ? leerTurnos(ctx, threadId) : null
+	handler: async (ctx, { threadId, clave }): Promise<Turno[] | null> => {
+		if (!(await abrir(ctx, threadId, clave))) return null;
+		const turnos = await leerTurnos(ctx, threadId);
+		const ultimo = turnos.at(-1);
+		if (ultimo?.estado === 'lista') {
+			const guardada = await ctx.db
+				.query('sugerenciasChat')
+				.withIndex('by_threadId', (q) => q.eq('threadId', threadId))
+				.unique();
+			if (guardada?.orden === ultimo.orden) ultimo.sugerencia = guardada.texto;
+		}
+		return turnos;
+	}
 });
 
 /** Detiene la respuesta en curso: su mensaje pendiente queda cerrado y no se escribe nada más. */
@@ -173,9 +189,9 @@ export const detener = mutation({
 });
 
 export const responder = internalAction({
-	args: { threadId: v.string(), promptMessageId: v.string() },
+	args: { threadId: v.string(), promptMessageId: v.string(), orden: v.number() },
 	returns: v.null(),
-	handler: async (ctx, { threadId, promptMessageId }) => {
+	handler: async (ctx, { threadId, promptMessageId, orden }) => {
 		try {
 			const { thread } = await vanchiAgentV2.continueThread(ctx, { threadId });
 			await thread.generateText({ promptMessageId, headers: cabecerasDeSesion(threadId) });
@@ -185,7 +201,76 @@ export const responder = internalAction({
 				threadId,
 				promptMessageId
 			});
+			return null;
 		}
+
+		// La respuesta ya se está leyendo. Si esto falla, el chat sigue igual, sin sugerencia.
+		try {
+			const contexto: {
+				conversacion: string;
+				preguntadas: string[];
+				vistos: string[];
+			} | null = await ctx.runQuery(internal.agentV2.conversations.contextoDeSugerencia, {
+				threadId,
+				orden
+			});
+			if (!contexto) return null;
+			const { conversacion, preguntadas, vistos } = contexto;
+			const texto = await pensarSugerencia(threadId, conversacion, preguntadas, vistos);
+			if (texto) {
+				await ctx.runMutation(internal.agentV2.conversations.guardarSugerencia, {
+					threadId,
+					orden,
+					texto
+				});
+			}
+		} catch (error) {
+			console.error(`[vanchiAgentV2] Sin sugerencia (${threadId}):`, error);
+		}
+		return null;
+	}
+});
+
+/** Los últimos turnos, o null si la persona ya siguió con otra pregunta o detuvo la respuesta. */
+export const contextoDeSugerencia = internalQuery({
+	args: { threadId: v.string(), orden: v.number() },
+	returns: v.union(
+		v.object({
+			conversacion: v.string(),
+			preguntadas: v.array(v.string()),
+			vistos: v.array(v.string())
+		}),
+		v.null()
+	),
+	handler: async (ctx, { threadId, orden }) => {
+		const turnos = await leerTurnos(ctx, threadId);
+		const ultimo = turnos.at(-1);
+		if (ultimo?.orden !== orden || ultimo.estado !== 'lista') return null;
+		return {
+			conversacion: turnos
+				.filter((t) => t.estado === 'lista')
+				.slice(-4)
+				.map((t) => {
+					const mostro = t.grafico ? `\n(El asistente mostró un gráfico: ${t.grafico.tipo})` : '';
+					return `Persona: ${t.pregunta}\nAsistente: ${t.texto}${mostro}`;
+				})
+				.join('\n\n'),
+			preguntadas: turnos.map((t) => t.pregunta),
+			vistos: turnos.flatMap((t) => t.grafico?.tipo ?? [])
+		};
+	}
+});
+
+export const guardarSugerencia = internalMutation({
+	args: { threadId: v.string(), orden: v.number(), texto: v.string() },
+	returns: v.null(),
+	handler: async (ctx, { threadId, orden, texto }) => {
+		const fila = await ctx.db
+			.query('sugerenciasChat')
+			.withIndex('by_threadId', (q) => q.eq('threadId', threadId))
+			.unique();
+		if (!fila) await ctx.db.insert('sugerenciasChat', { threadId, orden, texto });
+		else if (fila.orden < orden) await ctx.db.patch('sugerenciasChat', fila._id, { orden, texto });
 		return null;
 	}
 });

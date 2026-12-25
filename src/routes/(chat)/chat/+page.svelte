@@ -14,7 +14,6 @@
 		PARA_EMPEZAR,
 		recordar,
 		recuperar,
-		sugerir,
 		type Sesion,
 		type Turno as TurnoChat
 	} from '$lib/components/chat/chat';
@@ -75,7 +74,9 @@
 	const ultimo = $derived(turnos.at(-1));
 	const conversa = $derived(turnos.length > 0);
 	const pensando = $derived(ultimo?.estado === 'pensando' ? ultimo.orden : null);
-	const sugerencias = $derived(sugerir(turnos));
+	/** Lo que la persona podría decir ahora. Aparece en gris dentro del cuadro. */
+	const propuesta = $derived(ocupado || resumen ? '' : (ultimo?.sugerencia ?? ''));
+	let pista = $state('');
 	const hayRespuesta = $derived(turnos.some((t) => t.estado === 'lista'));
 
 	/** El mismo sol pasa de una pregunta a la siguiente. */
@@ -182,7 +183,8 @@
 			estado: 'pensando',
 			pasos: [],
 			texto: '',
-			grafico: null
+			grafico: null,
+			sugerencia: null
 		};
 		intentos[orden] = (intentos[orden] ?? 0) + 1;
 		ocupado = true;
@@ -265,9 +267,35 @@
 
 	function alEnviar(e: SubmitEvent) {
 		e.preventDefault();
-		if (!ocupado) void preguntar(campo);
+		if (!ocupado) void preguntar(campo.trim() || propuesta);
 		else if (pensando !== null) void detener();
 		else partes[turnos.length - 1]?.saltar();
+	}
+
+	/** La sugerencia se escribe sola, en gris, como si alguien la estuviera pensando. */
+	$effect(() => {
+		const texto = propuesta;
+		pista = QUIETO ? texto : '';
+		if (!texto || QUIETO) return;
+		let letras = 0;
+		const reloj = setInterval(() => {
+			pista = texto.slice(0, ++letras);
+			if (letras >= texto.length) clearInterval(reloj);
+		}, 22);
+		return () => clearInterval(reloj);
+	});
+
+	/** Tab o flecha derecha la pasan al cuadro para corregirla. Si ya hay texto, Tab sigue su camino. */
+	function alTeclear(e: KeyboardEvent) {
+		if (campo || !propuesta || e.shiftKey || (e.key !== 'Tab' && e.key !== 'ArrowRight')) return;
+		e.preventDefault();
+		usarPropuesta();
+	}
+
+	function usarPropuesta() {
+		campo = propuesta;
+		logo?.diente();
+		entrada.focus({ preventScroll: true });
 	}
 
 	$effect(() => {
@@ -380,9 +408,7 @@
 					ultimo={esUltimo}
 					retomada={retomada === turno.orden}
 					llena={!resumen}
-					sugerencias={esUltimo ? sugerencias : []}
 					{aloja}
-					onpreguntar={preguntar}
 					onescribe={() => logo?.ritmo(70)}
 					oncompleta={alCompletar}
 					onpulso={() => logo?.diente()}
@@ -434,14 +460,30 @@
 				bind:this={entrada}
 				bind:value={campo}
 				oninput={() => logo?.diente()}
+				onkeydown={alTeclear}
 				type="text"
 				aria-label="Tu pregunta"
-				placeholder="Escribe tu pregunta"
+				aria-describedby={propuesta ? 'propuesta' : undefined}
+				placeholder={propuesta ? pista : 'Escribe tu pregunta'}
 				autocomplete="off"
 				enterkeyhint="send"
 				maxlength="1000"
-				class="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-secondary"
+				class="h-11 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-secondary placeholder-shown:text-ellipsis"
 			/>
+			{#if propuesta && !campo}
+				<span id="propuesta" class="sr-only">
+					Sugerencia: {propuesta}. Pulsa Tab para usarla o Enter para enviarla.
+				</span>
+				<button
+					type="button"
+					tabindex="-1"
+					aria-hidden="true"
+					onclick={usarPropuesta}
+					class="hidden h-8 shrink-0 cursor-pointer items-center rounded-full border border-base-300 px-3 text-sm text-secondary transition-colors duration-200 hover:border-base-content hover:text-base-content lg:flex"
+				>
+					Tab
+				</button>
+			{/if}
 			<button
 				aria-label={ocupado ? 'Detener' : 'Enviar'}
 				class="relative grid h-11 w-11 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-full bg-base-content text-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-base-content"
@@ -498,7 +540,7 @@
 				<button
 					type="button"
 					onclick={() => preguntar(pregunta)}
-					class="min-h-12 cursor-pointer rounded-lg border border-base-300 bg-base-100 px-2 py-2.5 text-sm leading-snug transition-colors duration-200 hover:border-base-content hover:bg-base-200 lg:px-4 lg:text-base"
+					class="min-h-12 cursor-pointer rounded-full border border-base-300 bg-base-100 px-4 py-2 text-sm leading-snug text-balance transition-colors duration-200 hover:border-base-content hover:bg-base-200 lg:px-4 lg:text-base"
 				>
 					{pregunta}
 				</button>

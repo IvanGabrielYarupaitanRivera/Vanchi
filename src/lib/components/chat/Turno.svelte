@@ -2,7 +2,7 @@
 	/**
 	 * @component Turno.svelte
 	 * @description Una pregunta y su respuesta: qué está haciendo el asistente, el texto que llega
-	 * palabra por palabra, su gráfico y dos preguntas para seguir. Todo dentro de la conversación.
+	 * palabra por palabra, y su gráfico. Todo dentro de la conversación.
 	 */
 	import { tick, untrack } from 'svelte';
 	import type { Attachment } from 'svelte/attachments';
@@ -24,9 +24,7 @@
 		ultimo: boolean;
 		retomada: boolean;
 		llena: boolean;
-		sugerencias: string[];
 		aloja: Attachment<HTMLElement>;
-		onpreguntar: (texto: string) => void;
 		onescribe: () => void;
 		oncompleta: (estado: Turno['estado']) => void;
 		onpulso: () => void;
@@ -38,9 +36,7 @@
 		ultimo,
 		retomada,
 		llena,
-		sugerencias,
 		aloja,
-		onpreguntar,
 		onescribe,
 		oncompleta,
 		onpulso,
@@ -207,19 +203,6 @@
 					>
 						Escribir por WhatsApp
 					</a>
-				{:else if ultimo && sugerencias.length}
-					<div data-sigue class="mt-3 grid grid-cols-2 gap-3">
-						{#each sugerencias as pregunta (pregunta)}
-							<button
-								type="button"
-								data-entra
-								onclick={() => onpreguntar(pregunta)}
-								class="min-h-12 cursor-pointer rounded-lg border border-base-300 px-3 py-2.5 text-sm leading-snug transition-colors duration-200 only:col-span-2 hover:border-base-content hover:bg-base-200 lg:text-base"
-							>
-								{pregunta}
-							</button>
-						{/each}
-					</div>
 				{/if}
 			</div>
 		{/if}
@@ -248,8 +231,21 @@
 	.texto :global(strong) {
 		font-weight: 600;
 	}
+	/* El subrayado no pasa a las palabras animadas (inline-block): cada una lleva el suyo. */
 	.texto :global(a) {
-		text-decoration: underline;
+		color: var(--color-accent);
+		font-weight: 600;
+	}
+	.texto :global(:is(a, a span)) {
+		text-decoration: underline 2px;
 		text-underline-offset: 4px;
+	}
+	.texto :global(a:hover) {
+		color: var(--color-base-content);
+	}
+	.texto :global(a .signo) {
+		color: var(--color-base-content);
+		font-weight: 400;
+		text-decoration: none;
 	}
 </style>

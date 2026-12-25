@@ -14,49 +14,13 @@ export function renderMd(texto: string): string {
 	return limpio.replace(/<a\s/g, '<a target="_blank" rel="noopener noreferrer" ');
 }
 
-// ─── Sugerencias ──────────────────────────────────────────
-
-const PREGUNTAS = {
-	precio: '¿Cuánto cuesta?',
-	tiempo: '¿Cuánto tarda?',
-	proyectos: '¿Qué proyectos han hecho?',
-	horas: '¿Cuánto tiempo pierdo respondiendo?',
-	plan: 'Quiero un asistente para mi pollería',
-	conversacion: 'Muéstrame cómo conversaría'
-} satisfies Record<Grafico['tipo'], string>;
-
-type Tema = keyof typeof PREGUNTAS;
-
-const SIGUE: Record<Tema, Tema[]> = {
-	precio: ['tiempo', 'horas'],
-	tiempo: ['plan', 'proyectos'],
-	proyectos: ['precio', 'plan'],
-	horas: ['plan', 'precio'],
-	plan: ['conversacion', 'horas'],
-	conversacion: ['precio', 'tiempo']
-};
-
-export const PARA_EMPEZAR = (['precio', 'proyectos', 'horas', 'plan'] as const).map(
-	(t) => PREGUNTAS[t]
-);
-
-/** Dos preguntas para seguir, sin repetir temas que ya salieron. */
-export function sugerir(turnos: Turno[]): string[] {
-	const vistos = new Set(turnos.map((t) => t.grafico?.tipo));
-	const ultimo = turnos.at(-1)?.grafico?.tipo;
-	const orden: Tema[] = [
-		...(ultimo ? SIGUE[ultimo] : []),
-		'precio',
-		'proyectos',
-		'horas',
-		'tiempo',
-		'plan'
-	];
-	return [...new Set(orden)]
-		.filter((t) => !vistos.has(t))
-		.slice(0, 2)
-		.map((t) => PREGUNTAS[t]);
-}
+/** Para empezar, cuando todavía no hay conversación. Después, la sugerencia sale de ella y va en el cuadro. */
+export const PARA_EMPEZAR = [
+	'¿Cuánto cuesta?',
+	'¿Qué proyectos han hecho?',
+	'¿Cuánto tiempo pierdo respondiendo?',
+	'Quiero un asistente para mi pollería'
+];
 
 // ─── Memoria de este navegador ────────────────────────────
 

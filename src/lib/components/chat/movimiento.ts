@@ -104,7 +104,10 @@ export function partir(caja: HTMLElement): HTMLSpanElement[] {
 			if (!trozo.trim()) return trozos.append(trozo);
 			// El punto que sigue a una negrita o a un enlace no se separa de su palabra.
 			if (!i && palabras.length && /^[.,;:)?!]+$/.test(trozo)) {
-				palabras[palabras.length - 1].append(trozo);
+				const signo = document.createElement('span');
+				signo.className = 'signo inline-block';
+				signo.textContent = trozo;
+				palabras[palabras.length - 1].append(signo);
 				return;
 			}
 			const palabra = document.createElement('span');

@@ -180,6 +180,7 @@ lib/
 
 - **Memoria:** `threadId` y `clave` quedan en `localStorage` (`vanchi-chat`). La `clave` es un secreto aleatorio; sin ella `ver` devuelve `null`.
 - **Gráficos:** el modelo llama a una tool y la web dibuja. Precios, plazos e imágenes viven en `lib/components/chat/graficos/`, nunca los escribe el modelo.
+- **Sugerencia:** al terminar la respuesta, `agentV2/sugerencia.ts` pide al modelo lo próximo que la persona podría decir y lo guarda en `sugerenciasChat`. Aparece en gris dentro del cuadro: Tab lo acepta, Enter lo envía. Si falla, el chat sigue sin él.
 - **Detener:** marca como fallido el mensaje pendiente; el agente deja de escribir.
 - **Fallo o 45 s sin respuesta:** se ofrece WhatsApp.
 - **Resumen:** action `conversations.resumir`. La persona lo edita y lo envía ella.
