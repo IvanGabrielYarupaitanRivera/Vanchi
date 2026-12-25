@@ -11,3 +11,7 @@ export const SOCIAL_LINKS = [
 	{ label: 'Instagram', href: 'https://instagram.com/vanchi.dev' },
 	{ label: 'GitHub', href: 'https://github.com/IvanGabrielYarupaitanRivera' }
 ] as const;
+
+/** Enlace de WhatsApp con un mensaje propio, listo para que la persona lo revise y lo envíe. */
+export const whatsappUrlWith = (message: string) =>
+	`https://api.whatsapp.com/send/?phone=${WHATSAPP_PHONE.replace(/\D/g, '')}&text=${encodeURIComponent(message)}` as const;

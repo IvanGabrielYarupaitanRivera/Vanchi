@@ -4,60 +4,30 @@
 	import SEO from '$lib/components/SEO.svelte';
 	import Hero from '$lib/components/ui/Hero/Hero.svelte';
 	import PriceSheet from '$lib/components/precios/PriceSheet.svelte';
+	import CaseFinder from '$lib/components/precios/CaseFinder.svelte';
 	import PaymentModel from '$lib/components/precios/PaymentModel.svelte';
+	import AfterDelivery from '$lib/components/precios/AfterDelivery.svelte';
 	import Faq from '$lib/components/precios/Faq.svelte';
 	import PageFooter from '$lib/components/precios/Footer.svelte';
 
-	const tiers = [
-		{
-			num: '01',
-			name: 'Algo simple',
-			price: 'Desde S/ 1,000',
-			desc: 'Un problema concreto de tu negocio, resuelto con software.',
-			features: [
-				'Por ejemplo: un registro, un reporte o una automatización',
-				'Precio exacto antes de empezar',
-				'La primera conversación no tiene costo'
-			]
-		},
-		{
-			num: '02',
-			name: 'Proyecto a medida',
-			price: 'Se cotiza',
-			desc: 'Sistemas con varios procesos, integraciones o asistentes de IA.',
-			features: [
-				'Cotización según el alcance',
-				'Pago por hitos de resultado',
-				'Tu equipo supervisa lo que hace la IA'
-			]
-		}
-	];
-
 	const faqItems = [
 		{
-			question: '¿Por qué no hay un precio fijo?',
+			question: '¿Cuánto tarda?',
 			answer:
-				'Cada proyecto resuelve un problema distinto. Un registro simple no cuesta lo mismo que un sistema que gestiona expedientes completos. Por eso verás desde dónde parte y recibirás el precio exacto cuando entienda tu caso.'
+				'Un asistente con una sola tarea, de 2 a 4 semanas. Con varias herramientas, de 4 a 8. Varios asistentes, de 8 a 12.'
 		},
 		{
-			question: '¿Cómo funciona el pago por hitos?',
-			answer:
-				'Dividimos el proyecto en fases con resultados medibles. Solo pagas cuando cada fase está funcionando. Por ejemplo: Hito 1 = agente responde WhatsApp (30%), Hito 2 = agente agenda citas solo (30%), Hito 3 = dashboard de control (20%), Hito 4 = 30 días estable (20%). Nunca pagas todo por adelantado.'
+			question: '¿Sirve para una empresa pequeña?',
+			answer: 'Sí. Empieza por una sola tarea, desde S/ 1,000.'
 		},
 		{
-			question: '¿Cuánto tarda implementar un agente?',
-			answer:
-				'Un agente simple: 2 a 4 semanas. Un agente con múltiples herramientas: 4 a 8 semanas. Orquestación multi-agente: 8 a 12 semanas. El tiempo real depende de la complejidad de tus procesos actuales y de qué tan rápido podamos definir los hitos de resultado juntos.'
+			question: '¿Y si después necesito algo más?',
+			answer: 'Lo cotizamos aparte y tú decides.'
 		},
 		{
-			question: '¿Y si mi empresa es chica? ¿Hay algo más accesible?',
+			question: '¿Y si la IA se equivoca?',
 			answer:
-				'Sí. Un proyecto simple comienza en S/ 1,000. Conviene empezar por el problema que más tiempo te quita y crecer después.'
-		},
-		{
-			question: '¿Qué pasa si el agente se equivoca?',
-			answer:
-				'Todos incluyen un panel de supervisión donde tu equipo revisa cada conversación y cada acción, y puede corregirla. En las decisiones sensibles, además, el asistente se detiene y consulta a una persona. Nunca pierdes el control.'
+				'Tu equipo revisa y corrige desde un panel. Lo sensible siempre lo decide una persona.'
 		}
 	] as const;
 
@@ -88,11 +58,7 @@
 				priceCurrency: 'PEN'
 			}
 		},
-		provider: {
-			'@type': 'Person',
-			'@id': 'https://www.vanchi.pro/#person',
-			name: 'Ivan Yarupaitan'
-		},
+		provider: { '@id': 'https://www.vanchi.pro/#organization' },
 		areaServed: { '@type': 'Country', name: 'Perú' }
 	};
 
@@ -101,14 +67,11 @@
 		/</g,
 		'\\u003c'
 	);
-	const whatsappUrl =
-		'https://api.whatsapp.com/send/?phone=51985942670&text=Hola,%20quiero%20cotizar%20un%20proyecto%20de%20software.';
 </script>
 
 <SEO
 	title="Cuánto cuesta tu software a medida | Vanchi"
 	description="Software a medida, automatizaciones y asistentes de IA desde S/ 1,000. Precio exacto antes de empezar y primera conversación sin costo."
-	keywords="cuanto cuesta implementar inteligencia artificial, precio de agente virtual para empresa, costo de automatizar procesos con ia, implementar ia peru precio, agente ia para pymes costo"
 	url="https://www.vanchi.pro/precios"
 	breadcrumbs={[{ name: 'Precios', item: '/precios' }]}
 />
@@ -125,16 +88,20 @@
 <Hero
 	level="secondary"
 	eyebrow="Precios"
-	title="Cuánto cuesta tu software a medida"
-	italic_word="software a medida"
-	subtitle="Un proyecto simple comienza en S/ 1,000. Lo demás se cotiza según lo que tu negocio necesite."
+	title="Sabes cuánto cuesta antes de empezar"
+	italic_word="antes de empezar"
+	subtitle="Desde S/ 1,000. La primera conversación es gratis."
 	action_label="Conversemos"
 	action_onclick={() => goto(resolve('/(main)/contacto'))}
 />
 
-<PriceSheet {tiers} {whatsappUrl} />
+<PriceSheet />
+
+<CaseFinder />
 
 <PaymentModel />
+
+<AfterDelivery />
 
 <Faq items={faqItems} />
 
@@ -150,6 +117,7 @@
 	>
 	<a
 		href={resolve('/(main)/ivan-yarupaitan-rivera')}
-		class="text-base-content/60 transition-colors duration-150 hover:text-base-content">Sobre mí</a
+		class="text-base-content/60 transition-colors duration-150 hover:text-base-content"
+		>Quién está detrás</a
 	>
 </PageFooter>

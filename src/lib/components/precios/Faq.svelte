@@ -9,16 +9,15 @@
 	let { items }: { items: readonly FaqItem[] } = $props();
 </script>
 
-<section class="w-full px-5 py-20 lg:px-8 lg:py-28">
-	<div class="mx-auto max-w-6xl">
-		<p class="mb-10 vanchi-eyebrow lg:mb-12">FAQ</p>
-
+<section class="w-full px-5 pb-20 lg:px-8 lg:pb-28">
+	<div class="mx-auto grid max-w-6xl gap-8 lg:grid-cols-12 lg:gap-16">
 		<h2
-			class="mb-16 font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+			class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-base-content lg:col-span-5 lg:text-5xl"
 		>
-			Preguntas<br /><span class="text-accent">frecuentes</span>
+			Preguntas <span class="text-accent">rápidas</span>
 		</h2>
-
-		<Dropdown items={items.map((item) => ({ title: item.question, content: item.answer }))} />
+		<div class="lg:col-span-7">
+			<Dropdown items={items.map((item) => ({ title: item.question, content: item.answer }))} />
+		</div>
 	</div>
 </section>

@@ -1,59 +1,49 @@
+<script lang="ts">
+	/**
+	 * @component PaymentModel.svelte
+	 * @description Pago por fases. En escritorio, cada columna mide lo que pesa su pago.
+	 */
+	import { CalendarCheck, Eye, MessageCircle, ShieldCheck } from '@lucide/svelte';
+
+	const phases = [
+		{ share: 30, icon: MessageCircle, title: 'Responde por WhatsApp' },
+		{ share: 30, icon: CalendarCheck, title: 'Agenda las citas' },
+		{ share: 20, icon: Eye, title: 'Tu equipo lo supervisa' },
+		{ share: 20, icon: ShieldCheck, title: '30 días estable' }
+	];
+</script>
+
 <section class="w-full px-5 py-20 lg:px-8 lg:py-28">
 	<div class="mx-auto max-w-6xl">
-		<p class="mb-10 vanchi-eyebrow lg:mb-12">Liquidación</p>
-
-		<div class="grid gap-16 lg:grid-cols-2 lg:gap-24">
-			<div>
-				<h2
-					class="font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] lg:text-5xl"
+		<h2
+			class="max-w-2xl font-display text-3xl leading-[1.1] font-semibold tracking-[-0.025em] text-balance text-base-content lg:text-5xl"
+		>
+			Pagas cada parte <span class="text-accent">cuando ya funciona</span>
+		</h2>
+		<p class="mt-8 text-sm text-secondary lg:mt-14 lg:text-base">Ejemplo: un asistente de citas</p>
+		<ol class="mt-4 grid lg:grid-cols-[30fr_30fr_20fr_20fr] lg:gap-2">
+			{#each phases as phase (phase.title)}
+				{@const Icon = phase.icon}
+				<li
+					class="grid grid-cols-[6rem_1fr] items-center gap-x-4 border-t border-base-300 py-5 lg:block lg:border-t-8 lg:border-base-content lg:py-0 lg:pt-6 lg:pr-6"
 				>
-					Pagas por<br />
-					<span class="text-accent">resultados</span>,<br />
-					no por horas
-				</h2>
-				<p class="mt-8 max-w-prose text-sm leading-relaxed text-base-content/60">
-					Cada proyecto se divide en hitos con resultados medibles. Solo pagas cuando cada fase está
-					funcionando. Nunca el 100% por adelantado.
-				</p>
-			</div>
-
-			<div
-				class="rounded-2xl border border-base-300 bg-base-200 p-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-base-content lg:p-10"
-			>
-				<p class="mb-8 font-sans text-sm font-medium tracking-normal text-secondary">
-					Ejemplo · agente de citas
-				</p>
-				<ol class="space-y-6 font-sans text-sm">
-					<li class="flex gap-4">
-						<span class="w-8 shrink-0 text-base-content/30 tabular-nums">01</span>
-						<span class="text-base-content/80">
-							Agente responde WhatsApp y consulta Google Calendar
-							<span class="ml-2 text-secondary">30%</span>
-						</span>
-					</li>
-					<li class="flex gap-4">
-						<span class="w-8 shrink-0 text-base-content/30 tabular-nums">02</span>
-						<span class="text-base-content/80">
-							Agente agenda, reprograma y confirma citas solo
-							<span class="ml-2 text-secondary">30%</span>
-						</span>
-					</li>
-					<li class="flex gap-4">
-						<span class="w-8 shrink-0 text-base-content/30 tabular-nums">03</span>
-						<span class="text-base-content/80">
-							Dashboard de supervisión para el humano
-							<span class="ml-2 text-secondary">20%</span>
-						</span>
-					</li>
-					<li class="flex gap-4">
-						<span class="w-8 shrink-0 text-base-content/30 tabular-nums">04</span>
-						<span class="text-base-content/80">
-							30 días de operación estable con métricas
-							<span class="ml-2 text-secondary">20%</span>
-						</span>
-					</li>
-				</ol>
-			</div>
-		</div>
+					<p
+						class="font-display text-5xl leading-none font-semibold tracking-[-0.045em] text-base-content tabular-nums lg:text-7xl"
+					>
+						{phase.share}%
+					</p>
+					<h3
+						class="flex items-center gap-2.5 text-base font-semibold text-base-content lg:mt-6 lg:items-start lg:text-lg lg:leading-snug"
+					>
+						<Icon
+							class="h-5 w-5 shrink-0 text-secondary lg:mt-0.5"
+							strokeWidth={1.75}
+							aria-hidden="true"
+						/>
+						{phase.title}
+					</h3>
+				</li>
+			{/each}
+		</ol>
 	</div>
 </section>

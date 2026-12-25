@@ -5,4 +5,9 @@
 	let { children }: { children: Snippet } = $props();
 </script>
 
-<PageEnd {children} />
+<PageEnd
+	{children}
+	title="¿Qué necesitas"
+	accent="resolver?"
+	text="La primera conversación es gratis."
+/>
