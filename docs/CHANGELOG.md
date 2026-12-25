@@ -28,6 +28,19 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 | **Por qué**            | Contexto: problema que resolvía o decisión que se tomó                                                  |
 | **Archivos afectados** | Lista de archivos con ruta relativa desde la raíz del proyecto. Incluir `tasks/*` si la spec se archivó |
 
+## 2026-12-25
+
+**Qué cambió:** Condiciones del servicio v3.0 (pago por hitos, código entregado al terminar de pagar, mantenimiento opcional sin permanencia). Los casos ya no muestran cifras sin verificar ni enlaces a sitios caídos. Chat y sectores sin «GaaS», y margen corregido en las páginas legales.
+
+**Por qué:** Las condiciones anteriores contradecían `POSICIONAMIENTO.md`, que además prohíbe publicar métricas sin verificar.
+
+**Archivos afectados:**
+
+- `src/routes/(main)/condiciones-del-servicio/+page.svelte` — Condiciones nuevas
+- `src/lib/data/projects/*.ts`, `src/lib/constants/projects.ts` — Resultados y enlaces
+- `src/routes/(chat)/chat/+page.svelte`, `src/lib/components/chat/*`, `src/lib/components/sectores/*/Body.svelte` — Textos
+- `src/routes/(main)/politica-de-privacidad/+page.svelte`, `eliminacion-de-datos-de-usuario/+page.svelte`, `transparencia/+page.svelte` — Margen y enlace de GitHub
+
 ## 2026-12-07
 
 **Qué cambió:** Vanchi Corporation se define como empresa de tecnología e IA con tres líneas (software a medida, formación y productos propios), con misión y visión. El rumbo es dar cada vez más peso a los productos.

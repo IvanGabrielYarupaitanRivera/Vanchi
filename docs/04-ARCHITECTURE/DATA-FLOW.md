@@ -142,7 +142,7 @@ lib/
 │       ├── mediroosevelt.ts        → Proyecto: Med Roosevelt
 │       ├── molaric.ts              → Proyecto: Molaric
 │       ├── obstetraconecta.ts      → Proyecto: ObstetraConecta
-│       └── peralta-asociados.ts    → Proyecto: Peralta & Asociados
+│       └── peralta-asociados.ts    → Proyecto: Peralta Asociados
 ├── services/
 │   └── projects.service.ts         → ProjectService.getById(slug)
 ├── types/
