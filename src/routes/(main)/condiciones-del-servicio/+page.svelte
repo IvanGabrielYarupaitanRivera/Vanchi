@@ -7,9 +7,9 @@
 	import CommandAction from '$lib/components/ui/CommandAction/CommandAction.svelte';
 	import Dropdown from '$lib/components/ui/Dropdown/Dropdown.svelte';
 
-	const updatedAt = '24 de junio de 2026';
-	const effectiveFrom = '1 de julio de 2026';
-	const documentVersion = 'v2.0';
+	const updatedAt = '25 de diciembre de 2026';
+	const effectiveFrom = '28 de diciembre de 2026';
+	const documentVersion = '3.0';
 	const legalCompany = 'VANCHI CORPORATION E.I.R.L.';
 	const legalRuc = '20615874591';
 	const legalOwner = 'Ivan Yarupaitan Rivera';
@@ -18,24 +18,27 @@
 
 	const directQnA = [
 		{
-			question: '¿El cliente compra el código con la mensualidad?',
+			question: '¿El código es mío?',
 			answer:
-				'No. La mensualidad cubre derecho de uso, mantenimiento y continuidad del servicio. El código puede liberarse mediante la cuota de liberación definida en el acuerdo.'
+				'Sí. Se te entrega cuando terminas de pagar el proyecto, sin ninguna cuota adicional por liberarlo.'
 		},
 		{
-			question: '¿Qué sucede si hay cancelación antes de 12 meses?',
+			question: '¿Hay permanencia mínima o penalidad?',
 			answer:
-				'Se aplica penalidad contractual equivalente al 50% de las mensualidades restantes, como recuperación parcial de la inversión inicial de desarrollo.'
+				'No. El mantenimiento mensual es opcional y puedes cancelarlo cuando quieras; solo pagas hasta el mes en curso.'
 		},
 		{
-			question: '¿El dominio pertenece al cliente?',
-			answer:
-				'Sí. El dominio es del cliente y puede gestionarlo directamente o delegar la compra técnica, siempre a su nombre.'
+			question: '¿Qué pasa si detengo el proyecto a la mitad?',
+			answer: 'Pagas los hitos que ya se entregaron. No hay penalidad por los que faltan.'
 		},
 		{
-			question: '¿Cómo se escalan nuevas funcionalidades?',
+			question: '¿El dominio es mío?',
 			answer:
-				'Con módulos adicionales que ajustan la mensualidad total. Este enfoque evita rehacer el proyecto desde cero y permite crecimiento progresivo.'
+				'Sí. El dominio es tuyo y puedes gestionarlo directamente o encargarnos la compra, siempre a tu nombre.'
+		},
+		{
+			question: '¿Qué pasa si necesito algo nuevo después de la entrega?',
+			answer: 'Se cotiza aparte y decides si lo hacemos. Nada se cobra sin que lo apruebes antes.'
 		}
 	] as const;
 
@@ -59,84 +62,107 @@
 
 	const sectionsGroup1 = [
 		{
-			title: '01. El modelo de suscripción (GaaS)',
+			title: '01. Qué se contrata',
 			content: [
-				'El cliente entiende que no está comprando un software a perpetuidad de un solo pago, sino contratando un derecho de uso mensual.',
-				'El código fuente, la lógica del sistema y la infraestructura base son propiedad de Vanchi durante la vigencia de la suscripción.',
-				'El pago mensual garantiza continuidad del servicio, mantenimiento técnico y soporte operativo según el plan contratado.'
+				'Vanchi desarrolla software a medida: sistemas, automatizaciones, páginas web y asistentes de IA.',
+				'El alcance, el precio, los plazos y los entregables de cada proyecto figuran en la propuesta que el cliente acepta.',
+				'Si la propuesta aceptada dice algo distinto a estas condiciones, vale lo que dice la propuesta.'
 			]
 		},
 		{
-			title: '02. Compromiso de permanencia (12 meses)',
+			title: '02. Precio y pagos',
 			content: [
-				'Para reducir el costo inicial de arquitectura y diseño, el cliente asume una permanencia mínima de doce (12) meses consecutivos.',
-				'Si el cliente cancela antes de cumplir ese período, se aplica una penalidad equivalente al 50% de las mensualidades restantes.'
+				'El precio se cotiza según el proyecto y se paga por hitos: cada fase se paga cuando ya está funcionando, según lo acordado en la propuesta.',
+				'El hosting, el dominio, el consumo de IA y otros servicios de terceros se pagan aparte, salvo que la propuesta los incluya.'
 			]
 		},
 		{
-			title: '03. Propiedad del dominio',
+			title: '03. Entrega del código',
 			content: [
-				'El dominio oficial del proyecto es propiedad del cliente en todo momento.',
-				'La renovación del dominio corre por cuenta del cliente y puede gestionarse directamente o delegarse técnicamente a Vanchi, siempre a nombre del cliente.',
-				'Si el servicio se cancela, el cliente mantiene control total del dominio; el dominio no implica transferencia automática del código del sistema.'
+				'El código del proyecto se entrega al cliente cuando termina de pagarlo, sin cuota de liberación.',
+				'Desde la entrega, el cliente puede operar el sistema por su cuenta, con otro proveedor o con el mantenimiento de Vanchi.'
 			]
 		},
 		{
-			title: '04. Cuota de liberación',
+			title: '04. Correcciones después de la entrega',
 			content: [
-				'El cliente puede solicitar la liberación del código bajo una cuota de liberación definida en el acuerdo comercial.',
-				'Como referencia, la cuota base para landing pages es S/ 600; para sistemas más complejos se cotiza según volumen de código y datos.',
-				'Luego de la liberación y entrega de repositorios, el cliente asume costos y operación de hosting, SSL y mantenimiento técnico.'
+				'Los proyectos simples incluyen 15 días de correcciones desde la entrega. En los demás, el plazo figura en la propuesta.',
+				'Una corrección es arreglar algo que se acordó y no funciona como debía. Los cambios y las funciones nuevas se cotizan aparte.'
+			]
+		},
+		{
+			title: '05. Dominio',
+			content: [
+				'El dominio del proyecto es propiedad del cliente en todo momento.',
+				'La renovación corre por cuenta del cliente, que puede gestionarla directamente o encargarla a Vanchi, siempre a nombre del cliente.'
 			]
 		}
 	] as const;
 
 	const sectionsGroup2 = [
 		{
-			title: '05. Suspensión por falta de pago',
+			title: '06. Mantenimiento mensual opcional',
 			content: [
-				'La facturación debe atenderse en las fechas acordadas para mantener continuidad operativa.',
-				'Con 5 días de retraso puede aplicarse suspensión temporal del servicio.',
-				'Con 30 días de retraso y sin comunicación activa puede ejecutarse baja remota, sin eximir de deudas contractuales vigentes.',
-				'Tras terminación del servicio, los respaldos técnicos se conservan por 30 días y luego se eliminan de forma permanente.'
+				'Después de la entrega, el cliente puede contratar un mantenimiento mensual. Su precio y lo que incluye se acuerdan por escrito.',
+				'No hay permanencia mínima ni penalidad. El cliente puede cancelarlo cuando quiera y paga hasta el mes en curso.'
 			]
 		},
 		{
-			title: '06. Actualizaciones, modificaciones y módulos',
+			title: '07. Cambios de alcance',
 			content: [
-				'La mensualidad incluye mantenimiento preventivo y ajustes menores contemplados en el plan.',
-				'Se consideran ajustes menores cambios puntuales de texto, correcciones visuales y ajustes simples dentro de la estructura existente.',
-				'Cambios estructurales, nuevas páginas, integraciones externas o funcionalidades inéditas se consideran módulos adicionales y pueden ajustar la tarifa mensual.',
-				'Este modelo permite escalar progresivamente sin rehacer el proyecto desde cero.'
+				'Las funciones, páginas o integraciones que no estén en la propuesta se cotizan aparte.',
+				'Ningún adicional se cobra sin que el cliente lo apruebe antes.'
 			]
 		},
 		{
-			title: '07. SLA y niveles de respuesta',
+			title: '08. Si el cliente detiene el proyecto',
+			content: [
+				'El cliente puede detener el proyecto avisando por escrito. En ese caso paga los hitos ya entregados, sin penalidad por los que faltan.'
+			]
+		},
+		{
+			title: '09. Falta de pago',
+			content: [
+				'Este punto se aplica a los servicios que Vanchi opera para el cliente, como el mantenimiento mensual.',
+				'Con 5 días de retraso, el servicio puede suspenderse temporalmente.',
+				'Con 30 días de retraso y sin comunicación del cliente, el servicio puede darse de baja. Los montos pendientes se mantienen.',
+				'Al terminar un servicio, los respaldos técnicos se conservan por 30 días y luego se eliminan de forma permanente.'
+			]
+		},
+		{
+			title: '10. Tiempos de respuesta',
 			content: [
 				'Para incidencias críticas, el tiempo referencial de primera respuesta es de hasta 12 horas.',
 				'Para soporte estándar y solicitudes no críticas, el tiempo referencial de respuesta es de 24 a 48 horas.',
 				'Estos tiempos no aplican en casos de fuerza mayor, caídas de terceros o eventos fuera del control razonable de Vanchi.'
+			]
+		},
+		{
+			title: '11. Asistentes de IA',
+			content: [
+				'Un asistente de IA puede equivocarse. El cliente designa a una persona que revise su trabajo.',
+				'Las decisiones sensibles, como pagos, diagnósticos o plazos legales, siempre las toma una persona.'
 			]
 		}
 	] as const;
 
 	const sectionsGroup3 = [
 		{
-			title: '08. Limitación de responsabilidad',
+			title: '12. Limitación de responsabilidad',
 			content: [
 				'Vanchi no garantiza ausencia absoluta de interrupciones, errores de terceros o contingencias externas a su control razonable.',
 				'La responsabilidad se limita al marco legal aplicable y a lo expresamente pactado en el servicio contratado.'
 			]
 		},
 		{
-			title: '09. Protección de datos y confidencialidad',
+			title: '13. Protección de datos y confidencialidad',
 			content: [
 				'El tratamiento de datos personales se rige por la Política de Privacidad vigente.',
 				'Las partes se comprometen a usar la información compartida de forma confidencial y conforme a la finalidad del servicio.'
 			]
 		},
 		{
-			title: '10. Jurisdicción y resolución de disputas',
+			title: '14. Jurisdicción y resolución de disputas',
 			content: [
 				'Estas condiciones se interpretan y ejecutan conforme a las leyes de la República del Perú.',
 				'Para cualquier controversia, las partes se someten a la competencia de los juzgados de Huancayo, Junín.',
@@ -144,14 +170,15 @@
 			]
 		},
 		{
-			title: '11. Modificaciones de estas condiciones',
+			title: '15. Modificaciones de estas condiciones',
 			content: [
-				'Vanchi puede actualizar estas condiciones para reflejar cambios legales, operativos o del modelo de servicio.',
-				`Las versiones actualizadas se publicarán en este sitio y entrarán en vigencia desde su fecha de publicación (${updatedAt}).`
+				'Vanchi puede actualizar estas condiciones para reflejar cambios legales, operativos o de los servicios que ofrece.',
+				`Las versiones nuevas se publican en este sitio. Esta rige desde el ${effectiveFrom}.`,
+				'Los acuerdos firmados antes de esa fecha mantienen lo que se pactó en ellos.'
 			]
 		},
 		{
-			title: '12. Contacto legal',
+			title: '16. Contacto legal',
 			content: [
 				`${legalCompany} — RUC: ${legalRuc}.`,
 				`Titular: ${legalOwner}.`,
@@ -164,7 +191,7 @@
 
 <SEO
 	title="Condiciones del Servicio | Vanchi"
-	description="Condiciones generales del servicio Socio Tecnológico (GaaS): alcance, pagos, soporte, propiedad intelectual, responsabilidad y terminación. VANCHI CORPORATION E.I.R.L. RUC 20615874591."
+	description="Condiciones del servicio de Vanchi: alcance, pagos por hitos, entrega del código, correcciones, mantenimiento opcional y responsabilidad. VANCHI CORPORATION E.I.R.L. RUC 20615874591."
 	url="https://www.vanchi.pro/condiciones-del-servicio"
 />
 
@@ -175,9 +202,9 @@
 </svelte:head>
 
 <main>
-	<div class="mx-auto max-w-6xl">
+	<div class="w-full px-5 lg:px-8">
 		<!-- Cabecera del documento -->
-		<div class="py-24 lg:py-32">
+		<div class="mx-auto max-w-6xl py-24 lg:py-32">
 			<a
 				href={resolve('/(main)/precios')}
 				class="inline-flex items-center gap-2 font-sans text-sm text-base-content/60 transition-colors hover:text-base-content"
@@ -191,9 +218,8 @@
 					Condiciones del <span class="text-accent">Servicio</span>
 				</h1>
 				<p class="mt-6 max-w-2xl font-sans text-sm leading-relaxed text-base-content/60">
-					Este documento define las reglas de colaboración comercial y técnica entre Vanchi y sus
-					clientes bajo el modelo de agencia tecnológica con servicio principal Socio Tecnológico
-					(GaaS).
+					Las reglas con las que Vanchi trabaja con sus clientes: qué incluye un proyecto, cómo se
+					paga, cuándo se entrega el código y qué pasa después.
 				</p>
 				<div
 					class="mt-8 flex flex-wrap gap-x-8 gap-y-2 font-sans text-sm tracking-normal text-secondary"
@@ -272,7 +298,7 @@
 			/>
 			<CommandAction
 				level="ghost"
-				label="Metodología GaaS"
+				label="Cómo trabajamos"
 				href={resolve('/(main)/metodologia')}
 				icon={ArrowUpRight}
 			/>

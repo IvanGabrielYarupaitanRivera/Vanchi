@@ -92,9 +92,9 @@
 />
 
 <main>
-	<div class="mx-auto max-w-6xl">
+	<div class="w-full px-5 lg:px-8">
 		<!-- Cabecera del documento -->
-		<div class="py-24 lg:py-32">
+		<div class="mx-auto max-w-6xl py-24 lg:py-32">
 			<a
 				href={resolve('/(main)/politica-de-privacidad')}
 				class="inline-flex items-center gap-2 font-sans text-sm text-base-content/60 transition-colors hover:text-base-content"
