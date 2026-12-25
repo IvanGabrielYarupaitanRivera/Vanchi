@@ -30,7 +30,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 
 ## 2026-12-25 — Logo nuevo
 
-**Qué cambió:** El logo Sol y luna reemplaza a la V cursiva en el menú, el pie, la pestaña del navegador, los íconos de celular y las imágenes al compartir, incluidas las nueve de proyectos.
+**Qué cambió:** El logo Sol y luna reemplaza a la V cursiva en el menú, el pie, la pestaña del navegador, los íconos de celular y las imágenes al compartir, incluidas las nueve de proyectos. En el inicio, su animación reemplaza al retrato en «Quién está detrás».
 
 **Por qué:** La V con fondo degradado ya no correspondía con el diseño actual de la web.
 
@@ -41,6 +41,7 @@ Copia y pega este bloque al inicio de la lista (después de esta sección) y com
 - `static/favicon.*`, `static/icons/*`, `static/pwa-*.png` — Íconos
 - `static/images/og-vanchi.jpg`, `static/images/og-image.webp`, `static/images/proyectos/og-*.webp` — Imágenes al compartir
 - `src/lib/components/Header.svelte`, `src/lib/components/Footer.svelte` — Tamaño del logo
+- `src/lib/components/home/LogoAnimation.svelte`, `src/lib/components/home/AboutMe.svelte`, `src/lib/assets/video/*` — Animación del logo
 - `DESIGN.md` — Reglas de uso del logo
 
 ## 2026-12-25

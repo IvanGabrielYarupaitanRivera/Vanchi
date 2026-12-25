@@ -1,12 +1,12 @@
 <script lang="ts">
 	/**
 	 * @component AboutMe.svelte
-	 * @description "Quién está detrás": retrato en grabado punteado (mismo estilo que el resto
-	 * del sitio), la cita y las credenciales en pastillas.
+	 * @description "Quién está detrás": animación del logo, la cita y las credenciales en
+	 * pastillas.
 	 */
 	import { resolve } from '$app/paths';
 	import { ArrowRight } from '@lucide/svelte';
-	import portrait from '$lib/assets/images/site/ivan-grabado.avif';
+	import LogoAnimation from './LogoAnimation.svelte';
 
 	const credentials = [
 		'Ingeniero de Sistemas · UPLA',
@@ -17,17 +17,9 @@
 
 <section class="w-full px-5 py-24 lg:px-8 lg:py-32">
 	<div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-		<!-- Retrato -->
-		<figure class="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-			<img
-				src={portrait}
-				alt="Retrato en grabado de Ivan Yarupaitan Rivera, fundador de Vanchi"
-				width="720"
-				height="837"
-				loading="lazy"
-				class="w-full mix-blend-multiply"
-			/>
-		</figure>
+		<div class="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+			<LogoAnimation />
+		</div>
 
 		<div class="lg:col-span-7">
 			<p class="vanchi-eyebrow">Quién está detrás</p>
