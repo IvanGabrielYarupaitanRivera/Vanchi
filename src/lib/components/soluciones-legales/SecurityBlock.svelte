@@ -1,24 +1,26 @@
 <script lang="ts">
-	import { ShieldCheck, Lock, FileText, Database } from '@lucide/svelte';
+	import { resolve } from '$app/paths';
+	import { ShieldCheck, Lock, FileText, Ban } from '@lucide/svelte';
 
+	// Solo compromisos que ya constan en las condiciones del servicio y la política de privacidad.
 	const features = [
 		{
-			id: 'encrypt',
+			id: 'confidencial',
 			icon: Lock,
-			label: 'Cifrado bancario',
-			desc: 'Datos protegidos con AES-256 en tránsito y en reposo.'
+			label: 'Uso confidencial',
+			desc: 'Usamos tu información solo para el servicio que contratas.'
 		},
 		{
-			id: 'lpdp',
+			id: 'sin-venta',
+			icon: Ban,
+			label: 'Sin venta de datos',
+			desc: 'No vendemos bases de datos a terceros.'
+		},
+		{
+			id: 'derechos',
 			icon: FileText,
-			label: 'Cumplimiento LPDP',
-			desc: 'Alineado con la Ley de Protección de Datos Personales del Perú.'
-		},
-		{
-			id: 'backup',
-			icon: Database,
-			label: 'Backups automáticos',
-			desc: 'Copias de seguridad diarias, sin intervención manual.'
+			label: 'Tus derechos',
+			desc: 'Puedes pedir acceder a tus datos, corregirlos o eliminarlos.'
 		}
 	] as const;
 </script>
@@ -33,15 +35,21 @@
 		<!-- Content -->
 		<div class="flex-1">
 			<div class="mb-8">
-				<span class="mb-2 block text-sm font-bold tracking-normal text-secondary">Seguridad</span>
+				<span class="mb-2 block text-sm font-bold tracking-normal text-secondary"
+					>Confidencialidad</span
+				>
 				<h3 class="mb-4 text-3xl leading-tight font-bold lg:text-4xl">
-					Tus datos, blindados. <br />
-					<span class="font-display text-base-content/50">desde el primer día.</span>
+					Tu información es confidencial. <br />
+					<span class="font-display text-base-content/50">Y consta por escrito.</span>
 				</h3>
 				<p class="max-w-xl leading-loose text-base-content/70">
-					Arquitectura diseñada para cumplir con los estándares más exigentes del sector legal
-					peruano. Encriptación de nivel bancario y cumplimiento con la <strong
-						>Ley de Protección de Datos Personales</strong
+					Lo encuentras en nuestras
+					<a href={resolve('/(main)/condiciones-del-servicio')} class="underline underline-offset-4"
+						>condiciones del servicio</a
+					>
+					y en la
+					<a href={resolve('/(main)/politica-de-privacidad')} class="underline underline-offset-4"
+						>política de privacidad</a
 					>.
 				</p>
 			</div>

@@ -11,7 +11,7 @@
 				>Confianza para decidir</span
 			>
 			<h2 class="mb-6 text-4xl leading-tight font-bold lg:text-5xl">
-				Tecnología clara, segura <br />
+				Tecnología clara, sencilla <br />
 				<span class="font-display text-base-content/50">y pensada para abogados.</span>
 			</h2>
 			<p class="text-base leading-loose text-base-content/70">
