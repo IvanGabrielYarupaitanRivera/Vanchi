@@ -22,6 +22,7 @@
 		acomodar,
 		anima,
 		desde,
+		encima,
 		espera,
 		fantasma,
 		QUIETO,
@@ -197,6 +198,8 @@
 		if (!registro) return;
 		registro.scrollTop = registro.scrollHeight;
 		if (matchMedia('(pointer: fine)').matches) entrada.focus({ preventScroll: true });
+		// En el celular se cierra el teclado, para leer la respuesta con espacio.
+		else entrada.blur();
 
 		// 3. Anima desde lo guardado: la pregunta sale del cuadro y se vuelve título.
 		logo?.girar(330);
@@ -219,14 +222,8 @@
 		const escala = 16 / parseFloat(getComputedStyle(titulo).fontSize);
 		const x = cuadro.left - caja.left - (rango.getBoundingClientRect().left - caja.left) * escala;
 		const copia = titulo.cloneNode(true) as HTMLElement;
-		copia.setAttribute('aria-hidden', 'true');
-		copia.classList.add('pointer-events-none', 'fixed', 'z-10', 'origin-top-left');
-		Object.assign(copia.style, {
-			left: `${caja.left}px`,
-			top: `${caja.top}px`,
-			width: `${caja.width}px`
-		});
-		document.body.append(copia);
+		copia.classList.add('z-10', 'origin-top-left');
+		encima(copia, caja);
 		titulo.style.opacity = '0';
 		anima(
 			copia,
@@ -487,6 +484,7 @@
 	{/if}
 
 	<div
+		data-pie
 		class={[
 			'relative w-full shrink-0 px-5',
 			conversa ? 'border-t border-base-300 pt-4 pb-3' : 'mx-auto max-w-176 pt-7 pb-5'

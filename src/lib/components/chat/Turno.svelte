@@ -136,6 +136,11 @@
 		void completar();
 	}
 
+	/** Espera a que la respuesta anterior deje libre su lugar. */
+	const asomar: Attachment<HTMLElement> = (el) => {
+		if (animado) anima(el, [{ opacity: 0 }, { opacity: 1 }], 240, { delay: 400 });
+	};
+
 	const entrar: Attachment<HTMLElement> = (caja) => {
 		if (animado) subir(caja.querySelectorAll('[data-entra]'));
 	};
@@ -169,7 +174,7 @@
 
 	<div class="mt-4">
 		{#if fase === 'espera'}
-			<p class="grid min-h-7 text-center text-secondary">
+			<p class="grid min-h-7 text-center text-secondary" {@attach asomar}>
 				{#key estado}
 					<span
 						class="col-start-1 row-start-1"

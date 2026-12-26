@@ -63,24 +63,31 @@ export function acomodar(el: Element, antesTop: number, ms = 620) {
 	}
 }
 
+/** Pone una copia justo encima del original. Va dentro del chat, para moverse con él si se cierra el teclado. */
+export function encima(copia: HTMLElement, r: DOMRect) {
+	const chat = document.querySelector('[data-chat]') ?? document.body;
+	const marco = chat.getBoundingClientRect();
+	Object.assign(copia.style, {
+		position: 'absolute',
+		left: `${r.left - marco.left}px`,
+		top: `${r.top - marco.top}px`,
+		width: `${r.width}px`,
+		margin: '0',
+		pointerEvents: 'none'
+	});
+	copia.setAttribute('aria-hidden', 'true');
+	copia.inert = true;
+	chat.append(copia);
+}
+
 /** Deja una copia que se desvanece mientras el original ya cambió. */
 export function fantasma(el: Element | null | undefined) {
 	if (!el || QUIETO) return;
 	const r = el.getBoundingClientRect();
 	const copia = el.cloneNode(true) as HTMLElement;
 	copia.querySelectorAll('[data-nido]').forEach((n) => n.replaceChildren());
-	Object.assign(copia.style, {
-		position: 'fixed',
-		left: `${r.left}px`,
-		top: `${r.top}px`,
-		width: `${r.width}px`,
-		height: `${r.height}px`,
-		margin: '0',
-		pointerEvents: 'none'
-	});
-	copia.setAttribute('aria-hidden', 'true');
-	copia.inert = true;
-	document.body.append(copia);
+	copia.style.height = `${r.height}px`;
+	encima(copia, r);
 	anima(
 		copia,
 		[
