@@ -46,6 +46,23 @@ export const esquemaConversacion = z.object({
 		.describe('De 4 a 6 mensajes cortos. Empieza el cliente y cierra el asistente')
 });
 
+/** Invitación a WhatsApp. Va aparte de los gráficos: puede acompañar a uno. */
+export const esquemaContacto = z.object({
+	mensaje: z
+		.string()
+		.describe(
+			'El mensaje que la persona enviará, escrito como si fuera ella. Empieza con "Hola, Vanchi." y sigue con su negocio y lo que necesita, solo con lo que dijo. De 1 a 3 frases, máximo 45 palabras, sin emojis ni datos inventados'
+		)
+});
+
+const MAX_MENSAJE = 400;
+
+/** El mensaje listo para WhatsApp, o null si el modelo lo envió mal formado. */
+export function leerContacto(entrada: unknown): string | null {
+	const mensaje = esquemaContacto.safeParse(entrada).data?.mensaje.trim();
+	return mensaje ? mensaje.slice(0, MAX_MENSAJE) : null;
+}
+
 export type Caso = (typeof CASOS)[number];
 export type Plan = z.infer<typeof esquemaPlan>;
 export type Mensajes = z.infer<typeof esquemaConversacion>['mensajes'];

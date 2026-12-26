@@ -14,7 +14,7 @@ import {
 } from '../_generated/server';
 import { vanchiAgentV2 } from './config/config';
 import { cabecerasDeSesion, languageModel, opcionesDelModelo } from './config/modelo';
-import { leerGrafico, type Grafico } from './graficos';
+import { leerContacto, leerGrafico, type Grafico } from './graficos';
 import { pensarSugerencia } from './sugerencia';
 
 /**
@@ -40,6 +40,8 @@ export interface Turno {
 	pasos: { categoria: string | null; documentos: number }[];
 	texto: string;
 	grafico: Grafico | null;
+	/** Mensaje listo para WhatsApp, si el asistente la invitó a escribir. */
+	contacto: string | null;
 	/** Lo que la persona podría decir ahora. Solo en el último turno, y llega después del texto. */
 	sugerencia: string | null;
 }
@@ -72,6 +74,7 @@ function armarTurnos(mensajes: MessageDoc[]): Turno[] {
 				pasos: [],
 				texto: '',
 				grafico: null,
+				contacto: null,
 				sugerencia: null,
 				pendiente: false
 			});
@@ -91,6 +94,8 @@ function armarTurnos(mensajes: MessageDoc[]): Turno[] {
 				if (parte.toolName === 'buscarDocumentos') {
 					const categoria = (entrada as { categoria?: string } | null)?.categoria ?? null;
 					turno.pasos.push({ categoria, documentos: 0 });
+				} else if (parte.toolName === 'invitarAWhatsapp') {
+					turno.contacto = leerContacto(entrada) ?? turno.contacto;
 				} else {
 					turno.grafico = leerGrafico(parte.toolName, entrada) ?? turno.grafico;
 				}
@@ -252,7 +257,10 @@ export const contextoDeSugerencia = internalQuery({
 				.slice(-4)
 				.map((t) => {
 					const mostro = t.grafico ? `\n(El asistente mostró un gráfico: ${t.grafico.tipo})` : '';
-					return `Persona: ${t.pregunta}\nAsistente: ${t.texto}${mostro}`;
+					const invito = t.contacto
+						? '\n(El asistente la invitó a hablar con Ivan por WhatsApp)'
+						: '';
+					return `Persona: ${t.pregunta}\nAsistente: ${t.texto}${mostro}${invito}`;
 				})
 				.join('\n\n'),
 			preguntadas: turnos.map((t) => t.pregunta),

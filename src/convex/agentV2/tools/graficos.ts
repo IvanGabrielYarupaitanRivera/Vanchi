@@ -1,5 +1,5 @@
 import { createTool } from '@convex-dev/agent';
-import { esquemaConversacion, esquemaGrafico, esquemaPlan } from '../graficos';
+import { esquemaContacto, esquemaConversacion, esquemaGrafico, esquemaPlan } from '../graficos';
 
 /** La web dibuja el gráfico a partir de la llamada; al modelo solo se le confirma. */
 const LISTO =
@@ -28,4 +28,13 @@ export const mostrarConversacion = createTool({
 		'Úsala cuando pidan ver cómo conversaría.',
 	inputSchema: esquemaConversacion,
 	execute: async (): Promise<string> => LISTO
+});
+
+export const invitarAWhatsapp = createTool({
+	description:
+		'Pone debajo de tu respuesta un botón para hablar con Ivan por WhatsApp, con el mensaje de la persona ya escrito. ' +
+		'Es tu forma de invitar: úsala en lugar de escribir el enlace.',
+	inputSchema: esquemaContacto,
+	execute: async (): Promise<string> =>
+		'El botón aparecerá debajo de tu respuesta. Primero contesta lo que preguntó, con lo que dicen los documentos. Después cierra con una frase que diga qué va a resolver Ivan ahí. No escribas el enlace ni otra pregunta.'
 });

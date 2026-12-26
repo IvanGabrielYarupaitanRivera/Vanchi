@@ -72,11 +72,16 @@
 		turno.estado === 'fallo' || turno.estado === 'detenida' ? MENSAJES[turno.estado] : turno.texto
 	);
 	const grafico = $derived(turno.estado === 'lista' ? turno.grafico : null);
+	/** El plan ya trae su propio botón. */
+	const contacto = $derived(
+		turno.estado === 'lista' && turno.grafico?.tipo !== 'plan' ? turno.contacto : null
+	);
 
 	/** Lo que hace de verdad, según lo que ya consultó. */
 	const estado = $derived.by(() => {
 		const paso = turno.pasos.at(-1);
 		if (paso) {
+			if (paso.categoria === 'universo') return 'Recordando';
 			const tema = paso.categoria ? TEMAS[paso.categoria] : null;
 			const n = paso.documentos;
 			return `Leyendo ${n === 1 ? 'un documento' : `${n || 'los'} documentos`}${tema ? ` de ${tema}` : ''}`;
@@ -92,6 +97,12 @@
 	/** El texto se acomoda entero y las palabras aparecen una a una, sin que nada salte. */
 	const escribir: Attachment<HTMLElement> = (caja) => {
 		caja.innerHTML = renderMd(texto);
+		// Nadie llega a WhatsApp con el mensaje vacío.
+		for (const a of caja.querySelectorAll<HTMLAnchorElement>('a[href*="wa.me/"]')) {
+			a.href = whatsappUrlWith(
+				turno.contacto ?? `Hola, Vanchi. Tengo una pregunta: ${turno.pregunta}`
+			);
+		}
 		if (untrack(() => fase) !== 'texto') return;
 		untrack(onescribe);
 		palabras = partir(caja);
@@ -190,6 +201,20 @@
 						{:else}
 							<Conversacion mensajes={grafico.mensajes} vivo={animado} {onmostrar} />
 						{/if}
+					</div>
+				{/if}
+
+				{#if contacto}
+					<div data-entra class="mt-5 text-center">
+						<a
+							href={whatsappUrlWith(contacto)}
+							target="_blank"
+							rel="external noopener noreferrer"
+							class="mx-auto flex min-h-11 w-fit items-center rounded-full bg-base-content px-5 text-sm font-medium text-base-100"
+						>
+							Hablar con Ivan por WhatsApp
+						</a>
+						<p class="mt-2 text-sm text-secondary">Tu mensaje ya va escrito.</p>
 					</div>
 				{/if}
 

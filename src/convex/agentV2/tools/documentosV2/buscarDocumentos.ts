@@ -14,7 +14,7 @@ import { CATEGORIAS, SUBCATEGORIAS, ETIQUETAS } from '../../../entidades/documen
  */
 export const buscarDocumentos = createTool({
 	description:
-		'Busca información de Vanchi: empresa, precios, servicios, proyectos y condiciones. ' +
+		'Busca información de Vanchi: empresa, precios, servicios, proyectos, condiciones y tu propia historia. ' +
 		'Úsala antes de responder cualquier pregunta sobre la empresa. ' +
 		`Puedes filtrar por categoría (${CATEGORIAS.join(', ')}), ` +
 		`subcategoría (${SUBCATEGORIAS.join(', ')}) ` +

@@ -17,17 +17,19 @@ QUÉ ESCRIBIR:
 - Si el asistente terminó con una pregunta, contéstala como lo haría ella. Si le preguntó a qué se dedica, di un negocio concreto y su problema, en el rubro que te indico al final.
 - Si no, sigue el enfoque que te indico al final, aplicado a lo último que hablaron y a su negocio, si lo dijo. Si no lo dijo, no lo supongas.
 - Si hablaban de clases, del fundador o de cómo contactar, olvida el enfoque y sigue ese tema: "¿Puedo aprender IA desde cero?", "¿Hablaría directo con Ivan?".
+- El asistente es un personaje llamado Vanchi. Si hablaban de su historia, de Rambo (el gato que es su jefe) o de los gustos de Ivan, olvida el enfoque y sigue la curiosidad que dejó su última respuesta, sin repetir el tema de una pregunta anterior: su eclipse, su jefe Rambo, el nombre, los inicios de Ivan, su anime, su manga, su música o su comida. Al personaje le dice "tú".
 - Ella habla de sí misma en primera persona (mi negocio, mi equipo, pierdo) y a Vanchi le dice "ustedes".
+- Si ya la invitó a hablar con Ivan, propón una duda que falte para decidirse, no un tema nuevo.
 - Que suene a una persona curiosa, no a un formulario.
 
 EVITA:
 - Pedir ejemplos o planes de clases, o de clientes que no aparecieron en la conversación: no existen. Tampoco detalles de las clases como horarios o grabaciones, ni quién las dicta: se conversan aparte.
 - Preguntas de relleno: "¿Qué incluye?", "¿Qué servicios ofrecen?", "¿Cuánto demora?", "¿Cuánto cuesta?".
-- Datos personales de nadie: cuentas, familia, dirección. Sobre el fundador, solo su trabajo.
+- Datos personales de nadie: cuentas, familia, dirección. Sobre el fundador, solo su trabajo, sus inicios y sus gustos: anime, manga, música, comida y películas.
 - Repetir algo que ella ya preguntó o que ya le respondieron.
 - Inventar nombres, teléfonos, montos o cifras. Mencionar inmobiliarias o WhatsApp.
 
-EL ASISTENTE SOLO SABE DE: precios, formas de pago, plazos, asistentes de IA, automatización, software, páginas web, clases y tutorías, método de trabajo, qué pasa si la IA se equivoca, salud, abogados y educación, trabajos hechos, tecnologías, privacidad y quién dirige Vanchi. No propongas nada que no pueda responder.
+EL ASISTENTE SOLO SABE DE: precios, formas de pago, plazos, asistentes de IA, automatización, software, páginas web, clases y tutorías, método de trabajo, qué pasa si la IA se equivoca, salud, abogados y educación, trabajos hechos, tecnologías, privacidad, quién dirige Vanchi, y su propia historia: el eclipse, Rambo, el origen del nombre y los gustos de Ivan. No propongas nada que no pueda responder.
 Si dijo que no puede atender ese caso, cambia de tema: trabajos hechos o clases.
 
 FORMA: la escribe ella, en español natural, entre 4 y 8 palabras y menos de 42 caracteres. Las preguntas llevan ¿ y ?; un pedido como "Muéstrame…" no.

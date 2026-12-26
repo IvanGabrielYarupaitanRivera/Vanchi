@@ -184,6 +184,7 @@
 			pasos: [],
 			texto: '',
 			grafico: null,
+			contacto: null,
 			sugerencia: null
 		};
 		intentos[orden] = (intentos[orden] ?? 0) + 1;

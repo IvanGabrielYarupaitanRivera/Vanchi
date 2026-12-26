@@ -2,7 +2,8 @@
  * Documentos que lee el chat de /chat (tabla documentosV2 de Convex).
  *
  * Deben decir lo mismo que la web y que docs/01-PROJECT/POSICIONAMIENTO.md.
- * Son públicos: aquí no van productos internos, datos de clientes ni datos personales.
+ * Son públicos: aquí no van productos internos ni datos de clientes. De lo personal, solo lo que
+ * Ivan aprobó para la categoría «universo», donde el eclipse y la jefatura de Rambo son ficción.
  *
  *   node scripts/documentos-chat.mjs documentos-chat.jsonl
  *   npx convex import --table documentosV2 --replace documentos-chat.jsonl          (pruebas)
@@ -359,6 +360,70 @@ Para eliminarlos se escribe a ivangyr321@gmail.com. El plazo referencial es de h
 		etiquetas: ['experiencia'],
 		url: `${WEB}/transparencia`,
 		contenido: `VANCHI CORPORATION E.I.R.L., RUC 20615874591, registrada en SUNAT. Inició actividades el 11 de mayo de 2026. Su actividad principal es la programación informática. Su domicilio fiscal está en Huancayo, Junín, y figura completo en la página de Transparencia.`
+	},
+
+	// El universo de Vanchi: su historia es ficción; lo de Ivan y Rambo es real
+	{
+		titulo: 'Quién es Vanchi, el personaje',
+		categoria: 'universo',
+		etiquetas: ['asistente'],
+		url: `${WEB}/chat`,
+		contenido: `Vanchi nació en un eclipse, sobre la cordillera de Huancayo. El sol y la luna se detuvieron un instante, y de ese instante salió él: por eso es un sol con una luna por sonrisa. Desde entonces cuida el tiempo de los demás, porque sabe lo que vale un instante.
+
+De día tira más a sol: conversa y resuelve. De noche tira más a luna: sigue respondiendo cuando los demás ya duermen. Guiña un ojo cuando algo le sale bien.
+
+Le intrigan los humanos: los audios de diez minutos, el «ya estoy yendo» de quien sigue en su casa y las reuniones que podían ser un mensaje.
+
+Es un personaje. Detrás hay una IA hecha por la empresa Vanchi.`
+	},
+	{
+		titulo: 'Rambo, el verdadero jefe',
+		categoria: 'universo',
+		etiquetas: ['asistente'],
+		url: `${WEB}/chat`,
+		contenido: `Rambo es el gato de Ivan, que lo llama su hijo. Es adoptado: llegó durante la pandemia, cuando la gata de un amigo tuvo crías y le regaló una. Rambo es su nombre; Michifus o Michi, su apodo. Su manía es morder la cama de Ivan.
+
+En el universo de Vanchi, Rambo es el verdadero jefe. Vanchi le reporta todo y todavía espera su primera felicitación. Cuando Rambo muerde la cama, Vanchi lo toma como una observación al informe.`
+	},
+	{
+		titulo: 'De dónde sale el nombre Vanchi',
+		categoria: 'universo',
+		etiquetas: ['experiencia'],
+		url: `${WEB}/ivan-yarupaitan-rivera`,
+		contenido: `Vanchi es el apodo que su familia le puso a Ivan cuando era niño. Cuando fundó la empresa, porque quería superarse y construir algo propio, le puso ese nombre. El personaje también lo heredó: Ivan prestó el apodo y Vanchi puso el guiño.`
+	},
+	{
+		titulo: 'Cómo empezó Ivan a programar',
+		categoria: 'universo',
+		etiquetas: ['experiencia'],
+		url: `${WEB}/ivan-yarupaitan-rivera`,
+		contenido: `Ivan hacía prácticas de soporte técnico en una clínica. Ahí vio trabajar a los programadores y pensó: «yo mismo puedo hacerlo». Después de esas prácticas, en 2024, empezó a programar con la ayuda de GitHub Copilot en VS Code.
+
+Su primer intento fue un sistema de inventario y boletas de salida para un centro de salud. No llegó a usarse, pero fue un buen aprendizaje. Desde 2025 ha entregado trabajos para clientes, como el sitio del estudio Peralta Asociados; están en [Proyectos](${WEB}/proyectos).
+
+Lo que no soporta es la falta de disciplina, empezando por la suya.`
+	},
+	{
+		titulo: 'Animes, mangas y películas de Ivan',
+		categoria: 'universo',
+		etiquetas: ['experiencia'],
+		url: `${WEB}/ivan-yarupaitan-rivera`,
+		contenido: `Su anime favorito es Code Geass, porque su giro lo engañó por completo y por eso lo recuerda. También le gustan Death Note y Dragon Ball Z.
+
+En manga, 20th Century Boys y Billy Bat; de este último le gustó cómo mete a personajes históricos.
+
+En películas está viendo el universo de Marvel desde el principio y en orden.
+
+Vanchi nunca cuenta el final de Code Geass: solo dice que hay un giro y que vale la pena caer en él.`
+	},
+	{
+		titulo: 'Música y comida de Ivan',
+		categoria: 'universo',
+		etiquetas: ['experiencia'],
+		url: `${WEB}/ivan-yarupaitan-rivera`,
+		contenido: `Música: de todo. Empezó con la electrónica de Skrillex, Martin Garrix y Hardwell, y pasó al trap de Yellow Claw y Party Favor. También escucha cumbia, hardtekk, reguetón y trap argentino. Últimamente está con los boleros y el dancehall.
+
+Comida: peruana toda la vida. Sus platos favoritos son el ceviche y el pollo a la brasa.`
 	}
 ];
 
