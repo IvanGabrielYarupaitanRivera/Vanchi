@@ -30,6 +30,7 @@
 	} from '$lib/components/chat/movimiento';
 	import Resumen from '$lib/components/chat/Resumen.svelte';
 	import Turno from '$lib/components/chat/Turno.svelte';
+	import Valle from '$lib/components/chat/Valle.svelte';
 
 	/** Pasado este tiempo sin respuesta, se ofrece WhatsApp. */
 	const PACIENCIA = 45_000;
@@ -355,6 +356,41 @@
 		registro?.scrollTo({ top: registro.scrollHeight, behavior: QUIETO ? 'auto' : 'smooth' });
 	}
 
+	// ─── El valle del fondo ───────────────────────────────────
+
+	/** Se aclara cuando el texto llega hasta él, para que siempre se lea bien. */
+	let cielo = $state(true);
+	let ladera = $state(true);
+
+	const vigilarValle: Attachment<HTMLElement> = (caja) => {
+		const medir = () => {
+			const marco = caja.getBoundingClientRect();
+			const fin = caja.querySelector('article:last-of-type > div:last-child');
+			const valle = caja.parentElement?.querySelector('[data-valle]')?.getBoundingClientRect();
+			if (!fin || !valle) return;
+			// Arriba están la luna y las estrellas; los cerros y Rambo, en la mitad de abajo.
+			const texto = resumen ? marco.bottom : fin.getBoundingClientRect().bottom;
+			cielo = texto < valle.top + valle.height * 0.08;
+			ladera = texto < valle.top + valle.height * 0.5;
+		};
+		const tamano = new ResizeObserver(medir);
+		const observar = () => {
+			tamano.disconnect();
+			tamano.observe(caja);
+			const fin = caja.querySelector('article:last-of-type > div:last-child');
+			if (fin) tamano.observe(fin);
+		};
+		const cambios = new MutationObserver(observar);
+		cambios.observe(caja, { childList: true, subtree: true });
+		observar();
+		caja.addEventListener('scroll', medir, { passive: true });
+		return () => {
+			tamano.disconnect();
+			cambios.disconnect();
+			caja.removeEventListener('scroll', medir);
+		};
+	};
+
 	// ─── Día y noche ──────────────────────────────────────────
 
 	/** La noche sale del ojo que guiña, como en la animación del logo. */
@@ -391,34 +427,38 @@
 
 <div class={['flex min-h-0 flex-1 flex-col', !conversa && 'justify-center overflow-y-auto']}>
 	{#if conversa}
-		<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-		<div
-			bind:this={registro}
-			role="region"
-			aria-label="Conversación"
-			tabindex="0"
-			class="registro min-h-0 flex-1 overflow-y-auto px-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-base-content"
-		>
-			<h1 class="sr-only">Chat con el asistente de Vanchi</h1>
-			{#each turnos as turno, i (`${turno.orden}.${intentos[turno.orden] ?? 0}`)}
-				{@const esUltimo = i === turnos.length - 1}
-				<Turno
-					bind:this={partes[i]}
-					{turno}
-					vivo={!!intentos[turno.orden]}
-					ultimo={esUltimo}
-					retomada={retomada === turno.orden}
-					llena={!resumen}
-					{aloja}
-					onescribe={() => logo?.ritmo(70)}
-					oncompleta={alCompletar}
-					onpulso={() => logo?.diente()}
-					onmostrar={mostrar}
-				/>
-			{/each}
-			{#if resumen}
-				<Resumen bind:texto={resumen.texto} />
-			{/if}
+		<div class="relative flex min-h-0 flex-1 flex-col">
+			<Valle {cielo} cerros={ladera} />
+			<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+			<div
+				bind:this={registro}
+				role="region"
+				aria-label="Conversación"
+				tabindex="0"
+				{@attach vigilarValle}
+				class="registro relative min-h-0 flex-1 overflow-y-auto px-5 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-base-content"
+			>
+				<h1 class="sr-only">Chat con el asistente de Vanchi</h1>
+				{#each turnos as turno, i (`${turno.orden}.${intentos[turno.orden] ?? 0}`)}
+					{@const esUltimo = i === turnos.length - 1}
+					<Turno
+						bind:this={partes[i]}
+						{turno}
+						vivo={!!intentos[turno.orden]}
+						ultimo={esUltimo}
+						retomada={retomada === turno.orden}
+						llena={!resumen}
+						{aloja}
+						onescribe={() => logo?.ritmo(70)}
+						oncompleta={alCompletar}
+						onpulso={() => logo?.diente()}
+						onmostrar={mostrar}
+					/>
+				{/each}
+				{#if resumen}
+					<Resumen bind:texto={resumen.texto} />
+				{/if}
+			</div>
 		</div>
 	{:else}
 		<img

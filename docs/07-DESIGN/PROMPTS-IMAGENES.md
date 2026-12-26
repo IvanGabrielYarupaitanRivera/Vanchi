@@ -80,6 +80,15 @@ Google Flow, Nano Banana, formato 1:1. Pegar esta base y añadir el objeto al fi
 | `metodo-registro`     | a thick closed hardcover logbook with an elastic band and a pencil resting on it, the ribbon bookmark and the spine in sage green, no text.       |
 | `metodo-candado`      | a sturdy closed vintage padlock, with its keyhole plate in sage green.                                                                            |
 
+## Fondo de la conversación del chat
+
+Google Flow, Nano Banana, formato 4:1. Un dibujo para el día (`chat-valle-dia`) y otro para la noche (`chat-valle-noche`): no se invierten los colores. Los usa `Valle.svelte`.
+
+- **Escena:** cerros altos a los dos lados que bajan a un valle casi vacío en el centro, donde va el texto. Rambo, gato atigrado gris, sentado de espaldas sobre el cerro derecho, a tres cuartos del ancho.
+- **Día:** puntos de tinta negra sobre blanco puro.
+- **Noche:** el mismo paisaje con puntos claros sobre azul casi negro, luna creciente y estrellas; no un negativo.
+- **Al guardarlas:** recortar el marco y dejar el fondo transparente, con un solo color de tinta (#17130f de día, #f7f2ea de noche).
+
 ## Opcionales (no conectadas todavía)
 
 - **Imagen para redes (OG), 1200 × 630:** estilo común + «Una mano que empuja suavemente la

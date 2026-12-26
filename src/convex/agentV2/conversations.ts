@@ -15,6 +15,7 @@ import {
 import { vanchiAgentV2 } from './config/config';
 import { cabecerasDeSesion, languageModel, opcionesDelModelo } from './config/modelo';
 import { contactoDeRespaldo, leerContacto, leerGrafico, type Grafico } from './graficos';
+import { sinRayas, sinRayasEn } from './rayas';
 import { pensarSugerencia } from './sugerencia';
 
 /**
@@ -85,7 +86,8 @@ function armarTurnos(mensajes: MessageDoc[]): Turno[] {
 		if (!turno) continue;
 		if (doc.status === 'pending') turno.pendiente = true;
 		if (doc.status === 'failed') turno.error = doc.error ?? 'fallo';
-		if (doc.message?.role === 'assistant' && doc.text?.trim()) turno.texto = doc.text.trim();
+		if (doc.message?.role === 'assistant' && doc.text?.trim())
+			turno.texto = sinRayas(doc.text.trim());
 		if (!Array.isArray(contenido)) continue;
 
 		for (const parte of contenido) {
@@ -109,7 +111,8 @@ function armarTurnos(mensajes: MessageDoc[]): Turno[] {
 
 	return [...turnos.values()].map(({ pendiente, error, ...turno }) => ({
 		...turno,
-		contacto: turno.contacto ?? contactoDeRespaldo(turno.texto, turno.pregunta),
+		grafico: sinRayasEn(turno.grafico),
+		contacto: sinRayasEn(turno.contacto ?? contactoDeRespaldo(turno.texto, turno.pregunta)),
 		estado: error
 			? error.includes(DETENIDA)
 				? 'detenida'
@@ -167,7 +170,7 @@ export const ver = query({
 				.query('sugerenciasChat')
 				.withIndex('by_threadId', (q) => q.eq('threadId', threadId))
 				.unique();
-			if (guardada?.orden === ultimo.orden) ultimo.sugerencia = guardada.texto;
+			if (guardada?.orden === ultimo.orden) ultimo.sugerencia = sinRayas(guardada.texto);
 		}
 		return turnos;
 	}

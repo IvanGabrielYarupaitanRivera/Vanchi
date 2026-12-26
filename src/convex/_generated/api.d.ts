@@ -14,6 +14,7 @@ import type * as agentV2_config_modelo from "../agentV2/config/modelo.js";
 import type * as agentV2_config_prompt from "../agentV2/config/prompt.js";
 import type * as agentV2_conversations from "../agentV2/conversations.js";
 import type * as agentV2_graficos from "../agentV2/graficos.js";
+import type * as agentV2_rayas from "../agentV2/rayas.js";
 import type * as agentV2_sugerencia from "../agentV2/sugerencia.js";
 import type * as agentV2_tools_documentosV2_buscarDocumentos from "../agentV2/tools/documentosV2/buscarDocumentos.js";
 import type * as agentV2_tools_graficos from "../agentV2/tools/graficos.js";
@@ -35,6 +36,7 @@ declare const fullApi: ApiFromModules<{
   "agentV2/config/prompt": typeof agentV2_config_prompt;
   "agentV2/conversations": typeof agentV2_conversations;
   "agentV2/graficos": typeof agentV2_graficos;
+  "agentV2/rayas": typeof agentV2_rayas;
   "agentV2/sugerencia": typeof agentV2_sugerencia;
   "agentV2/tools/documentosV2/buscarDocumentos": typeof agentV2_tools_documentosV2_buscarDocumentos;
   "agentV2/tools/graficos": typeof agentV2_tools_graficos;
