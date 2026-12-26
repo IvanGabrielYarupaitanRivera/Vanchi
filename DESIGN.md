@@ -56,6 +56,7 @@ sin etiquetas SYSTEM.
 - `error` is beni, not saturated red.
 - One accent per view. Never more.
 - No raw Tailwind colors: no `bg-black`, `text-white`, `text-gray-500`, `border-white/10`.
+- `whatsapp` / `whatsapp-content`: verde de WhatsApp, solo en los botones que abren WhatsApp en el chat (`BotonWhatsapp.svelte`). Texto oscuro, nunca blanco.
 - No gold, yellow metal, gradients, glass, blur, backdrop-filter.
 - No surface transparency, salvo fondos de etiquetas sobre imagen (máx `/80`).
 - Never `bg-white/5` or `border-white/10`.

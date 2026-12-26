@@ -63,6 +63,19 @@ export function leerContacto(entrada: unknown): string | null {
 	return mensaje ? mensaje.slice(0, MAX_MENSAJE) : null;
 }
 
+/**
+ * A veces el modelo propone hablar con Ivan y olvida pedir el botón. En ese caso lo ponemos igual,
+ * salvo que el texto ya traiga el enlace.
+ */
+export function contactoDeRespaldo(texto: string, pregunta: string): string | null {
+	const propone = /\bIv[aá]n\b/.test(texto) && /whatsapp|conversaci[oó]n gra/i.test(texto);
+	if (!propone || texto.includes('wa.me/')) return null;
+	return `Hola, Vanchi. Conversé con tu asistente y quiero hablar con Ivan sobre esto: "${pregunta}"`.slice(
+		0,
+		MAX_MENSAJE
+	);
+}
+
 export type Caso = (typeof CASOS)[number];
 export type Plan = z.infer<typeof esquemaPlan>;
 export type Mensajes = z.infer<typeof esquemaConversacion>['mensajes'];

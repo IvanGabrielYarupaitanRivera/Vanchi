@@ -3,7 +3,7 @@
 	import robot from '$lib/assets/images/site/metodo-robot.avif';
 	import sello from '$lib/assets/images/site/metodo-sello.avif';
 	import telefono from '$lib/assets/images/site/contacto-telefono.avif';
-	import { whatsappUrlWith } from '$lib/constants/contact';
+	import BotonWhatsapp from '../BotonWhatsapp.svelte';
 	import type { Plan } from '$convex/agentV2/graficos';
 	import { imprime } from '../movimiento';
 
@@ -58,15 +58,9 @@
 	</div>
 </dl>
 
-<a
-	data-entra
-	href={whatsappUrlWith(mensaje)}
-	target="_blank"
-	rel="external noopener noreferrer"
-	class="mx-auto mt-4 flex min-h-11 w-fit items-center rounded-full bg-base-content px-5 text-sm font-medium text-base-100"
->
-	Conversar este plan por WhatsApp
-</a>
+<div class="mt-4">
+	<BotonWhatsapp data-entra {mensaje}>Conversar este plan por WhatsApp</BotonWhatsapp>
+</div>
 
 <style>
 	/* Línea de puntos entre los dibujos. Se traza de izquierda a derecha. */

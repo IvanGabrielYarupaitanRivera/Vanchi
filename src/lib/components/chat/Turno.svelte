@@ -8,6 +8,7 @@
 	import type { Attachment } from 'svelte/attachments';
 	import { fly } from 'svelte/transition';
 	import { whatsappUrlWith } from '$lib/constants/contact';
+	import BotonWhatsapp from './BotonWhatsapp.svelte';
 	import { renderMd, type Turno } from './chat';
 	import { anima, partir, QUIETO, subir } from './movimiento';
 	import Conversacion from './graficos/Conversacion.svelte';
@@ -206,28 +207,19 @@
 
 				{#if contacto}
 					<div data-entra class="mt-5 text-center">
-						<a
-							href={whatsappUrlWith(contacto)}
-							target="_blank"
-							rel="external noopener noreferrer"
-							class="mx-auto flex min-h-11 w-fit items-center rounded-full bg-base-content px-5 text-sm font-medium text-base-100"
-						>
-							Hablar con Ivan por WhatsApp
-						</a>
+						<BotonWhatsapp mensaje={contacto}>Hablar con Ivan por WhatsApp</BotonWhatsapp>
 						<p class="mt-2 text-sm text-secondary">Tu mensaje ya va escrito.</p>
 					</div>
 				{/if}
 
 				{#if turno.estado === 'fallo'}
-					<a
-						data-entra
-						href={whatsappUrlWith(`Hola, Vanchi. Tengo una pregunta: ${turno.pregunta}`)}
-						target="_blank"
-						rel="external noopener noreferrer"
-						class="mx-auto mt-5 flex min-h-11 w-fit items-center rounded-full bg-base-content px-5 text-sm font-medium text-base-100"
-					>
-						Escribir por WhatsApp
-					</a>
+					<div class="mt-5">
+						<BotonWhatsapp
+							data-entra
+							mensaje={`Hola, Vanchi. Tengo una pregunta: ${turno.pregunta}`}
+							>Escribir por WhatsApp</BotonWhatsapp
+						>
+					</div>
 				{/if}
 			</div>
 		{/if}

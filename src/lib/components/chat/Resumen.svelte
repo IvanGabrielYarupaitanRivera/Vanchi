@@ -1,6 +1,6 @@
 <script lang="ts">
 	/** Resumen de la conversación, editable, para llevarlo a WhatsApp. Nada se envía solo. */
-	import { whatsappUrlWith } from '$lib/constants/contact';
+	import BotonWhatsapp from './BotonWhatsapp.svelte';
 	import { subir } from './movimiento';
 
 	interface Props {
@@ -34,14 +34,7 @@
 				maxlength="1200"
 				class="mt-4 field-sizing-content min-h-28 w-full resize-none rounded-2xl border border-base-300 bg-base-200 p-4 text-left text-base leading-relaxed focus:border-base-content focus:outline-none"
 			></textarea>
-			<a
-				href={whatsappUrlWith(texto)}
-				target="_blank"
-				rel="external noopener noreferrer"
-				class="mx-auto mt-3 flex min-h-11 w-fit items-center rounded-full bg-base-content px-5 text-sm font-medium text-base-100"
-			>
-				Abrir en WhatsApp
-			</a>
+			<div class="mt-3"><BotonWhatsapp mensaje={texto}>Abrir en WhatsApp</BotonWhatsapp></div>
 		</div>
 	{/if}
 </section>

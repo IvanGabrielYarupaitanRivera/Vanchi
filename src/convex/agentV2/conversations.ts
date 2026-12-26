@@ -14,7 +14,7 @@ import {
 } from '../_generated/server';
 import { vanchiAgentV2 } from './config/config';
 import { cabecerasDeSesion, languageModel, opcionesDelModelo } from './config/modelo';
-import { leerContacto, leerGrafico, type Grafico } from './graficos';
+import { contactoDeRespaldo, leerContacto, leerGrafico, type Grafico } from './graficos';
 import { pensarSugerencia } from './sugerencia';
 
 /**
@@ -109,6 +109,7 @@ function armarTurnos(mensajes: MessageDoc[]): Turno[] {
 
 	return [...turnos.values()].map(({ pendiente, error, ...turno }) => ({
 		...turno,
+		contacto: turno.contacto ?? contactoDeRespaldo(turno.texto, turno.pregunta),
 		estado: error
 			? error.includes(DETENIDA)
 				? 'detenida'
