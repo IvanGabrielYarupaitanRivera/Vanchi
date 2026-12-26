@@ -40,12 +40,15 @@
 
 ```mermaid
 flowchart LR
-    A([Tu pregunta]) --> B[Web<br/>SvelteKit]
+    X[" "] ~~~ A([Tu pregunta]) --> B[Web<br/>SvelteKit]
     B --> C[Servidor<br/>Convex]
     C --> D[(Documentos<br/>de Vanchi)]
     C --> E[Modelo de IA<br/>OpenCode Go]
     D --> F([Respuesta<br/>con gráfico])
     E --> F
+    F ~~~ Y[" "]
+    classDef aire fill:none,stroke:none
+    class X,Y aire
     classDef papel fill:#f7f2ea,stroke:#5e7a65,color:#17130f
     classDef tinta fill:#5e7a65,stroke:#5e7a65,color:#ffffff
     class B,C,D,E papel
