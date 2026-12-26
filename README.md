@@ -38,23 +38,9 @@
 
 <h2 align="center">Cómo responde el chat</h2>
 
-```mermaid
-flowchart LR
-    X[" "] ~~~ A([Tu pregunta]) --> B[Web<br/>SvelteKit]
-    B --> C[Servidor<br/>Convex]
-    C --> D[(Documentos<br/>de Vanchi)]
-    C --> E[Modelo de IA<br/>OpenCode Go]
-    D --> F([Respuesta<br/>con gráfico])
-    E --> F
-    F ~~~ Y[" "]
-    classDef aire fill:none,stroke:none
-    class X,Y aire
-    classDef papel fill:#f7f2ea,stroke:#5e7a65,color:#17130f
-    classDef tinta fill:#5e7a65,stroke:#5e7a65,color:#ffffff
-    class B,C,D,E papel
-    class A,F tinta
-    linkStyle default stroke:#5e7a65
-```
+<p align="center">
+  <img src="./docs/readme/como-responde.webp" width="100%" alt="Tú preguntas desde la web, el chat busca en los documentos de Vanchi y responde con un gráfico.">
+</p>
 
 <p align="center">
   La IA elige el gráfico. Los precios y los plazos los pone la web, para que no se inventen.
