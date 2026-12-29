@@ -197,7 +197,9 @@
 		await tick();
 		if (!registro) return;
 		registro.scrollTop = registro.scrollHeight;
-		if (matchMedia('(pointer: fine)').matches) entrada.focus({ preventScroll: true });
+		const raton = matchMedia('(pointer: fine)').matches;
+		const cierraTeclado = !raton && document.activeElement === entrada;
+		if (raton) entrada.focus({ preventScroll: true });
 		// En el celular se cierra el teclado, para leer la respuesta con espacio.
 		else entrada.blur();
 
@@ -212,11 +214,17 @@
 			);
 		}
 		const titulo = registro.querySelector<HTMLElement>('article:last-of-type [data-pregunta]');
-		if (titulo && !QUIETO) volar(titulo, antes.entrada);
+		if (titulo && !QUIETO) volar(titulo, antes.entrada, cierraTeclado);
 	}
 
-	function volar(titulo: HTMLElement, cuadro: DOMRect) {
+	function volar(titulo: HTMLElement, cuadro: DOMRect, cierraTeclado: boolean) {
 		const caja = titulo.getBoundingClientRect();
+		const alto = registro?.clientHeight ?? 0;
+		if (cierraTeclado && registro) {
+			// Al cerrarse el teclado, la pregunta baja hasta quedar entera: se apunta ya a ese lugar.
+			const inicio = titulo.closest('article')?.getBoundingClientRect().top ?? 0;
+			caja.y += Math.max(0, registro.getBoundingClientRect().top - inicio);
+		}
 		const rango = document.createRange();
 		rango.selectNodeContents(titulo);
 		const escala = 16 / parseFloat(getComputedStyle(titulo).fontSize);
@@ -225,7 +233,7 @@
 		copia.classList.add('z-10', 'origin-top-left');
 		encima(copia, caja);
 		titulo.style.opacity = '0';
-		anima(
+		const vuelo = anima(
 			copia,
 			[
 				{ transform: `translate(${x}px, ${cuadro.top - caja.top + 12}px) scale(${escala})` },
@@ -233,10 +241,26 @@
 			],
 			620,
 			{ easing: VIAJE }
-		).finished.finally(() => {
+		);
+		vuelo.finished.finally(() => {
 			titulo.style.opacity = '';
 			copia.remove();
 		});
+
+		// Si al crecer la conversación el título quedó en otro sitio, el destino se corrige en el vuelo.
+		const chat = copia.offsetParent;
+		if (!chat) return;
+		const destino = caja.top - chat.getBoundingClientRect().top;
+		const seguir = () => {
+			if (!copia.isConnected) return;
+			if (registro && registro.clientHeight > alto) {
+				const real = titulo.getBoundingClientRect().top - chat.getBoundingClientRect().top;
+				const avance = vuelo.effect?.getComputedTiming().progress ?? 1;
+				copia.style.top = `${destino + (real - destino) * avance}px`;
+			}
+			requestAnimationFrame(seguir);
+		};
+		requestAnimationFrame(seguir);
 	}
 
 	async function enviar(actual: Sesion, turno: TurnoChat) {
